@@ -430,8 +430,15 @@ const tilePhoto = (() => {
   {/* #102 desktop: the top as on the home page — the end of the home photo with
       the breadcrumb and the H1 on it. On phones this box is just George's column. */}
   {/* Sergei 2026-11-30: the top is the home's light wall with the sun through shutters, so home → list reads as one move */}
-  <div class="ltop ltop--winter" data-lswap="top">
-  <canvas class="ltop__gl" aria-hidden="true"></canvas>
+  <div class="ltop ltop--winter ltop--night" data-lswap="top">
+  <video class="ltop__night" src="/media/hero/wall-shutters.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+  <script is:inline>
+    (function () {
+      var v = document.currentScript && document.currentScript.previousElementSibling; if (!v) return;
+      if ((navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+      var t = Number(document.documentElement.dataset.lfVt); if (t > 0) { try { v.currentTime = t; } catch (e) {} }
+    })();
+  </script>
   <div class="wrap ltop__in">
     {/* 🪤 ΕΠΑΝΕΛΑΜΒΑΝΕ ΤΟΝ ΤΙΤΛΟ. Στη γυμνή λίστα έγραφε «Halkidiki Properties ·
         Ακίνητα προς πώληση στη Χαλκιδική» και ΑΜΕΣΩΣ από κάτω ο H1 έλεγε το ίδιο
@@ -865,7 +872,7 @@ const tilePhoto = (() => {
 <script>
   import { mountWinterLight } from '../lib/winter-light';
   const lc = document.querySelector<HTMLCanvasElement>('.ltop__gl');
-  if (lc && matchMedia('(min-width: 1024px)').matches) mountWinterLight(lc, Number(document.documentElement.dataset.lfWt) || 20);
+  if (lc && matchMedia('(min-width: 1024px)').matches) mountWinterLight(lc, Number(document.documentElement.dataset.lfWt) || 20);   // (only when the canvas is there)
 </script>
 
 <style>
@@ -1089,6 +1096,7 @@ const tilePhoto = (() => {
 
   .ltop__wall { display: none; }   /* phones: George's column, no wall */
   .ltop__gl { display: none; }
+  .ltop__night { display: none; }
   @media (min-width: 1024px) {
     /* ── top strip: the end of the home photo, header + breadcrumb + H1 on it ── */
     .lhead { position: absolute; top: 0; left: 0; right: 0; z-index: 900; }   /* #250: as the header — its dropdowns over the filters (30–50) */
@@ -1111,6 +1119,8 @@ const tilePhoto = (() => {
     .ltop.ltop--winter { background-image: none; background-color: var(--ink-deep); overflow: hidden; }
     .ltop--winter::before { background: linear-gradient(180deg, rgba(10,14,16,.35) 0%, rgba(10,14,16,0) 40%); }
     .ltop__gl { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+    /* the first look (default since 2026-11-30): the home's dark shutters go on here */
+    .ltop__night { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; filter: contrast(2.2) brightness(.3); pointer-events: none; }
     .ltop.ltop--wall { color: var(--ink); background-image: none; background-color: var(--paper); overflow: hidden; }
     .ltop--wall::before { display: none; }
     .ltop__wall { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply;

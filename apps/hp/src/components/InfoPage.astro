@@ -136,10 +136,12 @@ const prtPre = prtLogos.length ? readPreAll.replace(prtVid, '').trim() : '';
 // About us (Sergei 2026-11-19 «иди в каждую страницу в about us и сделай блоки SEO как нужно»): the company pages take the
 // block too — one section is enough there (Philosophy), and the cards (Careers' open positions) stand as a block under it
 const coPage = d.section === 'company';
+// the label over the prices page's text sections (Sergei 2026-11-30: the page on the common look)
+const PRICES_LBL: Partial<Record<Lang, string>> = { en: 'About these prices', el: 'Σχετικά με τις τιμές', ru: 'Об этих ценах' };
 // a company page without a lead (Careers): its text before the first H2 stands under the H1 (Sergei 2026-11-19 «перенеси к
 // заголовку»), not above the posts
 const headPre = coPage && !d.lead && !d.contact_card && !d.form_top && readHeads.length > 0 ? readPre : '';
-const readCar = d.section !== 'legal' && (readHeads.length > 1 || (coPage && readHeads.length >= 1)) && (!d.widget || d.widget === 'prepublished')
+const readCar = d.section !== 'legal' && (readHeads.length > 1 || (coPage && readHeads.length >= 1)) && (!d.widget || d.widget === 'prepublished' || d.widget === 'prices')   // prices: the common look (Sergei 2026-11-30)
   && (d.cards.length === 0 || coPage) && d.faq.length === 0 && /<h2/.test(readHtml)
   ? ({ body: readHtml.slice(readHtml.indexOf('<h2')).replace(/<h2[^>]*>/g, '<h2>'), faq: [], questionMarks: [], standout: [], path: d.path, linksOut: [] } as any)
   : null;
@@ -829,7 +831,7 @@ if (faqItems.length) {
             <li><a href={c.href}><b>{c.title}</b><span>{c.text}</span><i aria-hidden="true">→</i></a></li>
           ))}</ul>
         </section>
-      )}<SpecPosts page={readCar} lang={lang} photos={conPhotos} faqH={ui.faq} member={Boolean(memberToken)} items={items} sectionLinks={readHeads.map(() => [])} {...(d.section === 'sell' ? {} : { cta: null })} /></> :
+      )}<SpecPosts page={readCar} lang={lang} photos={conPhotos} faqH={ui.faq} member={Boolean(memberToken)} items={items} sectionLinks={readHeads.map(() => [])} {...(d.section === 'sell' ? {} : { cta: null })} {...(d.widget === 'prices' ? { label: PRICES_LBL[lang] ?? PRICES_LBL.en } : {})} /></> :
       <ReadPage lang={lang} heads={readHeads} side={false}>
         <Content />
         {d.widget && <div class="rp-wide"><InfoWidget kind={d.widget} items={items} member={Boolean(memberToken)} lang={lang} /></div>}

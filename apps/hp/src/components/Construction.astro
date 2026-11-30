@@ -26,10 +26,20 @@
 //    ⏳ Η σελίδα των έργων δεν έχει χτιστεί — ο σύνδεσμος δίνει 404 όπως όλοι οι
 //       εσωτερικοί σήμερα.
 // ═══════════════════════════════════════════════════════════════════════════
+import { brand } from '../brand/index';
 import { t, prefix, type Lang } from '../lib/i18n';
 import { contentUrl } from '../lib/pages';
 import { pageExists } from '../lib/pages';
 import { company } from '../lib/company';
+import { clean } from '../lib/photos';
+// Sergei 2026-11-27 (a reference he liked: a wide photo on top, a white box rising into it, the text and a dark
+// button, a photo beside it): our own work — Villa Natalia's pool for the band, a modern house by its pool beside the
+// text (the side photo: Villa Natalia, Sergei 2026-11-27). Clean files (the logo goes only on property cards and the property page, #326).
+const SIDE = `${brand.web.mediaOrigin}/properties/ums_7010/detached-house-pool-halkidiki-2974736689.jpg`;   // Villa Natalia, the terrace over the sea (Sergei 2026-11-27, photo 11)
+// the seven points in three groups, names only; Design to keys, Our own team and You choose the land are left out:
+// the paragraph and the heading already say them (Sergei 2026-11-27)
+// Sergei 2026-11-27: a short paragraph under each label instead of the names (his texts, 9 languages)
+const GROUPS: [string, string[]][] = [['cx.g1', []], ['cx.g2', []], ['cx.g3', []]];
 
 // portfolio: the «See what we build» button (off on the construction page itself, #340 — the projects page is merged there)
 interface Props { lang: Lang; portfolio?: boolean }
@@ -90,6 +100,7 @@ const ROW = ['s1', 'c1', 'c2', 'c3', 'c4', 'c5', 's2', 's3', 'c6', 's4'];
 const contactHref = pageExists('contact') ? contentUrl('contact', lang) : (await company()).phoneHref;   // #262: each language's own URL
 ---
 <section class="cx" aria-labelledby="cx-h">
+  {/* the wide photo band is off (Sergei 2026-11-27: the page's own top is the big header above this block) */}
   <div class="wrap">
     {/* #101 desktop (George 2026-11-02): left — the text and the four facts turning
         every 3 s (dashes); right — the six things we take on as the Company page
@@ -129,6 +140,14 @@ const contactHref = pageExists('contact') ? contentUrl('contact', lang) : (await
       </p>
 
 
+      <figure class="cx__fig" data-cx-fig>
+        <img src={clean(SIDE, 800)} srcset={`${clean(SIDE, 800)} 800w, ${clean(SIDE)} 1920w`} sizes="(min-width: 1440px) 560px, 40vw" alt={t(lang, 'cx.fig_alt')} width="800" height="533" loading="lazy" decoding="async" />
+      </figure>
+      <div class="cx__groups">
+        {GROUPS.map(([g, keys]) => (
+          <div class="cx__grp"><p class="t-label cx__gl">{t(lang, g)}</p><p class="cx__gp">{t(lang, `${g}_p`)}</p></div>
+        ))}
+      </div>
       <div class="cx__caps" data-acc>
         {CAPS.map((k, i) => (
           <div class:list={['cap', i === 0 && 'on']}>
@@ -179,6 +198,28 @@ const contactHref = pageExists('contact') ? contentUrl('contact', lang) : (await
   </div>
 
 <script>
+  // Sergei 2026-11-30: «пусть картинка справа плывет от верха до низа с скролом» — the photo beside the box moves from the
+  // box's top to its bottom while the box crosses the screen (desktop only, none with reduced motion).
+  document.querySelectorAll<HTMLElement>('[data-cx-fig]').forEach((fig) => {
+    const img = fig.querySelector('img');
+    const desk = matchMedia('(min-width: 1024px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      if (!img || !desk.matches || still.matches) { fig.style.removeProperty('--cx-fy'); return; }
+      const r = fig.getBoundingClientRect(), vh = window.innerHeight;
+      const room = Math.max(0, r.height - img.offsetHeight);
+      // 0 when the box's top is at 80% of the screen, 1 when its bottom is at 20%: the photo arrives with the reader
+      const p = Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (vh * 0.6 + r.height)));
+      fig.style.setProperty('--cx-fy', `${Math.round(p * room)}px`);
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    img?.addEventListener('load', ask);
+    tick();
+  });
+
   // Desktop bento (Sergei 08/11, depth changed 2026-11-19): the page's width without the scrollbar, and the depth —
   // the cards stick where their bottom meets the screen's, then sink to 95% and dim to 30% while the next block
   // slides over them; none with reduced motion.
@@ -379,5 +420,62 @@ const contactHref = pageExists('contact') ? contentUrl('contact', lang) : (await
   @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
     .cx__rw { position: relative; }
     .cx__rail { height: auto; grid-template-rows: none; grid-auto-rows: 250px; }
+  }
+
+  /* ── Sergei 2026-11-27 (the calm, assured concept: «сделать нормально, как я объяснял про стиль»): on a desktop the
+        block no longer shouts. The heading's two sentences on two plain lines (no «The» two lines high, no bold words);
+        the ten cards become a quiet list — five columns, the name at text size, its line in muted ink — with no tiles,
+        icons, dark facts, beige window or depth effect. The texts are unchanged; phones keep their blocks. ── */
+  @media (min-width: 1024px) {
+    .cx .cx__h { font-weight: 300; }
+    .cx .cx__h b { font-weight: inherit; }
+    /* «The» set once, two lines high, again (Sergei 2026-11-27 «The сделай как было одну большую»); each line whole */
+    .cx .cx__pl { white-space: nowrap; }
+    .cx__rw { background: none; padding-block: 24px 72px; overflow: visible; }
+    .cx__rw::after { display: none; }
+    .cx__rail { height: auto; transform: none !important; will-change: auto; grid-template-areas: none; grid-template-rows: none;
+                grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 40px; }
+    .cx__rail .cd, .cx__rail .cd--fact { grid-area: auto; background: none; color: var(--ink); padding: 0; overflow: visible;
+                justify-content: flex-start; gap: 4px; }
+    .cx__rail .cd svg { display: none; }
+    .cx__rail .cd h3 { margin: 0; font-size: var(--fs-s0); font-weight: 400; line-height: 1.4; letter-spacing: 0; color: var(--ink); }
+    .cx__rail .cd p { margin: 0; max-width: none; font-size: var(--fs-s0); line-height: 1.55; color: var(--muted); }
+  }
+
+  /* ── Sergei 2026-11-27, the reference layout (desktop): a wide photo, a white box rising into it with the label, the
+        heading, the paragraph and the buttons, a photo beside the box, then the three groups of names. Phones: the band,
+        the photo and the groups stay hidden; they keep their blocks. ── */
+  .cx__fig, .cx__groups { display: none; }
+  .cx__p { white-space: pre-line; }   /* one sentence a line (Sergei 2026-11-27) */
+  @media (min-width: 1024px) {
+    .cx { position: relative; z-index: 1; padding: 0 0 80px; overflow: visible; }   /* the box rises out of it */
+    /* the white box: behind the left column, rising 96 px over the line that ends the page top (the reference: the box
+       over the photo's edge) */
+    .cx .cx__top::before { content: ""; grid-area: 1 / 1 / 5 / 2; align-self: stretch; margin: -96px 0 0 -56px; background: var(--paper);
+      border: 1px solid var(--paper-3); z-index: 0; }   /* a beige outline (Sergei 2026-11-27) */
+    .cx .cx__top { position: relative; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); column-gap: 0; row-gap: 0;
+      grid-template-areas: "eb fig" "h fig" "p fig" "acts fig" "groups groups"; align-items: start; }
+    .cx .cx__top > *, .cx .cx__lead > * { position: relative; z-index: 1; }
+    .cx .cx__eyebrow { grid-area: eb; margin: -40px 56px 0 0; }
+    .cx .cx__h { grid-area: h; margin: 18px 56px 0 0; font-size: var(--fs-s4); line-height: 1.12; }
+    .cx .cx__p { grid-area: p; margin: 22px 56px 0 0; max-width: 60ch; }
+    .cx .cx__acts { grid-area: acts; justify-content: flex-start; margin: 32px 0 56px; align-self: start; }   /* air under the button, inside the outline */
+    .cx .cx__btn--ghost { background: var(--ink); color: #fff; }
+    .cx .cx__btn--ghost:hover { background: var(--paper); color: var(--ink); }
+    /* Sergei 2026-11-30: the photo travels down the box as the page scrolls, from its top edge to its bottom one (the
+       script sets --cx-fy; without it, or with reduced motion, the photo stays at the top) */
+    .cx__fig { display: block; grid-area: fig; align-self: stretch; margin: -96px 0 0 48px; }
+    .cx__fig img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block;
+      transform: translateY(var(--cx-fy, 0px)); will-change: transform; }
+    /* three centred paragraphs across the page column (Sergei 2026-11-27) */
+    /* one under the other, in the manner of the home page's closing line («You take on no risk…») but plainer: no growing
+       on scroll, light large type, set against the right edge (Sergei 2026-11-27) */
+    .cx__groups { grid-area: groups; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 80px; text-align: left; }   /* left, across the page column (Sergei 2026-11-27; first right) */
+    .cx__grp { display: grid; justify-items: start; }
+    /* the type of the Exclusive list (ExclusiveIntro .xi__list, Sergei 2026-11-27): the name at text size in ink, its
+       paragraph in muted ink */
+    .cx .cx__gl { margin: 0 0 4px; font-size: var(--fs-s0); font-weight: 600; line-height: 1.4; letter-spacing: 0; text-transform: none; color: var(--ink); }
+    .cx__gp { margin: 0; max-width: none; font-size: var(--fs-s0); font-weight: 400; line-height: 1.55; letter-spacing: 0; color: var(--muted); }
+    .cx__rw { display: none; }
   }
 </style>

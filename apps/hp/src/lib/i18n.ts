@@ -114,6 +114,7 @@ type Dict = Record<string, string>;
 /** Τα κείμενα της αρχικής. Στη Φ2 έρχονται από το CMS — η δομή είναι ήδη ίδια. */
 export const T: Record<Lang, Dict> = {
   el: {
+    'nav.buy': 'Αγόρασε', 'nav.build': 'Χτίσε', 'nav.exclusive': 'Exclusive', 'nav.contact': 'Επικοινωνία', 'nav.g_types': 'Τύποι', 'nav.g_areas': 'Περιοχές', 'nav.g_guides': 'Οδηγοί',   // #370
     'nav.properties': 'Ακίνητα', 'nav.halkidiki': 'Χαλκιδική', 'nav.sell': 'Πούλησε',
     'nav.services': 'Υπηρεσίες', 'nav.company': 'Η εταιρεία', 'nav.login': 'Σύνδεση',
     'nav.blog': 'Άρθρα', 'foot.guides': 'Οδηγοί', 'foot.g_houses': 'Σπίτια προς πώληση στη Χαλκιδική', 'foot.g_tax': 'Υπολογιστής φόρων & εξόδων', 'foot.g_buy': 'Πώς αγοράζω ακίνητο στη Χαλκιδική', 'foot.all_articles': 'Όλα τα άρθρα',
@@ -151,7 +152,7 @@ export const T: Record<Lang, Dict> = {
     'doors.buy.cta': 'Στη λίστα', 'doors.sell.cta': 'Πώς δουλεύουμε', 'doors.partner.cta': 'Συνεργασίες',
     'proof.total': 'ακίνητα δημόσια αυτή τη στιγμή', 'proof.million': 'πάνω από 1.000.000 €',
     'proof.front': 'στην πρώτη γραμμή της θάλασσας', 'proof.photos': 'δικές μας φωτογραφίες',
-    'foot.properties': 'Ακίνητα', 'foot.services': 'Υπηρεσίες', 'foot.company': 'Εταιρεία',
+    'foot.properties': 'Ακίνητα', 'foot.areas': 'Περιοχές', 'foot.types': 'Τύποι ακινήτων', 'foot.services': 'Υπηρεσίες', 'foot.company': 'Εταιρεία',
     'foot.buyers': 'Για αγοραστές', 'foot.owners': 'Για ιδιοκτήτες',
     'foot.investors': 'Για επενδυτές', 'foot.builders': 'Για κατασκευαστές',
     'foot.about': 'Ποιοι είμαστε', 'foot.team': 'Η ομάδα', 'foot.projects': 'Έργα',
@@ -160,6 +161,7 @@ export const T: Record<Lang, Dict> = {
     'meta.desc': 'Επιλεγμένα ακίνητα στη Χαλκιδική — Κασσάνδρα, Σιθωνία, Άθως. Σπίτια, βίλες και οικόπεδα, πολλά στην πρώτη γραμμή της θάλασσας.',
   },
   en: {
+    'nav.buy': 'Buy', 'nav.build': 'Build', 'nav.exclusive': 'Exclusive', 'nav.contact': 'Contact', 'nav.g_types': 'Types', 'nav.g_areas': 'Areas', 'nav.g_guides': 'Guides',   // #370
     'nav.properties': 'Properties', 'nav.halkidiki': 'Halkidiki', 'nav.sell': 'Sell',
     'nav.services': 'Services', 'nav.company': 'Company', 'nav.login': 'Sign in',
     'nav.blog': 'Blog', 'foot.guides': 'Guides', 'foot.g_houses': 'Houses for sale in Halkidiki', 'foot.g_tax': 'Property tax & costs calculator', 'foot.g_buy': 'How to buy property in Halkidiki', 'foot.all_articles': 'All articles',
@@ -197,7 +199,7 @@ export const T: Record<Lang, Dict> = {
     'doors.buy.cta': 'To the list', 'doors.sell.cta': 'How we work', 'doors.partner.cta': 'Partnerships',
     'proof.total': 'properties public right now', 'proof.million': 'above €1,000,000',
     'proof.front': 'on the seafront', 'proof.photos': 'photographs of our own',
-    'foot.properties': 'Properties', 'foot.services': 'Services', 'foot.company': 'Company',
+    'foot.properties': 'Properties', 'foot.areas': 'Areas', 'foot.types': 'Property types', 'foot.services': 'Services', 'foot.company': 'Company',
     'foot.buyers': 'For buyers', 'foot.owners': 'For owners',
     'foot.investors': 'For investors', 'foot.builders': 'For developers',
     'foot.about': 'About us', 'foot.team': 'The team', 'foot.projects': 'Projects',
@@ -206,6 +208,7 @@ export const T: Record<Lang, Dict> = {
     'meta.desc': 'Selected property in Greece — homes, villas and land in Halkidiki, many on the seafront. Our own listings, our own photos, since 2007.',
   },
   bg: {
+    'nav.buy': 'Купете', 'nav.build': 'Постройте', 'nav.exclusive': 'Exclusive', 'nav.contact': 'Контакти', 'nav.g_types': 'Видове', 'nav.g_areas': 'Райони', 'nav.g_guides': 'Наръчници',   // #370
     'nav.properties': 'Имоти', 'nav.halkidiki': 'Халкидики', 'nav.sell': 'Продайте',
     'nav.services': 'Услуги', 'nav.company': 'Компанията', 'nav.login': 'Вход',
     'nav.blog': 'Блог', 'foot.guides': 'Наръчници', 'foot.g_houses': 'Къщи за продажба в Халкидики', 'foot.g_tax': 'Калкулатор на данъци и разходи', 'foot.g_buy': 'Как да купя имот в Халкидики', 'foot.all_articles': 'Всички статии',
@@ -243,7 +246,7 @@ export const T: Record<Lang, Dict> = {
     'doors.buy.cta': 'Към списъка', 'doors.sell.cta': 'Как работим', 'doors.partner.cta': 'Партньорства',
     'proof.total': 'имота публични в момента', 'proof.million': 'над 1 000 000 €',
     'proof.front': 'на първа линия на морето', 'proof.photos': 'наши собствени снимки',
-    'foot.properties': 'Имоти', 'foot.services': 'Услуги', 'foot.company': 'Компания',
+    'foot.properties': 'Имоти', 'foot.areas': 'Райони', 'foot.types': 'Видове имоти', 'foot.services': 'Услуги', 'foot.company': 'Компания',
     'foot.buyers': 'За купувачи', 'foot.owners': 'За собственици',
     'foot.investors': 'За инвеститори', 'foot.builders': 'За строители',
     'foot.about': 'За нас', 'foot.team': 'Екипът', 'foot.projects': 'Проекти',
@@ -252,6 +255,7 @@ export const T: Record<Lang, Dict> = {
     'meta.desc': 'Избрани имоти в Гърция, Халкидики — къщи, вили и парцели, много от тях на първа линия на морето. Агенция от 2007 г.',
   },
   sr: {
+    'nav.buy': 'Kupite', 'nav.build': 'Gradite', 'nav.exclusive': 'Exclusive', 'nav.contact': 'Kontakt', 'nav.g_types': 'Vrste', 'nav.g_areas': 'Oblasti', 'nav.g_guides': 'Vodiči',   // #370
     'nav.properties': 'Nekretnine', 'nav.halkidiki': 'Halkidiki', 'nav.sell': 'Prodajte',
     'nav.services': 'Usluge', 'nav.company': 'Kompanija', 'nav.login': 'Prijava',
     'nav.blog': 'Blog', 'foot.guides': 'Vodiči', 'foot.g_houses': 'Kuće na prodaju na Halkidikiju', 'foot.g_tax': 'Kalkulator poreza i troškova', 'foot.g_buy': 'Kako kupiti nekretninu na Halkidikiju', 'foot.all_articles': 'Svi članci',
@@ -289,7 +293,7 @@ export const T: Record<Lang, Dict> = {
     'doors.buy.cta': 'Na listu', 'doors.sell.cta': 'Kako radimo', 'doors.partner.cta': 'Saradnja',
     'proof.total': 'nekretnina trenutno javno', 'proof.million': 'preko 1.000.000 €',
     'proof.front': 'u prvom redu do mora', 'proof.photos': 'naših sopstvenih fotografija',
-    'foot.properties': 'Nekretnine', 'foot.services': 'Usluge', 'foot.company': 'Kompanija',
+    'foot.properties': 'Nekretnine', 'foot.areas': 'Oblasti', 'foot.types': 'Vrste nekretnina', 'foot.services': 'Usluge', 'foot.company': 'Kompanija',
     'foot.buyers': 'Za kupce', 'foot.owners': 'Za vlasnike',
     'foot.investors': 'Za investitore', 'foot.builders': 'Za graditelje',
     'foot.about': 'O nama', 'foot.team': 'Tim', 'foot.projects': 'Projekti',
@@ -298,6 +302,7 @@ export const T: Record<Lang, Dict> = {
     'meta.desc': 'Izdvojene nekretnine u Grčkoj, na Halkidikiju — kuće, vile i placevi, mnoge u prvom redu do mora. Agencija od 2007.',
   },
   de: {
+    'nav.buy': 'Kaufen', 'nav.build': 'Bauen', 'nav.exclusive': 'Exclusive', 'nav.contact': 'Kontakt', 'nav.g_types': 'Arten', 'nav.g_areas': 'Regionen', 'nav.g_guides': 'Ratgeber',   // #370
     'nav.properties': 'Immobilien', 'nav.halkidiki': 'Chalkidiki', 'nav.sell': 'Verkaufen',
     'nav.services': 'Leistungen', 'nav.company': 'Unternehmen', 'nav.login': 'Anmelden',
     'nav.blog': 'Blog', 'foot.guides': 'Ratgeber', 'foot.g_houses': 'Häuser zum Verkauf auf Chalkidiki', 'foot.g_tax': 'Rechner für Steuern & Kosten', 'foot.g_buy': 'So kaufen Sie eine Immobilie auf Chalkidiki', 'foot.all_articles': 'Alle Artikel',
@@ -335,7 +340,7 @@ export const T: Record<Lang, Dict> = {
     'doors.buy.cta': 'Zur Liste', 'doors.sell.cta': 'So arbeiten wir', 'doors.partner.cta': 'Partnerschaften',
     'proof.total': 'Immobilien derzeit öffentlich', 'proof.million': 'über 1.000.000 €',
     'proof.front': 'in erster Meereslinie', 'proof.photos': 'eigene Aufnahmen',
-    'foot.properties': 'Immobilien', 'foot.services': 'Leistungen', 'foot.company': 'Unternehmen',
+    'foot.properties': 'Immobilien', 'foot.areas': 'Regionen', 'foot.types': 'Immobilienarten', 'foot.services': 'Leistungen', 'foot.company': 'Unternehmen',
     'foot.buyers': 'Für Käufer', 'foot.owners': 'Für Eigentümer',
     'foot.investors': 'Für Investoren', 'foot.builders': 'Für Bauträger',
     'foot.about': 'Über uns', 'foot.team': 'Das Team', 'foot.projects': 'Projekte',
@@ -344,6 +349,7 @@ export const T: Record<Lang, Dict> = {
     'meta.desc': 'Ausgewählte Immobilien in Griechenland, auf Chalkidiki — Häuser, Villen und Grundstücke, viele in erster Meereslinie. Seit 2007.',
   },
   ro: {
+    'nav.buy': 'Cumpărați', 'nav.build': 'Construiți', 'nav.exclusive': 'Exclusive', 'nav.contact': 'Contact', 'nav.g_types': 'Tipuri', 'nav.g_areas': 'Zone', 'nav.g_guides': 'Ghiduri',   // #370
     'nav.properties': 'Proprietăți', 'nav.halkidiki': 'Halkidiki', 'nav.sell': 'Vindeți',
     'nav.services': 'Servicii', 'nav.company': 'Compania', 'nav.login': 'Autentificare',
     'nav.blog': 'Blog', 'foot.guides': 'Ghiduri', 'foot.g_houses': 'Case de vânzare în Halkidiki', 'foot.g_tax': 'Calculator de taxe și costuri', 'foot.g_buy': 'Cum cumpăr o proprietate în Halkidiki', 'foot.all_articles': 'Toate articolele',
@@ -381,7 +387,7 @@ export const T: Record<Lang, Dict> = {
     'doors.buy.cta': 'Către listă', 'doors.sell.cta': 'Cum lucrăm', 'doors.partner.cta': 'Parteneriate',
     'proof.total': 'proprietăți publice în acest moment', 'proof.million': 'peste 1.000.000 €',
     'proof.front': 'pe prima linie la mare', 'proof.photos': 'fotografii proprii',
-    'foot.properties': 'Proprietăți', 'foot.services': 'Servicii', 'foot.company': 'Companie',
+    'foot.properties': 'Proprietăți', 'foot.areas': 'Zone', 'foot.types': 'Tipuri de proprietăți', 'foot.services': 'Servicii', 'foot.company': 'Companie',
     'foot.buyers': 'Pentru cumpărători', 'foot.owners': 'Pentru proprietari',
     'foot.investors': 'Pentru investitori', 'foot.builders': 'Pentru dezvoltatori',
     'foot.about': 'Despre noi', 'foot.team': 'Echipa', 'foot.projects': 'Proiecte',
@@ -390,6 +396,7 @@ export const T: Record<Lang, Dict> = {
     'meta.desc': 'Proprietăți selectate în Grecia, peninsula Halkidiki — case, vile și terenuri, multe pe prima linie la mare. Din 2007.',
   },
   tr: {
+    'nav.buy': 'Satın alın', 'nav.build': 'İnşa edin', 'nav.exclusive': 'Exclusive', 'nav.contact': 'İletişim', 'nav.g_types': 'Türler', 'nav.g_areas': 'Bölgeler', 'nav.g_guides': 'Rehberler',   // #370
     'nav.properties': 'Gayrimenkuller',
     'nav.halkidiki': 'Halkidiki',
     'nav.sell': 'Satışa verin',
@@ -449,7 +456,7 @@ export const T: Record<Lang, Dict> = {
     'proof.million': '1.000.000 € üzeri',
     'proof.front': 'denize sıfır',
     'proof.photos': 'kendi fotoğraflarımız',
-    'foot.properties': 'Gayrimenkuller',
+    'foot.properties': 'Gayrimenkuller', 'foot.areas': 'Bölgeler', 'foot.types': 'Mülk türleri',
     'foot.services': 'Hizmetler',
     'foot.company': 'Şirket',
     'foot.buyers': 'Alıcılar için',
@@ -464,6 +471,7 @@ export const T: Record<Lang, Dict> = {
     'meta.desc': 'Yunanistan\'ın Halkidiki bölgesinde seçilmiş gayrimenkuller — Kassandra, Sithonia, Athos. Evler, villalar ve arsalar, birçoğu denize sıfır.',
   },
   he: {
+    'nav.buy': 'קנייה', 'nav.build': 'בנייה', 'nav.exclusive': 'Exclusive', 'nav.contact': 'צור קשר', 'nav.g_types': 'סוגים', 'nav.g_areas': 'אזורים', 'nav.g_guides': 'מדריכים',   // #370
     'nav.properties': 'נכסים',
     'nav.halkidiki': 'חלקידיקי',
     'nav.sell': 'מכירת נכס',
@@ -523,7 +531,7 @@ export const T: Record<Lang, Dict> = {
     'proof.million': 'מעל מיליון אירו',
     'proof.front': 'בקו ראשון לים',
     'proof.photos': 'צילומים משלנו',
-    'foot.properties': 'נכסים',
+    'foot.properties': 'נכסים', 'foot.areas': 'אזורים', 'foot.types': 'סוגי נכסים',
     'foot.services': 'שירותים',
     'foot.company': 'החברה',
     'foot.buyers': 'לקונים',
@@ -538,6 +546,7 @@ export const T: Record<Lang, Dict> = {
     'meta.desc': 'נכסים נבחרים ביוון, בחלקידיקי — קסנדרה, סיתוניה, אתוס. בתים, וילות ומגרשים, רבים בקו ראשון לים. צילומים משלנו.',
   },
   ru: {
+    'nav.buy': 'Купить', 'nav.build': 'Построить', 'nav.exclusive': 'Exclusive', 'nav.contact': 'Контакты', 'nav.g_types': 'Типы', 'nav.g_areas': 'Районы', 'nav.g_guides': 'Гиды',   // #370
     'nav.properties': 'Недвижимость',
     'nav.halkidiki': 'Халкидики',
     'nav.sell': 'Продать',
@@ -597,7 +606,7 @@ export const T: Record<Lang, Dict> = {
     'proof.million': 'свыше 1 000 000 €',
     'proof.front': 'на первой линии моря',
     'proof.photos': 'собственных фотографий',
-    'foot.properties': 'Недвижимость',
+    'foot.properties': 'Недвижимость', 'foot.areas': 'Районы', 'foot.types': 'Типы объектов',
     'foot.services': 'Услуги',
     'foot.company': 'Компания',
     'foot.buyers': 'Покупателям',
@@ -626,6 +635,7 @@ export const T: Record<Lang, Dict> = {
 const U: Record<Lang, Dict> = {
   el: {
     // Property list desktop redesign (#102), approved by George 2026-11-02.
+    'list.saved': 'Αποθηκεύτηκε', 'list.saved_go': 'Δες τη στον πίνακά σου',   // #371
     'list.save_q': 'Θέλεις να αποθηκεύσεις αυτή την αναζήτηση;', 'list.yes': 'Ναι', 'list.no': 'Όχι', 'list.clear_all': 'Καθαρισμός όλων', 'list.beds_tag': '{n}+ υπνοδωμάτια', 'list.size': 'Εμβαδόν', 'list.size_tag': 'Εμβαδόν {v}', 'list.price': 'Τιμή', 'list.from': 'Από {v}', 'list.upto': 'Έως {v}', 'list.remove': 'Αφαίρεση: {v}', 'list.rng_from': 'Από', 'list.rng_to': 'Έως', 'list.bed1': '1 υπνοδωμάτιο', 'list.bedn': '{n} υπνοδωμάτια', 'list.map': 'Προβολή χάρτη', 'list.showing': 'Εμφανίζονται {a}–{b}',
     // Info pages desktop redesign, wave 1 (#105), approved by George 2026-11-02.
     'info.sell_how': 'Γνώρισε πώς πουλάμε.', 'info.on_page': 'Άρθρα', 'info.more': 'Μάθε περισσότερα', 'info.about_area': 'Για την περιοχή', 'info.form_note': 'Πηγαίνει στους συμβούλους μας.', 'info.form_priv': 'Δεν δημοσιεύεται', 'info.form_priv2': '— κανείς δεν το βλέπει πριν μιλήσουμε.',
@@ -634,7 +644,7 @@ const U: Record<Lang, Dict> = {
     // Company desktop redesign, wave 1 (#107), approved by George 2026-11-02.
     'co.f1': 'Από το 2007', 'co.f1_s': 'Από ένα μικρό γραφείο στη Θεσσαλονίκη', 'co.f2': 'Η μεγαλύτερη βάση ακινήτων της Χαλκιδικής', 'co.f3': 'Πωλήσεις, κατασκευή και τεχνολογία', 'co.f4': 'Ένα γραφείο', 'co.f4_s': 'δίπλα στο αεροδρόμιο της Θεσσαλονίκης', 'co.all_partners': 'Όλοι οι συνεργάτες μας', 'co.careers_cta': 'Ανοιχτές θέσεις', 'co.contact': 'Επικοινώνησε μαζί μας', 'co.contact_p': 'Ένα γραφείο δίπλα στο αεροδρόμιο της Θεσσαλονίκης. {phone} · WhatsApp', 'co.contact_cta': 'Επικοινώνησε με τη {brand}',
     // Home desktop redesign (#101), approved by George 2026-11-02.
-    'home.new_h2': 'Νέα ακίνητα στη Χαλκιδική', 'home.coll_sub': 'Παραθαλάσσια ακίνητα, μονοκατοικίες, διαμερίσματα, βίλες και οικόπεδα προς πώληση στη Χαλκιδική — έτοιμες αναζητήσεις.', 'home.coll_h2': 'Μονοκατοικίες, βίλες, παραθαλάσσια και οικόπεδα', 'coll.houses': 'Μονοκατοικίες', 'coll.hotels': 'Ξενοδοχεία & επαγγελματικά', 'home.area_h2': 'Ακίνητα προς πώληση στη Χαλκιδική ανά περιοχή', 'home.area_sub': 'Πού στη Χαλκιδική θα ήθελες να αγοράσεις — στους λόφους, δίπλα στη θάλασσα ή στην πόλη;', 'home.from': 'από {price}', 'home.area_alt': 'Ακίνητα προς πώληση — {name}, Χαλκιδική', 'home.greece': 'Ακίνητα προς πώληση στην Ελλάδα', 'ab.h2_we': 'Τα υπόλοιπα τα κάνουμε εμείς για σένα.', 'home.pages': 'Σελίδες', 'home.page': 'Σελίδα {n}', 'home.why': 'Γιατί εμείς', 'home.top': 'Επιστροφή στην αρχή', 'home.api_down': 'Τα ακίνητα δεν είναι διαθέσιμα αυτή τη στιγμή. Δοκίμασε σε λίγο.',
+    'home.new_h2': 'Νέα ακίνητα στη Χαλκιδική', 'home.coll_sub': 'Παραθαλάσσια ακίνητα, μονοκατοικίες, διαμερίσματα, βίλες και οικόπεδα προς πώληση στη Χαλκιδική — έτοιμες αναζητήσεις.', 'home.seo_lbl': 'Αγορά στη Χαλκιδική', 'home.coll_h2': 'Μονοκατοικίες, βίλες, παραθαλάσσια και οικόπεδα', 'coll.houses': 'Μονοκατοικίες', 'coll.hotels': 'Ξενοδοχεία & επαγγελματικά', 'home.area_h2': 'Ακίνητα προς πώληση στη Χαλκιδική ανά περιοχή', 'home.area_sub': 'Πού στη Χαλκιδική θα ήθελες να αγοράσεις — στους λόφους, δίπλα στη θάλασσα ή στην πόλη;', 'home.from': 'από {price}', 'home.area_alt': 'Ακίνητα προς πώληση — {name}, Χαλκιδική', 'home.greece': 'Ακίνητα προς πώληση στην Ελλάδα', 'ab.h2_we': 'Τα υπόλοιπα τα κάνουμε εμείς για σένα.', 'home.pages': 'Σελίδες', 'home.page': 'Σελίδα {n}', 'home.why': 'Γιατί εμείς', 'home.top': 'Επιστροφή στην αρχή', 'home.api_down': 'Τα ακίνητα δεν είναι διαθέσιμα αυτή τη στιγμή. Δοκίμασε σε λίγο.',
     'coll.top': 'Πάνω από ένα εκατομμύριο',
     'off.eyebrow': 'Ξεκλείδωσε το Secret Portfolio', 'off.h2a': 'Σπάνια',
     'search.open': 'Άνοιγμα',
@@ -700,6 +710,7 @@ const U: Record<Lang, Dict> = {
     'abroad.close': 'Τα τρέχουμε μαζί σου από την πρώτη μέρα. Οι περισσότεροι πελάτες μας έρχονται στην Ελλάδα δύο φορές: μία για να δουν, μία για να υπογράψουν.',
     'zmap.rest': 'Αλλού στη Χαλκιδική',
     'foot.hq': 'κεντρικά γραφεία',
+    'foot.map': 'Χάρτης',   // #366 «Map» opens the directions (Sergei 2026-11-25)
     'foot.addr': 'Νέο Ρύσιο, Θεσσαλονίκη',
     'foot.reg': 'Αρ. ΓΕΜΗ',
     'a11y.skip': 'Μετάβαση στο περιεχόμενο',
@@ -1123,6 +1134,7 @@ const U: Record<Lang, Dict> = {
   },
   en: {
     // Property list desktop redesign (#102), approved by George 2026-11-02.
+    'list.saved': 'Saved', 'list.saved_go': 'See it in your panel',   // #371
     'list.save_q': 'Do you want to save this search?', 'list.yes': 'Yes', 'list.no': 'No', 'list.clear_all': 'Clear all', 'list.beds_tag': '{n}+ bedrooms', 'list.size': 'Size', 'list.size_tag': 'Size {v}', 'list.price': 'Price', 'list.from': 'From {v}', 'list.upto': 'Up to {v}', 'list.remove': 'Remove {v}', 'list.rng_from': 'From', 'list.rng_to': 'To', 'list.bed1': '1 bedroom', 'list.bedn': '{n} bedrooms', 'list.map': 'Map view', 'list.showing': 'Showing {a}–{b}',
     // Info pages desktop redesign, wave 1 (#105), approved by George 2026-11-02.
     'info.sell_how': 'Get to know how we sell.', 'info.on_page': 'Articles', 'info.more': 'Learn more', 'info.about_area': 'About the area', 'info.form_note': 'It goes to our advisers.', 'info.form_priv': 'It is not published', 'info.form_priv2': '— no one sees it until we speak.',
@@ -1131,7 +1143,7 @@ const U: Record<Lang, Dict> = {
     // Company desktop redesign, wave 1 (#107), approved by George 2026-11-02.
     'co.f1': 'Since 2007', 'co.f1_s': 'From a small office in Thessaloniki', 'co.f2': 'The largest property database of Halkidiki', 'co.f3': 'Sales, construction and technology', 'co.f4': 'One office', 'co.f4_s': 'next to Thessaloniki airport', 'co.all_partners': 'All our partners', 'co.careers_cta': 'Open positions', 'co.contact': 'Contact us', 'co.contact_p': 'One office next to Thessaloniki airport. {phone} · WhatsApp', 'co.contact_cta': 'Contact {brand}',
     // Home desktop redesign (#101), approved by George 2026-11-02.
-    'home.new_h2': 'New properties in Halkidiki', 'home.coll_sub': 'Seafront property, houses, apartments, villas and plots for sale in Halkidiki — ready-made searches.', 'home.coll_h2': 'Houses, villas, seafront and land', 'coll.houses': 'Houses', 'coll.hotels': 'Hotels & commercial', 'home.area_h2': 'Property for sale in Halkidiki by area', 'home.area_sub': 'Where in Halkidiki would you like to buy — in the hills, by the sea or in town?', 'home.from': 'from {price}', 'home.area_alt': 'Property for sale in {name}, Halkidiki', 'home.greece': 'Property for sale in Greece', 'ab.h2_we': 'We do the rest for you.', 'home.pages': 'Pages', 'home.page': 'Page {n}', 'home.why': 'Why us', 'home.top': 'Back to top', 'home.api_down': 'Properties are not available right now. Please try again in a moment.',
+    'home.new_h2': 'New properties in Halkidiki', 'home.coll_sub': 'Seafront property, houses, apartments, villas and plots for sale in Halkidiki — ready-made searches.', 'home.seo_lbl': 'Buying in Halkidiki', 'home.coll_h2': 'Houses, villas, seafront and land', 'coll.houses': 'Houses', 'coll.hotels': 'Hotels & commercial', 'home.area_h2': 'Property for sale in Halkidiki by area', 'home.area_sub': 'Where in Halkidiki would you like to buy — in the hills, by the sea or in town?', 'home.from': 'from {price}', 'home.area_alt': 'Property for sale in {name}, Halkidiki', 'home.greece': 'Property for sale in Greece', 'ab.h2_we': 'We do the rest for you.', 'home.pages': 'Pages', 'home.page': 'Page {n}', 'home.why': 'Why us', 'home.top': 'Back to top', 'home.api_down': 'Properties are not available right now. Please try again in a moment.',
     'coll.top': 'Above one million',
     'off.eyebrow': 'Unlock Secret Portfolio', 'off.h2a': 'Exceptional',
     'search.open': 'Open',
@@ -1197,6 +1209,7 @@ const U: Record<Lang, Dict> = {
     'abroad.close': 'We run these with you from day one. Most of our clients come to Greece twice: once to see, once to sign.',
     'zmap.rest': 'Elsewhere in Halkidiki',
     'foot.hq': 'head office',
+    'foot.map': 'Map',   // #366 «Map» opens the directions (Sergei 2026-11-25)
     'foot.addr': 'Neo Rysio, Thessaloniki',
     'foot.reg': 'Companies Reg. no.',
     'a11y.skip': 'Skip to content',
@@ -1611,6 +1624,7 @@ const U: Record<Lang, Dict> = {
   },
   bg: {
     // Property list desktop redesign (#102), approved by George 2026-11-02.
+    'list.saved': 'Запазено', 'list.saved_go': 'Вижте го в профила си',   // #371
     'list.save_q': 'Искате ли да запазите това търсене?', 'list.yes': 'Да', 'list.no': 'Не', 'list.clear_all': 'Изчисти всички', 'list.beds_tag': '{n}+ спални', 'list.size': 'Площ', 'list.size_tag': 'Площ {v}', 'list.price': 'Цена', 'list.from': 'От {v}', 'list.upto': 'До {v}', 'list.remove': 'Премахни {v}', 'list.rng_from': 'От', 'list.rng_to': 'До', 'list.bed1': '1 спалня', 'list.bedn': '{n} спални', 'list.map': 'Карта', 'list.showing': 'Показани {a}–{b}',
     // Info pages desktop redesign, wave 1 (#105), approved by George 2026-11-02.
     'info.sell_how': 'Вижте как продаваме.', 'info.on_page': 'Статии', 'info.more': 'Научете повече', 'info.about_area': 'За района', 'info.form_note': 'Отива при нашите консултанти.', 'info.form_priv': 'Не се публикува', 'info.form_priv2': '— никой не го вижда, преди да сме говорили.',
@@ -1619,7 +1633,7 @@ const U: Record<Lang, Dict> = {
     // Company desktop redesign, wave 1 (#107), approved by George 2026-11-02.
     'co.f1': 'От 2007 г.', 'co.f1_s': 'От малък офис в Солун', 'co.f2': 'Най-голямата база данни с имоти в Халкидики', 'co.f3': 'Продажби, строителство и технологии', 'co.f4': 'Един офис', 'co.f4_s': 'до летището на Солун', 'co.all_partners': 'Всички наши партньори', 'co.careers_cta': 'Свободни позиции', 'co.contact': 'Свържете се с нас', 'co.contact_p': 'Един офис до летището на Солун. {phone} · WhatsApp', 'co.contact_cta': 'Свържете се с {brand}',
     // Home desktop redesign (#101), approved by George 2026-11-02.
-    'home.new_h2': 'Нови имоти в Халкидики', 'home.coll_sub': 'Имоти на морето, къщи, апартаменти, вили и парцели за продажба в Халкидики — готови търсения.', 'home.coll_h2': 'Къщи, вили, на морето и парцели', 'coll.houses': 'Къщи', 'coll.hotels': 'Хотели и търговски имоти', 'home.area_h2': 'Имоти за продажба в Халкидики по райони', 'home.area_sub': 'Къде в Халкидики бихте искали да купите — в хълмовете, край морето или в града?', 'home.from': 'от {price}', 'home.area_alt': 'Имоти за продажба — {name}, Халкидики', 'home.greece': 'Имоти за продажба в Гърция', 'ab.h2_we': 'Останалото го правим ние вместо вас.', 'home.pages': 'Страници', 'home.page': 'Страница {n}', 'home.why': 'Защо ние', 'home.top': 'Към началото', 'home.api_down': 'Имотите не са достъпни в момента. Опитайте отново след малко.',
+    'home.new_h2': 'Нови имоти в Халкидики', 'home.coll_sub': 'Имоти на морето, къщи, апартаменти, вили и парцели за продажба в Халкидики — готови търсения.', 'home.seo_lbl': 'Покупка в Халкидики', 'home.coll_h2': 'Къщи, вили, на морето и парцели', 'coll.houses': 'Къщи', 'coll.hotels': 'Хотели и търговски имоти', 'home.area_h2': 'Имоти за продажба в Халкидики по райони', 'home.area_sub': 'Къде в Халкидики бихте искали да купите — в хълмовете, край морето или в града?', 'home.from': 'от {price}', 'home.area_alt': 'Имоти за продажба — {name}, Халкидики', 'home.greece': 'Имоти за продажба в Гърция', 'ab.h2_we': 'Останалото го правим ние вместо вас.', 'home.pages': 'Страници', 'home.page': 'Страница {n}', 'home.why': 'Защо ние', 'home.top': 'Към началото', 'home.api_down': 'Имотите не са достъпни в момента. Опитайте отново след малко.',
     'coll.top': 'Над един милион',
     'off.eyebrow': 'Отключете Secret Portfolio', 'off.h2a': 'Редки',
     'search.open': 'Отваряне',
@@ -1685,6 +1699,7 @@ const U: Record<Lang, Dict> = {
     'abroad.close': 'Минаваме през тях с вас от първия ден. Повечето наши клиенти идват в Гърция два пъти: веднъж да видят, веднъж да подпишат.',
     'zmap.rest': 'Другаде в Халкидики',
     'foot.hq': 'централен офис',
+    'foot.map': 'Карта',   // #366 «Map» opens the directions (Sergei 2026-11-25)
     'foot.addr': 'Нео Рисио, Солун',
     'foot.reg': 'Рег. номер',
     'a11y.skip': 'Към съдържанието',
@@ -2099,6 +2114,7 @@ const U: Record<Lang, Dict> = {
   },
   sr: {
     // Property list desktop redesign (#102), approved by George 2026-11-02.
+    'list.saved': 'Sačuvano', 'list.saved_go': 'Pogledajte je u svom panelu',   // #371
     'list.save_q': 'Želite li da sačuvate ovu pretragu?', 'list.yes': 'Da', 'list.no': 'Ne', 'list.clear_all': 'Obriši sve', 'list.beds_tag': '{n}+ spavaće sobe', 'list.size': 'Površina', 'list.size_tag': 'Površina {v}', 'list.price': 'Cena', 'list.from': 'Od {v}', 'list.upto': 'Do {v}', 'list.remove': 'Ukloni {v}', 'list.rng_from': 'Od', 'list.rng_to': 'Do', 'list.bed1': '1 spavaća soba', 'list.bedn': '{n} spavaće sobe', 'list.map': 'Prikaz na mapi', 'list.showing': 'Prikazano {a}–{b}',
     // Info pages desktop redesign, wave 1 (#105), approved by George 2026-11-02.
     'info.sell_how': 'Upoznajte kako prodajemo.', 'info.on_page': 'Članci', 'info.more': 'Saznajte više', 'info.about_area': 'O oblasti', 'info.form_note': 'Stiže do naših savetnika.', 'info.form_priv': 'Ne objavljuje se', 'info.form_priv2': '— niko ga ne vidi dok ne razgovaramo.',
@@ -2107,7 +2123,7 @@ const U: Record<Lang, Dict> = {
     // Company desktop redesign, wave 1 (#107), approved by George 2026-11-02.
     'co.f1': 'Od 2007.', 'co.f1_s': 'Iz male kancelarije u Solunu', 'co.f2': 'Najveća baza nekretnina na Halkidikiju', 'co.f3': 'Prodaja, gradnja i tehnologija', 'co.f4': 'Jedna kancelarija', 'co.f4_s': 'pored aerodroma u Solunu', 'co.all_partners': 'Svi naši partneri', 'co.careers_cta': 'Otvorene pozicije', 'co.contact': 'Kontaktirajte nas', 'co.contact_p': 'Jedna kancelarija pored aerodroma u Solunu. {phone} · WhatsApp', 'co.contact_cta': 'Kontaktirajte {brand}',
     // Home desktop redesign (#101), approved by George 2026-11-02.
-    'home.new_h2': 'Nove nekretnine na Halkidikiju', 'home.coll_sub': 'Nekretnine uz more, kuće, stanovi, vile i placevi na prodaju na Halkidikiju — gotove pretrage.', 'home.coll_h2': 'Kuće, vile, uz more i placevi', 'coll.houses': 'Kuće', 'coll.hotels': 'Hoteli i poslovni prostori', 'home.area_h2': 'Nekretnine na prodaju na Halkidikiju po oblastima', 'home.area_sub': 'Gde na Halkidikiju biste želeli da kupite — u brdima, uz more ili u gradu?', 'home.from': 'od {price}', 'home.area_alt': 'Nekretnine na prodaju — {name}, Halkidiki', 'home.greece': 'Nekretnine na prodaju u Grčkoj', 'ab.h2_we': 'Ostalo radimo mi umesto vas.', 'home.pages': 'Stranice', 'home.page': 'Stranica {n}', 'home.why': 'Zašto mi', 'home.top': 'Nazad na vrh', 'home.api_down': 'Nekretnine trenutno nisu dostupne. Pokušajte ponovo za trenutak.',
+    'home.new_h2': 'Nove nekretnine na Halkidikiju', 'home.coll_sub': 'Nekretnine uz more, kuće, stanovi, vile i placevi na prodaju na Halkidikiju — gotove pretrage.', 'home.seo_lbl': 'Kupovina na Halkidikiju', 'home.coll_h2': 'Kuće, vile, uz more i placevi', 'coll.houses': 'Kuće', 'coll.hotels': 'Hoteli i poslovni prostori', 'home.area_h2': 'Nekretnine na prodaju na Halkidikiju po oblastima', 'home.area_sub': 'Gde na Halkidikiju biste želeli da kupite — u brdima, uz more ili u gradu?', 'home.from': 'od {price}', 'home.area_alt': 'Nekretnine na prodaju — {name}, Halkidiki', 'home.greece': 'Nekretnine na prodaju u Grčkoj', 'ab.h2_we': 'Ostalo radimo mi umesto vas.', 'home.pages': 'Stranice', 'home.page': 'Stranica {n}', 'home.why': 'Zašto mi', 'home.top': 'Nazad na vrh', 'home.api_down': 'Nekretnine trenutno nisu dostupne. Pokušajte ponovo za trenutak.',
     'coll.top': 'Preko milion evra',
     'off.eyebrow': 'Otključajte Secret Portfolio', 'off.h2a': 'Izuzetne',
     'search.open': 'Otvori',
@@ -2173,6 +2189,7 @@ const U: Record<Lang, Dict> = {
     'abroad.close': 'Prolazimo kroz to s vama od prvog dana. Većina naših klijenata dolazi u Grčku dva puta: jednom da vidi, jednom da potpiše.',
     'zmap.rest': 'Drugde na Halkidikiju',
     'foot.hq': 'centrala',
+    'foot.map': 'Mapa',   // #366 «Map» opens the directions (Sergei 2026-11-25)
     'foot.addr': 'Neo Risio, Solun',
     'foot.reg': 'Reg. broj',
     'a11y.skip': 'Pređi na sadržaj',
@@ -2587,6 +2604,7 @@ const U: Record<Lang, Dict> = {
   },
   de: {
     // Property list desktop redesign (#102), approved by George 2026-11-02.
+    'list.saved': 'Gespeichert', 'list.saved_go': 'In Ihrem Bereich ansehen',   // #371
     'list.save_q': 'Möchten Sie diese Suche speichern?', 'list.yes': 'Ja', 'list.no': 'Nein', 'list.clear_all': 'Alle zurücksetzen', 'list.beds_tag': '{n}+ Schlafzimmer', 'list.size': 'Größe', 'list.size_tag': 'Größe {v}', 'list.price': 'Preis', 'list.from': 'Ab {v}', 'list.upto': 'Bis {v}', 'list.remove': '{v} entfernen', 'list.rng_from': 'Von', 'list.rng_to': 'Bis', 'list.bed1': '1 Schlafzimmer', 'list.bedn': '{n} Schlafzimmer', 'list.map': 'Kartenansicht', 'list.showing': 'Angezeigt {a}–{b}',
     // Info pages desktop redesign, wave 1 (#105), approved by George 2026-11-02.
     'info.sell_how': 'So verkaufen wir.', 'info.on_page': 'Artikel', 'info.more': 'Mehr erfahren', 'info.about_area': 'Über die Region', 'info.form_note': 'Es geht an unsere Berater.', 'info.form_priv': 'Es wird nicht veröffentlicht', 'info.form_priv2': '— niemand sieht es, bevor wir gesprochen haben.',
@@ -2595,7 +2613,7 @@ const U: Record<Lang, Dict> = {
     // Company desktop redesign, wave 1 (#107), approved by George 2026-11-02.
     'co.f1': 'Seit 2007', 'co.f1_s': 'Aus einem kleinen Büro in Thessaloniki', 'co.f2': 'Die größte Immobiliendatenbank Chalkidikis', 'co.f3': 'Verkauf, Bau und Technologie', 'co.f4': 'Ein Büro', 'co.f4_s': 'neben dem Flughafen Thessaloniki', 'co.all_partners': 'Alle unsere Partner', 'co.careers_cta': 'Offene Stellen', 'co.contact': 'Kontakt', 'co.contact_p': 'Ein Büro neben dem Flughafen Thessaloniki. {phone} · WhatsApp', 'co.contact_cta': '{brand} kontaktieren',
     // Home desktop redesign (#101), approved by George 2026-11-02.
-    'home.new_h2': 'Neue Immobilien auf Chalkidiki', 'home.coll_sub': 'Immobilien am Meer, Häuser, Wohnungen, Villen und Grundstücke zum Kauf auf Chalkidiki — fertige Suchen.', 'home.coll_h2': 'Häuser, Villen, am Meer und Grundstücke', 'coll.houses': 'Häuser', 'coll.hotels': 'Hotels & Gewerbe', 'home.area_h2': 'Immobilien zum Verkauf auf Chalkidiki nach Region', 'home.area_sub': 'Wo auf Chalkidiki möchten Sie kaufen — in den Hügeln, am Meer oder in der Stadt?', 'home.from': 'ab {price}', 'home.area_alt': 'Immobilien zum Verkauf — {name}, Chalkidiki', 'home.greece': 'Immobilien zum Verkauf in Griechenland', 'ab.h2_we': 'Den Rest erledigen wir für Sie.', 'home.pages': 'Seiten', 'home.page': 'Seite {n}', 'home.why': 'Warum wir', 'home.top': 'Nach oben', 'home.api_down': 'Die Immobilien sind gerade nicht verfügbar. Bitte versuchen Sie es gleich noch einmal.',
+    'home.new_h2': 'Neue Immobilien auf Chalkidiki', 'home.coll_sub': 'Immobilien am Meer, Häuser, Wohnungen, Villen und Grundstücke zum Kauf auf Chalkidiki — fertige Suchen.', 'home.seo_lbl': 'Kaufen auf Chalkidiki', 'home.coll_h2': 'Häuser, Villen, am Meer und Grundstücke', 'coll.houses': 'Häuser', 'coll.hotels': 'Hotels & Gewerbe', 'home.area_h2': 'Immobilien zum Verkauf auf Chalkidiki nach Region', 'home.area_sub': 'Wo auf Chalkidiki möchten Sie kaufen — in den Hügeln, am Meer oder in der Stadt?', 'home.from': 'ab {price}', 'home.area_alt': 'Immobilien zum Verkauf — {name}, Chalkidiki', 'home.greece': 'Immobilien zum Verkauf in Griechenland', 'ab.h2_we': 'Den Rest erledigen wir für Sie.', 'home.pages': 'Seiten', 'home.page': 'Seite {n}', 'home.why': 'Warum wir', 'home.top': 'Nach oben', 'home.api_down': 'Die Immobilien sind gerade nicht verfügbar. Bitte versuchen Sie es gleich noch einmal.',
     'coll.top': 'Über eine Million',
     'off.eyebrow': 'Secret Portfolio freischalten', 'off.h2a': 'Besondere',
     'search.open': 'Öffnen',
@@ -2661,6 +2679,7 @@ const U: Record<Lang, Dict> = {
     'abroad.close': 'Wir begleiten Sie vom ersten Tag an. Die meisten unserer Kunden kommen zweimal nach Griechenland: einmal zum Ansehen, einmal zum Unterschreiben.',
     'zmap.rest': 'Anderswo auf Chalkidiki',
     'foot.hq': 'Hauptsitz',
+    'foot.map': 'Karte',   // #366 «Map» opens the directions (Sergei 2026-11-25)
     'foot.addr': 'Neo Rysio, Thessaloniki',
     'foot.reg': 'Handelsreg.-Nr.',
     'a11y.skip': 'Zum Inhalt springen',
@@ -3075,6 +3094,7 @@ const U: Record<Lang, Dict> = {
   },
   ro: {
     // Property list desktop redesign (#102), approved by George 2026-11-02.
+    'list.saved': 'Salvat', 'list.saved_go': 'Vedeți-o în panoul dvs.',   // #371
     'list.save_q': 'Doriți să salvați această căutare?', 'list.yes': 'Da', 'list.no': 'Nu', 'list.clear_all': 'Șterge tot', 'list.beds_tag': '{n}+ dormitoare', 'list.size': 'Suprafață', 'list.size_tag': 'Suprafață {v}', 'list.price': 'Preț', 'list.from': 'De la {v}', 'list.upto': 'Până la {v}', 'list.remove': 'Elimină {v}', 'list.rng_from': 'De la', 'list.rng_to': 'Până la', 'list.bed1': '1 dormitor', 'list.bedn': '{n} dormitoare', 'list.map': 'Vizualizare hartă', 'list.showing': 'Se afișează {a}–{b}',
     // Info pages desktop redesign, wave 1 (#105), approved by George 2026-11-02.
     'info.sell_how': 'Aflați cum vindem.', 'info.on_page': 'Articole', 'info.more': 'Aflați mai multe', 'info.about_area': 'Despre zonă', 'info.form_note': 'Ajunge la consultanții noștri.', 'info.form_priv': 'Nu se publică', 'info.form_priv2': '— nimeni nu o vede până nu vorbim.',
@@ -3083,7 +3103,7 @@ const U: Record<Lang, Dict> = {
     // Company desktop redesign, wave 1 (#107), approved by George 2026-11-02.
     'co.f1': 'Din 2007', 'co.f1_s': 'Dintr-un birou mic din Salonic', 'co.f2': 'Cea mai mare bază de date imobiliare din Halkidiki', 'co.f3': 'Vânzări, construcții și tehnologie', 'co.f4': 'Un singur birou', 'co.f4_s': 'lângă aeroportul din Salonic', 'co.all_partners': 'Toți partenerii noștri', 'co.careers_cta': 'Posturi deschise', 'co.contact': 'Contactați-ne', 'co.contact_p': 'Un birou lângă aeroportul din Salonic. {phone} · WhatsApp', 'co.contact_cta': 'Contactați {brand}',
     // Home desktop redesign (#101), approved by George 2026-11-02.
-    'home.new_h2': 'Proprietăți noi în Halkidiki', 'home.coll_sub': 'Proprietăți la mare, case, apartamente, vile și terenuri de vânzare în Halkidiki — căutări gata făcute.', 'home.coll_h2': 'Case, vile, la mare și terenuri', 'coll.houses': 'Case', 'coll.hotels': 'Hoteluri și spații comerciale', 'home.area_h2': 'Proprietăți de vânzare în Halkidiki, pe zone', 'home.area_sub': 'Unde în Halkidiki ați vrea să cumpărați — pe dealuri, lângă mare sau în oraș?', 'home.from': 'de la {price}', 'home.area_alt': 'Proprietăți de vânzare — {name}, Halkidiki', 'home.greece': 'Proprietăți de vânzare în Grecia', 'ab.h2_we': 'Restul îl facem noi pentru dumneavoastră.', 'home.pages': 'Pagini', 'home.page': 'Pagina {n}', 'home.why': 'De ce noi', 'home.top': 'Înapoi sus', 'home.api_down': 'Proprietățile nu sunt disponibile în acest moment. Încercați din nou peste puțin timp.',
+    'home.new_h2': 'Proprietăți noi în Halkidiki', 'home.coll_sub': 'Proprietăți la mare, case, apartamente, vile și terenuri de vânzare în Halkidiki — căutări gata făcute.', 'home.seo_lbl': 'Cumpărare în Halkidiki', 'home.coll_h2': 'Case, vile, la mare și terenuri', 'coll.houses': 'Case', 'coll.hotels': 'Hoteluri și spații comerciale', 'home.area_h2': 'Proprietăți de vânzare în Halkidiki, pe zone', 'home.area_sub': 'Unde în Halkidiki ați vrea să cumpărați — pe dealuri, lângă mare sau în oraș?', 'home.from': 'de la {price}', 'home.area_alt': 'Proprietăți de vânzare — {name}, Halkidiki', 'home.greece': 'Proprietăți de vânzare în Grecia', 'ab.h2_we': 'Restul îl facem noi pentru dumneavoastră.', 'home.pages': 'Pagini', 'home.page': 'Pagina {n}', 'home.why': 'De ce noi', 'home.top': 'Înapoi sus', 'home.api_down': 'Proprietățile nu sunt disponibile în acest moment. Încercați din nou peste puțin timp.',
     'coll.top': 'Peste un milion',
     'off.eyebrow': 'Deschideți Secret Portfolio', 'off.h2a': 'Rare',
     'search.open': 'Deschide',
@@ -3149,6 +3169,7 @@ const U: Record<Lang, Dict> = {
     'abroad.close': 'Vă însoțim de la prima zi. Majoritatea clienților noștri vin în Grecia de două ori: o dată să vadă, o dată să semneze.',
     'zmap.rest': 'În altă parte în Halkidiki',
     'foot.hq': 'sediu central',
+    'foot.map': 'Hartă',   // #366 «Map» opens the directions (Sergei 2026-11-25)
     'foot.addr': 'Neo Rysio, Salonic',
     'foot.reg': 'Nr. reg. com.',
     'a11y.skip': 'Salt la conținut',
@@ -3563,6 +3584,7 @@ const U: Record<Lang, Dict> = {
   },
   tr: {
     // Property list desktop redesign (#102), approved by George 2026-11-02.
+    'list.saved': 'Kaydedildi', 'list.saved_go': 'Panelinizde görün',   // #371
     'list.save_q': 'Bu aramayı kaydetmek ister misiniz?', 'list.yes': 'Evet', 'list.no': 'Hayır', 'list.clear_all': 'Tümünü temizle', 'list.beds_tag': '{n}+ yatak odası', 'list.size': 'Alan', 'list.size_tag': 'Alan {v}', 'list.price': 'Fiyat', 'list.from': 'En az {v}', 'list.upto': 'En fazla {v}', 'list.remove': '{v} kaldır', 'list.rng_from': 'En az', 'list.rng_to': 'En fazla', 'list.bed1': '1 yatak odası', 'list.bedn': '{n} yatak odası', 'list.map': 'Harita görünümü', 'list.showing': 'Gösterilen {a}–{b}',
     // Info pages desktop redesign, wave 1 (#105), approved by George 2026-11-02.
     'info.sell_how': 'Nasıl sattığımızı tanıyın.', 'info.on_page': 'Makaleler', 'info.more': 'Daha fazla bilgi', 'info.about_area': 'Bölge hakkında', 'info.form_note': 'Danışmanlarımıza gider.', 'info.form_priv': 'Yayınlanmaz', 'info.form_priv2': '— konuşana kadar kimse görmez.',
@@ -3571,7 +3593,7 @@ const U: Record<Lang, Dict> = {
     // Company desktop redesign, wave 1 (#107), approved by George 2026-11-02.
     'co.f1': '2007’den beri', 'co.f1_s': 'Selanik’te küçük bir ofisten', 'co.f2': 'Halkidiki’nin en büyük emlak veritabanı', 'co.f3': 'Satış, inşaat ve teknoloji', 'co.f4': 'Tek ofis', 'co.f4_s': 'Selanik havalimanının yanında', 'co.all_partners': 'Tüm iş ortaklarımız', 'co.careers_cta': 'Açık pozisyonlar', 'co.contact': 'Bize ulaşın', 'co.contact_p': 'Selanik havalimanının yanında tek ofis. {phone} · WhatsApp', 'co.contact_cta': '{brand} ile iletişime geçin',
     // Home desktop redesign (#101), approved by George 2026-11-02.
-    'home.new_h2': 'Halkidiki\'de yeni gayrimenkuller', 'home.coll_sub': 'Halkidiki\'de satılık denize sıfır mülkler, evler, daireler, villalar ve arsalar — hazır aramalar.', 'home.coll_h2': 'Evler, villalar, denize sıfır ve arsalar', 'coll.houses': 'Evler', 'coll.hotels': 'Oteller ve ticari mülkler', 'home.area_h2': 'Bölgelere göre Halkidiki\'de satılık gayrimenkuller', 'home.area_sub': 'Halkidiki\'de nereden almak istersiniz — tepelerde mi, deniz kenarında mı, şehirde mi?', 'home.from': 'başlangıç {price}', 'home.area_alt': 'Satılık gayrimenkuller — {name}, Halkidiki', 'home.greece': 'Yunanistan\'da satılık gayrimenkuller', 'ab.h2_we': 'Gerisini sizin için biz yaparız.', 'home.pages': 'Sayfalar', 'home.page': 'Sayfa {n}', 'home.why': 'Neden biz', 'home.top': 'Başa dön', 'home.api_down': 'Gayrimenkuller şu anda görüntülenemiyor. Lütfen birazdan tekrar deneyin.',
+    'home.new_h2': 'Halkidiki\'de yeni gayrimenkuller', 'home.coll_sub': 'Halkidiki\'de satılık denize sıfır mülkler, evler, daireler, villalar ve arsalar — hazır aramalar.', 'home.seo_lbl': 'Halkidiki\'de satın alma', 'home.coll_h2': 'Evler, villalar, denize sıfır ve arsalar', 'coll.houses': 'Evler', 'coll.hotels': 'Oteller ve ticari mülkler', 'home.area_h2': 'Bölgelere göre Halkidiki\'de satılık gayrimenkuller', 'home.area_sub': 'Halkidiki\'de nereden almak istersiniz — tepelerde mi, deniz kenarında mı, şehirde mi?', 'home.from': 'başlangıç {price}', 'home.area_alt': 'Satılık gayrimenkuller — {name}, Halkidiki', 'home.greece': 'Yunanistan\'da satılık gayrimenkuller', 'ab.h2_we': 'Gerisini sizin için biz yaparız.', 'home.pages': 'Sayfalar', 'home.page': 'Sayfa {n}', 'home.why': 'Neden biz', 'home.top': 'Başa dön', 'home.api_down': 'Gayrimenkuller şu anda görüntülenemiyor. Lütfen birazdan tekrar deneyin.',
     'coll.top': 'Bir milyonun üzerinde',
     'off.eyebrow': 'Secret Portfolio\'nun kilidini açın',
     'off.h2a': 'Nadir',
@@ -3638,6 +3660,7 @@ const U: Record<Lang, Dict> = {
     'abroad.close': 'Bu adımları ilk günden itibaren sizinle birlikte yürütüyoruz. Müşterilerimizin çoğu Yunanistan\'a iki kez geliyor: biri görmek, diğeri imzalamak için.',
     'zmap.rest': 'Halkidiki\'nin diğer bölgeleri',
     'foot.hq': 'merkez ofis',
+    'foot.map': 'Harita',   // #366 «Map» opens the directions (Sergei 2026-11-25)
     'foot.addr': 'Neo Rysio, Selanik',
     'foot.reg': 'Ticaret Sicil No.',
     'a11y.skip': 'İçeriğe geç',
@@ -4052,6 +4075,7 @@ const U: Record<Lang, Dict> = {
   },
   he: {
     // Property list desktop redesign (#102), approved by George 2026-11-02.
+    'list.saved': 'נשמר', 'list.saved_go': 'לצפייה באזור האישי',   // #371
     'list.save_q': 'לשמור את החיפוש הזה?', 'list.yes': 'כן', 'list.no': 'לא', 'list.clear_all': 'ניקוי הכול', 'list.beds_tag': '{n}+ חדרי שינה', 'list.size': 'שטח', 'list.size_tag': 'שטח {v}', 'list.price': 'מחיר', 'list.from': 'מ־{v}', 'list.upto': 'עד {v}', 'list.remove': 'הסרת {v}', 'list.rng_from': 'מ־', 'list.rng_to': 'עד', 'list.bed1': 'חדר שינה 1', 'list.bedn': '{n} חדרי שינה', 'list.map': 'תצוגת מפה', 'list.showing': 'מוצגים {a}–{b}',
     // Info pages desktop redesign, wave 1 (#105), approved by George 2026-11-02.
     'info.sell_how': 'הכירו את הדרך שבה אנחנו מוכרים.', 'info.on_page': 'מאמרים', 'info.more': 'למידע נוסף', 'info.about_area': 'על האזור', 'info.form_note': 'זה מגיע ליועצים שלנו.', 'info.form_priv': 'זה לא מתפרסם', 'info.form_priv2': '— אף אחד לא רואה את זה עד שנדבר.',
@@ -4060,7 +4084,7 @@ const U: Record<Lang, Dict> = {
     // Company desktop redesign, wave 1 (#107), approved by George 2026-11-02.
     'co.f1': 'מאז 2007', 'co.f1_s': 'ממשרד קטן בסלוניקי', 'co.f2': 'מאגר הנכסים הגדול ביותר בחלקידיקי', 'co.f3': 'מכירות, בנייה וטכנולוגיה', 'co.f4': 'משרד אחד', 'co.f4_s': 'ליד שדה התעופה של סלוניקי', 'co.all_partners': 'כל השותפים שלנו', 'co.careers_cta': 'משרות פתוחות', 'co.contact': 'צרו קשר', 'co.contact_p': 'משרד אחד ליד שדה התעופה של סלוניקי. {phone} · WhatsApp', 'co.contact_cta': 'צרו קשר עם {brand}',
     // Home desktop redesign (#101), approved by George 2026-11-02.
-    'home.new_h2': 'נכסים חדשים בחלקידיקי', 'home.coll_sub': 'נכסים על הים, בתים, דירות, וילות ומגרשים למכירה בחלקידיקי — חיפושים מוכנים.', 'home.coll_h2': 'בתים, וילות, על הים ומגרשים', 'coll.houses': 'בתים', 'coll.hotels': 'מלונות ונכסים מסחריים', 'home.area_h2': 'נכסים למכירה בחלקידיקי לפי אזור', 'home.area_sub': 'איפה בחלקידיקי הייתם רוצים לקנות — בגבעות, ליד הים או בעיר?', 'home.from': 'החל מ-{price}', 'home.area_alt': 'נכסים למכירה — {name}, חלקידיקי', 'home.greece': 'נכסים למכירה ביוון', 'ab.h2_we': 'את השאר אנחנו עושים בשבילכם.', 'home.pages': 'עמודים', 'home.page': 'עמוד {n}', 'home.why': 'למה אנחנו', 'home.top': 'חזרה למעלה', 'home.api_down': 'הנכסים אינם זמינים כרגע. נסו שוב בעוד רגע.',
+    'home.new_h2': 'נכסים חדשים בחלקידיקי', 'home.coll_sub': 'נכסים על הים, בתים, דירות, וילות ומגרשים למכירה בחלקידיקי — חיפושים מוכנים.', 'home.seo_lbl': 'קנייה בחלקידיקי', 'home.coll_h2': 'בתים, וילות, על הים ומגרשים', 'coll.houses': 'בתים', 'coll.hotels': 'מלונות ונכסים מסחריים', 'home.area_h2': 'נכסים למכירה בחלקידיקי לפי אזור', 'home.area_sub': 'איפה בחלקידיקי הייתם רוצים לקנות — בגבעות, ליד הים או בעיר?', 'home.from': 'החל מ-{price}', 'home.area_alt': 'נכסים למכירה — {name}, חלקידיקי', 'home.greece': 'נכסים למכירה ביוון', 'ab.h2_we': 'את השאר אנחנו עושים בשבילכם.', 'home.pages': 'עמודים', 'home.page': 'עמוד {n}', 'home.why': 'למה אנחנו', 'home.top': 'חזרה למעלה', 'home.api_down': 'הנכסים אינם זמינים כרגע. נסו שוב בעוד רגע.',
     'coll.top': 'מעל מיליון',
     'off.eyebrow': 'פתחו את Secret Portfolio',
     'off.h2a': 'נדירים',
@@ -4127,6 +4151,7 @@ const U: Record<Lang, Dict> = {
     'abroad.close': 'אנחנו מנהלים את התהליך יחד אתכם מהיום הראשון. רוב הלקוחות שלנו מגיעים ליוון פעמיים: פעם כדי לראות, פעם כדי לחתום.',
     'zmap.rest': 'שאר חלקידיקי',
     'foot.hq': 'משרד ראשי',
+    'foot.map': 'מפה',   // #366 «Map» opens the directions (Sergei 2026-11-25)
     'foot.addr': 'נאו ריסיו, סלוניקי',
     'foot.reg': 'מס׳ רישום חברה',
     'a11y.skip': 'דילוג לתוכן',
@@ -4541,6 +4566,7 @@ const U: Record<Lang, Dict> = {
   },
   ru: {
     // Property list desktop redesign (#102), approved by George 2026-11-02.
+    'list.saved': 'Сохранено', 'list.saved_go': 'Посмотреть в кабинете',   // #371
     'list.save_q': 'Хотите сохранить этот поиск?', 'list.yes': 'Да', 'list.no': 'Нет', 'list.clear_all': 'Сбросить всё', 'list.beds_tag': '{n}+ спальни', 'list.size': 'Площадь', 'list.size_tag': 'Площадь {v}', 'list.price': 'Цена', 'list.from': 'От {v}', 'list.upto': 'До {v}', 'list.remove': 'Убрать {v}', 'list.rng_from': 'От', 'list.rng_to': 'До', 'list.bed1': '1 спальня', 'list.bedn': '{n} спальни', 'list.map': 'На карте', 'list.showing': 'Показаны {a}–{b}',
     // Info pages desktop redesign, wave 1 (#105), approved by George 2026-11-02.
     'info.sell_how': 'Узнайте, как мы продаём.', 'info.on_page': 'Статьи', 'info.more': 'Подробнее', 'info.about_area': 'О районе', 'info.form_note': 'Это получат наши консультанты.', 'info.form_priv': 'Это не публикуется', 'info.form_priv2': '— никто не увидит этого, пока мы не поговорим.',
@@ -4549,7 +4575,7 @@ const U: Record<Lang, Dict> = {
     // Company desktop redesign, wave 1 (#107), approved by George 2026-11-02.
     'co.f1': 'С 2007 года', 'co.f1_s': 'С небольшого офиса в Салониках', 'co.f2': 'Крупнейшая база недвижимости Халкидик', 'co.f3': 'Продажи, строительство и технологии', 'co.f4': 'Один офис', 'co.f4_s': 'рядом с аэропортом Салоник', 'co.all_partners': 'Все наши партнёры', 'co.careers_cta': 'Открытые вакансии', 'co.contact': 'Связаться с нами', 'co.contact_p': 'Один офис рядом с аэропортом Салоник. {phone} · WhatsApp', 'co.contact_cta': 'Связаться с {brand}',
     // Home desktop redesign (#101), approved by George 2026-11-02.
-    'home.new_h2': 'Новые объекты на Халкидики', 'home.coll_sub': 'Недвижимость у моря, дома, квартиры, виллы и участки на продажу в Халкидиках — готовые подборки.', 'home.coll_h2': 'Дома, виллы, у моря и участки', 'coll.houses': 'Дома', 'coll.hotels': 'Отели и коммерческая недвижимость', 'home.area_h2': 'Недвижимость на продажу на Халкидики по районам', 'home.area_sub': 'Где в Халкидиках вы хотели бы купить — в холмах, у моря или в городе?', 'home.from': 'от {price}', 'home.area_alt': 'Недвижимость на продажу — {name}, Халкидики', 'home.greece': 'Недвижимость на продажу в Греции', 'ab.h2_we': 'Остальное мы делаем за Вас.', 'home.pages': 'Страницы', 'home.page': 'Страница {n}', 'home.why': 'Почему мы', 'home.top': 'Наверх', 'home.api_down': 'Объекты сейчас недоступны. Попробуйте ещё раз через минуту.',
+    'home.new_h2': 'Новые объекты на Халкидики', 'home.coll_sub': 'Недвижимость у моря, дома, квартиры, виллы и участки на продажу в Халкидиках — готовые подборки.', 'home.seo_lbl': 'Покупка в Халкидиках', 'home.coll_h2': 'Дома, виллы, у моря и участки', 'coll.houses': 'Дома', 'coll.hotels': 'Отели и коммерческая недвижимость', 'home.area_h2': 'Недвижимость на продажу на Халкидики по районам', 'home.area_sub': 'Где в Халкидиках вы хотели бы купить — в холмах, у моря или в городе?', 'home.from': 'от {price}', 'home.area_alt': 'Недвижимость на продажу — {name}, Халкидики', 'home.greece': 'Недвижимость на продажу в Греции', 'ab.h2_we': 'Остальное мы делаем за Вас.', 'home.pages': 'Страницы', 'home.page': 'Страница {n}', 'home.why': 'Почему мы', 'home.top': 'Наверх', 'home.api_down': 'Объекты сейчас недоступны. Попробуйте ещё раз через минуту.',
     'coll.top': 'Свыше миллиона',
     'off.eyebrow': 'Получите доступ к Secret Portfolio',
     'off.h2a': 'Редкие',
@@ -4616,6 +4642,7 @@ const U: Record<Lang, Dict> = {
     'abroad.close': 'Мы ведём всё это вместе с Вами с первого дня. Большинство наших клиентов приезжают в Грецию дважды: один раз — посмотреть, второй — подписать.',
     'zmap.rest': 'Другие районы Халкидики',
     'foot.hq': 'головной офис',
+    'foot.map': 'Карта',   // #366 «Map» opens the directions (Sergei 2026-11-25)
     'foot.addr': 'Нео Рисио, Салоники',
     'foot.reg': 'Рег. № в торговом реестре',
     'a11y.skip': 'Перейти к содержанию',

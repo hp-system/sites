@@ -10,7 +10,8 @@
 </svg>
 
 <style>
-  .hcoast { position: absolute; inset: 6% 0 6% auto; height: 88%; width: auto; max-width: 70%; pointer-events: none; z-index: 0; }
+  /* in the middle, behind the words, larger than the top (Sergei 2026-11-30 «карту сделай посредине и крупнее») */
+  .hcoast { position: absolute; left: 50%; top: -6%; height: 112%; width: auto; max-width: none; transform: translateX(-50%); pointer-events: none; z-index: 0; }
   .hcoast path { fill: none; stroke: var(--ink); stroke-opacity: .16; stroke-width: 1; vector-effect: non-scaling-stroke;
                  stroke-dasharray: 1; stroke-dashoffset: 1; animation: hcoast-draw 7s cubic-bezier(.45,.05,.25,1) .3s forwards; }
   .hcoast path + path { animation-delay: 4.5s; animation-duration: 2.5s; }

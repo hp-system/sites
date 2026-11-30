@@ -80,7 +80,7 @@ const areas = buildAreaTiles(items as any, lang, undefined, 5);
 // Chosen clean photos (rule 4): Golden Visa — HP-6245, a 400 m² house from above (Sergei 2026-11-30, photo 13); investors — the hotel.
 const KID_PHOTO: Record<string, string> = { P20: '/properties/ums_6245/detached-house-aerial-halkidiki-2981600585.jpg', 'services/investors': COLL_PHOTO.business };
 const kidUsed = new Set<string>();
-const kidTiles = kids.map((k) => {
+const kidTiles = page.id !== 'P19' ? [] : kids.map((k) => {   // tiles on the buying guide only; other guides keep their links
   const key = k.href === specOf('P20', lang)?.path ? 'P20' : pageExists383('services/investors') && k.href === contentUrl383('services/investors', lang) ? 'services/investors' : '';
   const photo: Photo | null = KID_PHOTO[key] ? photoOf(KID_PHOTO[key]) : tilePhoto(k.href, lang, pickCover(items as any, () => true, kidUsed as any));
   return { ...k, photo };
@@ -201,6 +201,12 @@ const jsonLd: unknown[] = [
       </section>
     )}
     <SpecPosts page={postsPage} lang={lang} photos={photos} faqH={FAQ_H[lang]} member={Boolean(memberToken)} items={items as any} cta={cta} drop={page.id === 'P52' ? undefined : blocks.consumed} />
+    {kids.length > 0 && kidTiles.length === 0 && (
+      <section class="wrap gp__kl" aria-labelledby="gp-kl-h">
+        <p data-h id="gp-kl-h" class="gp__label">{page.name}</p>
+        <ul>{kids.map((k) => <li><a href={k.href}>{k.name}</a></li>)}</ul>
+      </section>
+    )}
     {form && (
       <section class="wrap gp__form" id="gp-form">
         <InfoForm source={form.source} title={form.title || undefined} message={form.message} terms="/en/terms-of-services" privacy={privacyPath(lang)} />
@@ -229,6 +235,8 @@ const jsonLd: unknown[] = [
   .gp :global(.st-intro) { max-width: 68ch; }
   .gp__cta { margin: 0; }
   .gp__form { padding-block: var(--s6); }
+  .gp__kl { padding-block: var(--s6); }
+  .gp__kl ul { margin: var(--s3) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
   /* the child pages as tiles under the by-area row (Sergei 2026-11-30) */
   .gp__kids { padding-block: var(--s6); }
   .gp__kh { margin: 0 0 var(--s4); }

@@ -78,10 +78,6 @@
       "href": "/ru/uslugi/dlya-prodavtsov/energeticheskiy-sertifikat-pea"
     },
     {
-      "anchor": "добавить свой объект",
-      "href": "/ru/dobavit-obekt"
-    },
-    {
       "anchor": "продать недвижимость в Халкидики",
       "href": "/ru/prodat"
     },
@@ -95,7 +91,7 @@
     "P67 Energy certificate (PEA)"
   ],
   "cta": "Добавьте свой объект",
-  "ctaHref": "/ru/dobavit-obekt",
+  "ctaHref": "/ru/prodat",
   "oldUrls": [],
   "words": 539,
   "editorialLine": "Обновлено в ноябре 2026",

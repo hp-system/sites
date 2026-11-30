@@ -19,7 +19,7 @@ related:
 - label: Sell your property
   href: /en/sell
 - label: Add your property
-  href: /en/add-your-property
+  href: /en/sell
 - label: Work with us exclusively
   href: /en/work-with-us-exclusively
 - label: Seller services
@@ -41,6 +41,6 @@ look: wave1
 
 ## How to register
 
-1. List your property with us — [add your property](/en/add-your-property) or [assign it to us](/en/work-with-us-exclusively).
+1. List your property with us — [add your property](/en/sell) or [assign it to us](/en/work-with-us-exclusively).
 2. Choose **Register** and enter your name, e-mail and phone; we link your account to your property.
 3. Sign in any time to follow your property. Our advisers stay your contact for every step.

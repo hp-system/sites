@@ -31,13 +31,6 @@ toc: false
 old_url: /en/sell
 needs_content: false
 cards:
-- title: Add your property
-  href: /en/add-your-property
-  text: Tell us the type, area and size of your property and the price you have in mind. An agent checks the details and calls you.
-  image: /pages/sell/cards/add-your-property.webp
-  image_alt: A modern family house with its lights on at dusk
-  width: 800
-  height: 500
 - title: The terms of the assignment
   href: /en/assignment-order
   text: Read what you sign when you assign your property to us, before you decide.
@@ -62,6 +55,10 @@ form:
   source: Sell
   title: Tell us about your property
   message: true
+# Sergei 2026-11-27: the Pre-published top (white, centred, one button)
+form_pop: true
+# Sergei 2026-11-30: «Add your property» moved here — the one button leads to the panel's property form
+form_panel: true
 ---
 
 Our experienced agents and our technology are here to help you sell your property. Choose how you want to work with us, or send us the details of your property and an adviser will call you.

@@ -16,7 +16,7 @@ related:
 - label: Sell your property in Halkidiki
   href: /en/sell
 - label: Add your property for sale
-  href: /en/add-your-property
+  href: /en/sell
 - label: Advertise on portals worldwide
   href: /en/sell/advertise-your-property-worldwide
 - label: Assignment order terms

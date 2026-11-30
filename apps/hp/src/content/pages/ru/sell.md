@@ -32,13 +32,6 @@ toc: false
 old_url: ''
 needs_content: false
 cards:
-- title: Добавьте свой объект
-  href: /ru/dobavit-obekt
-  text: Укажите тип, район и площадь объекта и цену, на которую рассчитываете. Агент проверит данные и перезвонит вам.
-  image: /pages/sell/cards/add-your-property.webp
-  image_alt: Современный семейный дом с включённым светом в сумерках
-  width: 800
-  height: 500
 - title: Условия поручения
   href: /ru/poruchenie-na-prodazhu
   text: Прочитайте, что вы подписываете, поручая нам продажу своего объекта, — до того как принять решение.
@@ -63,6 +56,10 @@ form:
   source: Sell
   title: Расскажите о своём объекте
   message: true
+# Sergei 2026-11-27: the Pre-published top (white, centred, one button)
+form_pop: true
+# Sergei 2026-11-30: «Add your property» moved here — the one button leads to the panel's property form
+form_panel: true
 ---
 
 Наши опытные агенты и наши технологии помогут вам продать недвижимость. Выберите, как вы хотите с нами работать, или пришлите данные своего объекта — и консультант вам перезвонит.

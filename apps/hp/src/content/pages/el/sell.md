@@ -32,13 +32,6 @@ toc: false
 old_url: /el/πωληση
 needs_content: false
 cards:
-- title: Προσθέστε το ακίνητό σας
-  href: /προσθεσε-το-ακινητο-σου
-  text: Πείτε μας τον τύπο, την περιοχή και το μέγεθος του ακινήτου σας και την τιμή που έχετε κατά νου. Ένας μεσίτης ελέγχει τα στοιχεία και σας καλεί.
-  image: /pages/sell/cards/add-your-property.webp
-  image_alt: Μοντέρνα οικογενειακή κατοικία με αναμμένα φώτα το σούρουπο
-  width: 800
-  height: 500
 - title: Οι όροι της ανάθεσης
   href: /εντολη-αναθεσης
   text: Διαβάστε τι υπογράφετε όταν μας αναθέτετε το ακίνητό σας, πριν αποφασίσετε.
@@ -63,6 +56,10 @@ form:
   source: Sell
   title: Πείτε μας για το ακίνητό σας
   message: true
+# Sergei 2026-11-27: the Pre-published top (white, centred, one button)
+form_pop: true
+# Sergei 2026-11-30: «Add your property» moved here — the one button leads to the panel's property form
+form_panel: true
 ---
 
 Οι έμπειροι μεσίτες μας και η τεχνολογία μας είναι εδώ για να σας βοηθήσουν να πουλήσετε το ακίνητό σας. Επιλέξτε πώς θέλετε να συνεργαστείτε μαζί μας ή στείλτε μας τα στοιχεία του ακινήτου σας και ένας σύμβουλος θα σας καλέσει.

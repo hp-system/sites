@@ -11,7 +11,37 @@
         "section": 3,
         "html": "<p>Mieteinnahmen werden getrennt von Ihren übrigen Einkünften besteuert, nach einem Stufentarif, der bei 15 % beginnt und mit dem Betrag steigt. Ein privater Pool bringt eine jährliche Luxussteuer je Quadratmeter Poolfläche und erhöht das Mindesteinkommen, das das Finanzamt bei Ihnen annimmt. Die Sätze ändern sich mit dem jährlichen Haushalt; die aktuellen bestätigt Ihr Steuerberater.</p>"
       },
-      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23."
+      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23.",
+      "faqQuestions": [
+        "Wie lange dauert der Immobilienkauf in Griechenland?",
+        "Kann ich eine Immobilie in Griechenland kaufen, ohne vor Ort zu sein?",
+        "Bekomme ich als Ausländer eine Hypothek in Griechenland?",
+        "Darf ich meine Immobilie in Griechenland vermieten?",
+        "Was ist ein Vorvertrag beim Immobilienkauf in Griechenland?"
+      ],
+      "faq": [
+        {
+          "q": "Wie lange dauert der Immobilienkauf in Griechenland?",
+          "a": "Das hängt vor allem von den Unterlagen ab. Wenn alles vollständig ist, dauert es von der Entscheidung bis zur Unterschrift oft einige Wochen. Fehlen Genehmigungen oder müssen Anbauten legalisiert werden, kann es mehrere Monate dauern. Steuernummer und Bankkonto sollten Sie deshalb früh beantragen. Wir helfen Ihnen, den Zeitplan realistisch zu planen. Mit Vollmacht muss Ihr Anwalt nicht auf Ihre Anreise warten."
+        },
+        {
+          "q": "Kann ich eine Immobilie in Griechenland kaufen, ohne vor Ort zu sein?",
+          "a": "Ja. Mit einer Vollmacht, unterschrieben in einem griechischen Konsulat oder mit Apostille beglaubigt, kann Ihr Anwalt die Steuernummer beantragen, das Bankkonto regeln und den Kaufvertrag beim Notar für Sie unterschreiben. Viele Käufer kommen einmal zur Besichtigung und wieder zur Schlüsselübergabe."
+        },
+        {
+          "q": "Bekomme ich als Ausländer eine Hypothek in Griechenland?",
+          "a": "Das ist möglich, aber für Nichtansässige ist ein griechischer Kredit oft schwer zu bekommen. Die meisten ausländischen Käufer zahlen deshalb aus Eigenmitteln. Wenn Sie eine Finanzierung brauchen, sprechen Sie früh mit Banken in Griechenland und in Deutschland, damit der Kredit den Vertrag nicht aufhält."
+        },
+        {
+          "q": "Darf ich meine Immobilie in Griechenland vermieten?",
+          "a": "Ja. Für die Vermietung an Feriengäste muss die Immobilie für die Kurzzeitvermietung registriert und das Einkommen in Griechenland erklärt werden; auch eine Langzeitvermietung ist möglich. Mieteinnahmen werden nach einem Stufentarif ab 15 % besteuert. Stand November 2026; die aktuellen Regeln bestätigt Ihr Steuerberater."
+        },
+        {
+          "q": "Was ist ein Vorvertrag beim Immobilienkauf in Griechenland?",
+          "a": "Sind Preis und Bedingungen vereinbart, können Käufer und Verkäufer einen Vorvertrag mit einer Anzahlung unterschreiben, der die Bedingungen bis zum Abschluss festhält. Die Grunderwerbsteuer wird vor dem Kaufvertrag beim Notar bezahlt. Ihr Anwalt entwirft oder prüft den Vorvertrag für Sie."
+        }
+      ],
+      "_why_faq": "Sergei 2026-11-30 («давай етот сео блок очистим от дубликатов»): FAQ questions that repeated an H2 section of the page are replaced by questions the sections do not cover; the answers use only facts from P19's own body (as of November 2026)."
     },
     "P19/he": {
       "breadcrumb": [
@@ -23,56 +53,296 @@
         "section": 3,
         "html": "<p>הכנסה משכירות ממוסה בנפרד משאר ההכנסות שלכם, לפי מדרגות שמתחילות ב-15% ועולות עם הסכום. בריכה פרטית מוסיפה מס שנתי על חיי מותרות לפי כל מטר רבוע של בריכה, ומעלה את ההכנסה המינימלית שרשות המס מניחה שיש לכם. השיעורים משתנים עם התקציב השנתי, ולכן את השיעורים העדכניים מאשר רואה החשבון שלכם.</p>"
       },
-      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23."
+      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23.",
+      "faqQuestions": [
+        "האם ישראלי יכול לקנות דירה ביוון?",
+        "כמה זמן לוקח תהליך הרכישה?",
+        "האם אפשר לקבל משכנתא ביוון כזר?",
+        "האם קניית דירה ביוון מקנה תושבות?",
+        "ממה צריך להיזהר בקניית נדל״ן ביוון?"
+      ],
+      "faq": [
+        {
+          "q": "האם ישראלי יכול לקנות דירה ביוון?",
+          "a": "כן. אזרחים ממדינות שמחוץ לאיחוד האירופי, כולל ישראלים, יכולים לקנות נכס ביוון. צריך מספר מס יווני (AFM) וחשבון בנק ביוון. בחלק מאזורי הספר נדרש היתר מיוחד, ועורך הדין בודק כל מקרה לגופו. מי שמחזיק גם דרכון אירופי קונה כמו כל אזרח אירופי. המידע נכון לנובמבר 2026 ובכפוף לאישור עורך דין."
+        },
+        {
+          "q": "כמה זמן לוקח תהליך הרכישה?",
+          "a": "בדרך כלל כמה שבועות עד כמה חודשים מרגע שמצאתם נכס. הזמן תלוי בבדיקות של עורך הדין, במצב המסמכים של הנכס, בפתיחת מספר מס וחשבון בנק, ובזמינות הנוטריון. נכס עם מסמכים מסודרים וקונה שמגיע מוכן יכולים לקצר מאוד את התהליך. אנחנו נותנים לכם לוח זמנים משוער כבר בהתחלה, ומעדכנים אתכם בכל שלב."
+        },
+        {
+          "q": "האם אפשר לקבל משכנתא ביוון כזר?",
+          "a": "באופן עקרוני בנקים ביוון יכולים לתת משכנתא גם לזרים, אבל לתושבי חוץ זה בדרך כלל מסובך יותר, והבנק בודק כל בקשה לגופה. רבים מהקונים מישראל משתמשים בהון עצמי או במימון מישראל. כדאי לבדוק את האפשרויות מול הבנק ומול יועץ משכנתאות לפני שמתחילים לחפש, כדי לדעת מה התקציב האמיתי שלכם."
+        },
+        {
+          "q": "האם קניית דירה ביוון מקנה תושבות?",
+          "a": "לא באופן אוטומטי. בעל נכס מחוץ לאיחוד האירופי יכול בדרך כלל לשהות באזור שנגן עד 90 יום בכל 180 יום. כדי לשהות יותר צריך היתר שהייה, למשל גולדן ויזה: נכון לנובמבר 2026, בחלקידיקי נדרש נכס מגורים אחד של 120 מ״ר לפחות ובסכום של 400,000 אירו לפחות."
+        },
+        {
+          "q": "ממה צריך להיזהר בקניית נדל״ן ביוון?",
+          "a": "תוספות בנייה ללא היתר, מגרש שלא תואם את הרישום ואת הקדסטר, חובות או משכנתאות על הנכס, בעלים משותפים שלא כולם הסכימו למכירה, ואישורים חסרים. עורך דין ומהנדס שעובדים בשבילכם בודקים את כל אלה לפני החתימה."
+        }
+      ],
+      "_why_faq": "Sergei 2026-11-30 («давай етот сео блок очистим от дубликатов»): FAQ questions that repeated an H2 section of the page are replaced by questions the sections do not cover; the answers use only facts from P19's own body (as of November 2026)."
     },
     "P19/en": {
       "bodyAppend": {
         "section": 5,
         "html": "<p>Rental income is taxed separately from your other income, on a scale that starts at 15% and rises with the amount. A private pool adds a yearly luxury-living tax charged per square metre of pool, and raises the minimum income the tax office presumes you have. The rates change with the annual budget, so your accountant confirms the current ones.</p>"
       },
-      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23."
+      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23.",
+      "faqQuestions": [
+        "How long does it take to buy property in Greece?",
+        "Can I buy property in Greece without travelling there?",
+        "Can foreigners get a mortgage in Greece?",
+        "Does buying property in Greece give me residence?",
+        "Do I need a Greek lawyer and tax number to buy property?"
+      ],
+      "faq": [
+        {
+          "q": "How long does it take to buy property in Greece?",
+          "a": "Usually from a few weeks to a few months. Most of the time goes on getting the documents ready: your tax number and bank account, the lawyer's checks of title, permits and debts, and the certificates the notary needs. A property with clean papers can complete quickly."
+        },
+        {
+          "q": "Can I buy property in Greece without travelling there?",
+          "a": "Yes. With a power of attorney, signed at a Greek consulate or certified with an apostille, your lawyer can get your tax number, deal with the bank and sign the final deed for you. Many buyers come once to view their shortlist and return when the keys are ready."
+        },
+        {
+          "q": "Can foreigners get a mortgage in Greece?",
+          "a": "It is possible, but a Greek mortgage can be hard to get for non-residents, so most foreign buyers pay from their own funds. If you need a loan, talk to banks early, in Greece and in your home country, so the financing does not hold up the contract."
+        },
+        {
+          "q": "Does buying property in Greece give me residence?",
+          "a": "Not by itself. Non-EU owners can usually stay in the Schengen area for up to 90 days in any 180. To stay longer you need a residence permit, such as the Golden Visa: as of November 2026, in Halkidiki it takes one residential property of at least 120 m² and €400,000."
+        },
+        {
+          "q": "Do I need a Greek lawyer and tax number to buy property?",
+          "a": "You need a Greek tax number (AFM) for any purchase. You should also hire an independent Greek lawyer, who checks the title, permits and debts, represents you at the notary and can obtain your tax number with a power of attorney. Your lawyer confirms what applies in your case."
+        }
+      ],
+      "_why_faq": "Sergei 2026-11-30 («давай етот сео блок очистим от дубликатов»): FAQ questions that repeated an H2 section of the page are replaced by questions the sections do not cover; the answers use only facts from P19's own body (as of November 2026)."
     },
     "P19/el": {
       "bodyAppend": {
         "section": 3,
         "html": "<p>Το εισόδημα από ενοίκια φορολογείται χωριστά από τα υπόλοιπα εισοδήματά σας, με κλίμακα που ξεκινά από 15% και αυξάνεται με το ποσό. Μια ιδιωτική πισίνα προσθέτει ετήσιο φόρο πολυτελούς διαβίωσης ανά τετραγωνικό μέτρο πισίνας και ανεβάζει το ελάχιστο εισόδημα που τεκμαίρει η εφορία. Οι συντελεστές αλλάζουν με τον ετήσιο προϋπολογισμό, γι' αυτό τους ισχύοντες τους επιβεβαιώνει ο λογιστής σας.</p>"
       },
-      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23."
+      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23.",
+      "faqQuestions": [
+        "Πόσο διαρκεί η αγορά ακινήτου;",
+        "Γιατί χρειάζομαι δικό μου δικηγόρο στην αγορά ακινήτου;",
+        "Τι είναι ο ΕΝΦΙΑ και ποια είναι τα ετήσια έξοδα ενός ακινήτου;",
+        "Ποια είναι τα συνηθισμένα προβλήματα στην αγορά ακινήτου;",
+        "Ποιος είναι ο ρόλος του συμβολαιογράφου;"
+      ],
+      "faq": [
+        {
+          "q": "Πόσο διαρκεί η αγορά ακινήτου;",
+          "a": "Συνήθως από λίγες εβδομάδες έως λίγους μήνες. Ο χρόνος εξαρτάται κυρίως από τα έγγραφα: τους ελέγχους του δικηγόρου για τίτλους, άδειες και βάρη, τη βεβαίωση του μηχανικού και τα πιστοποιητικά που ζητά ο συμβολαιογράφος. Ένα ακίνητο με τακτοποιημένα χαρτιά κλείνει γρήγορα."
+        },
+        {
+          "q": "Γιατί χρειάζομαι δικό μου δικηγόρο στην αγορά ακινήτου;",
+          "a": "Ο δικηγόρος που εργάζεται για εσάς, όχι για τον πωλητή, ελέγχει τον τίτλο στο υποθηκοφυλακείο ή στο κτηματολόγιο, τα χρέη και τις υποθήκες, και σας εκπροσωπεί στον συμβολαιογράφο. Μαζί με έναν μηχανικό που ελέγχει την άδεια, είναι η καλύτερη προστασία πριν υπογράψετε."
+        },
+        {
+          "q": "Τι είναι ο ΕΝΦΙΑ και ποια είναι τα ετήσια έξοδα ενός ακινήτου;",
+          "a": "Ο ΕΝΦΙΑ είναι ο ετήσιος φόρος ακινήτων και υπολογίζεται με βάση την αντικειμενική αξία, το εμβαδόν και τη θέση του ακινήτου. Σε αυτόν προστίθενται οι λογαριασμοί, τα κοινόχρηστα, η ασφάλιση και η συντήρηση. Ισχύει τον Νοέμβριο 2026· το ποσό για το δικό σας ακίνητο το επιβεβαιώνει ο δικηγόρος μας."
+        },
+        {
+          "q": "Ποια είναι τα συνηθισμένα προβλήματα στην αγορά ακινήτου;",
+          "a": "Αυθαίρετες επεκτάσεις, οικόπεδο που δεν ταιριάζει με τον τίτλο και το κτηματολόγιο, χρέη ή υποθήκες στο ακίνητο, συνιδιοκτήτες που δεν έχουν συμφωνήσει όλοι και πιστοποιητικά που λείπουν. Ένας δικηγόρος και ένας μηχανικός που εργάζονται για εσάς τα ελέγχουν όλα πριν υπογράψετε."
+        },
+        {
+          "q": "Ποιος είναι ο ρόλος του συμβολαιογράφου;",
+          "a": "Ο συμβολαιογράφος είναι δημόσιος λειτουργός: συντάσσει το οριστικό συμβόλαιο και ελέγχει ότι υπάρχουν τα απαραίτητα πιστοποιητικά. Αγοραστής και πωλητής, ή οι εκπρόσωποί τους, υπογράφουν μπροστά του και το συμβόλαιο μεταγράφεται στο υποθηκοφυλακείο ή στο κτηματολόγιο. Δεν αντικαθιστά τους ελέγχους του δικού σας δικηγόρου."
+        }
+      ],
+      "_why_faq": "Sergei 2026-11-30 («давай етот сео блок очистим от дубликатов»): FAQ questions that repeated an H2 section of the page are replaced by questions the sections do not cover; the answers use only facts from P19's own body (as of November 2026)."
     },
     "P19/sr": {
       "bodyAppend": {
         "section": 5,
         "html": "<p>Prihod od izdavanja oporezuje se odvojeno od ostalih prihoda, po skali koja počinje od 15% i raste sa iznosom. Privatni bazen donosi godišnji porez na luksuz po kvadratnom metru bazena i povećava minimalni prihod koji poreska uprava pretpostavlja da imate. Stope se menjaju sa godišnjim budžetom, pa važeće potvrđuje vaš knjigovođa.</p>"
       },
-      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23."
+      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23.",
+      "faqQuestions": [
+        "Koliko traje kupovina nekretnine u Grčkoj?",
+        "Da li mi je potreban advokat za kupovinu nekretnine u Grčkoj?",
+        "Da li moram lično da budem u Grčkoj prilikom potpisivanja ugovora?",
+        "Da li kupovinom nekretnine u Grčkoj dobijam boravišnu dozvolu?",
+        "Mogu li da izdajem nekretninu u Grčkoj?"
+      ],
+      "faq": [
+        {
+          "q": "Koliko traje kupovina nekretnine u Grčkoj?",
+          "a": "Obično od nekoliko nedelja do nekoliko meseci. Najviše vremena odlazi na dokumenta: poreski broj (AFM) i račun u banci, proveru vlasništva, dozvola i dugova koju radi advokat, i potvrde koje traži notar. Nekretnina sa sređenim papirima može da se kupi brzo."
+        },
+        {
+          "q": "Da li mi je potreban advokat za kupovinu nekretnine u Grčkoj?",
+          "a": "Preporučujemo nezavisnog advokata koji radi za vas, a ne za prodavca. On proverava vlasništvo u zemljišnim knjigama ili katastru, dugove i hipoteke, i zastupa vas kod notara. Uz inženjera koji proverava dozvolu, to je najbolja zaštita pre potpisivanja."
+        },
+        {
+          "q": "Da li moram lično da budem u Grčkoj prilikom potpisivanja ugovora?",
+          "a": "Ne morate. Advokat vas može zastupati na potpisivanju na osnovu punomoćja, koje se overava kod notara uz apostil ili u grčkom konzulatu. Mnogi kupci ipak dođu bar jednom, da lično vide nekretninu i upoznaju advokata. Tačan oblik punomoćja i potrebna dokumenta za vaš slučaj priprema advokat, a mi pomažemo da se termini kod advokata i notara usklade sa vašim dolaskom."
+        },
+        {
+          "q": "Da li kupovinom nekretnine u Grčkoj dobijam boravišnu dozvolu?",
+          "a": "Ne automatski. Sama kupovina nekretnine ne daje pravo boravka u Grčkoj. Boravišnu dozvolu na osnovu ulaganja daje Zlatna viza: prema pravilima od novembra 2026, na Halkidikiju je prag 400.000 € za jednu stambenu nekretninu od najmanje 120 m². Detalje pročitajte na stranici o Zlatnoj vizi, a uslove za vaš slučaj proverava advokat. Za kraće boravke državljani Srbije i regiona i dalje koriste bezvizni režim."
+        },
+        {
+          "q": "Mogu li da izdajem nekretninu u Grčkoj?",
+          "a": "Da. Za kratkoročno izdavanje turistima nekretnina mora biti registrovana, a prihod prijavljen u Grčkoj; moguće je i dugoročno izdavanje. Prihod od zakupa oporezuje se posebno, po skali koja počinje od 15 %. Stanje u novembru 2026; aktuelna pravila potvrđuje knjigovođa."
+        }
+      ],
+      "_why_faq": "Sergei 2026-11-30 («давай етот сео блок очистим от дубликатов»): FAQ questions that repeated an H2 section of the page are replaced by questions the sections do not cover; the answers use only facts from P19's own body (as of November 2026)."
     },
     "P19/bg": {
       "bodyAppend": {
         "section": 4,
         "html": "<p>Доходът от наем се облага отделно от другите ви доходи, по скала, която започва от 15% и расте с размера му. Частният басейн добавя годишен данък „луксозен живот“ на квадратен метър басейн и увеличава минималния доход, който данъчната служба приема, че имате. Ставките се променят с годишния бюджет, затова актуалните ги потвърждава вашият счетоводител.</p>"
       },
-      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23."
+      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23.",
+      "faqQuestions": [
+        "Колко време отнема покупката на имот в Гърция?",
+        "Мога ли да купя имот в Гърция дистанционно с пълномощно?",
+        "Мога ли да купя имот в Гърция с ипотечен кредит?",
+        "Мога ли да отдавам имота си в Гърция под наем?",
+        "Какво е предварителен договор и плаща ли се капаро?"
+      ],
+      "faq": [
+        {
+          "q": "Колко време отнема покупката на имот в Гърция?",
+          "a": "Обикновено от няколко седмици до няколко месеца. Най-много време отнемат документите: АФМ и банковата сметка, проверките на адвоката за собственост, разрешения и задължения, и удостоверенията, които иска нотариусът. Имот с изрядни документи се прехвърля бързо."
+        },
+        {
+          "q": "Мога ли да купя имот в Гърция дистанционно с пълномощно?",
+          "a": "Да. Много купувачи от България дават пълномощно на адвоката си, който издава АФМ, открива банкова сметка, когато банката позволява, и подписва нотариалния акт от ваше име. Пълномощното се заверява пред нотариус. Все пак ви препоръчваме да видите имота лично поне веднъж преди покупката."
+        },
+        {
+          "q": "Мога ли да купя имот в Гърция с ипотечен кредит?",
+          "a": "Възможно е, но за хора, които не живеят в Гърция, ипотека от гръцка банка трудно се получава, затова повечето чуждестранни купувачи плащат със собствени средства. Ако ви трябва кредит, говорете рано с банки в Гърция и в България, за да не забави финансирането договора."
+        },
+        {
+          "q": "Мога ли да отдавам имота си в Гърция под наем?",
+          "a": "Да. За краткосрочен наем на туристи имотът трябва да е регистриран, а доходът се декларира в Гърция; възможен е и дългосрочен наем. Доходът от наем се облага отделно, по скала, която започва от 15 %. Към ноември 2026 г.; актуалните правила потвърждава счетоводител."
+        },
+        {
+          "q": "Какво е предварителен договор и плаща ли се капаро?",
+          "a": "Когато цената и условията са договорени, купувачът и продавачът могат да подпишат предварителен договор с капаро, който определя условията до окончателната сделка. Данъкът при прехвърляне се плаща преди нотариалния акт. Вашият адвокат изготвя или проверява предварителния договор."
+        }
+      ],
+      "_why_faq": "Sergei 2026-11-30 («давай етот сео блок очистим от дубликатов»): FAQ questions that repeated an H2 section of the page are replaced by questions the sections do not cover; the answers use only facts from P19's own body (as of November 2026)."
     },
     "P19/ro": {
       "bodyAppend": {
         "section": 4,
         "html": "<p>Veniturile din chirii se impozitează separat de celelalte venituri, după o scară care începe de la 15% și crește odată cu suma. O piscină privată aduce un impozit anual pe traiul de lux, calculat pe metru pătrat de piscină, și mărește venitul minim pe care fiscul presupune că îl aveți. Cotele se schimbă odată cu bugetul anual, așa că pe cele în vigoare vi le confirmă contabilul.</p>"
       },
-      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23."
+      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23.",
+      "faqQuestions": [
+        "Cât durează cumpărarea unei case în Grecia?",
+        "Pot cumpăra o casă în Grecia fără să fiu acolo?",
+        "Pot cumpăra o casă în Grecia cu credit ipotecar?",
+        "Pot închiria casa pe care o cumpăr în Grecia?",
+        "Ce probleme pot apărea la cumpărarea unei case în Grecia?"
+      ],
+      "faq": [
+        {
+          "q": "Cât durează cumpărarea unei case în Grecia?",
+          "a": "De obicei de la câteva săptămâni la câteva luni. Cel mai mult timp merge pe documente: codul fiscal (AFM) și contul bancar, verificările avocatului privind titlul, autorizațiile și datoriile, și certificatele cerute de notar. O proprietate cu actele în ordine se poate cumpăra repede."
+        },
+        {
+          "q": "Pot cumpăra o casă în Grecia fără să fiu acolo?",
+          "a": "Da. Cu o procură semnată la un consulat grec sau legalizată cu apostilă, avocatul dumneavoastră poate obține codul fiscal, se poate ocupa de bancă și poate semna contractul final la notar în numele dumneavoastră. Mulți cumpărători vin o dată la vizionări și revin când cheile sunt gata."
+        },
+        {
+          "q": "Pot cumpăra o casă în Grecia cu credit ipotecar?",
+          "a": "Este posibil, dar un credit de la o bancă grecească se obține greu de către nerezidenți, așa că majoritatea cumpărătorilor străini plătesc din fonduri proprii. Dacă aveți nevoie de finanțare, discutați devreme cu băncile din Grecia și din România, ca să nu întârzie contractul."
+        },
+        {
+          "q": "Pot închiria casa pe care o cumpăr în Grecia?",
+          "a": "Da. Pentru închirierea pe termen scurt către turiști, proprietatea trebuie înregistrată, iar venitul declarat în Grecia; închirierea pe termen lung este și ea posibilă. Venitul din chirii se impozitează separat, după o grilă care începe de la 15 %. Situația din noiembrie 2026; regulile actuale le confirmă contabilul."
+        },
+        {
+          "q": "Ce probleme pot apărea la cumpărarea unei case în Grecia?",
+          "a": "Extinderi fără autorizație, un teren care nu corespunde titlului și cadastrului, datorii sau ipoteci pe proprietate, coproprietari care nu sunt toți de acord și certificate lipsă. Un avocat și un inginer care lucrează pentru dumneavoastră verifică toate acestea înainte să semnați."
+        }
+      ],
+      "_why_faq": "Sergei 2026-11-30 («давай етот сео блок очистим от дубликатов»): FAQ questions that repeated an H2 section of the page are replaced by questions the sections do not cover; the answers use only facts from P19's own body (as of November 2026)."
     },
     "P19/ru": {
       "bodyAppend": {
         "section": 3,
         "html": "<p>Доход от аренды облагается отдельно от остальных доходов, по шкале, которая начинается с 15% и растёт вместе с суммой. Частный бассейн добавляет ежегодный налог на роскошь за каждый квадратный метр бассейна и повышает минимальный доход, который налоговая предполагает у вас. Ставки меняются вместе с годовым бюджетом, поэтому действующие подтверждает ваш бухгалтер.</p>"
       },
-      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23."
+      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23.",
+      "faqQuestions": [
+        "Сколько времени занимает покупка недвижимости в Греции?",
+        "Можно ли купить недвижимость в Греции в ипотеку?",
+        "Даёт ли покупка недвижимости в Греции ВНЖ?",
+        "Что делает нотариус при покупке недвижимости в Греции?",
+        "Можно ли сдавать купленную недвижимость в аренду?"
+      ],
+      "faq": [
+        {
+          "q": "Сколько времени занимает покупка недвижимости в Греции?",
+          "a": "Обычно от нескольких недель до нескольких месяцев. Больше всего времени уходит на документы: ИНН (AFM) и банковский счёт, проверку юристом права собственности, разрешений и долгов, справки, которые нужны нотариусу. Объект с чистыми документами можно оформить быстро."
+        },
+        {
+          "q": "Можно ли купить недвижимость в Греции в ипотеку?",
+          "a": "Можно, но нерезиденту получить ипотеку в греческом банке сложно, поэтому большинство иностранных покупателей платят из собственных средств. Если нужен кредит, обратитесь в банки заранее, в Греции и в своей стране, чтобы финансирование не задержало договор."
+        },
+        {
+          "q": "Даёт ли покупка недвижимости в Греции ВНЖ?",
+          "a": "Сама по себе нет. Владелец не из ЕС обычно может находиться в Шенгенской зоне до 90 дней из 180. Чтобы жить дольше, нужен вид на жительство, например золотая виза: по состоянию на ноябрь 2026 года на Халкидики это один жилой объект от 120 м² и от 400 000 €."
+        },
+        {
+          "q": "Что делает нотариус при покупке недвижимости в Греции?",
+          "a": "Нотариус — государственное должностное лицо: он составляет договор купли-продажи и проверяет, что все нужные справки на месте. Покупатель и продавец или их представители подписывают договор у нотариуса, затем его регистрируют в реестре или кадастре. Нотариус не заменяет проверку вашим собственным юристом."
+        },
+        {
+          "q": "Можно ли сдавать купленную недвижимость в аренду?",
+          "a": "Да. Для краткосрочной сдачи туристам объект нужно зарегистрировать, а доход декларировать в Греции; долгосрочная аренда тоже возможна. Доход от аренды облагается отдельно, по шкале от 15 %. Правила указаны по состоянию на ноябрь 2026 года, актуальные подтверждает бухгалтер."
+        }
+      ],
+      "_why_faq": "Sergei 2026-11-30 («давай етот сео блок очистим от дубликатов»): FAQ questions that repeated an H2 section of the page are replaced by questions the sections do not cover; the answers use only facts from P19's own body (as of November 2026)."
     },
     "P19/tr": {
       "bodyAppend": {
         "section": 2,
         "html": "<p>Kira geliri diğer gelirlerinizden ayrı olarak, %15'ten başlayıp tutarla birlikte artan dilimlerle vergilendirilir. Özel bir havuz, havuzun metrekaresi başına yıllık bir lüks yaşam vergisi getirir ve vergi dairesinin sizde varsaydığı asgari geliri yükseltir. Oranlar yıllık bütçeyle değişir; güncel oranları muhasebeciniz teyit eder.</p>"
       },
-      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23."
+      "_why_bodyAppend": "D-20261109-SS-3 (Sergei 2026-11-09: «просто делаем»): the old taxes article 301s to P19 (George's README rule 17); this paragraph keeps its topics — rental income and pool tax — on P19. Rates other than the 15% start are left to the accountant. Lawyer check per README rule 23.",
+      "faqQuestions": [
+        "Ev alım süreci ne kadar sürer?",
+        "Yunanistan'da ev almak için orada bulunmam gerekir mi?",
+        "Yabancılar Yunanistan'da konut kredisi alabilir mi?",
+        "Yunanistan'daki evimi kiraya verebilir miyim?",
+        "Yunanistan'da ev alırken nelere dikkat edilmeli?"
+      ],
+      "faq": [
+        {
+          "q": "Ev alım süreci ne kadar sürer?",
+          "a": "Süre, belgelerin ne kadar hazır olduğuna bağlıdır. AFM ve banka hesabı açıldıktan, avukat kontrolleri tamamlandıktan sonra satış genellikle birkaç hafta içinde noterde imzalanabilir. Tapu, izin ya da kadastro belgelerinde eksik varsa süreç uzayabilir. Gerçekçi bir takvimi ev seçildikten sonra avukatınızla birlikte çıkarmanızı öneririz. AFM ve banka hesabını önceden hazırlamak süreci kısaltır."
+        },
+        {
+          "q": "Yunanistan'da ev almak için orada bulunmam gerekir mi?",
+          "a": "Hayır. Yunan konsolosluğunda imzalanan ya da apostille onaylı bir vekaletname ile avukatınız vergi numaranızı alabilir, banka işlemlerini yürütebilir ve noterdeki satış sözleşmesini sizin adınıza imzalayabilir. Birçok alıcı evleri görmek için bir kez gelir, anahtar teslimi için tekrar gelir."
+        },
+        {
+          "q": "Yabancılar Yunanistan'da konut kredisi alabilir mi?",
+          "a": "Mümkün, ancak Yunanistan'da yaşamayanlar için Yunan bankasından kredi almak zordur; bu yüzden yabancı alıcıların çoğu kendi birikimiyle öder. Krediye ihtiyacınız varsa, finansmanın sözleşmeyi geciktirmemesi için Yunanistan'daki ve kendi ülkenizdeki bankalarla erkenden görüşün."
+        },
+        {
+          "q": "Yunanistan'daki evimi kiraya verebilir miyim?",
+          "a": "Evet. Turistlere kısa dönem kiralama için evin kayıt ettirilmesi ve gelirin Yunanistan'da beyan edilmesi gerekir; uzun dönem kiralama da mümkündür. Kira geliri ayrıca vergilendirilir ve oran %15'ten başlar. Kasım 2026 itibarıyla; güncel kuralları muhasebeciniz teyit eder."
+        },
+        {
+          "q": "Yunanistan'da ev alırken nelere dikkat edilmeli?",
+          "a": "İzinsiz eklentiler, tapu ve kadastroyla uyuşmayan arsa, mülk üzerindeki borç veya ipotekler, satışa hepsi onay vermemiş ortak malikler ve eksik belgeler en sık sorunlardır. Sizin için çalışan bir avukat ve mühendis, imzadan önce bunların hepsini kontrol eder."
+        }
+      ],
+      "_why_faq": "Sergei 2026-11-30 («давай етот сео блок очистим от дубликатов»): FAQ questions that repeated an H2 section of the page are replaced by questions the sections do not cover; the answers use only facts from P19's own body (as of November 2026)."
     },
     "P01/en": {
       "intro": "<p>Halkidiki real estate is all we do: Halkidiki Properties is a local agency based in Halkidiki (also spelled Chalkidiki), Northern Greece, and every home, villa and plot we sell is here. Browse the selection below, or tell us what you are looking for and we will arrange a viewing, in person or by video. We cover all five municipalities: Kassandra, Sithonia, Nea Propontida, Aristotelis and Polygyros.</p>",

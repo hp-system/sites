@@ -18,7 +18,7 @@ related:
 - label: Exclusive assignment of your property
   href: /en/work-with-us-exclusively
 - label: Add your property for sale
-  href: /en/add-your-property
+  href: /en/sell
 - label: Assignment order terms
   href: /en/assignment-order
 - label: Contact an adviser

@@ -17,7 +17,7 @@ import MobileMenu from './MobileMenu.astro';
 import Footer from './Footer.astro';
 import InfoForm from './InfoForm.astro';
 import InfoWidget from './InfoWidget.astro';
-import { priceTables } from '../lib/prices';
+import { priceTables, isPrePublished } from '../lib/prices';
 import type { SiteProperty } from '../lib/api';
 import { allProperties, visitorCountry } from '../lib/api';
 import { muniKey, municipalityOf } from '../lib/gate';
@@ -41,6 +41,9 @@ import { buildAreaTiles } from '../lib/area-tiles';
 import Areas from './Areas.astro';
 import PageBlocks from './PageBlocks.astro';
 import { pageBlocks, type BlockTile } from '../lib/list-blocks';
+import { serviceLabel, LAND_AREAS, LAND_H } from '../lib/service-labels';
+import { COLL_PHOTO } from '../lib/tile-photos';
+import { money } from '../lib/format';
 import { coverOf, heroReady } from '../lib/photos';
 import ServicesHub, { type Role } from './ServicesHub.astro';
 import CompanyHub from './CompanyHub.astro';
@@ -68,6 +71,17 @@ const d = { ...page.data,
   ...(page.data.cta ? { cta: { ...page.data.cta, href: fin(page.data.cta.href) } } : {}),
 } as typeof page.data;
 const lang: Lang = d.lang;                        // #94: info pages may be in any of the 9 languages
+// #370 (Sergei 2026-11-25): the services left the header; the construction page (now «Build» in the header) links to
+// every service, so none of them is reached only from the footer.
+if (pageExists('services/developers') && d.path === contentUrl('services/developers', lang)) {
+  const more = [
+    pageExists('services') && { href: contentUrl('services', lang), label: t(lang, 'nav.services') },
+    pageExists('services/buyers') && { href: contentUrl('services/buyers', lang), label: t(lang, 'foot.buyers') },
+    pageExists('services/owners') && { href: contentUrl('services/owners', lang), label: t(lang, 'foot.owners') },
+    pageExists('services/investors') && { href: contentUrl('services/investors', lang), label: t(lang, 'foot.investors') },
+  ].filter(Boolean) as { href: string; label: string }[];
+  for (const m of more) if (!d.related.some((r: any) => r.href === m.href)) (d.related as any[]).push({ text: '', image: '', image_alt: '', button: '', ...m });   // the schema's defaults
+}
 
 // Page chrome in the page language (#94). Greek in the singular.
 const UI: Record<Lang, { onPage: string; related: string; forSale: string; forSaleIn: string; ctaH: string; ctaP: string;
@@ -136,10 +150,15 @@ const prtPre = prtLogos.length ? readPreAll.replace(prtVid, '').trim() : '';
 // About us (Sergei 2026-11-19 «иди в каждую страницу в about us и сделай блоки SEO как нужно»): the company pages take the
 // block too — one section is enough there (Philosophy), and the cards (Careers' open positions) stand as a block under it
 const coPage = d.section === 'company';
+// the label over the prices page's text sections (Sergei 2026-11-30: the page on the common look)
+// the prices page's next steps (Sergei 2026-11-30): how to buy, living in Halkidiki, selling — chosen clean photos (rule 4)
+const PRICES_REL = [COLL_PHOTO.houses, COLL_PHOTO.sea, COLL_PHOTO.maisonettes];
+const NEXT_H: Partial<Record<Lang, string>> = { en: 'Next steps', el: 'Τα επόμενα βήματα', ru: 'Следующие шаги' };
+const PRICES_LBL: Partial<Record<Lang, string>> = { en: 'About these prices', el: 'Σχετικά με τις τιμές', ru: 'Об этих ценах' };
 // a company page without a lead (Careers): its text before the first H2 stands under the H1 (Sergei 2026-11-19 «перенеси к
 // заголовку»), not above the posts
 const headPre = coPage && !d.lead && !d.contact_card && !d.form_top && readHeads.length > 0 ? readPre : '';
-const readCar = d.section !== 'legal' && (readHeads.length > 1 || (coPage && readHeads.length >= 1)) && (!d.widget || d.widget === 'prepublished')
+const readCar = d.section !== 'legal' && (readHeads.length > 1 || (coPage && readHeads.length >= 1)) && (!d.widget || d.widget === 'prepublished' || d.widget === 'prices')   // prices: the common look (Sergei 2026-11-30)
   && (d.cards.length === 0 || coPage) && d.faq.length === 0 && /<h2/.test(readHtml)
   ? ({ body: readHtml.slice(readHtml.indexOf('<h2')).replace(/<h2[^>]*>/g, '<h2>'), faq: [], questionMarks: [], standout: [], path: d.path, linksOut: [] } as any)
   : null;
@@ -436,7 +455,9 @@ const areas = w1 ? areaCards(items, lang) : [];
 // Sergei 2026-11-16 («паттерн должен быть для всех одинаковый, просто ссылки разные»): «Related» and «Property for sale in
 // Halkidiki» on every info page as the list page's blocks (PageBlocks) — photo tiles with the caption link on the photo,
 // no buttons, no «About the area». Related tiles take a watermarked property cover each (a page has no photo of its own).
-const infoBlocks = w1 ? pageBlocks(items as any, lang, [], [], d.path) : { cats: [], areas: [], areasFrom: 0, consumed: new Set<string>() };
+const landRow = LAND_AREAS.has(d.key);   // Sergei 2026-11-30: the construction page shows land by area
+const landFacet = FACETS.find((f) => f.key === 'land');
+const infoBlocks = w1 ? pageBlocks(items as any, lang, landRow ? ['land'] : [], [], d.path) : { cats: [], areas: [], areasFrom: 0, consumed: new Set<string>() };
 // the related links once per address (the phones' link band; the tiles below do the same)
 const relLinks = d.related.filter((x, i, all) => x.href !== d.path && all.findIndex((y) => y.href === x.href) === i);
 const relTiles: BlockTile[] = (() => {
@@ -447,7 +468,7 @@ const relTiles: BlockTile[] = (() => {
   // link to this very page is no tile (Sergei 2026-11-16 saw three tiles to /en/sell)
   const seen = new Set<string>([d.path]);
   return d.related.filter((x) => !seen.has(x.href) && (seen.add(x.href), true))
-    .map((x, i) => ({ href: x.href, text: x.label, sub: '', photo: pool.length ? pool[(i * 7 + d.path.length) % pool.length] : null, from: 0 }));
+    .map((x, i) => ({ href: x.href, text: x.label, sub: '', photo: d.widget === 'prices' && PRICES_REL[i] ? { url: `${brand.web.mediaOrigin}${PRICES_REL[i]}`, alt: null } : pool.length ? pool[(i * 7 + d.path.length) % pool.length] : null, from: 0 }));
 })();
 // SEO (Sergei 2026-11-10: «этот блок там для этого»): every municipality, Polygyros too, and the heading links the list
 const homeAreas = fresh ? buildAreaTiles(items, lang, undefined, 5) : { tiles: [], from: 0 };
@@ -531,7 +552,40 @@ if (d.widget === 'prices') {
     hasPart: t.homes.map((r) => ({ '@type': 'Dataset', name: `${r.name}: median €/m² ${r.perSqm}`, description: `Homes in ${r.name}, median asking price per m²` })),
   });
 }
-const faqItems = fresh ? fresh.faq : d.faq;
+// Sergei 2026-11-30: the prices page's questions, beside «About these prices» (the accordion's right column). Every answer
+// uses only what the page itself says; the area answer is computed from the same live table, so it never goes stale.
+const pricesFaq: { q: string; a: string }[] = (() => {
+  if (d.widget !== 'prices') return [];
+  const homes = priceTables(items, lang).homes.filter((r) => r.perSqm > 0).sort((x, y) => y.perSqm - x.perSqm);
+  const hi = homes[0], lo = homes[homes.length - 1];
+  const m = (n: number) => money(n, lang);
+  const F: Partial<Record<Lang, { q: string; a: string }[]>> = {
+    en: [
+      { q: 'Are these asking prices or sale prices?', a: 'They are asking prices of the properties we list today, not final sale prices. They show where the market starts a negotiation in each area.' },
+      { q: 'How often are the prices updated?', a: 'Continuously. The tables are computed automatically from our current listings, so they change as properties are added or sold. An area appears only when it has enough listings for a reliable figure.' },
+      { q: 'Why is the price per m² of land so much lower than of homes?', a: 'For homes the price is divided by the floor area of the house; for land it is divided by the size of the plot, which is usually thousands of square metres.' },
+      ...(hi && lo && hi !== lo ? [{ q: 'Which area of Halkidiki is the most expensive?', a: `For homes, ${hi.name} has the highest median asking price per m² right now, about ${m(hi.perSqm)}, and ${lo.name} the lowest, about ${m(lo.perSqm)}. The figures follow our current listings.` }] : []),
+      { q: 'Can I quote these prices?', a: `Yes. You are free to quote them with "Source: ${brand.name}".` },
+    ],
+    el: [
+      { q: 'Είναι ζητούμενες τιμές ή τιμές πώλησης;', a: 'Είναι οι ζητούμενες τιμές των ακινήτων που έχουμε σήμερα στις αγγελίες μας, όχι τελικές τιμές πώλησης. Δείχνουν από πού ξεκινά η διαπραγμάτευση σε κάθε περιοχή.' },
+      { q: 'Πόσο συχνά ενημερώνονται οι τιμές;', a: 'Συνεχώς. Οι πίνακες υπολογίζονται αυτόματα από τις τρέχουσες αγγελίες μας, οπότε αλλάζουν όταν προστίθενται ή πωλούνται ακίνητα. Μια περιοχή εμφανίζεται μόνο όταν έχει αρκετές αγγελίες για αξιόπιστο αποτέλεσμα.' },
+      { q: 'Γιατί η τιμή ανά τ.μ. της γης είναι πολύ χαμηλότερη από των κατοικιών;', a: 'Για τις κατοικίες η τιμή διαιρείται με το εμβαδόν του σπιτιού· για τη γη διαιρείται με το εμβαδόν του οικοπέδου, που συνήθως είναι χιλιάδες τετραγωνικά μέτρα.' },
+      ...(hi && lo && hi !== lo ? [{ q: 'Ποια περιοχή της Χαλκιδικής είναι η ακριβότερη;', a: `Στις κατοικίες, αυτή τη στιγμή η ${hi.name} έχει την υψηλότερη διάμεση ζητούμενη τιμή ανά τ.μ., περίπου ${m(hi.perSqm)}, και η ${lo.name} τη χαμηλότερη, περίπου ${m(lo.perSqm)}. Τα στοιχεία ακολουθούν τις τρέχουσες αγγελίες μας.` }] : []),
+      { q: 'Μπορώ να χρησιμοποιήσω αυτές τις τιμές;', a: `Ναι. Μπορείτε να τις αναφέρετε ελεύθερα με την ένδειξη «Πηγή: ${brand.name}».` },
+    ],
+    ru: [
+      { q: 'Это цены предложения или цены сделок?', a: 'Это цены предложения по объектам, которые есть у нас в продаже сейчас, а не итоговые цены сделок. Они показывают, с чего начинается торг в каждом районе.' },
+      { q: 'Как часто обновляются цены?', a: 'Постоянно. Таблицы рассчитываются автоматически по нашим текущим объявлениям и меняются, когда объекты добавляются или продаются. Район появляется только тогда, когда объявлений достаточно для надёжной цифры.' },
+      { q: 'Почему цена за м² земли намного ниже, чем жилья?', a: 'Для жилья цена делится на площадь дома, а для земли — на площадь участка, которая обычно составляет тысячи квадратных метров.' },
+      ...(hi && lo && hi !== lo ? [{ q: 'Какой район Халкидики самый дорогой?', a: `По жилью сейчас самая высокая медианная цена за м² в районе ${hi.name}, около ${m(hi.perSqm)}, а самая низкая — в районе ${lo.name}, около ${m(lo.perSqm)}. Цифры следуют за нашими текущими объявлениями.` }] : []),
+      { q: 'Можно ли цитировать эти цены?', a: `Да. Их можно свободно цитировать со ссылкой «Источник: ${brand.name}».` },
+    ],
+  };
+  return F[lang] ?? [];
+})();
+if (readCar && pricesFaq.length) readCar.faq = pricesFaq;
+const faqItems = fresh ? fresh.faq : pricesFaq.length ? pricesFaq : d.faq;
 // Mosaic photos, one per section by topic (the page's photoThemes, Sergei 2026-11-09: «по тематике,
 // а не рандомно»): the first guest property in the site order whose OPEN photo carries one of the
 // theme's tags (and is land / at least the minimum price, when the theme says so). Never a locked
@@ -636,7 +690,77 @@ if (faqItems.length) {
         </div>
       </header>
     )}
-    {d.form_top && d.form && d.form_split && d.form_panel && (
+    {d.key === 'why-register' && (
+      /* Why register (Sergei 2026-11-30 «сделай шапку как на pre-published»): the same white centred top, the lead in lines,
+         one gilded button to sign in or register */
+      <section class="ppt" aria-labelledby="ppt-h">
+        <div class="ppt__in">
+          <nav class="crumb ppt__crumb" aria-label={t(lang, 'a11y.crumb')}>
+            {crumbs.slice(0, -1).map((c, i) => (
+              <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+            ))}
+            <span aria-hidden="true">·</span><span aria-current="page">{short}</span>
+          </nav>
+          <h1 id="ppt-h" class="t-display info-h1 ppt__h">{d.h1}</h1>
+          {d.lead && <p class="ppt__lead">{d.lead.split(/(?<=[.!?])\s+/).map((x) => <span>{x}</span>)}</p>}
+          {d.cta && <p class="ppt__cta"><a class="k-act k-gild" href={d.cta.href} rel="nofollow" data-ev="register:info">{d.cta.label}</a></p>}
+        </div>
+      </section>
+    )}
+    {d.form_top && d.form && d.form_pop && (
+      /* Pre-published (Sergei 2026-11-27): the Exclusive top turned light — white, everything centred, a large faint clock
+         behind the words (properties before their time); ONE button. A member opens the form in a popup at once; a guest
+         signs in (the login popup, LoginDialog) and comes back with ?form=1, and the popup opens by itself.
+         No sign behind the words (Sergei 2026-11-27: «убери часы»). */
+      <section class="ppt" id="form" aria-labelledby="ppt-h">
+        <div class="ppt__in">
+          <nav class="crumb ppt__crumb" aria-label={t(lang, 'a11y.crumb')}>
+            {crumbs.slice(0, -1).map((c, i) => (
+              <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+            ))}
+            <span aria-hidden="true">·</span><span aria-current="page">{short}</span>
+          </nav>
+          <h1 id="ppt-h" class="t-display info-h1 ppt__h">{fresh?.h1 ?? d.h1}</h1>
+          {/* Sergei 2026-11-27: the lead in lines, one sentence each; a page with its own brief (Sell) shows the brief's intro */}
+          {fresh ? <div class="ppt__lead ppt__lead--spec"><SpecText page={fresh} part="intro" lang={lang} /></div>
+                 : d.lead && <p class="ppt__lead">{d.lead.split(/(?<=[.!?])\s+/).map((x) => <span>{x}</span>)}</p>}
+          {/* the list shows only when there is something in it (a member, and the CRM marks properties); the «none right
+              now» note is not shown (Sergei 2026-11-27) */}
+          {d.widget && memberToken && items.some((p) => isPrePublished(p.attributes ?? {})) && (
+            <div class="ppt__w"><InfoWidget kind={d.widget} items={items} member lang={lang} /></div>
+          )}
+          <p class="ppt__cta">
+            {d.form_panel ? (
+              /* Add your property: the button leads to the panel's property form (a guest: the sign-in window, then there) */
+              <a class="k-act k-gild" href={memberToken ? `${prefix(lang)}/panel/submit` : `${prefix(lang)}/login?next=${encodeURIComponent(`${prefix(lang)}/panel/submit`)}`}
+                 data-ev="register:info">{t(lang, 'sb.start')}</a>
+            ) : memberToken
+              ? <button type="button" class="k-act k-gild" data-ppop-open data-ev="lead:form_open">{d.form.title || t(lang, 'form.title')}</button>
+              : <a class="k-act k-gild" href={`${prefix(lang)}/login?next=${encodeURIComponent(`${url}?form=1`)}`} rel="nofollow" data-ev="register:info">{d.form.title || t(lang, 'form.title')}</a>}
+          </p>
+        </div>
+        {memberToken && !d.form_panel && (
+          <dialog class="ppop" id="ppop" aria-labelledby="ppop-t" data-auto={Astro.url.searchParams.get('form') === '1' ? '1' : undefined}>
+            <div class="ppop__hd">
+              <p class="ppop__t" id="ppop-t">{d.form.title || t(lang, 'form.title')}</p>
+              <button type="button" class="ppop__x" data-pop-x aria-label={t(lang, 'ui.close')}>
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.4"></path></svg>
+              </button>
+            </div>
+            <div class="ppop__form">
+              <InfoForm look="pop" source={d.form.source} message={d.form.message} terms={terms} privacy={privacy} lang={lang}>
+                <p class="ppop__lead">{`${t(lang, 'info.form_note')} `}<b>{t(lang, 'info.form_priv')}</b>{` ${t(lang, 'info.form_priv2')}`}</p>
+              </InfoForm>
+            </div>
+            <div class="ppop__done" hidden>
+              <p>{t(lang, 'svc.thanks')}</p>
+              <div><button type="button" class="btn" data-pop-x>{t(lang, 'ui.close')}</button></div>
+            </div>
+          </dialog>
+        )}
+      </section>
+    )}
+    {d.form_top && d.form && d.form_split && d.form_panel && !d.form_pop && (
       /* Add your property as ONE block (Sergei 2026-11-23 «сделай этот блок единым, центрируй всё»): the beige ground, one
          centred column — crumbs, H1, lead, «not published», the short-form line, the button to the panel's form (a guest:
          the sign-in window, then there), phone and WhatsApp */
@@ -661,7 +785,7 @@ if (faqItems.length) {
         </div>
       </section>
     )}
-    {d.form_top && d.form && d.form_split && !d.form_panel && (
+    {d.form_top && d.form && d.form_split && !d.form_panel && !d.form_pop && (
       /* Pre-published (Sergei 2026-11-19 «сделай шапку и форму как на странице contact»): the Contact box — the crumbs,
          the H1, the lead and the call to register on the light half, the form on the dark half; no top picture */
       <section class="ctb ctb--top" id="form" aria-labelledby="ctb-h">
@@ -694,7 +818,7 @@ if (faqItems.length) {
         </div>
       </section>
     )}
-    {d.form_top && d.form && !d.form_split && (
+    {d.form_top && d.form && !d.form_split && !d.form_pop && (
       /* Construction (Sergei 2026-11-19 «убери сверху картинку, сделай форму и заголовок и кнопки и маленький текст
          сверху»): one dark band opens the page — the crumbs, the H1, George's intro and the phone on the left, the form
          on the right; no top picture, no form band at the bottom */
@@ -729,7 +853,7 @@ if (faqItems.length) {
         </div>
       </section>
     )}
-    {!(d.contact_card && d.form) && !(readCar && prtLogos.length > 0 && !fresh) && !(d.form_top && d.form) && <header class="wrap info-top w1-top">
+    {!(d.contact_card && d.form) && !(readCar && prtLogos.length > 0 && !fresh) && !(d.form_top && d.form) && d.key !== 'why-register' && <header class:list={['wrap info-top w1-top', { 'w1-top--c': d.widget === 'prices' || d.section === 'legal' }]}>
       <div class="w1-top__txt">
         <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
           {crumbs.slice(0, -1).map((c, i) => (
@@ -753,7 +877,7 @@ if (faqItems.length) {
         )}
       </div>
       {topVid && <div class="w1-top__vid" set:html={topVid} />}
-      {deskImg && (
+      {deskImg && d.widget !== 'prices' && d.key !== 'why-register' && d.section !== 'legal' && (
         /* Desktop only: phones get a 1-pixel placeholder and never download the photo. */
         <picture class="w1-top__img w1-d">
           <source media="(min-width: 1024px)" srcset={deskSet} sizes="(min-width: 1280px) 584px, 46vw" />
@@ -829,8 +953,22 @@ if (faqItems.length) {
             <li><a href={c.href}><b>{c.title}</b><span>{c.text}</span><i aria-hidden="true">→</i></a></li>
           ))}</ul>
         </section>
-      )}<SpecPosts page={readCar} lang={lang} photos={conPhotos} faqH={ui.faq} member={Boolean(memberToken)} items={items} sectionLinks={readHeads.map(() => [])} {...(d.section === 'sell' ? {} : { cta: null })} /></> :
-      <ReadPage lang={lang} heads={readHeads} side={false}>
+      )}<SpecPosts page={readCar} lang={lang} photos={conPhotos} faqH={ui.faq} member={Boolean(memberToken)} items={items} sectionLinks={readHeads.map(() => [])} {...(d.section === 'sell' ? {} : { cta: null })} {...(d.widget === 'prices' ? { label: PRICES_LBL[lang] ?? PRICES_LBL.en } : {})} /></> :
+      d.key === 'why-register' ? (
+        /* Why register (Sergei 2026-11-30 «сделай страницу в стиль сайта»): the quiet look — George's text in the middle, the
+           three ways to join as three columns in a beige outline (no empty picture boxes), each with its link */
+        <section class="wr">
+          <div class="wrap wr__in">
+            <div class="wr__txt"><Content /></div>
+            <ul class="wr__roles">
+              {d.cards.map((c) => (
+                <li class="wr__r"><h2 class="wr__h"><a href={c.href}>{c.title}</a></h2><p>{c.text}</p></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) :
+      <ReadPage lang={lang} heads={readHeads} side={false} plain={d.section === 'legal'}>
         <Content />
         {d.widget && <div class="rp-wide"><InfoWidget kind={d.widget} items={items} member={Boolean(memberToken)} lang={lang} /></div>}
         {d.cards.length > 0 && (
@@ -880,7 +1018,7 @@ if (faqItems.length) {
         an owner sees from which price homes sell in the area; the other own pages keep it where it was */}
     {fresh && d.key === 'sell' && homeAreas.tiles.length > 0 && <Areas lang={lang} items={homeAreas.tiles} from={homeAreas.from} headHref={listUrl(lang)} />}
     {fresh && postsPage && <SpecPosts page={postsPage} lang={lang} photos={mosaicPhotos} faqH={ui.faq} member={Boolean(memberToken)} items={items} sectionLinks={postLinks}
-                                    cta={d.section === 'sell' ? undefined : null} />}
+                                    cta={d.section === 'sell' ? undefined : null} label={serviceLabel(d.key, lang)} />}
     {/* No «See also» block on own pages in wave-1 (Sergei 2026-11-10): its links are all in «Related», the
         menu and the buttons already; the one keyword anchor left (to the property list) is the heading below. */}
 
@@ -895,7 +1033,8 @@ if (faqItems.length) {
 
     {/* «Related» and «Property for sale in Halkidiki» as on the list pages (PageBlocks; Sergei 2026-11-16). Sell shows its
         by-area block above the posts already. Desktop only, as before (phones keep George's link band below). */}
-    <div class="w1-d"><PageBlocks lang={lang} cats={relTiles} catsH={ui.related} catsSub="" areas={d.key === 'sell' || coHub ? [] : infoBlocks.areas} areasFrom={infoBlocks.areasFrom} /></div>
+    <div class="w1-d"><PageBlocks lang={lang} cats={relTiles} catsH={d.widget === 'prices' ? (NEXT_H[lang] ?? ui.related) : ui.related} catsSub="" areas={d.key === 'sell' || coHub ? [] : infoBlocks.areas} areasFrom={infoBlocks.areasFrom}
+      {...(landRow && landFacet ? { areasH: LAND_H[lang] ?? LAND_H.en, areasHref: facetUrl(lang, 'land'), areasSub: '' }   /* no «Land · from €» line (Sergei 2026-11-30) */ : {})} /></div>
 
     {/* Phones: George's link band and closing call to action. */}
     {d.related.length > 0 && (
@@ -1354,6 +1493,13 @@ if (faqItems.length) {
     .w1-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 56px; }
     .w1-top .info-h1 { margin: 18px 0; font-size: var(--fs-s5); font-weight: 300; line-height: 1.06; letter-spacing: -.021em; max-width: 12em; }
     .w1-top .info-lead { max-width: 46ch; }
+    /* the prices page (Sergei 2026-11-30 «шапку как у других страниц»): the centred white top of the guides — the crumbs,
+       the H1 and the lead centred, no photo */
+    .w1-top--c { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-top: 72px; padding-bottom: 56px; }
+    .w1-top--c .w1-top__txt { display: grid; justify-items: center; }
+    .w1-top--c .info-h1 { max-width: 26ch; }
+    .w1-top--c .info-lead { max-width: 60ch; text-wrap: balance; }
+    .w1-top--c .info-cta-top { display: flex; justify-content: center; }
     .w1-acts { display: flex !important; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 28px 0 0; font-size: var(--fs-s0); }
     .w1-acts__alt { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
     .w1-top__img { display: block !important; overflow: hidden; }
@@ -1361,6 +1507,7 @@ if (faqItems.length) {
     .w1-top__img img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 70%; display: block; }
 
     .w1-how { background: var(--paper-2); padding: 56px 0 48px; }
+    .w1-how:has(.w1-how__sc) { background: var(--paper); padding: 80px 0 64px; }   /* the Sell sections on white (Sergei 2026-11-30) */
     .w1-how__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; }
     .w1-how__head .ir-dash { align-self: flex-start; margin-top: 10px; }
     .w1 .w1-how__p { max-width: 52ch; font-size: var(--fs-s0); line-height: 1.6; color: var(--muted); }
@@ -1389,11 +1536,102 @@ if (faqItems.length) {
     .w1-co .w1-more { margin-top: 88px; }
 
     .w1-dir { display: block !important; background: var(--paper-2); padding: 22px 0 0; font-size: var(--fs-s-1); }
-    .w1-dir__in { display: flex; align-items: center; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--line); color: var(--muted); }
+    .w1-dir__in { display: flex; align-items: center; gap: 10px; padding-bottom: 16px; color: var(--muted); }   /* no line under it (Sergei 2026-11-27) */
+    /* …and none between it and the footer: the bar and the footer are one beige ground (Sergei 2026-11-27) */
+    :global(main:has(.w1-dir) + .site-footer) { border-top: 0; }
     .w1-dir__in a { color: var(--muted); text-decoration: none; }
     .w1-dir__in a:hover { color: var(--ink); }
   }
   @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
     .w1 .w1-how__cards .cards li, .w1 .w1-how__cards .cards img { transition: none; }
   }
+  /* Pre-published top (Sergei 2026-11-27): the Exclusive top (GuidePage .gp--lux) on white — centred, a large faint
+     sign behind the words, the same slow rise of the words; the popup in the Services popup's look (ServicesHub .svc-pop) */
+  .ppt { position: relative; overflow: hidden; isolation: isolate; background: var(--paper); color: var(--ink);
+         min-height: min(86vh, 860px); box-sizing: border-box; display: grid; place-items: center; text-align: center;
+         padding-block: 72px; padding-inline: var(--gut); }
+  /* a hairline where the top ends, across the screen (Sergei 2026-11-27 «чтобы было видно, что шапка закончилась») */
+  /* (the line under the top, 2026-11-27, was taken off the same day: «убери полосочку в конце шапки») */
+  .ppt__in { display: grid; justify-items: center; gap: var(--s4); max-width: 1180px; width: 100%; }
+  .ppt__crumb { justify-content: center; }
+  .ppt__h { margin: 0; max-width: 26ch; text-wrap: balance; }
+  .ppt__lead { margin: 0; font-size: var(--fs-s0); line-height: 1.6; color: var(--ink-2); }
+  .ppt__lead span { display: block; }
+  /* the brief's intro across the page column, so a sentence a line stays one line (Sergei 2026-11-27 «3 рядка») */
+  .ppt__lead--spec, .ppt__lead--spec :global(.st-intro) { max-width: none; width: 100%; }
+  .ppt__lead--spec :global(p) { margin: 0 0 var(--s2); text-wrap: pretty; }
+  .ppt__w { max-width: 62ch; color: var(--muted); }
+  .ppt__w :global(*) { text-align: center; }
+  .ppt__cta { margin: var(--s3) 0 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ppt__in > * { opacity: 0; transform: translateY(14px); animation: ppt-rise 1.4s cubic-bezier(.2,.7,.2,1) forwards; }
+    .ppt__in > :nth-child(2) { animation-delay: .25s; }
+    .ppt__in > :nth-child(3) { animation-delay: .55s; }
+    .ppt__in > :nth-child(4) { animation-delay: .85s; }
+    .ppt__in > :nth-child(5) { animation-delay: 1.1s; }
+  }
+  @keyframes ppt-rise { to { opacity: 1; transform: none; } }
+  @media (min-width: 1024px) { .ppt { padding-block: 96px; } }
+
+  .ppop { display: none; }
+  .ppop[open] { display: flex; flex-direction: column; width: 760px; max-width: calc(100% - 32px); max-height: calc(100vh - 32px);
+                padding: 0; border: 0; background: var(--paper); color: var(--ink); overflow: auto; }
+  .ppop::backdrop { background: rgba(14,18,20,.5); }
+  .ppop__hd { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: 12px 24px; border-bottom: 1px solid var(--line); }
+  .ppop__t { margin: 0; font-size: var(--fs-s0); font-weight: 300; }
+  .ppop__x { background: none; border: 0; padding: 8px; margin: -8px; cursor: pointer; display: flex; color: var(--ink); }
+  .ppop__x:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .ppop__lead { margin: 0; font-size: var(--fs-s0); color: var(--ink-2); }
+  .ppop__done p { margin: 0; padding: 36px 24px 32px; text-align: center; font-size: var(--fs-s1); font-weight: 300; }
+  .ppop__done div { display: flex; justify-content: center; padding: 0 24px 24px; }
+  @media (max-width: 560px) { .ppop[open] { width: 100%; max-width: 100%; height: 100%; max-height: 100%; } }
+  /* Why register (Sergei 2026-11-30): George's text centred, the three ways to join in a beige outline */
+  .wr { padding-block: var(--s6) var(--s8); background: var(--paper); }
+  .wr__in { display: grid; gap: var(--s6); }
+  /* the levels as the Exclusive list (Sergei 2026-11-30 «текст сделай как на скриншоте»): a small label, each level's name in
+     ink, its line in muted ink, a hairline between */
+  .wr__txt { width: 100%; max-width: 70ch; margin-inline: auto; color: var(--muted); font-size: var(--fs-s0); line-height: 1.6; }
+  .wr__txt :global(h2) { margin: 0 0 var(--s2); font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .wr__txt :global(.wr-list) { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; }
+  .wr__txt :global(.wr-list li) { display: grid; gap: var(--s1); padding-block: var(--s4); min-width: 0; }
+  .wr__txt :global(.wr-list li + li) { border-top: 1px solid var(--line); }
+  .wr__txt :global(.wr-list b) { font-size: var(--fs-s0); font-weight: 600; line-height: 1.4; color: var(--ink); }
+  .wr__txt :global(.wr-list span) { font-size: var(--fs-s1); line-height: 1.5; color: var(--muted); }
+  .wr__txt :global(p) { margin: 0; color: var(--muted); }
+  .wr__txt :global(strong) { color: var(--ink); font-weight: 600; }
+  .wr__roles { list-style: none; margin: 0; padding: var(--s5); display: grid; gap: var(--s5); border: 1px solid var(--paper-3); }
+  @media (min-width: 900px) { .wr__roles { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 64px; padding: 56px; } }
+  .wr__r { display: grid; gap: var(--s2); align-content: start; min-width: 0; }
+  .wr__r p { margin: 0; color: var(--muted); font-size: var(--fs-s0); line-height: 1.6; }
+  .wr__h { margin: 0; font-size: var(--fs-s3); font-weight: 300; line-height: 1.15; }
+  .wr__h a { color: var(--ink); text-decoration: none; }
+  .wr__h a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .wr__h a::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .3s ease; }
+  .wr__h a:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
+  :global([dir='rtl']) .wr__h a::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
+  @media (prefers-reduced-motion: reduce) { .wr__h a::after { transition: none; } }
 </style>
+
+<script>
+  // Pre-published (Sergei 2026-11-27): the one button opens the form in a popup; back from signing in (?form=1) it
+  // opens by itself and the mark leaves the address. A sent form shows the thank-you view.
+  const pp = document.getElementById('ppop') as HTMLDialogElement | null;
+  if (pp && typeof pp.showModal === 'function') {
+    const form = pp.querySelector<HTMLElement>('.ppop__form')!, done = pp.querySelector<HTMLElement>('.ppop__done')!;
+    const open = () => { form.hidden = false; done.hidden = true; pp.showModal(); };
+    document.querySelectorAll('[data-ppop-open]').forEach((b) => b.addEventListener('click', open));
+    pp.querySelectorAll('[data-pop-x]').forEach((b) => b.addEventListener('click', () => pp.close()));
+    pp.addEventListener('click', (e) => {           // a click on the dimmed page beside the popup closes it
+      if (e.target !== pp) return;
+      const r = pp.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) pp.close();
+    });
+    pp.addEventListener('iform:sent', () => { form.hidden = true; done.hidden = false; });
+    if (pp.dataset.auto) {
+      const u = new URL(location.href); u.searchParams.delete('form');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      open();
+    }
+  }
+</script>
+

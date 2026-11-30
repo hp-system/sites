@@ -18,9 +18,11 @@ const stop = await start();
 try {
   const pages = {};
   pages['/en/services'] = await checkPage('/en/services', { types: ['CollectionPage'] });
-  for (const s of SECTIONS) pages[`/en/services/${s}`] = await checkPage(`/en/services/${s}`, { types: ['Service'], form: true });
+  // #375 (2026-11-27): seller and construction services open their form in a popup (a guest's page has no form)
+  const POP = ['seller-services', 'construction-services'];
+  for (const s of SECTIONS) pages[`/en/services/${s}`] = await checkPage(`/en/services/${s}`, { types: ['Service'], form: !POP.includes(s) });
   const fpm = '/en/services/buyer-services/full-property-management';
-  pages[fpm] = await checkPage(fpm, { types: ['Service'], form: true });
+  pages[fpm] = await checkPage(fpm, { types: ['Service'], form: false });   // #375: the form in a popup
   // #340 (2026-11-23): construction projects merged into construction services — /en/construction is a 301
 
   // Hub → sections.
@@ -37,7 +39,7 @@ try {
     check(`/en/services hub photo ${id}`, hub.includes(`${id}_800w.jpg 800w`) && hub.includes(`${id}_1920w.jpg 1920w`), 'srcset');
   }
   check('/en/services hub: no prototype images', !hub.includes('/_blob/'), 'no /_blob/');
-  for (const s of ['/en/book-an-online-appointment', '/en/add-your-property', '/en/services/buyer-services/full-property-management', '/en/faq']) {
+  for (const s of ['/en/book-an-online-appointment', '/en/sell', '/en/services/buyer-services/full-property-management', '/en/faq']) {
     check(`/en/services hub links ${s}`, hub.includes(`href="${s}"`), 'door / faq');
   }
   const qs = (hub.match(/<details class="k-faq__q/g) ?? []).length;   // kit FAQ list (#186)
@@ -55,7 +57,10 @@ try {
     const ids = brief ? [...html.matchAll(/<article id="([^"]+)"/g)].map((m) => m[1]) : [...html.matchAll(/<h2 id="([^"]+)"/g)].map((m) => m[1]);
     const jump = brief ? [...html.matchAll(/data-pn-to="([^"]+)"/g)].map((m) => m[1]) : [...html.matchAll(/<a href="#([^"]+)"/g)].map((m) => m[1]);
     check(`/en/services/${s} sections with ids`, ids.length >= (brief ? 5 : 3), `${ids.length} ids`);
-    check(`/en/services/${s} ${brief ? 'side menu' : 'jump list'} → every section`, jump.length > 0 && jump.every((j) => ids.includes(j)), `${jump.length} links`);
+    // #365 (2026-11-24): the SEO text is the quiet accordion — each section is its own row with an H2 id, so the rows are
+    // the navigation and no separate jump list is drawn
+    const acc = html.includes('class="sa"');
+    check(`/en/services/${s} ${acc ? 'accordion rows' : brief ? 'side menu' : 'jump list'} → every section`, acc ? /<h2 id="[^"]+" class="sa__h"/.test(html) : jump.length > 0 && jump.every((j) => ids.includes(j)), acc ? 'accordion' : `${jump.length} links`);
     const svc = lds(html).find((x) => x['@type'] === 'Service');
     const n = svc?.hasOfferCatalog?.itemListElement?.length ?? 0;
     check(`/en/services/${s} Service.hasOfferCatalog`, n >= 3, `${n} offers`);
@@ -79,7 +84,9 @@ try {
     }
     if (!targets[path]) { check(`map target ${path}`, false, 'not 200'); continue; }
     // a page rebuilt on its own brief merged the old sub-sections: an old #anchor lands at the top of the page (accepted)
-    if (anchor && !targets[path].includes('class="pn') && !targets[path].includes(`id="${anchor}"`)) check(`map anchor ${r.to}`, false, `from ${r.from}`);
+    // pages built from their own brief (posts «pn», or since #365 the accordion «sa») no longer carry the old sections'
+    // ids: the old address lands on the page, as before
+    if (anchor && !targets[path].includes('class="pn') && !targets[path].includes('class="sa"') && !targets[path].includes(`id="${anchor}"`)) check(`map anchor ${r.to}`, false, `from ${r.from}`);
   }
   check('services.json: targets 200 + anchors exist', Object.values(targets).every(Boolean), `${Object.keys(targets).length} pages`);
 

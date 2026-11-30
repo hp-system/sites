@@ -13,16 +13,12 @@ image: ''
 image_alt: ''
 widget: prices
 related:
-- label: Недвижимость на продажу в Кассандре
-  href: /ru/nedvizhimost/kassandra
-- label: Недвижимость на продажу в Ситонии
-  href: /ru/nedvizhimost/sitoniya
-- label: Недвижимость на продажу в Аристотелисе
-  href: /ru/nedvizhimost/aristotelis
-- label: Недвижимость на продажу в Неа-Пропонтиде
-  href: /ru/nedvizhimost/nea-propontida
-- label: Налоги на недвижимость и расходы при покупке
-  href: /en/articles/business-news/taxes-foreigners-properties-greece
+- label: Как купить
+  href: /ru/kak-kupit-nedvizhimost-v-gretsii
+- label: Жизнь на Халкидики
+  href: /ru/halkidiki
+- label: Продать недвижимость
+  href: /ru/prodat
 toc: false
 old_url: ''
 # On the kit (D-20261110-SS-1, Sergei 2026-11-11 «все остальное да»)

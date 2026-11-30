@@ -297,7 +297,8 @@ const viberLink = viberHref(co.whatsappE164);
       let queued = false;
       const place = () => {
         queued = false;
-        const on = desk.matches && !still.matches;
+        // stage runs on every width since 2026-11-30 (Sergei: «как на телефоне повторить еффект с пк?»); slices stays desktop
+        const on = (desk.matches || kind === 'stage') && !still.matches;
         host.classList.toggle('is-live', on);
         if (!on) { strips.forEach((s) => (s.style.transform = '')); sec.style.removeProperty('--p'); return; }
         const vh = window.innerHeight;
@@ -315,7 +316,8 @@ const viberLink = viberHref(co.whatsappE164);
           sec.style.setProperty('--p', ease(p).toFixed(3));
           // Sergei 08/11: grow more — up to the screen's width (94 %), never above ×1.6
           const line = sec.querySelector<HTMLElement>('.abc__h');
-          if (line) {
+          if (line && !desk.matches) sec.style.setProperty('--smax', '1.1');   // phone: the line wraps, so a fixed, gentle growth
+          else if (line) {
             const rg = document.createRange(); rg.selectNodeContents(line);
             const tf = getComputedStyle(line).transform;
             const now = tf && tf !== 'none' ? new DOMMatrix(tf).a : 1;     // the scale applied right now
@@ -495,5 +497,26 @@ const viberLink = viberHref(co.whatsappE164);
       transition: background .25s ease, color .25s ease, border-color .25s ease; }
     .abc__btn:is(:hover, :focus-visible) { background: transparent; color: var(--ink); border-color: var(--ink); }
     .abc__btn--main:is(:hover, :focus-visible) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  }
+  /* ── the close on phone and tablet (Sergei 2026-11-30): as the desktop «stage» — white, centred, pinned for half a
+     screen of scrolling while the line grows a little and the small text and the buttons come forward ── */
+  @media (max-width: 1023px) {
+    .abc { background: var(--paper); text-align: center; }
+    .abc__p { margin: 0 auto var(--s4); max-width: 36ch; color: var(--muted); }
+    .abc__h { margin: 0 auto; max-width: 18ch; font-size: var(--fs-s3); font-weight: 300; line-height: 1.15; letter-spacing: -.016em; color: var(--ink); text-wrap: balance; }
+    .abc__h b { font-weight: 600; }
+    .abc__acts { justify-content: center; margin-top: var(--s5); }
+    .abc__more { margin: var(--s5) 0 0; }
+    .abc__more a { color: var(--muted); }
+    .abc__ar { opacity: 1; transform: none; }
+  }
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .abc-stage--stage { height: 150svh; }
+    .abc-stage--stage .abc { position: sticky; top: 0; height: 100svh; box-sizing: border-box; display: flex; align-items: center; padding: 0; overflow-x: clip; }
+    .abc-stage--stage .abc .wrap { width: 100%; }
+    .abc-stage--stage.is-live .abc { --sc: calc(1 + (var(--smax, 1.1) - 1) * var(--p, 0)); }
+    .abc-stage--stage.is-live .abc__h { transform: scale(var(--sc)); }
+    .abc-stage--stage.is-live .abc__p { opacity: calc(.35 + .65 * var(--p, 0)); transform: translateY(calc(16px * (1 - var(--p, 0)))); }
+    .abc-stage--stage.is-live :is(.abc__acts, .abc__more) { opacity: calc(.2 + .8 * var(--p, 0)); transform: translateY(calc(16px * (1 - var(--p, 0)))); }
   }
 </style>

@@ -14,24 +14,29 @@ interface Props {
   lang: Lang; cats: BlockTile[]; areas: BlockTile[]; areasFrom: number;
   /** the line under the Collections heading (default: the home's; '' = none) */
   catsSub?: string;
-  /** the heading of the first row (default «Collections»); info pages use it for «Related» (Sergei 2026-11-16: one pattern) */
+  /** the heading of the first row (default the home's H2, #373); info pages use it for «Related» (Sergei 2026-11-16: one pattern) */
   catsH?: string;
   /** the line under the «by area» heading (default: the home's «from €») */
   areasSub?: string;
+  /** the areas row before the types row (the Halkidiki guide is the header's «Areas», #370) */
+  areasFirst?: boolean;
 }
-const { lang, cats, areas, areasFrom, catsSub, areasSub, catsH } = Astro.props;
+const { lang, cats, areas, areasFrom, catsSub, areasSub, catsH, areasFirst = false } = Astro.props;
 const rail = `pb${Math.random().toString(36).slice(2, 8)}`;
 const pages = Math.ceil(cats.length / 4);
 // Sergei 2026-11-24: the chosen photo on a whole-type tile; names centred, no «from €» (styles/kit.css)
 const cats2 = cats.map((x) => ({ ...x, photo: tilePhoto(x.href, lang, x.photo) }));
 const areas2 = areas.map((x) => ({ ...x, photo: tilePhoto(x.href, lang, x.photo) }));
 ---
+<div class:list={['pb-o', areasFirst && 'pb-o--af']}>
 {cats.length > 0 && (
   <section class="pb pb--cats" aria-labelledby={`${rail}-c`}>
     <div class="wrap pb__in">
       <div class="pb__head">
         <div>
-          <p data-h id={`${rail}-c`} class="t-h2 pb__h">{catsH ?? t(lang, 'coll.h2')}</p>
+          {/* #373: George's H2 as on the home (was «Collections» in a <p>); info pages keep their «Related» */}
+          {catsH ? <p data-h id={`${rail}-c`} class="t-h2 pb__h">{catsH}</p>
+                 : <h2 data-h id={`${rail}-c`} class="t-h2 pb__h">{t(lang, 'home.coll_h2')}</h2>}
           {catsSub !== '' && <p class="pb__sub">{catsSub ?? t(lang, 'home.coll_sub')}</p>}
         </div>
         {pages > 1 && (
@@ -74,10 +79,14 @@ const areas2 = areas.map((x) => ({ ...x, photo: tilePhoto(x.href, lang, x.photo)
     </div>
   </section>
 )}
+</div>
 
 <style>
+  .pb-o { display: contents; }
+  .pb-o--af { display: flex; flex-direction: column; }
+  .pb-o--af > .pb--areas { order: -1; }
   .pb { padding-block: var(--s6); }
-  .pb--cats { background: var(--paper-2); }
+  .pb--cats { background: var(--paper); }   /* white, as the area row (Sergei 2026-11-27; was paper-2 beige) */
   .pb--areas { background: var(--paper); }
   .pb__in { display: grid; gap: var(--s4); }
   .pb__head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s4); }
@@ -88,8 +97,14 @@ const areas2 = areas.map((x) => ({ ...x, photo: tilePhoto(x.href, lang, x.photo)
   .pb__areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 760px) { .pb__areas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   /* #281 (Sergei 2026-11-12: «они слишком большие»): the home's size — five columns, 4:3, whatever the count */
-  @media (min-width: 1024px) { .pb__areas { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  /* as many columns as tiles, so a row without the page's own area still fills the width (Sergei 2026-11-24) */
+  @media (min-width: 1024px) { .pb__areas { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); } }
   .pb__areas :global(.k-tile) { aspect-ratio: 4 / 3; }
   .pb :global(.k-tile__l) { font-size: var(--fs-s1); line-height: 1.2; }
   @media (min-width: 1024px) { .pb { padding-block: var(--s7); } }
 </style>
+
+<script>
+  import { wireRails } from '../lib/tile-rail';
+  wireRails();
+</script>

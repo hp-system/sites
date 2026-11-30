@@ -25,6 +25,7 @@ import SpecPosts from './SpecPosts.astro';
 import PageBlocks from './PageBlocks.astro';
 import ExclusiveIntro from './ExclusiveIntro.astro';
 import GoldenVisaBand from './GoldenVisaBand.astro';
+import HalkidikiCoast from './HalkidikiCoast.astro';
 import PriceTeaser from './PriceTeaser.astro';
 import { pageBlocks } from '../lib/list-blocks';
 import Areas from './Areas.astro';
@@ -164,7 +165,8 @@ const jsonLd: unknown[] = [
       ogTitle={page.ogTitle} jsonLd={jsonLd} ogImage={image ? (image.startsWith('/') ? siteRoot + image : image) : undefined} ogImageAlt={imageAlt}>
   <Header lang={lang} solid pathFor={pathFor} />
   <main id="main" class:list={['gp', lux && 'gp--lux']}>
-    <header class="wrap gp__top">
+    <header class:list={['wrap gp__top', page.id === 'P21' && 'gp__top--coast']}>
+      {page.id === 'P21' && <HalkidikiCoast />}   {/* the coast drawn in one line (Sergei 2026-11-30) */}
       <div class="gp__txt">
         <nav class="gp__crumb" aria-label={t(lang, 'a11y.crumb')}>
           {crumbs.map((c, i, a) => (<>{i > 0 && <span aria-hidden="true"> · </span>}{c.url && i < a.length - 1 ? <a href={c.url}>{c.name}</a> : <span aria-current={i === a.length - 1 ? 'page' : undefined}>{c.name}</span>}</>))}
@@ -269,6 +271,8 @@ const jsonLd: unknown[] = [
   .gp-calc__h { margin: 0; font-size: var(--fs-s2); font-weight: 300; line-height: 1.2; color: var(--ink); }
   .gp-calc__p { margin: 0 0 var(--s3); color: var(--muted); font-size: var(--fs-s0); max-width: 70ch; }
   .gp__top { display: grid; gap: var(--s4); padding-block: var(--s6); }
+  .gp__top--coast { position: relative; min-height: 460px; align-content: center; }   /* room for the coast line behind the words */
+  .gp__top--coast > :not(.hcoast) { position: relative; z-index: 1; }
   .gp__txt { display: grid; gap: var(--s4); align-content: center; min-width: 0; }
   .gp__img { display: none; overflow: hidden; }
   .gp__img img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }

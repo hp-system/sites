@@ -731,7 +731,7 @@ if (faqItems.length) {
         </div>
       </section>
     )}
-    {!(d.contact_card && d.form) && !(readCar && prtLogos.length > 0 && !fresh) && !(d.form_top && d.form) && <header class="wrap info-top w1-top">
+    {!(d.contact_card && d.form) && !(readCar && prtLogos.length > 0 && !fresh) && !(d.form_top && d.form) && <header class:list={['wrap info-top w1-top', { 'w1-top--c': d.widget === 'prices' }]}>
       <div class="w1-top__txt">
         <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
           {crumbs.slice(0, -1).map((c, i) => (
@@ -755,7 +755,7 @@ if (faqItems.length) {
         )}
       </div>
       {topVid && <div class="w1-top__vid" set:html={topVid} />}
-      {deskImg && (
+      {deskImg && d.widget !== 'prices' && (
         /* Desktop only: phones get a 1-pixel placeholder and never download the photo. */
         <picture class="w1-top__img w1-d">
           <source media="(min-width: 1024px)" srcset={deskSet} sizes="(min-width: 1280px) 584px, 46vw" />
@@ -1356,6 +1356,12 @@ if (faqItems.length) {
     .w1-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 56px; }
     .w1-top .info-h1 { margin: 18px 0; font-size: var(--fs-s5); font-weight: 300; line-height: 1.06; letter-spacing: -.021em; max-width: 12em; }
     .w1-top .info-lead { max-width: 46ch; }
+    /* the prices page (Sergei 2026-11-30 «шапку как у других страниц»): the centred white top of the guides — the crumbs,
+       the H1 and the lead centred, no photo */
+    .w1-top--c { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-top: 72px; padding-bottom: 56px; }
+    .w1-top--c .w1-top__txt { display: grid; justify-items: center; }
+    .w1-top--c .info-h1 { max-width: 26ch; }
+    .w1-top--c .info-lead { max-width: 60ch; text-wrap: balance; }
     .w1-acts { display: flex !important; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 28px 0 0; font-size: var(--fs-s0); }
     .w1-acts__alt { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
     .w1-top__img { display: block !important; overflow: hidden; }

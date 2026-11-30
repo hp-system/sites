@@ -26,6 +26,7 @@
 //    ⏳ Η σελίδα των έργων δεν έχει χτιστεί — ο σύνδεσμος δίνει 404 όπως όλοι οι
 //       εσωτερικοί σήμερα.
 // ═══════════════════════════════════════════════════════════════════════════
+import { brand } from '../brand/index';
 import { t, prefix, type Lang } from '../lib/i18n';
 import { contentUrl } from '../lib/pages';
 import { pageExists } from '../lib/pages';
@@ -34,7 +35,7 @@ import { clean } from '../lib/photos';
 // Sergei 2026-11-27 (a reference he liked: a wide photo on top, a white box rising into it, the text and a dark
 // button, a photo beside it): our own work — Villa Natalia's pool for the band, a modern house by its pool beside the
 // text (the side photo: Villa Natalia, Sergei 2026-11-27). Clean files (the logo goes only on property cards and the property page, #326).
-const SIDE = 'https://media.onsea.gr/properties/ums_7010/detached-house-pool-halkidiki-2974736689.jpg';   // Villa Natalia, the terrace over the sea (Sergei 2026-11-27, photo 11)
+const SIDE = `${brand.web.mediaOrigin}/properties/ums_7010/detached-house-pool-halkidiki-2974736689.jpg`;   // Villa Natalia, the terrace over the sea (Sergei 2026-11-27, photo 11)
 // the seven points in three groups, names only; Design to keys, Our own team and You choose the land are left out:
 // the paragraph and the heading already say them (Sergei 2026-11-27)
 // Sergei 2026-11-27: a short paragraph under each label instead of the names (his texts, 9 languages)

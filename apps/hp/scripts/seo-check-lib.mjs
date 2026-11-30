@@ -91,8 +91,14 @@ export function checkSpecPage(html, page, cluster, opts = {}) {
 
   // Headings and texts (rules 8, 9)
   if (p.h1.length !== 1) bad('one H1 (rule 8)', `${p.h1.length} H1`);
-  else if (p.h1[0] !== page.h1) bad('H1 (rule 8)', `«${p.h1[0]}» ≠ «${page.h1}»`);
-  if (!inOrder(page.h2, p.h2)) bad('H2 outline (rule 8)', `missing or out of order: ${page.h2.filter((h) => !p.h2.includes(h)).join(' | ') || 'order'}`);
+  // a heading set on two lines keeps its colon as hidden text (home, Exclusive): «Estate</span>: Your» reads «Estate : Your»
+  else if (p.h1[0].replace(/\s+([:;,.!?])/g, '$1') !== page.h1) bad('H1 (rule 8)', `«${p.h1[0]}» ≠ «${page.h1}»`);
+  // Sections with a link may stand as cards above the rest (SectionCards, data-sc; Sergei 2026-11-10): each such section
+  // must be there, and the order is checked among the other sections. (Sergei 2026-11-30.)
+  const cardH = [...p.body.matchAll(/<h2\b[^>]*\bdata-sc\b[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => text(m[1]));
+  const rest = (l) => l.filter((h) => !cardH.includes(h));
+  if (cardH.some((h) => !page.h2.includes(h))) bad('H2 outline (rule 8)', `card heading not in the spec: ${cardH.find((h) => !page.h2.includes(h))}`);
+  if (!inOrder(rest(page.h2), rest(p.h2))) bad('H2 outline (rule 8)', `missing or out of order: ${page.h2.filter((h) => !p.h2.includes(h)).join(' | ') || 'order'}`);
   const body = norm(p.body);
   if (!body.includes(norm(page.intro))) bad('intro text (rule 9)', 'differs from the spec');
   // The body may be shown whole, or cut at its H2s with something between the sections (home: each
@@ -111,6 +117,12 @@ export function checkSpecPage(html, page, cluster, opts = {}) {
       if (missing.length) bad('body text (rule 9)', `step-by-step block lacks: ${missing[0].slice(0, 60)}`);
       specBody = page.body.replace(m[0].replace(/^<h2>[\s\S]*?<\/h2>\s*/, ''), '');   // the H2 and the text after the list stay in the accordion
     }
+  }
+  if (cardH.length) {
+    const secs = specBody.split(/(?=<h2>)/);
+    const isCard = (sc) => cardH.includes(text(sc.match(/<h2>([\s\S]*?)<\/h2>/)?.[1] ?? ''));
+    for (const sc of secs.filter(isCard)) if (!body.includes(norm(sc))) bad('body text (rule 9)', `card section differs: ${text(sc).slice(0, 50)}`);
+    specBody = secs.filter((sc) => !isCard(sc)).join('');
   }
   if (!body.includes(norm(specBody))) {
     const parts = specBody.split(/(?=<h2>)/).map(norm).filter(Boolean);

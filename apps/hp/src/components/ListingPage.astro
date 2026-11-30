@@ -430,7 +430,7 @@ const tilePhoto = (() => {
       the breadcrumb and the H1 on it. On phones this box is just George's column. */}
   {/* Sergei 2026-11-30: the top is the home's light wall with the sun through shutters, so home → list reads as one move */}
   <div class="ltop ltop--wall" data-lswap="top">
-  <video class="ltop__wall" src="/media/hero/wall-shutters.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+  <video class="ltop__wall" src="/media/hero/wall-shutters-wide.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
   <script is:inline>
     (function () {
       var v = document.currentScript && document.currentScript.previousElementSibling; if (!v) return;
@@ -1106,10 +1106,10 @@ const tilePhoto = (() => {
     }
     .ltop__in { position: relative; width: 100%; padding-top: 0; padding-bottom: 52px; }
     /* the light wall (Sergei 2026-11-30): the home's top continued — cream, the shutters' light, dark words, a white header bar */
-    .ltop.ltop--wall { color: var(--ink); background-image: none; overflow: hidden; }
+    .ltop.ltop--wall { color: var(--ink); background-image: none; background-color: var(--paper); overflow: hidden; }
     .ltop--wall::before { display: none; }
     .ltop__wall { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply;
-                  filter: contrast(.4) brightness(2.2); pointer-events: none; }
+                  pointer-events: none; }
     .ltop.ltop--wall :global(.crumb), .ltop--wall :global(.crumb a) { color: var(--muted); }
     .ltop.ltop--wall .head__h { color: var(--ink); }
     .ltop.ltop--wall .count { color: var(--muted); }

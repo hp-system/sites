@@ -78,7 +78,7 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
         Το σχόλιο μένει ΕΞΩ από το `{cond && ()}` — μέσα σπάει το build. */}
     {wall && wallImg && <img class="hero__still" src={wallImg} alt="" width="1920" height="1080" fetchpriority="high" decoding="async" />}
     {wall && !wallImg && (
-      <video class="hero__wall" src="/media/hero/wall-shutters.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+      <video class="hero__wall" src="/media/hero/wall-shutters-wide.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
     )}
     {src && !plain && !video && !wall && (
       <picture>
@@ -211,9 +211,9 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
   }
   /* the light wall (Sergei 2026-11-30): a cream ground, the shutters' light multiplied onto it, dark words, the solid header */
   .hero--wall { justify-content: space-between; }
-  .hero--wall .hero__bg { background: var(--paper-2); }
+  .hero--wall .hero__bg { background: var(--paper); }
   .hero__wall { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply;
-                filter: contrast(.4) brightness(2.2); }   /* a light wall, the sun stripes near white */
+                }   /* white wall, thin soft louvre shadows (wall-shutters-wide, 2026-11-30) */
   .hero--wall .scrim { display: none; }
   .hero--wall .hero__copy { color: var(--ink); }
   .hero--wall .hero__copy h1 { font-weight: 300; }

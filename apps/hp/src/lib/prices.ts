@@ -124,7 +124,7 @@ export function isPrePublished(a: Attrs): boolean {
 export type MatrixCol = { key: string; name: string; href: string };
 export type MatrixRow = { key: string; name: string; href: string; cells: { perSqm: number; href: string }[] };
 
-const MATRIX_TYPES = ['houses', 'villas', 'maisonettes', 'apartments', 'land'];
+const MATRIX_TYPES = ['homes', 'houses', 'villas', 'maisonettes', 'apartments', 'land'];   // «homes» = all homes, so every area has a figure
 const MATRIX_AREAS = ['kassandra', 'sithonia', 'aristotelis', 'propontida', 'polygyros'];
 
 export function priceMatrix(items: SiteProperty[], lang: Lang): { cols: MatrixCol[]; rows: MatrixRow[] } {
@@ -142,6 +142,6 @@ export function priceMatrix(items: SiteProperty[], lang: Lang): { cols: MatrixCo
       const href = isPair(m.key, t.key) ? facetUrl(lang, m.key, t.key) : facetUrl(lang, t.key) + paramsOf({ municipality: m.q.municipality } as any);
       return { perSqm: per.length >= MIN_SAMPLE ? round(quantile(per, 0.5), t.key === 'land' ? 1 : 10) : 0, href };
     }),
-  })).filter((r) => r.cells.some((c) => c.perSqm > 0));
+  }));   // all five areas, always (Sergei 2026-11-30: «эрий должно быть 5»)
   return { cols, rows };
 }

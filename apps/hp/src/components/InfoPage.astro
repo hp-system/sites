@@ -900,7 +900,7 @@ if (faqItems.length) {
     {/* «Related» and «Property for sale in Halkidiki» as on the list pages (PageBlocks; Sergei 2026-11-16). Sell shows its
         by-area block above the posts already. Desktop only, as before (phones keep George's link band below). */}
     <div class="w1-d"><PageBlocks lang={lang} cats={relTiles} catsH={ui.related} catsSub="" areas={d.key === 'sell' || coHub ? [] : infoBlocks.areas} areasFrom={infoBlocks.areasFrom}
-      {...(landRow && landFacet ? { areasH: LAND_H[lang] ?? LAND_H.en, areasHref: facetUrl(lang, 'land'), areasSub: infoBlocks.areasFrom ? `${landFacet.name[lang]} · ${t(lang, 'home.from', { price: money(infoBlocks.areasFrom, lang) })}` : '' } : {})} /></div>
+      {...(landRow && landFacet ? { areasH: LAND_H[lang] ?? LAND_H.en, areasHref: facetUrl(lang, 'land'), areasSub: '' }   /* no «Land · from €» line (Sergei 2026-11-30) */ : {})} /></div>
 
     {/* Phones: George's link band and closing call to action. */}
     {d.related.length > 0 && (

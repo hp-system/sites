@@ -62,7 +62,7 @@ const areas2 = areas.map((x) => ({ ...x, photo: tilePhoto(x.href, lang, x.photo)
       <div class="pb__head">
         <div>
           <h2 data-h id={`${rail}-a`} class="t-h2 pb__h"><a class="pb__ha" href={areasHref ?? listUrl(lang)}>{areasH ?? t(lang, 'home.area_h2')}</a></h2>
-          {(areasSub || areasFrom > 0) && <p class="pb__sub">{areasSub ?? t(lang, 'home.area_sub', { price: money(areasFrom, lang) })}</p>}
+          {areasSub !== '' && (areasSub || areasFrom > 0) && <p class="pb__sub">{areasSub ?? t(lang, 'home.area_sub', { price: money(areasFrom, lang) })}</p>}
         </div>
       </div>
       <ul class="k-tiles pb__areas" style={`--n: ${areas.length}`}>

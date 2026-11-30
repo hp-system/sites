@@ -20,8 +20,10 @@ interface Props {
   areasSub?: string;
   /** the areas row before the types row (the Halkidiki guide is the header's «Areas», #370) */
   areasFirst?: boolean;
+  /** the «by area» heading and its link (default: the home's H2 to the property list) */
+  areasH?: string; areasHref?: string;
 }
-const { lang, cats, areas, areasFrom, catsSub, areasSub, catsH, areasFirst = false } = Astro.props;
+const { lang, cats, areas, areasFrom, catsSub, areasSub, catsH, areasFirst = false, areasH, areasHref } = Astro.props;
 const rail = `pb${Math.random().toString(36).slice(2, 8)}`;
 const pages = Math.ceil(cats.length / 4);
 // Sergei 2026-11-24: the chosen photo on a whole-type tile; names centred, no «from €» (styles/kit.css)
@@ -64,8 +66,8 @@ const areas2 = areas.map((x) => ({ ...x, photo: tilePhoto(x.href, lang, x.photo)
     <div class="wrap pb__in">
       <div class="pb__head">
         <div>
-          <h2 data-h id={`${rail}-a`} class="t-h2 pb__h"><a class="pb__ha" href={listUrl(lang)}>{t(lang, 'home.area_h2')}</a></h2>
-          {(areasSub || areasFrom > 0) && <p class="pb__sub">{areasSub ?? t(lang, 'home.area_sub', { price: money(areasFrom, lang) })}</p>}
+          <h2 data-h id={`${rail}-a`} class="t-h2 pb__h"><a class="pb__ha" href={areasHref ?? listUrl(lang)}>{areasH ?? t(lang, 'home.area_h2')}</a></h2>
+          {areasSub !== '' && (areasSub || areasFrom > 0) && <p class="pb__sub">{areasSub ?? t(lang, 'home.area_sub', { price: money(areasFrom, lang) })}</p>}
         </div>
       </div>
       <ul class="k-tiles pb__areas" style={`--n: ${areas.length}`}>
@@ -94,6 +96,12 @@ const areas2 = areas.map((x) => ({ ...x, photo: tilePhoto(x.href, lang, x.photo)
   .pb__sub { margin: var(--s2) 0 0; font-size: var(--fs-s0); color: var(--muted); }
   .pb__ha { color: inherit; text-decoration: none; }
   .pb__ha:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  /* the hover arrow, as the footer links (Sergei 2026-11-30); drawn by CSS so the link text stays exact */
+  .pb__ha::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .3s ease; }
+  .pb__ha:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
+  :global([dir='rtl']) .pb__ha::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
+  :global([dir='rtl']) .pb__ha:is(:hover, :focus-visible)::after { transform: translateX(-4px) scaleX(-1); }
+  @media (prefers-reduced-motion: reduce) { .pb__ha::after { transition: none; } }
   .pb__areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 760px) { .pb__areas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   /* #281 (Sergei 2026-11-12: «они слишком большие»): the home's size — five columns, 4:3, whatever the count */

@@ -41,6 +41,8 @@ import { buildAreaTiles } from '../lib/area-tiles';
 import Areas from './Areas.astro';
 import PageBlocks from './PageBlocks.astro';
 import { pageBlocks, type BlockTile } from '../lib/list-blocks';
+import { serviceLabel, LAND_AREAS, LAND_H } from '../lib/service-labels';
+import { money } from '../lib/format';
 import { coverOf, heroReady } from '../lib/photos';
 import ServicesHub, { type Role } from './ServicesHub.astro';
 import CompanyHub from './CompanyHub.astro';
@@ -447,7 +449,9 @@ const areas = w1 ? areaCards(items, lang) : [];
 // Sergei 2026-11-16 («паттерн должен быть для всех одинаковый, просто ссылки разные»): «Related» and «Property for sale in
 // Halkidiki» on every info page as the list page's blocks (PageBlocks) — photo tiles with the caption link on the photo,
 // no buttons, no «About the area». Related tiles take a watermarked property cover each (a page has no photo of its own).
-const infoBlocks = w1 ? pageBlocks(items as any, lang, [], [], d.path) : { cats: [], areas: [], areasFrom: 0, consumed: new Set<string>() };
+const landRow = LAND_AREAS.has(d.key);   // Sergei 2026-11-30: the construction page shows land by area
+const landFacet = FACETS.find((f) => f.key === 'land');
+const infoBlocks = w1 ? pageBlocks(items as any, lang, landRow ? ['land'] : [], [], d.path) : { cats: [], areas: [], areasFrom: 0, consumed: new Set<string>() };
 // the related links once per address (the phones' link band; the tiles below do the same)
 const relLinks = d.related.filter((x, i, all) => x.href !== d.path && all.findIndex((y) => y.href === x.href) === i);
 const relTiles: BlockTile[] = (() => {
@@ -944,7 +948,7 @@ if (faqItems.length) {
         an owner sees from which price homes sell in the area; the other own pages keep it where it was */}
     {fresh && d.key === 'sell' && homeAreas.tiles.length > 0 && <Areas lang={lang} items={homeAreas.tiles} from={homeAreas.from} headHref={listUrl(lang)} />}
     {fresh && postsPage && <SpecPosts page={postsPage} lang={lang} photos={mosaicPhotos} faqH={ui.faq} member={Boolean(memberToken)} items={items} sectionLinks={postLinks}
-                                    cta={d.section === 'sell' ? undefined : null} />}
+                                    cta={d.section === 'sell' ? undefined : null} label={serviceLabel(d.key, lang)} />}
     {/* No «See also» block on own pages in wave-1 (Sergei 2026-11-10): its links are all in «Related», the
         menu and the buttons already; the one keyword anchor left (to the property list) is the heading below. */}
 
@@ -959,7 +963,8 @@ if (faqItems.length) {
 
     {/* «Related» and «Property for sale in Halkidiki» as on the list pages (PageBlocks; Sergei 2026-11-16). Sell shows its
         by-area block above the posts already. Desktop only, as before (phones keep George's link band below). */}
-    <div class="w1-d"><PageBlocks lang={lang} cats={relTiles} catsH={ui.related} catsSub="" areas={d.key === 'sell' || coHub ? [] : infoBlocks.areas} areasFrom={infoBlocks.areasFrom} /></div>
+    <div class="w1-d"><PageBlocks lang={lang} cats={relTiles} catsH={ui.related} catsSub="" areas={d.key === 'sell' || coHub ? [] : infoBlocks.areas} areasFrom={infoBlocks.areasFrom}
+      {...(landRow && landFacet ? { areasH: LAND_H[lang] ?? LAND_H.en, areasHref: facetUrl(lang, 'land'), areasSub: '' }   /* no «Land · from €» line (Sergei 2026-11-30) */ : {})} /></div>
 
     {/* Phones: George's link band and closing call to action. */}
     {d.related.length > 0 && (

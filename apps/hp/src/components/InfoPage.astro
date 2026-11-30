@@ -768,7 +768,7 @@ if (faqItems.length) {
         </div>
       </section>
     )}
-    {!(d.contact_card && d.form) && !(readCar && prtLogos.length > 0 && !fresh) && !(d.form_top && d.form) && <header class:list={['wrap info-top w1-top', { 'w1-top--c': d.widget === 'prices' }]}>
+    {!(d.contact_card && d.form) && !(readCar && prtLogos.length > 0 && !fresh) && !(d.form_top && d.form) && <header class:list={['wrap info-top w1-top', { 'w1-top--c': d.widget === 'prices' || d.key === 'why-register' }]}>
       <div class="w1-top__txt">
         <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
           {crumbs.slice(0, -1).map((c, i) => (
@@ -792,7 +792,7 @@ if (faqItems.length) {
         )}
       </div>
       {topVid && <div class="w1-top__vid" set:html={topVid} />}
-      {deskImg && d.widget !== 'prices' && (
+      {deskImg && d.widget !== 'prices' && d.key !== 'why-register' && (
         /* Desktop only: phones get a 1-pixel placeholder and never download the photo. */
         <picture class="w1-top__img w1-d">
           <source media="(min-width: 1024px)" srcset={deskSet} sizes="(min-width: 1280px) 584px, 46vw" />
@@ -869,6 +869,20 @@ if (faqItems.length) {
           ))}</ul>
         </section>
       )}<SpecPosts page={readCar} lang={lang} photos={conPhotos} faqH={ui.faq} member={Boolean(memberToken)} items={items} sectionLinks={readHeads.map(() => [])} {...(d.section === 'sell' ? {} : { cta: null })} {...(d.widget === 'prices' ? { label: PRICES_LBL[lang] ?? PRICES_LBL.en } : {})} /></> :
+      d.key === 'why-register' ? (
+        /* Why register (Sergei 2026-11-30 «сделай страницу в стиль сайта»): the quiet look — George's text in the middle, the
+           three ways to join as three columns in a beige outline (no empty picture boxes), each with its link */
+        <section class="wr">
+          <div class="wrap wr__in">
+            <div class="wr__txt"><Content /></div>
+            <ul class="wr__roles">
+              {d.cards.map((c) => (
+                <li class="wr__r"><h2 class="wr__h"><a href={c.href}>{c.title}</a></h2><p>{c.text}</p></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) :
       <ReadPage lang={lang} heads={readHeads} side={false}>
         <Content />
         {d.widget && <div class="rp-wide"><InfoWidget kind={d.widget} items={items} member={Boolean(memberToken)} lang={lang} /></div>}
@@ -1399,6 +1413,7 @@ if (faqItems.length) {
     .w1-top--c .w1-top__txt { display: grid; justify-items: center; }
     .w1-top--c .info-h1 { max-width: 26ch; }
     .w1-top--c .info-lead { max-width: 60ch; text-wrap: balance; }
+    .w1-top--c .info-cta-top { display: flex; justify-content: center; }
     .w1-acts { display: flex !important; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 28px 0 0; font-size: var(--fs-s0); }
     .w1-acts__alt { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
     .w1-top__img { display: block !important; overflow: hidden; }
@@ -1441,4 +1456,21 @@ if (faqItems.length) {
   @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
     .w1 .w1-how__cards .cards li, .w1 .w1-how__cards .cards img { transition: none; }
   }
+  /* Why register (Sergei 2026-11-30): George's text centred, the three ways to join in a beige outline */
+  .wr { padding-block: var(--s6) var(--s8); background: var(--paper); }
+  .wr__in { display: grid; gap: var(--s6); }
+  .wr__txt { max-width: 70ch; margin-inline: auto; text-align: center; color: var(--muted); font-size: var(--fs-s0); line-height: 1.65; }
+  .wr__txt :global(h2) { margin: 0 0 var(--s3); font-size: var(--fs-s3); font-weight: 300; color: var(--ink); }
+  .wr__txt :global(strong) { color: var(--ink); font-weight: 600; }
+  .wr__roles { list-style: none; margin: 0; padding: var(--s5); display: grid; gap: var(--s5); border: 1px solid var(--paper-3); }
+  @media (min-width: 900px) { .wr__roles { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 64px; padding: 56px; } }
+  .wr__r { display: grid; gap: var(--s2); align-content: start; min-width: 0; }
+  .wr__r p { margin: 0; color: var(--muted); font-size: var(--fs-s0); line-height: 1.6; }
+  .wr__h { margin: 0; font-size: var(--fs-s3); font-weight: 300; line-height: 1.15; }
+  .wr__h a { color: var(--ink); text-decoration: none; }
+  .wr__h a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .wr__h a::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .3s ease; }
+  .wr__h a:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
+  :global([dir='rtl']) .wr__h a::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
+  @media (prefers-reduced-motion: reduce) { .wr__h a::after { transition: none; } }
 </style>

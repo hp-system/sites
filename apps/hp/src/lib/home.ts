@@ -54,7 +54,7 @@ function tally(items: SiteProperty[], key: (a: Attrs) => string | undefined): Pl
   return [...m.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
 }
 
-export function buildHome(items: SiteProperty[], lang: Lang): HomeData {
+export function buildHome(items: SiteProperty[], lang: Lang, opts: { weekRef?: string | null; now?: Date } = {}): HomeData {
   const A = items.map((p) => p.attributes ?? {});
   const prices = A.filter((x) => priceVisible(x)).map(priceOf).filter((n) => n > 0);
 
@@ -97,7 +97,23 @@ export function buildHome(items: SiteProperty[], lang: Lang): HomeData {
   const ready = items.filter((p) => priceVisible(p.attributes) && heroReady(p.attributes));
 
   // Το μεγάλο: το ακριβότερο που περνάει τη δικλείδα «έτοιμο για μεγάλη θέση».
-  const week = [...ready].sort((a, b) => priceOf(b.attributes) - priceOf(a.attributes))[0] ?? null;
+  // Sergei 2026-11-30 («есть ли механизм который выбирает обьект на неделю?» → «давай»):
+  //   1. a property chosen in the CMS (key `week.ref`, e.g. «HP-7010» or «7010») stays until it is changed;
+  //   2. else it changes every week by itself: the pool is the ready properties from €1,000,000 (the eight dearest
+  //      when fewer than three reach it), dearest first, and the ISO week of Athens picks one — the same for every
+  //      visitor and every cache, a new one each Monday.
+  const byPrice = [...ready].sort((a, b) => priceOf(b.attributes) - priceOf(a.attributes));
+  const want = String(opts.weekRef ?? '').trim().toLowerCase().replace(/^hp-?/, '');
+  const chosen = want ? byPrice.find((p) => refOf(p).toLowerCase().replace(/^hp-?/, '') === want || String(p.id) === want) : undefined;
+  const homes = byPrice.filter((p) => p.attributes?.category !== 'land');      // a home, never a plot
+  const rich = homes.filter((p) => priceOf(p.attributes) >= 1_000_000);
+  const pool = rich.length >= 3 ? rich : homes.slice(0, 8);
+  const now = opts.now ?? new Date();
+  const athens = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Athens' }));
+  const thu = new Date(Date.UTC(athens.getFullYear(), athens.getMonth(), athens.getDate()));
+  thu.setUTCDate(thu.getUTCDate() + 4 - (thu.getUTCDay() || 7));                 // the Thursday of this ISO week
+  const isoWeek = Math.ceil(((thu.getTime() - Date.UTC(thu.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
+  const week = chosen ?? (pool.length ? pool[(thu.getUTCFullYear() * 53 + isoWeek) % pool.length] : null) ?? null;
 
   // ── Τα έξι επιλεγμένα ──────────────────────────────────────────────────
   // ΠΟΙΚΙΛΙΑ ΔΗΜΟΥ, όχι περιοχής: η περιοχή είναι κλειδωμένη για τον επισκέπτη,

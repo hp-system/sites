@@ -39,7 +39,7 @@ const href = ((registry as any).pages.find((p: any) => p.id === 'P60')?.paths?.[
           <div class="ptz__r"><dt class="ptz__n">{r.name}</dt><dd class="ptz__v"><bdi>{money(r.perSqm, lang)}</bdi> <span class="ptz__per">{x.per}</span></dd></div>
         ))}
       </dl>
-      {href && x.link && <a class="ptz__a" href={href}>{x.link}</a>}
+      {/* no separate link under the figures: the heading is the link (Sergei 2026-11-30) */}
     </div>
   </section>
 )}

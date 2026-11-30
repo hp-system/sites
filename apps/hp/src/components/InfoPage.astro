@@ -1607,6 +1607,8 @@ if (faqItems.length) {
   .wr__h a { color: var(--ink); text-decoration: none; }
   .wr__h a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .wr__h a::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .3s ease; }
+  /* touch screens have no hover: the arrow stays, or the link reads as plain grey text (2026-11-30 phone pass) */
+  @media (hover: none) { .wr__h a::after { opacity: 1; transform: none; } }
   .wr__h a:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
   :global([dir='rtl']) .wr__h a::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
   @media (prefers-reduced-motion: reduce) { .wr__h a::after { transition: none; } }

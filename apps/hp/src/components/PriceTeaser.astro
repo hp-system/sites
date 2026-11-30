@@ -53,6 +53,8 @@ const href = ((registry as any).pages.find((p: any) => p.id === 'P60')?.paths?.[
   .ptz__ha { color: inherit; text-decoration: none; }
   .ptz__ha:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .ptz__ha::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .3s ease; }
+  /* touch screens have no hover: the arrow stays, or the link reads as plain grey text (2026-11-30 phone pass) */
+  @media (hover: none) { .ptz__ha::after, .ptz__a::after { opacity: 1; transform: none; } }
   .ptz__ha:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
   :global([dir='rtl']) .ptz__ha::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
   .ptz__sub { margin: 0; font-size: var(--fs-s0); color: var(--muted); }

@@ -16,8 +16,7 @@ import { company } from '../lib/company';
 import { memberOf } from '../lib/member';
 import { pageExists, contentUrl } from '../lib/pages';
 import { brand } from '../brand/index';
-import { PAGES, pathOf } from '../lib/skeleton';
-import { FACETS, facetUrl } from '../lib/listing';
+import { menuSections } from '../lib/menu';
 interface Props {
   lang: Lang; solid?: boolean;
   /** Η ίδια σελίδα σε άλλη γλώσσα — μόνο όπου το slug ΜΕΤΑΦΡΑΖΕΤΑΙ (λίστα, ακίνητο).
@@ -41,46 +40,7 @@ const co = await company();
 //   about us and our story → Contact. Footer only: the services hub, partners, careers, investors / Golden Visa
 //   (linked also from their related pages). Replaces the 7-section menu of 08/11 (#250 kept its «fewer choices» rule).
 // Languages whose menu pages all exist (#262, #265) get the dropdowns; the others the same five as plain links.
-const MENU_LANGS: Lang[] = ['en', 'el', 'ru'];
-const LABEL: Record<string, string> = {
-  P04: 'Houses', P19: 'Buying property in Greece', P40: 'Property management', P57: 'Online meeting', P23: 'Pre-published properties',
-};
-const LABEL_RU: Record<string, string> = {
-  P02: 'Вся недвижимость', P04: 'Дома', P05: 'Квартиры', P07: 'Виллы', P08: 'Земля', P09: 'У моря', P19: 'Как купить недвижимость в Греции',
-  P24: 'Продать', P26: 'Добавить объект',
-  P21: 'Гид по Халкидики', P11: 'Кассандра', P12: 'Ситония', P13: 'Неа-Пропонтида', P14: 'Аристотелис', P58: 'Полигирос',
-  P36: 'Покупателям', P37: 'Продавцам', P40: 'Управление недвижимостью', P39: 'Строительные услуги',
-  P43: 'О нас', P44: 'Наша история',
-  P52: 'Exclusive', P23: 'Объекты до публикации', P53: 'Зачем регистрироваться',
-  P56: 'Контакты', P57: 'Онлайн-встреча',
-};
-const LABEL_EL: Record<string, string> = {
-  P02: 'Όλα τα ακίνητα', P04: 'Σπίτια', P05: 'Διαμερίσματα', P07: 'Βίλες', P08: 'Γη', P09: 'Παραθαλάσσια', P19: 'Αγορά ακινήτου στην Ελλάδα',
-  P24: 'Πώληση', P26: 'Πρόσθεσε το ακίνητό σου',
-  P21: 'Οδηγός Χαλκιδικής', P11: 'Κασσάνδρα', P12: 'Σιθωνία', P13: 'Νέα Προποντίδα', P14: 'Αριστοτέλης', P58: 'Πολύγυρος',
-  P36: 'Για αγοραστές', P37: 'Για πωλητές', P40: 'Διαχείριση ακινήτων', P39: 'Κατασκευαστικές υπηρεσίες',
-  P43: 'Η εταιρεία', P44: 'Η ιστορία μας',
-  P52: 'Exclusive', P23: 'Προ-δημοσιευμένα ακίνητα', P53: 'Γιατί να εγγραφείτε',
-  P56: 'Επικοινωνία', P57: 'Online ραντεβού',
-};
-type Item = { href: string; label: string; tel?: boolean };
-type Sec = { label: string; items?: Item[]; groups?: { h: string; items: Item[] }[] };
-const nameOf = (id: string) => (PAGES.find((r) => r.id === id)?.name ?? id).replace(/\s*\(.*\)\s*$/, '');
-const item = (id: string): Item => ({
-  href: pathOf(id, lang) ?? '#',
-  label: (lang === 'el' ? LABEL_EL[id] : lang === 'ru' ? LABEL_RU[id] : undefined) ?? LABEL[id] ?? nameOf(id),
-});
-const HOW_BUY: Record<Lang, string> = { en: 'How to buy', el: 'Πώς αγοράζω', bg: 'Как да купя', sr: 'Kako kupiti', de: 'So kaufen Sie', ro: 'Cum cumpăr', tr: 'Nasıl satın alınır', he: 'איך קונים', ru: 'Как купить' };
-const nav5: Sec[] | null = MENU_LANGS.includes(lang) ? [
-  // Sergei 2026-11-25: the full search, the areas and the types are on the pages below; the header keeps only the most
-  // Sergei 2026-11-30: «How to buy» (the buying guide P19, priority A) as the fourth Buy item; short, as the other items
-  // valuable: everything, the luxury list (the brand's direction) and the areas (the Halkidiki guide, its area tiles first)
-  { label: t(lang, 'nav.buy'), items: [item('P02'), { href: facetUrl(lang, 'luxury'), label: FACETS.find((f) => f.key === 'luxury')!.name[lang] }, { ...item('P21'), label: t(lang, 'nav.g_areas') }, { ...item('P19'), label: HOW_BUY[lang] ?? HOW_BUY.en }] },
-  { label: t(lang, 'nav.sell'), items: ['P24', 'P37', 'P40'].map(item) },
-  { label: t(lang, 'nav.build'), items: [item('P39')] },
-  { label: t(lang, 'nav.exclusive'), items: ['P52', 'P23', 'P53'].map(item) },
-  { label: t(lang, 'nav.contact'), items: [item('P56'), item('P57'), item('P43'), item('P44')] },   // no phone in the dropdown (Sergei 2026-11-25); it is on Contact
-] : null;
+const nav5 = menuSections(lang);   // lib/menu.ts — the same sections as the phone menu
 
 // ── ΕΙΝΑΙ ΜΕΣΑ; ────────────────────────────────────────────────────────────
 // 🔴 ΤΟ ΚΕΝΟ ΠΟΥ ΚΛΕΙΝΕΙ ΕΔΩ: η κεφαλίδα έλεγε **πάντα** «Σύνδεση», ακόμη και σε
@@ -148,13 +108,7 @@ const has = (k: string) => pageExists(k as any);
         Πριν, το μόνο τηλέφωνο ήταν μέσα στο κλειστό μενού και στο υποσέλιδο —
         δηλαδή μετά από πέντε οθόνες κύλισης. Σε αγορά όπου η απόφαση γίνεται με
         ένα τηλεφώνημα, αυτό είναι χαμένος πελάτης. Ένα πάτημα, από την 1η οθόνη. */}
-    <a class="tel" href={co.phoneHref} aria-label={co.phone} data-ev="call:header">
-      <svg viewBox="0 0 18 18" aria-hidden="true">
-        <path d="M5.2 2.6h2.1l1.1 2.8-1.5 1.1a8.4 8.4 0 0 0 4.6 4.6l1.1-1.5 2.8 1.1v2.1a1.3 1.3 0 0 1-1.4 1.3A12.6 12.6 0 0 1 3.9 4A1.3 1.3 0 0 1 5.2 2.6Z"
-              fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
-      </svg>
-      <span class="tel__n num"><bdi dir="ltr">{co.phone}</bdi></span>
-    </a>
+    {/* Sergei 2026-11-30: «номер телефона убрать с шапки» — the number is in the menu, on Contact, in the footer and in the property page's call bar */}
     {/* Ο διακόπτης γλώσσας ζει εδώ στο desktop· στο κινητό είναι ΠΡΩΤΟΣ μέσα στο μενού. */}
     <span class="langslot"><LangSwitch lang={lang} tone={solid ? 'plain' : 'onphoto'} pathFor={pathFor} /></span>
     {/* ⚠️ ΣΗΜΑΝΣΗ: κάθε σημείο εγγραφής έχει ΔΙΚΟ ΤΟΥ όνομα συμβάντος.
@@ -233,6 +187,13 @@ const has = (k: string) => pageExists(k as any);
   .burger i:nth-child(1) { top: 16px; }
   .burger i:nth-child(2) { top: 21px; }
   .burger i:nth-child(3) { top: 26px; }
+
+  /* phone (2026-11-30 mobile pass): the logo never shrinks — it did, and its word ran under the phone number.
+     The row is logo + account + menu, 12px apart. */
+  @media (max-width: 759px) {
+    .brandlink { flex: none; }
+    .site-header__in { gap: 12px; }
+  }
 
   @media (min-width: 760px) {
     .site-header__in { padding: 22px var(--gut); }

@@ -82,6 +82,8 @@ const { lang, items, from, headHref } = Astro.props;
   .area-ha:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   /* the hover arrow, as the footer links (Sergei 2026-11-30); drawn by CSS so the link text stays exact */
   .area-ha::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .3s ease; }
+  /* touch screens have no hover: the arrow stays, or the link reads as plain grey text (2026-11-30 phone pass) */
+  @media (hover: none) { .area-ha::after { opacity: 1; transform: none; } }
   .area-ha:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
   :global([dir='rtl']) .area-ha::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
   :global([dir='rtl']) .area-ha:is(:hover, :focus-visible)::after { transform: translateX(-4px) scaleX(-1); }

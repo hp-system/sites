@@ -170,6 +170,8 @@ const sections = parts.map((html, i) => {
   /* the arrow is drawn by CSS, not written in the link: the anchor text stays George's exact words (rule 15) — with a
      «→» inside the <a> the spec check read «property for sale in Greece →» (2026-11-27) */
   .sa__links a::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-4px); transition: opacity .2s ease, transform .3s ease; }
+  /* touch screens have no hover: the arrow stays, or the link reads as plain grey text (2026-11-30 phone pass) */
+  @media (hover: none) { .sa__links a::after { opacity: 1; transform: none; } }
   .sa__links a:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
   :global([dir='rtl']) .sa__links a::after { margin-left: 0; margin-right: .3em; transform: translateX(4px) scaleX(-1); }
   :global([dir='rtl']) .sa__links a:is(:hover, :focus-visible)::after { transform: translateX(-4px) scaleX(-1); }

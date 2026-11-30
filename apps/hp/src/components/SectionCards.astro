@@ -27,6 +27,8 @@ const { cards } = Astro.props;
   /* a beige outline around the block, as the Design & construction box (Sergei 2026-11-30 «дай етому блоку рамку») */
   .sc { border: 1px solid var(--paper-3); padding: var(--s5); }
   @media (min-width: 900px) { .sc { padding: 56px; } }
+  /* phone: a narrower frame padding and step indent — the text column was ~250 px (2026-11-30 phone pass) */
+  @media (max-width: 599px) { .sc { padding: var(--s4); } .sc .sc__c .sc__txt :global(li) { padding-left: 32px; } }
   .sc__c { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
   .sc .sc__c .sc__h { margin: 0; font-size: var(--fs-s3); font-weight: 300; line-height: 1.15; letter-spacing: -.016em; color: var(--ink); text-wrap: balance; }
   .sc__txt { color: var(--muted); font-size: var(--fs-s0); line-height: 1.65; }
@@ -40,6 +42,8 @@ const { cards } = Astro.props;
   .sc .sc__c .sc__go a { color: var(--muted); font-size: var(--fs-s0); text-decoration: none; transition: color .15s ease; }
   .sc .sc__c .sc__go a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .sc .sc__c .sc__go a::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .3s ease; }
+  /* touch screens have no hover: the arrow stays, or the link reads as plain grey text (2026-11-30 phone pass) */
+  @media (hover: none) { .sc .sc__c .sc__go a::after { opacity: 1; transform: none; } }
   .sc .sc__c .sc__go a:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
   :global([dir='rtl']) .sc .sc__c .sc__go a::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
   :global([dir='rtl']) .sc .sc__c .sc__go a:is(:hover, :focus-visible)::after { transform: translateX(-4px) scaleX(-1); }

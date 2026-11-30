@@ -132,6 +132,10 @@
 .k-rail::-webkit-scrollbar { display: none; }
 .k-rail > * { flex: none; width: calc((100% - var(--s3)) / 2); scroll-snap-align: start; }
 @media (min-width: 1024px) { .k-rail > * { width: calc((100% - 3 * var(--s3)) / 4); } }
+/* fewer than four cards: the ones there share the whole width (Sergei 2026-11-30), a little lower so the row keeps its height */
+@media (min-width: 1024px) {
+  .k-rail > :first-child:nth-last-child(-n+3), .k-rail > :first-child:nth-last-child(-n+3) ~ * { flex: 1 1 0; width: auto; aspect-ratio: 16 / 9; }
+}
 @media (prefers-reduced-motion: reduce) { .k-rail { scroll-behavior: auto; } }
 
 /* ── #361 one even look for the tile photos (Collections, by area) — Sergei 2026-11-24 ──────────────────────────────

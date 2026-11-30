@@ -675,6 +675,23 @@ if (faqItems.length) {
         </div>
       </header>
     )}
+    {d.key === 'why-register' && (
+      /* Why register (Sergei 2026-11-30 «сделай шапку как на pre-published»): the same white centred top, the lead in lines,
+         one gilded button to sign in or register */
+      <section class="ppt" aria-labelledby="ppt-h">
+        <div class="ppt__in">
+          <nav class="crumb ppt__crumb" aria-label={t(lang, 'a11y.crumb')}>
+            {crumbs.slice(0, -1).map((c, i) => (
+              <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+            ))}
+            <span aria-hidden="true">·</span><span aria-current="page">{short}</span>
+          </nav>
+          <h1 id="ppt-h" class="t-display info-h1 ppt__h">{d.h1}</h1>
+          {d.lead && <p class="ppt__lead">{d.lead.split(/(?<=[.!?])\s+/).map((x) => <span>{x}</span>)}</p>}
+          {d.cta && <p class="ppt__cta"><a class="k-act k-gild" href={d.cta.href} rel="nofollow" data-ev="register:info">{d.cta.label}</a></p>}
+        </div>
+      </section>
+    )}
     {d.form_top && d.form && d.form_pop && (
       /* Pre-published (Sergei 2026-11-27): the Exclusive top turned light — white, everything centred, a large faint clock
          behind the words (properties before their time); ONE button. A member opens the form in a popup at once; a guest
@@ -821,7 +838,7 @@ if (faqItems.length) {
         </div>
       </section>
     )}
-    {!(d.contact_card && d.form) && !(readCar && prtLogos.length > 0 && !fresh) && !(d.form_top && d.form) && <header class:list={['wrap info-top w1-top', { 'w1-top--c': d.widget === 'prices' || d.key === 'why-register' || d.section === 'legal' }]}>
+    {!(d.contact_card && d.form) && !(readCar && prtLogos.length > 0 && !fresh) && !(d.form_top && d.form) && d.key !== 'why-register' && <header class:list={['wrap info-top w1-top', { 'w1-top--c': d.widget === 'prices' || d.section === 'legal' }]}>
       <div class="w1-top__txt">
         <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
           {crumbs.slice(0, -1).map((c, i) => (

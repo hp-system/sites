@@ -19,12 +19,13 @@ import { cleanSrcSet, clean, cleanSrcSetSmall, altOf, type Photo } from '../lib/
 import { COLL_PHOTO, photoOf, tilePhoto } from '../lib/tile-photos';
 import { tileGradeFor } from '../lib/tile-grade';
 import { pickCover } from '../lib/area-tiles';
-import { pageExists as pageExists383, contentUrl as contentUrl383 } from '../lib/pages';
 import { privacyPath } from '../lib/legal';
 import registry from '../data/page-registry.json';
 import SpecPosts from './SpecPosts.astro';
 import PageBlocks from './PageBlocks.astro';
 import ExclusiveIntro from './ExclusiveIntro.astro';
+import GoldenVisaBand from './GoldenVisaBand.astro';
+import PriceTeaser from './PriceTeaser.astro';
 import { pageBlocks } from '../lib/list-blocks';
 import Areas from './Areas.astro';
 import { FAQ_H } from '../lib/seo-pages';
@@ -32,6 +33,8 @@ import { allProperties, visitorCountry, type SiteProperty } from '../lib/api';
 import { postPhotos } from '../lib/post-photos';
 import { buildAreaTiles } from '../lib/area-tiles';
 import { listUrl } from '../lib/i18n';
+import { pageExists, contentUrl } from '../lib/pages';
+import { calcHtml } from '../lib/costcalc';
 
 interface Props { page: SpecPage }
 const { page } = Astro.props;
@@ -59,11 +62,21 @@ const kids = (await Promise.all(kidsReg.map(async (r) => {
   const d = (await findInfoPage(r.paths![lang]))?.data;
   return d ? { href: r.paths![lang], name: d.h1 || d.title } : null;
 }))).filter((k): k is { href: string; name: string } => !!k);
-// Sergei 2026-11-30: the prices page (P60, en/el/ru) as a next step of the buying guide
-const pricesHref = page.id === 'P19' ? (((registry as any).pages.find((r: any) => r.id === 'P60')?.paths?.[lang]) as string | undefined) : undefined;
-if (pricesHref && !kids.some((k) => k.href === pricesHref)) {
-  const pd = (await findInfoPage(pricesHref))?.data;
-  if (pd) kids.push({ href: pricesHref, name: pd.h1 || pd.title });
+// #370 (Sergei 2026-11-25): Golden Visa and the investor services left the header; the buying guide links to both
+if (page.id === 'P19') {
+  const gv = specOf('P20', lang);
+  if (gv && !kids.some((k) => k.href === gv.path)) kids.push({ href: gv.path, name: gv.h1 });
+  if (pageExists('services/investors')) {
+    const href = contentUrl('services/investors', lang);
+    const inv = (await findInfoPage(href))?.data;
+    if (!kids.some((k) => k.href === href)) kids.push({ href, name: inv?.h1 || inv?.title || t(lang, 'foot.investors') });
+  }
+  // Sergei 2026-11-30: the prices page (P60, en/el/ru) as the third next step
+  const pricesHref = ((registry as any).pages.find((r: any) => r.id === 'P60')?.paths?.[lang]) as string | undefined;
+  if (pricesHref && !kids.some((k) => k.href === pricesHref)) {
+    const pd = (await findInfoPage(pricesHref))?.data;
+    if (pd) kids.push({ href: pricesHref, name: pd.h1 || pd.title });
+  }
 }
 const abs = (u: string) => siteRoot + encodeURI(u);
 // the listings: open photos for the posts and the tiles, the by-area block (none when the CRM is down)
@@ -79,22 +92,24 @@ const photos = page.postPhotos?.length
       return pp ? { src: `${pp.file}_960w.webp`, srcset: `${pp.file}_640w.webp 640w, ${pp.file}_960w.webp 960w`, alt: pp.alt, style: '' } : autoPhotos[i] ?? null;
     })
   : autoPhotos;
+const gvPath = page.id === 'P21' ? specOf('P20', lang)?.path : undefined;
+const gvLink = gvPath ? page.linksOut.find((l) => l.href === gvPath) : undefined;
 const areas = buildAreaTiles(items as any, lang, undefined, 5);
 // #275 (Sergei 2026-11-12): the home-style Collections and «by area» above the text (they were under the form at the
 // bottom); George's links they show leave the sections
+const blocks = pageBlocks(items as any, lang, [], page.linksOut.map((l) => ({ href: l.href, text: l.anchor })), page.path);
 // Sergei 2026-11-30: the child pages as photo tiles, right under the by-area row (they were a line of text at the end).
 // Chosen clean photos (rule 4): Golden Visa — HP-6245, a 400 m² house from above (Sergei 2026-11-30, photo 13); investors — the hotel.
 const KID_PHOTO: Record<string, string> = { P20: '/properties/ums_6245/detached-house-aerial-halkidiki-2981600585.jpg', 'services/investors': COLL_PHOTO.business, P60: '/properties/ums_7518/land-panoramic-view-halkidiki-2987042941.jpg'   /* HP-7518 panorama, Sergei 2026-11-30 photo 12 */ };
 const kidUsed = new Set<string>();
-const kidTiles = page.id !== 'P19' ? [] : kids.map((k) => {   // tiles on the buying guide only; other guides keep their links
-  const key = k.href === pricesHref ? 'P60' : k.href === specOf('P20', lang)?.path ? 'P20' : pageExists383('services/investors') && k.href === contentUrl383('services/investors', lang) ? 'services/investors' : '';
+const kidTiles = page.id !== 'P19' ? [] : kids.map((k) => {   // tiles on the buying guide only; other guides keep the centred links (Sergei 2026-11-27)
+  const key = k.href === ((registry as any).pages.find((r: any) => r.id === 'P60')?.paths?.[lang]) ? 'P60' : k.href === specOf('P20', lang)?.path ? 'P20' : pageExists('services/investors') && k.href === contentUrl('services/investors', lang) ? 'services/investors' : '';
   const photo: Photo | null = KID_PHOTO[key] ? photoOf(KID_PHOTO[key]) : tilePhoto(k.href, lang, pickCover(items as any, () => true, kidUsed as any));
   return { ...k, photo, key };
 });
 // the prices tile in the middle of the row (Sergei 2026-11-30)
 { const i = kidTiles.findIndex((k) => k.key === 'P60'); if (i >= 0 && kidTiles.length === 3) { const [pt] = kidTiles.splice(i, 1); kidTiles.splice(1, 0, pt); } }
 const KIDS_H: Partial<Record<Lang, string>> = { en: 'Next steps', el: 'Τα επόμενα βήματα', bg: 'Следващи стъпки', sr: 'Sledeći koraci', de: 'Nächste Schritte', ro: 'Pașii următori', tr: 'Sonraki adımlar', he: 'השלבים הבאים', ru: 'Следующие шаги' };
-const blocks = pageBlocks(items as any, lang, [], page.linksOut.map((l) => ({ href: l.href, text: l.anchor })), page.path);
 // the page's call in the side panel: the club page asks to register (gold edge, B-11 event), the others call
 // their own page (no gold: it is not a registration)
 const cta = page.ctaHref && page.cta
@@ -106,11 +121,15 @@ const cta = page.ctaHref && page.cta
 // slow motion; no photo behind the words (Sergei 2026-11-16, ExclusiveCinema no longer used).
 const lux = page.id === 'P52';
 const luxH1 = lux && /^[^:]{2,30}:\s+\S/.test(page.h1) ? [page.h1.split(/:\s+/)[0], page.h1.replace(/^[^:]+:\s+/, '')] as [string, string] : null;
+// the guides' «A: B» H1 on two lines, broken after the colon (Sergei 2026-11-27 «подели на два рядка»); the words and
+// the colon stay as George's spec has them, only a line break is added
+const guideH1 = !lux && /^[^:]{4,60}:\s+\S/.test(page.h1) ? [page.h1.split(/:\s+/)[0], page.h1.replace(/^[^:]+:\s+/, '')] as [string, string] : null;
 // Buying property in Greece (Sergei 2026-11-19 «давай линию, но на весь экран на всю ширину, тогда эти части текстов
 // можно убрать с SEO-блока; сделай это сразу под шапкой»): the step list of the guide — a line before it and six or more
 // points that each open with their name in bold — leaves its post and is drawn as one path across the screen right
 // under the top; the post keeps its heading and its other paragraphs. Only where the language's text has such a list
 // (each language has its own text).
+const showCalc = page.id === 'P19' && lang === 'en';
 const stepSrc = page.id === 'P19'
   ? (page.body.split(/(?=<h2>)/).map((sc) => {
       const m = sc.match(/<p>([^<]*)<\/p>\s*<ul>([\s\S]*?)<\/ul>/);
@@ -150,6 +169,7 @@ const jsonLd: unknown[] = [
         </nav>
         {/* Exclusive: «Exclusive» small on top, the rest large on one line (Sergei 2026-11-16); the H1 text stays whole */}
         {luxH1 ? <h1 class="t-display gp__h1 gp__h1--split"><span class="gp__h1k">{luxH1[0]}</span><span class="sr-only">: </span><span class="gp__h1m">{luxH1[1]}</span></h1>
+               : guideH1 ? <h1 class="t-display gp__h1 gp__h1--two">{guideH1[0]}:{' '}<br />{guideH1[1]}</h1>
                : <h1 class="t-display gp__h1">{page.h1}</h1>}
         {page.editorialLine && <p class="gp__ed">{page.editorialLine}</p>}
         <SpecText page={page} part="intro" lang={lang} />
@@ -165,10 +185,10 @@ const jsonLd: unknown[] = [
             <circle cx="12" cy="15.4" r="1.3"></circle><path d="M12 16.7v2.1"></path>
           </svg>
         </div>
-      ) : image && (
+      ) : false && image && (   /* no big photo on the guides (Sergei 2026-11-27 «убери большую картинку»); kept for a return */
         /* desktop only: phones get a 1-pixel placeholder and never download the photo */
         <picture class="gp__img">
-          <source media="(min-width: 1024px)" srcset={heroSet} sizes="(min-width: 1440px) 680px, 47vw" />
+          <source media="(min-width: 1024px)" srcset={heroSet} sizes="min(100vw, 1280px)" />
           <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt={imageAlt} width="1920" height="1280" fetchpriority="high" decoding="async" />
         </picture>
       )}
@@ -192,7 +212,18 @@ const jsonLd: unknown[] = [
         </div>
       </section>
     )}
-    {page.id === 'P52' ? <ExclusiveIntro lang={lang} cta={cta} /> : <PageBlocks lang={lang} cats={blocks.cats} areas={blocks.areas} areasFrom={blocks.areasFrom} />}
+    {/* #372 (Search Console 2026-11-25): «property tax calculator greece» 9,984 impressions and 0 clicks went to the tax
+        article, whose old address now leads here (George's redirect table) — so the calculator stands here too. It is
+        English only, as the article was. */}
+    {showCalc && (
+      <section class="wrap gp-calc" aria-labelledby="gp-calc-h">
+        <p class="t-label gp-calc__l">2026</p>
+        <h2 id="gp-calc-h" class="gp-calc__h">Property tax calculator for Greece</h2>
+        <p class="gp-calc__p">Transfer tax, VAT, notary, lawyer and land registry: the full cost of buying, and the yearly ENFIA.</p>
+        <Fragment set:html={calcHtml('gpc')} />
+      </section>
+    )}
+    {page.id === 'P52' ? <ExclusiveIntro lang={lang} cta={cta} /> : <PageBlocks lang={lang} cats={blocks.cats} areas={blocks.areas} areasFrom={blocks.areasFrom} areasFirst={page.id === 'P21'} />}
     {kidTiles.length > 0 && (
       <section class="gp__kids" aria-labelledby="gp-kids-h">
         <div class="wrap">
@@ -208,10 +239,15 @@ const jsonLd: unknown[] = [
         </div>
       </section>
     )}
+    {/* Sergei 2026-11-30: the living guide gets one block worth stopping at — Golden Visa (George's link from this page to P20) */}
+    {/* Sergei 2026-11-30: the living guide shows the prices by area and links the prices page (P60) */}
+    {page.id === 'P21' && <PriceTeaser lang={lang} items={items as any} />}
+    {gvLink && <GoldenVisaBand lang={lang} href={gvLink.href} anchor={gvLink.anchor} />}
     <SpecPosts page={postsPage} lang={lang} photos={photos} faqH={FAQ_H[lang]} member={Boolean(memberToken)} items={items as any} cta={cta} drop={page.id === 'P52' ? undefined : blocks.consumed} />
     {kids.length > 0 && kidTiles.length === 0 && (
       <section class="wrap gp__kl" aria-labelledby="gp-kl-h">
-        <p data-h id="gp-kl-h" class="gp__label">{page.name}</p>
+        {/* the internal note in the name («Exclusive (ex VIP)») is not shown (Sergei 2026-11-27) */}
+        <p data-h id="gp-kl-h" class="gp__label">{page.name.replace(/\s*\([^)]*\)\s*$/, '')}</p>
         <ul>{kids.map((k) => <li><a href={k.href}>{k.name}</a></li>)}</ul>
       </section>
     )}
@@ -226,14 +262,27 @@ const jsonLd: unknown[] = [
 </Base>
 
 <style>
+  .gp-calc { padding-block: var(--s7); display: grid; gap: var(--s2); }
+  .gp-calc__l { margin: 0; color: var(--faint); }
+  .gp-calc__h { margin: 0; font-size: var(--fs-s2); font-weight: 300; line-height: 1.2; color: var(--ink); }
+  .gp-calc__p { margin: 0 0 var(--s3); color: var(--muted); font-size: var(--fs-s0); max-width: 70ch; }
   .gp__top { display: grid; gap: var(--s4); padding-block: var(--s6); }
   .gp__txt { display: grid; gap: var(--s4); align-content: center; min-width: 0; }
   .gp__img { display: none; overflow: hidden; }
   .gp__img img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
   @media (min-width: 1024px) {
-    .gp__top { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 40px 56px; }
-    .gp__img { display: block; }
-    .gp__h1 { font-size: var(--fs-s5); font-weight: 300; line-height: 1.06; letter-spacing: -.021em; }
+    /* Sergei 2026-11-27 («эта страница выпадает из дизайна»): the guides' top as Exclusive and Pre-published — one
+       centred column on white (crumbs, the H1 in two or three lines, the byline, the intro), the photo under it as a
+       wide band; was the title left and the photo right */
+    .gp__top { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 48px; padding-block: 72px 56px; }
+    .gp__top .gp__txt { justify-items: center; text-align: center; width: 100%; }
+    .gp__top .gp__crumb { justify-self: center; }
+    .gp__h1.gp__h1--two { max-width: none; }   /* each half on its own line */
+    .gp__h1 { font-size: var(--fs-s5); font-weight: 300; line-height: 1.06; letter-spacing: -.021em; max-width: 26ch; text-wrap: balance; }
+    .gp .gp__top :global(.st-intro) { max-width: none; }   /* the full width of the page column (Sergei 2026-11-27) */
+    .gp__top :global(.st-intro p) { text-wrap: balance; }
+    .gp__img { display: block; width: 100%; }
+    .gp__img img { aspect-ratio: 21 / 9; }
   }
   .gp__cta .k-act { width: auto; display: inline-flex; padding: 0 24px; }
   .gp__crumb { font-size: var(--fs-s-1); color: var(--muted); }
@@ -244,13 +293,23 @@ const jsonLd: unknown[] = [
   .gp__cta { margin: 0; }
   .gp__form { padding-block: var(--s6); }
   .gp__kl { padding-block: var(--s6); }
-  .gp__kl ul { margin: var(--s3) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
-  /* the child pages as tiles under the by-area row (Sergei 2026-11-30) */
+  .gp__kl { text-align: center; }
+  .gp__kl ul { margin: var(--s3) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) var(--s6); }
+  .gp__kl a { color: var(--muted); text-decoration: none; transition: color .15s ease; }
+  .gp__kl a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .gp__kl a::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-4px); transition: opacity .2s ease, transform .3s ease; }   /* drawn by CSS, not in the link text */
+  .gp__kl a:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
+  :global([dir='rtl']) .gp__kl a::after { margin-left: 0; margin-right: .3em; transform: translateX(4px) scaleX(-1); }
+  :global([dir='rtl']) .gp__kl a:is(:hover, :focus-visible)::after { transform: translateX(-4px) scaleX(-1); }
+  @media (prefers-reduced-motion: reduce) { .gp__kl a, .gp__kl a::after { transition: none; } }
+  /* the child pages as tiles under the by-area row (Sergei 2026-11-30); the old centred text line is gone */
   .gp__kids { padding-block: var(--s6); }
   .gp__kh { margin: 0 0 var(--s4); }
   .gp__kt { grid-template-columns: minmax(0, 1fr); }
   .gp__kt :global(.k-tile) { aspect-ratio: 16 / 9; }
   @media (min-width: 760px) { .gp__kt { grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); } }
+  /* centred, and the links as the footer's (Sergei 2026-11-27): grey at rest; on hover ink, a thin underline and an
+     arrow that fades in and slides (Footer.astro .far) */
   .gp__label { margin: 0; font-size: var(--fs-s-1); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
   /* ── Exclusive, the luxury face (Sergei 2026-11-16): a white header bar; the first screen black (--ink-deep, the
@@ -351,6 +410,8 @@ const jsonLd: unknown[] = [
 </style>
 
 <script>
+  import { wireCalculators } from '../lib/costcalc';
+  wireCalculators(document);
   // Exclusive: the black top dims as the bento slides over it (desktop; none with reduced motion)
   document.querySelectorAll<HTMLElement>('.gp--lux .gp__top').forEach((top) => {
     const win = document.querySelector<HTMLElement>('.gp--lux [data-xi-win]');

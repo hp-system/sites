@@ -190,6 +190,8 @@ const xAddress = viewer.exclusive ? addressOf(a) : '';
 const hasExclusive = xVideos.length + xDocs.length + xHistory.length > 0 || !!xAddress;
 // Τρία είδη, τρεις λίστες (#45): γη · επαγγελματικό/ξενοδοχείο · κατοικία.
 const facts = land ? landFactsOf(a, lang) : biz ? businessFactsOf(a, lang) : homeFactsOf(a, lang);
+// Sergei 2026-11-24: the facts drawn as the Features (icon + text); the icon is matched on the English label
+const factsEn = land ? landFactsOf(a, 'en') : biz ? businessFactsOf(a, 'en') : homeFactsOf(a, 'en');
 
 const types = schemaTypesOf(a);
 const isAccommodation = types.length > 1;          // η γη μένει σκέτο Product
@@ -531,11 +533,14 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
             /* Ό,τι ρωτάει πρώτο όποιος αγοράζει γη: χτίζεται; τι δρόμο έχει;
                ρεύμα, νερό; Η ίδια σειρά με το σημερινό site. Για σπίτι: κατάσταση,
                θέρμανση, στάθμευση· για ξενοδοχείο: αστέρια, δωμάτια, κλίνες (#45). */
-            <dl class:list={['lfacts', sheet.length > 0 && 'lfacts--ph']}>
-              {facts.map((f) => (
-                <div class="lfact"><dt>{f.label}</dt><dd>{f.value}</dd></div>
+            <ul class:list={['lfacts ffacts', sheet.length > 0 && 'lfacts--ph']}>
+              {facts.map((f, i) => (
+                <li class="ffact">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d={featureIcon(factsEn[i]?.label ?? f.label)} /></svg>
+                  <span><i class="ffact__k">{f.label}</i><b class="ffact__v">{f.value}</b></span>
+                </li>
               ))}
-            </dl>
+            </ul>
           )}
 
           {desc && (<>
@@ -867,11 +872,11 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
               <label class="sr-only" for="qf-p">{pui(lang, 'fPhone')}</label>
               <div class="qf__ph" id="qf-ph">
                 {/* #103 desktop: country code with search (George's DIAL list). */}
-                <button type="button" class="dial" id="dialBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="dialPop" aria-label={pui(lang, 'cbCountry')}>
+                <button type="button" class="dial" id="dialBtn" hidden={!!meFav?.phone} aria-haspopup="listbox" aria-expanded="false" aria-controls="dialPop" aria-label={pui(lang, 'cbCountry')}>
                   <span id="dialL" data-dial-l>🇬🇷 +30</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
                 </button>
-                <input id="qf-p" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder={pui(lang, 'fPhone')} value={meFav?.phone || undefined} />
+                <input id="qf-p" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder={pui(lang, 'fPhone')} value={meFav?.phone || undefined} readonly={!!meFav?.phone} title={meFav?.phone ? t(lang, 'form.ph_ok') : undefined} />
                 <div class="dial__pop" id="dialPop" hidden>
                   <div class="dial__s">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -1143,6 +1148,13 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
   .feats li { display: flex; gap: 10px; align-items: center; font-size: var(--fs-s0); color: var(--ink-2); }
   .feats svg { width: 19px; height: 19px; flex: none; color: var(--ink); }
+  /* the facts look like the Features (Sergei 2026-11-24): an icon, the name small above its value, three columns on desktop */
+  .lfacts.ffacts { list-style: none; padding: 0; border: 0; display: grid; gap: 16px var(--s4); grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .ffact { display: flex; gap: 10px; align-items: center; }
+  .ffact svg { width: 22px; height: 22px; flex: none; color: var(--ink); }
+  .ffact span { display: flex; flex-direction: column; min-width: 0; }
+  .ffact__k { font-style: normal; font-size: var(--fs-s-1); color: var(--faint); }
+  .ffact__v { font-weight: 400; font-size: var(--fs-s0); color: var(--ink-2); }
 
   .floors { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
   .fl { border: 1px solid var(--line-soft); padding: 14px 16px; }
@@ -1565,6 +1577,8 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
                color: var(--ink); font: inherit; font-size: var(--fs-s0); line-height: 1.5; resize: vertical; }
     .qf__msg:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
     .qf__ph { position: relative; display: flex; height: 38px; border: 1px solid var(--line); background: var(--paper); box-sizing: border-box; }
+    .qf__ph .dial[hidden] { display: none !important; }   /* a member's verified phone: no code picker (Sergei 2026-11-27) */
+    .qf__ph #qf-p[readonly] { color: var(--muted); }
     .qf__ph #qf-p { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; }
     .qf .dial { display: flex; flex: none; width: 88px; height: 100%; align-items: center; justify-content: space-between; gap: 4px; padding: 0 8px;
             background: transparent; border: 0; border-inline-end: 1px solid var(--line); font: inherit; font-size: var(--fs-s-1); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink); cursor: pointer; }
@@ -2001,8 +2015,13 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
     // #338 (2026-11-23): the cards no longer drift over the area photo (the photo scrolls with the page now); the band
     // only grows to hold them
     if (band && cards) {
-      const need = cards.offsetHeight + 48;
+      // Sergei 2026-11-24: the two glass cards drift down the photo again while the band crosses the screen (the photo
+      // itself keeps scrolling with the page — no fixed window); the band is taller than the cards to give them the room
+      const need = cards.offsetHeight + 160;
       if (band.clientHeight < need) band.style.minHeight = need + 'px';
+      const r = band.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (vh - r.height - r.top) / Math.max(1, vh - r.height - 96)));
+      cards.style.transform = `translateY(${(p * Math.max(0, band.clientHeight - cards.offsetHeight - 48)).toFixed(1)}px)`;
     }
     if (lock?.parentElement) {
       const lr = lock.parentElement.getBoundingClientRect();

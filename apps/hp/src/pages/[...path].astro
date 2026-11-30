@@ -132,7 +132,9 @@ let allItems: SiteProperty[] = [];
 const memberToken = Astro.cookies.get('member_token')?.value;
 const maybeProp = !isHome && rest.length === 2
   && rest[0].toLowerCase() === SLUG[lang].property.toLowerCase()
-  && REF_RE.test(rest[1]);
+  && REF_RE.test(rest[1])
+  // a list slug that looks like a reference is a list, not a property: bg «do-50000» (#372) matched REF_RE and answered 410
+  && !facetBySlug(lang, rest[1]);
 
 if (maybeProp) {
   try {

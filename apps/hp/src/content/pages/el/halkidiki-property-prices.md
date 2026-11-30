@@ -13,16 +13,12 @@ image: ''
 image_alt: ''
 widget: prices
 related:
-- label: Ακίνητα προς πώληση στην Κασσάνδρα
-  href: /ακινητα/κασσανδρα
-- label: Ακίνητα προς πώληση στη Σιθωνία
-  href: /ακινητα/σιθωνια
-- label: Ακίνητα προς πώληση στον Δήμο Αριστοτέλη
-  href: /ακινητα/αριστοτελης
-- label: Ακίνητα προς πώληση στη Νέα Προποντίδα
-  href: /ακινητα/νεα-προποντιδα
-- label: Φόροι και κόστος αγοράς ακινήτου
-  href: /en/articles/business-news/taxes-foreigners-properties-greece
+- label: Πώς αγοράζω
+  href: /αγορα-ακινητου-στην-ελλαδα
+- label: Ζωή στη Χαλκιδική
+  href: /halkidiki
+- label: Πουλήστε το ακίνητό σας
+  href: /πωληση
 toc: false
 old_url: /el/τιμες-ακινητων-χαλκιδικη
 # On the kit (D-20261110-SS-1, Sergei 2026-11-11 «все остальное да»)

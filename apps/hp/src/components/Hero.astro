@@ -98,7 +98,7 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
       </>
     ) : (
       <>
-        <h1 class="t-display">{h1b ? <>{h1a}{' '}<br />{h1b}</> : H1}</h1>
+        <h1 class="t-display">{h1b ? <>{h1a}<span class="sr-only">:</span>{' '}<br />{h1b}</> : H1}</h1>   {/* the colon stays in the text for search engines and screen readers, hidden on screen (#347) */}
         {/* Sergei 08/11: «hero.sub» («Singular collections…») removed — the ticker below carries the spec intro */}
       </>
     )}

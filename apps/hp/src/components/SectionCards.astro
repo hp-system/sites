@@ -24,6 +24,9 @@ const { cards } = Astro.props;
 <style>
   .sc { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s7); }
   @media (min-width: 900px) { .sc { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 96px; } }
+  /* a beige outline around the block, as the Design & construction box (Sergei 2026-11-30 «дай етому блоку рамку») */
+  .sc { border: 1px solid var(--paper-3); padding: var(--s5); }
+  @media (min-width: 900px) { .sc { padding: 56px; } }
   .sc__c { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
   .sc .sc__c .sc__h { margin: 0; font-size: var(--fs-s3); font-weight: 300; line-height: 1.15; letter-spacing: -.016em; color: var(--ink); text-wrap: balance; }
   .sc__txt { color: var(--muted); font-size: var(--fs-s0); line-height: 1.65; }

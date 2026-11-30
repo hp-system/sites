@@ -86,7 +86,7 @@ const rent = rentalUrl(id);
       <span>{facts}</span>
     </p>
     <p class="feature__acts">
-      <a class="btn btn--onphoto" href={propertyUrl(lang, id)} data-ev="property:feature_click">{t(lang, 'week.cta')}</a>
+      <a class="btn btn--onphoto btn--ghost" href={propertyUrl(lang, id)} data-ev="property:feature_click">   {/* transparent, as «Rent it» (Sergei 2026-11-30) */}{t(lang, 'week.cta')}</a>
       {/* Δεύτερο κουμπί ΜΟΝΟ όσο το ακίνητο ενοικιάζεται κιόλας — δες lib/contact.ts.
           Βγάζει τον επισκέπτη εκτός site, γι' αυτό είναι δευτερεύον και δηλωμένο. */}
       {rent && (
@@ -110,7 +110,7 @@ const rent = rentalUrl(id);
   .feature__copy { position: relative; width: 100%; color: #fff; padding: 0 var(--gut) var(--s6); }
   .feature__eyebrow { color: rgba(255,255,255,.72); }
   /* Ένα σκαλί πάνω από την κάρτα (26px): είναι το μεγαλύτερο ακίνητο της σελίδας. */
-  .feature__price { margin: var(--s3) 0 0; font-size: var(--fs-s4); line-height: 1.04; }
+  .feature__price { margin: var(--s3) 0 0; font-size: var(--fs-s4); line-height: 1.04; font-variant-numeric: lining-nums proportional-nums; }   /* Sergei 2026-11-30: digits read normally (tabular ones left gaps around each «1»), as the property page price */
   /* ΤΡΕΙΣ ΣΕΙΡΕΣ ΣΥΝΟΛΟ: τιμή · τίτλος · στοιχεία (George, 28/7).
      Ο τίτλος είχε `max-width: 17ch` και το «detached house — Σιθωνία» έσπαγε σε
      δύο γραμμές, χαλώντας τη στοίχιση με τις κάρτες από πάνω. */
@@ -121,7 +121,7 @@ const rent = rentalUrl(id);
   }
   .feature__facts {
     margin: var(--s2) 0 var(--s5); font-size: var(--fs-s-1); color: rgba(255,255,255,.86);
-    font-variant-numeric: lining-nums tabular-nums;
+    font-variant-numeric: lining-nums proportional-nums;
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   }
   /* Το ίδιο σήμα με την κάρτα, στην παλέτα της φωτογραφίας. */

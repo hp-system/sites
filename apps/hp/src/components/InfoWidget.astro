@@ -12,7 +12,7 @@ import { priceOf, priceVisible, refOf } from '../lib/api';
 import { money, sqm } from '../lib/format';
 import { muniKey } from '../lib/gate';
 import { listUrl, propertyUrl, type Lang } from '../lib/i18n';
-import { priceTables, fromPrice, TYPE_GUIDE, isPrePublished } from '../lib/prices';
+import { priceTables, priceMatrix, fromPrice, TYPE_GUIDE, isPrePublished } from '../lib/prices';
 import { AREA_PAGES, areaUrl } from '../content/areas/en';
 import { brand } from '../brand/index';
 
@@ -55,6 +55,13 @@ const w = lang === 'ru' ? W_RU : (W as Record<string, typeof W.en>)[lang] ?? W.e
 const eur = (n: number) => money(n, lang);
 
 const tables = kind === 'prices' ? priceTables(items, lang) : null;
+const matrix = kind === 'prices' ? priceMatrix(items, lang) : null;   // area × type (Sergei 2026-11-30)
+const MX: Record<string, { h: string; area: string; note: string }> = {
+  en: { h: 'Price per m² by area and property type', area: 'Area', note: 'Median asking price per m²: floor area for homes, plot for land. Click an area, a type or a price to see those properties.' },
+  el: { h: 'Τιμή ανά τ.μ. ανά περιοχή και τύπο ακινήτου', area: 'Περιοχή', note: 'Διάμεση ζητούμενη τιμή ανά τ.μ.: εμβαδόν για κατοικίες, οικόπεδο για γη. Πατήστε μια περιοχή, έναν τύπο ή μια τιμή για να δείτε τα ακίνητα.' },
+  ru: { h: 'Цена за м² по районам и типам недвижимости', area: 'Район', note: 'Медианная цена предложения за м²: площадь дома для жилья, площадь участка для земли. Нажмите на район, тип или цену, чтобы увидеть эти объекты.' },
+};
+const mx = MX[lang] ?? MX.en;
 const munis = AREA_PAGES.filter((p) => p.kind === 'municipality');
 const muniFrom = kind === 'greece-guide'
   ? munis.map((m) => ({ name: m.name, href: areaUrl(m.slug),
@@ -68,6 +75,22 @@ const priceText = (p: SiteProperty) => (priceVisible(p.attributes ?? {}) ? eur(p
 ---
 {tables && (
   <section class="pw" aria-labelledby="pw-homes">
+    {matrix && matrix.rows.length > 0 && (
+      <>
+        <h2 id="pw-mx">{mx.h}</h2>
+        <p class="pw-mxn">{mx.note}</p>
+        <div class="pw-scroll">
+          <table class="pw-mx">
+            <thead><tr><th scope="col">{mx.area}</th>{matrix.cols.map((c) => <th scope="col"><a href={c.href}>{c.name}</a></th>)}</tr></thead>
+            <tbody>
+              {matrix.rows.map((r) => (
+                <tr><th scope="row"><a href={r.href}>{r.name}</a></th>{r.cells.map((c) => <td>{c.perSqm ? <a href={c.href}>{eur(c.perSqm)}</a> : <span aria-label="—">—</span>}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
     <h2 id="pw-homes">{w.homesH}</h2>
     {tables.homes.length ? (
       <div class="pw-scroll">
@@ -153,4 +176,9 @@ const priceText = (p: SiteProperty) => (priceVisible(p.attributes ?? {}) ? eur(p
   .pw-from { font-size: var(--fs-s1); font-variant-numeric: tabular-nums; }
   .pw-note, .pw-empty { color: var(--ink-2, #3c4247); font-size: var(--fs-s0); }
   .pw-pre { list-style: none; padding: 0; }
+  /* area × type (Sergei 2026-11-30): every area, type and price is a link, quiet until hover */
+  .pw-mxn { margin: 0 0 var(--s3); color: var(--muted); font-size: var(--fs-s0); }
+  .pw-mx a { color: inherit; text-decoration: none; }
+  .pw-mx a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .pw-mx td span { color: var(--faint); }
 </style>

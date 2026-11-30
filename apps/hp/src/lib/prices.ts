@@ -11,7 +11,7 @@
 import type { Attrs, SiteProperty } from './api';
 import { priceOf, priceVisible } from './api';
 import { muniKey, municipalityOf } from './gate';
-import { catKey } from './listing';
+import { catKey, FACETS, PAIRS, facetUrl, paramsOf, matches } from './listing';
 import type { Lang } from './i18n';
 
 /** Fewer listings than this → the group is hidden (internal rule, never shown). */
@@ -113,4 +113,35 @@ export const TYPE_GUIDE: { label: string; text: string; keep: (a: Attrs) => bool
 /** Pre-published properties — the CRM has no such flag yet; this is where it plugs in. */
 export function isPrePublished(a: Attrs): boolean {
   return a.pre_published === true || a.pre_published === 'true' || a.publicationState === 'pre_published';
+}
+
+// ── Area × type (Sergei 2026-11-30: «страницу прайсов … про каждую ерию и тип недвижимости», with links) ──────
+// Median asking €/m² of each property type in each municipality: floor area for homes, plot for land. A cell needs
+// MIN_SAMPLE listings, else it stays empty (the number of listings is never shown). Each area, type and cell links
+// to its list: the area page, the type page, and the type in that area (the approved pair page, else the type list
+// filtered to the area).
+
+export type MatrixCol = { key: string; name: string; href: string };
+export type MatrixRow = { key: string; name: string; href: string; cells: { perSqm: number; href: string }[] };
+
+const MATRIX_TYPES = ['houses', 'villas', 'maisonettes', 'apartments', 'land'];
+const MATRIX_AREAS = ['kassandra', 'sithonia', 'aristotelis', 'propontida', 'polygyros'];
+
+export function priceMatrix(items: SiteProperty[], lang: Lang): { cols: MatrixCol[]; rows: MatrixRow[] } {
+  const types = MATRIX_TYPES.map((k) => FACETS.find((f) => f.key === k)!).filter(Boolean);
+  const areas = MATRIX_AREAS.map((k) => FACETS.find((f) => f.key === k)!).filter(Boolean);
+  const isPair = (a: string, b: string) => PAIRS.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+  const cols = types.map((t) => ({ key: t.key, name: t.name[lang], href: facetUrl(lang, t.key) }));
+  const rows = areas.map((m) => ({
+    key: m.key, name: m.name[lang], href: facetUrl(lang, m.key),
+    cells: types.map((t) => {
+      const q = { ...m.q, ...t.q } as any;
+      const per = items.map((p) => p.attributes ?? {})
+        .filter((a) => matches({ attributes: a } as any, q) && priceVisible(a) && priceOf(a) > 0 && sizeOf(a) > 0)
+        .map((a) => priceOf(a) / sizeOf(a)).sort((x, y) => x - y);
+      const href = isPair(m.key, t.key) ? facetUrl(lang, m.key, t.key) : facetUrl(lang, t.key) + paramsOf({ municipality: m.q.municipality } as any);
+      return { perSqm: per.length >= MIN_SAMPLE ? round(quantile(per, 0.5), t.key === 'land' ? 1 : 10) : 0, href };
+    }),
+  })).filter((r) => r.cells.some((c) => c.perSqm > 0));
+  return { cols, rows };
 }

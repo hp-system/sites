@@ -97,8 +97,23 @@ export function checkSpecPage(html, page, cluster, opts = {}) {
   if (!body.includes(norm(page.intro))) bad('intro text (rule 9)', 'differs from the spec');
   // The body may be shown whole, or cut at its H2s with something between the sections (home: each
   // section's own links, Sergei 08/11): every section must then appear word for word, in order.
-  if (!body.includes(norm(page.body))) {
-    const parts = page.body.split(/(?=<h2>)/).map(norm).filter(Boolean);
+  // The buying guide shows its steps section as the «Step by step» path (GuidePage, data-gst; Sergei 2026-11-19): the
+  // heading split in two, the step names without their closing «.»/«:», the lead line («The usual path looks like
+  // this:») not shown. There, that section counts when its heading, every step name and every step text are on the
+  // page; the rest of the section (after the list) is checked as usual. (Sergei 2026-11-30, option 1.)
+  let specBody = page.body;
+  if (/\bdata-gst\b/.test(p.body)) {
+    const sec = page.body.split(/(?=<h2>)/).find((sc) => /<p>[^<]*<\/p>\s*<ul>(\s*<li>\s*<strong>[\s\S]*?<\/li>){6,}\s*<\/ul>/.test(sc));
+    const m = sec?.match(/<h2>([\s\S]*?)<\/h2>\s*<p>[^<]*<\/p>\s*<ul>([\s\S]*?)<\/ul>/);
+    if (sec && m) {
+      const want = [...m[1].split(':'), ...[...m[2].matchAll(/<li>\s*<strong>([\s\S]*?)<\/strong>\s*([\s\S]*?)<\/li>/g)].flatMap((x) => [x[1].replace(/[.:]\s*$/, ''), x[2]])];
+      const missing = want.map(norm).filter((x) => x && !body.includes(x));
+      if (missing.length) bad('body text (rule 9)', `step-by-step block lacks: ${missing[0].slice(0, 60)}`);
+      specBody = page.body.replace(m[0].replace(/^<h2>[\s\S]*?<\/h2>\s*/, ''), '');   // the H2 and the text after the list stay in the accordion
+    }
+  }
+  if (!body.includes(norm(specBody))) {
+    const parts = specBody.split(/(?=<h2>)/).map(norm).filter(Boolean);
     let at = 0;
     const ok = parts.every((x) => { const i = body.indexOf(x, at); if (i < 0) return false; at = i + x.length; return true; });
     if (!ok) bad('body text (rule 9)', 'differs from the spec');
@@ -109,7 +124,7 @@ export function checkSpecPage(html, page, cluster, opts = {}) {
   }
   // Each block must be found AFTER the previous one (the same words may also appear earlier, e.g. in the meta).
   let pos = body.indexOf(norm(page.h1));
-  for (const [name, s] of [['intro', page.intro], ['body', page.body], ['FAQ', page.faq[0]?.a]]) {
+  for (const [name, s] of [['intro', page.intro], ['body', specBody], ['FAQ', page.faq[0]?.a]]) {
     if (!s || pos < 0) break;
     const next = body.indexOf(norm(s).slice(0, 60), pos + 1);
     if (next < 0) { bad('layout order (rule 9)', `${name} not after the previous block (H1 → intro → grid → body → FAQ)`); break; }

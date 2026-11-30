@@ -189,6 +189,8 @@
 .ra__b::before { content: ''; position: absolute; inset-block: -16px; }
 .ra__b--p::before { inset-inline-start: -24px; inset-inline-end: 0; }
 .ra__b--n::before { inset-inline-start: 0; inset-inline-end: -24px; }
+/* phone: the arrow sits at the page edge — the wider hit area made the page scroll sideways by 24 px */
+@media (max-width: 767px) { .ra__b--p::before { inset-inline-start: 0; } .ra__b--n::before { inset-inline-end: 0; } }
 
 /* ── #365 the questions on every page look like the SEO rows (Sergei 2026-11-24): hairlines between rows only, regular
    weight in the quiet ink, a thin plus that turns into a minus, the answer in muted text ── */

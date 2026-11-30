@@ -234,6 +234,14 @@ const has = (k: string) => pageExists(k as any);
   .burger i:nth-child(2) { top: 21px; }
   .burger i:nth-child(3) { top: 26px; }
 
+  /* phone (2026-11-30 mobile pass): the logo never shrinks — it did, and its word ran under the phone number.
+     The row is logo + number + account + menu: 12px apart; below 390px the number shows as its icon (aria-label keeps it). */
+  @media (max-width: 759px) {
+    .brandlink { flex: none; }
+    .site-header__in { gap: 12px; }
+  }
+  @media (max-width: 389px) { .tel__n { display: none; } }
+
   @media (min-width: 760px) {
     .site-header__in { padding: 22px var(--gut); }
     .brandlink__sm { display: none; }

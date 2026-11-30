@@ -43,6 +43,13 @@ const pages = Math.ceil(items.length / 4);
 
 <style>
   .grid { display: grid; gap: 30px; }
+  /* phone (2026-11-30 mobile pass): a row you swipe, the next card peeking — seven cards one under another ran 2,300 px */
+  @media (max-width: 759px) {
+    .grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+            margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); scroll-padding-inline: var(--gut); scrollbar-width: none; }
+    .grid::-webkit-scrollbar { display: none; }
+    .grid > :global(.card) { flex: none; width: 84%; scroll-snap-align: start; }
+  }
   @media (min-width: 760px) {
     .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 26px; }
   }

@@ -272,4 +272,6 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
   .hero--night .hero__wall { mix-blend-mode: screen; filter: contrast(2.2) brightness(.3); }
   .hero__when { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 var(--s4); min-height: 1.5em; font-size: var(--fs-s-1);
                 letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.78); font-variant-numeric: tabular-nums; }
+  /* phone (2026-11-30 mobile pass): the title one step down (35 instead of 44) — it took six lines */
+  @media (max-width: 759px) { .hero .t-display { font-size: var(--fs-s4); } }
 </style>

@@ -46,6 +46,10 @@ const msg = heroMessage(lang, new Date(), isProd(Astro.request, Astro.url) ? nul
 const photo = msg?.look === 'photo' && msg.shot ? { url: msg.shot.url, tag: 'hero', focal: msg.shot.focal } as Photo : basePhoto;
 const plain = msg?.look === 'plain';
 const video = msg?.look === 'video' ? msg.video : undefined;
+// Sergei 2026-11-30 («поставь светлые ставни на главную»): with no dated message the home top is a light wall with afternoon
+// sun through a louvred window drifting slowly (_media/hero-3d, «Light through shutters», cream ground); the photo
+// stays as the fallback picture for messages. Data saver / reduced motion: the still wall.
+const wall = !msg;
 
 // 🛡️ Η ΤΡΥΠΑ ΤΗΣ ΕΦΕΔΡΕΙΑΣ. Το `home.ts` βάζει `tag: 'hero'` ΜΟΝΟ όταν η
 //    φωτογραφία βγαίνει από τον δικό μας πίνακα τοπίων. Αν ο πίνακας αδειάσει,
@@ -58,7 +62,7 @@ const src = photo ? clean(photo.url) : '';
 const setBig = photo ? cleanSrcSet(photo.url) : '';
 const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
 ---
-<div class:list={['hero', msg && 'hero--msg', plain && 'hero--plain']} style={focalStyle(photo)} data-hero-msg={msg?.id}>
+<div class:list={['hero', msg && 'hero--msg', plain && 'hero--plain', wall && 'hero--wall']} style={focalStyle(photo)} data-hero-msg={msg?.id}>
   <div class="hero__bg">
     {/* a video message: muted loop over its poster; data saver / reduced motion keep the poster only */}
     {video && (
@@ -69,7 +73,10 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
         ζητούσε 1170px και κατέβαζε το πλήρες **1920×1280, 669 KB** — LCP
         4.405 ms σε Slow 4G. Κάτω από 760px δίνουμε μόνο 400/800.
         Το σχόλιο μένει ΕΞΩ από το `{cond && ()}` — μέσα σπάει το build. */}
-    {src && !plain && !video && (
+    {wall && (
+      <video class="hero__wall" src="/media/hero/wall-shutters.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    )}
+    {src && !plain && !video && !wall && (
       <picture>
         <source media="(max-width: 759px)" srcset={setSmall} sizes="100vw" />
         <img src={src}
@@ -81,7 +88,7 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
   </div>
   <div class="scrim scrim--bottom"></div>
 
-  <Header lang={lang} />
+  <Header lang={lang} solid={wall} />
   <MobileMenu lang={lang} munis={munis} total={total} />
 
   <div class="hero__copy">
@@ -111,10 +118,10 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
       </div>
     )}
   </div>
-  {video && (
+  {(video || wall) && (
     <script is:inline>
       (function () {
-        var v = document.querySelector('.hero__vid'); if (!v) return;
+        var v = document.querySelector('.hero__vid, .hero__wall'); if (!v) return;
         var save = navigator.connection && navigator.connection.saveData;
         if (save || matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.preload = 'none'; }
       })();
@@ -198,4 +205,14 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
     }
     .hero__sub { max-width: none; }
   }
+  /* the light wall (Sergei 2026-11-30): a cream ground, the shutters' light multiplied onto it, dark words, the solid header */
+  .hero--wall { justify-content: space-between; }
+  .hero--wall .hero__bg { background: var(--paper-2); }
+  .hero__wall { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply;
+                filter: contrast(.4) brightness(2.2); }   /* a light wall, the sun stripes near white */
+  .hero--wall .scrim { display: none; }
+  .hero--wall .hero__copy { color: var(--ink); }
+  .hero--wall .hero__copy h1 { font-weight: 300; }
+  .hero--wall :is(.hero__tx, .hero__track::after) { color: var(--ink-2); }
+  .hero--wall .hero__track::after { color: var(--ink-2); }
 </style>

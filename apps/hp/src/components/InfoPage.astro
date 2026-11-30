@@ -768,7 +768,7 @@ if (faqItems.length) {
         </div>
       </section>
     )}
-    {!(d.contact_card && d.form) && !(readCar && prtLogos.length > 0 && !fresh) && !(d.form_top && d.form) && <header class:list={['wrap info-top w1-top', { 'w1-top--c': d.widget === 'prices' || d.key === 'why-register' }]}>
+    {!(d.contact_card && d.form) && !(readCar && prtLogos.length > 0 && !fresh) && !(d.form_top && d.form) && <header class:list={['wrap info-top w1-top', { 'w1-top--c': d.widget === 'prices' || d.key === 'why-register' || d.section === 'legal' }]}>
       <div class="w1-top__txt">
         <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
           {crumbs.slice(0, -1).map((c, i) => (
@@ -792,7 +792,7 @@ if (faqItems.length) {
         )}
       </div>
       {topVid && <div class="w1-top__vid" set:html={topVid} />}
-      {deskImg && d.widget !== 'prices' && d.key !== 'why-register' && (
+      {deskImg && d.widget !== 'prices' && d.key !== 'why-register' && d.section !== 'legal' && (
         /* Desktop only: phones get a 1-pixel placeholder and never download the photo. */
         <picture class="w1-top__img w1-d">
           <source media="(min-width: 1024px)" srcset={deskSet} sizes="(min-width: 1280px) 584px, 46vw" />
@@ -883,7 +883,7 @@ if (faqItems.length) {
           </div>
         </section>
       ) :
-      <ReadPage lang={lang} heads={readHeads} side={false}>
+      <ReadPage lang={lang} heads={readHeads} side={false} plain={d.section === 'legal'}>
         <Content />
         {d.widget && <div class="rp-wide"><InfoWidget kind={d.widget} items={items} member={Boolean(memberToken)} lang={lang} /></div>}
         {d.cards.length > 0 && (

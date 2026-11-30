@@ -28,6 +28,19 @@ export const DEFAULTS: Inputs = {
 export const eur = (n: number) => '€' + Math.round(n).toLocaleString('en-GB');
 export const pct = (n: number) => (n * 100).toFixed(2) + ' %';
 
+/**
+ * The notary's fee on the deed price, by the official sliding scale (Sergei 2026-11-30: «делай 1» — a flat 1 % overstated
+ * it; e.g. €350,000 → about €2,570 + VAT instead of €3,500 + VAT). Each band's rate applies to the part of the price in it:
+ * 0.8 % to €120,000 · 0.7 % to €380,000 · 0.65 % to €2,000,000 · 0.55 % to €4,500,000 · 0.45 % above. Copies and small
+ * fees come on top. The bands are to be confirmed by the lawyer / accountant (the page says so).
+ */
+export function notaryFee(price: number): number {
+  const bands: [number, number][] = [[120000, 0.008], [380000, 0.007], [2000000, 0.0065], [4500000, 0.0055], [Infinity, 0.0045]];
+  let fee = 0, from = 0;
+  for (const [to, rate] of bands) { if (price <= from) break; fee += (Math.min(price, to) - from) * rate; from = to; }
+  return fee;
+}
+
 export function rentTax(r: number): number {
   const t = r * 0.95;
   let tax = 0, prev = 0;
@@ -58,7 +71,7 @@ export function compute(v: Inputs): Result {
     oneoff.push(['Transfer tax ' + (r === RATES.tt2027 ? '15 % (announced non-EU rate, planned 1 Jul 2027)' : '3.09 %'), tt]); total += tt;
     if (v.ptype === 'newsusp') notes.push(['ok', 'New build under the VAT suspension (Law 5246/2025, until 31 Dec 2026): 3.09 % instead of 24 % VAT, saving ' + eur(p * RATES.vat - p * RATES.tt) + '.']);
   }
-  if (v.notary) { const n = p * RATES.notary * 1.24; oneoff.push(['Notary ≈1 % + 24 % VAT', n]); total += n; }
+  if (v.notary) { const n = notaryFee(p) * 1.24; oneoff.push(['Notary (official scale) + 24 % VAT', n]); total += n; }
   if (v.lawyer) { const l = p * RATES.lawyer * 1.24; oneoff.push(['Lawyer ≈1 % + 24 % VAT', l]); total += l; }
   if (v.registry) { const g = p * RATES.registry; oneoff.push(['Land registry ≈0.5 %', g]); total += g; }
 
@@ -111,7 +124,7 @@ export function calcHtml(id = 'cc'): string {
 <div class="c-chk">
 <label for="${id}-r27" hidden><input id="${id}-r27" type="checkbox" data-k="rate2027"> Apply the announced 15 % non-EU rate (planned from 1 July 2027, not yet law)</label>
 <label for="${id}-ins"><input id="${id}-ins" type="checkbox" data-k="insured" checked> Home insured against natural disasters (−20 % ENFIA)</label>
-<label for="${id}-not"><input id="${id}-not" type="checkbox" data-k="notary" checked> Notary ~1 % + VAT</label>
+<label for="${id}-not"><input id="${id}-not" type="checkbox" data-k="notary" checked> Notary (scale) + VAT</label>
 <label for="${id}-law"><input id="${id}-law" type="checkbox" data-k="lawyer" checked> Lawyer ~1 % + VAT</label>
 <label for="${id}-reg"><input id="${id}-reg" type="checkbox" data-k="registry" checked> Land registry ~0.5 %</label>
 </div>

@@ -69,15 +69,15 @@ import { consentText } from '../lib/consent';
         </nav>
       </div>
 
+      <nav aria-label={t(lang, 'foot.types')}>   {/* types before areas (Sergei 2026-11-30) */}
+        <p data-h class="fcol__h">{t(lang, 'foot.types')}</p>
+        {typeLinks.map((x) => (<a href={x.href}>{x.name}</a>))}
+      </nav>
+
       <nav aria-label={t(lang, 'foot.areas')}>
         <p data-h class="fcol__h">{t(lang, 'foot.areas')}</p>
         {areaLinks.map((x) => (<a href={x.href}>{x.name}</a>))}
         <a href={listUrl(lang)}>{t(lang, 'foot.properties')}</a>
-      </nav>
-
-      <nav aria-label={t(lang, 'foot.types')}>
-        <p data-h class="fcol__h">{t(lang, 'foot.types')}</p>
-        {typeLinks.map((x) => (<a href={x.href}>{x.name}</a>))}
       </nav>
 
       <nav aria-label={t(lang, 'foot.services')}>

@@ -80,6 +80,12 @@ const { lang, items, from, headHref } = Astro.props;
   .atile:hover .atile__t b { transform: translateY(-2px); }
   .area-ha { color: inherit; text-decoration: none; }
   .area-ha:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  /* the hover arrow, as the footer links (Sergei 2026-11-30); drawn by CSS so the link text stays exact */
+  .area-ha::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .3s ease; }
+  .area-ha:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
+  :global([dir='rtl']) .area-ha::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
+  :global([dir='rtl']) .area-ha:is(:hover, :focus-visible)::after { transform: translateX(-4px) scaleX(-1); }
+  @media (prefers-reduced-motion: reduce) { .area-ha::after { transition: none; } }
   .alinks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: var(--s4); font-size: var(--fs-s0); }
   .alinks a { color: var(--muted); transition: color .15s ease; }
   .alinks a:hover { color: var(--ink); }

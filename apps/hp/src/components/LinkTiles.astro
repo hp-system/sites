@@ -258,6 +258,12 @@ for (const arr of [secTiles, rowTiles, typeTiles, pageAreas]) arr.forEach((x) =>
   .lt__sub { margin: 0; font-size: var(--fs-s0); color: var(--muted); }
   .lt__ha { color: inherit; text-decoration: none; }
   .lt__ha:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  /* the hover arrow, as the footer links (Sergei 2026-11-30); drawn by CSS so the link text stays exact */
+  .lt__ha::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .3s ease; }
+  .lt__ha:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
+  :global([dir='rtl']) .lt__ha::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
+  :global([dir='rtl']) .lt__ha:is(:hover, :focus-visible)::after { transform: translateX(-4px) scaleX(-1); }
+  @media (prefers-reduced-motion: reduce) { .lt__ha::after { transition: none; } }
   .lt__lbl { margin: 0; color: var(--faint); }
   .lt__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: var(--fs-s0); }
   .lt__links a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }

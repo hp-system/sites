@@ -86,8 +86,9 @@ const secs = menuSections(lang);
           <li><details class="mm__sec">
             <summary class="mm__sh">{sec.label}<i aria-hidden="true"></i></summary>
             <ul class="mm__list mm__list--sub">{sec.items!.map((it) => <li><a href={it.href}><span>{it.label}</span></a></li>)}</ul>
-            {/* Buy also lists the property types (the spec pages P04–P08 and hotels): the old phone menu was the only
-                place linking some of them, and a page nobody links is lost to search engines (test-nav-links, 2026-11-30) */}
+            {/* Buy also lists the areas and the property types: the old phone menu was the only way to some area and
+                type pages, and a page nobody links is lost to search engines (test-nav-links, 2026-11-30) */}
+            {i === 0 && <ul class="mm__list mm__list--sub mm__list--kinds">{munis.map((m) => <li><a href={muniHref(m.key ?? m.name)}><span>{m.name}</span></a></li>)}</ul>}
             {i === 0 && <ul class="mm__list mm__list--sub mm__list--kinds">{KINDS.map(([label, v]) => <li><a href={kindHref(v)}><span>{label}</span></a></li>)}</ul>}
           </details></li>
         ))}

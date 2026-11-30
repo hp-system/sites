@@ -18,7 +18,7 @@ float windowLight(vec2 p, float ph) {
   vec2 c = vec2(mix(-2.7, 2.7, ph), .05 + .08 * sin(ph * 3.14159));
   float shear = mix(.85, -.85, ph) + M.x * .06;
   vec2 q = p - c; q.x -= shear * q.y;
-  vec2 size = vec2(.42 + .18 * sin(ph * 3.14159), .66);
+  vec2 size = vec2(.95 + .25 * sin(ph * 3.14159), .66);   // wider leaves, longer slats (Sergei 2026-11-30 «сделай их длинее в ширину»)
   float soft = .045 + .08 * abs(shear) + .03 * (q.y + size.y);
   q += (vec2(fbm(p * 2.5 + 3.), fbm(p * 2.5 + 9.)) - .5) * .03;
   float frame = smoothstep(size.x + soft, size.x - soft, abs(q.x)) * smoothstep(size.y + soft, size.y - soft, abs(q.y));

@@ -54,6 +54,8 @@ const wall = !msg;
 const wallPick = isProd(Astro.request, Astro.url) ? null : Astro.url.searchParams.get('wall');
 // ?wall=dark: the same louvres reversed — light stripes on a dark wall (Sergei 2026-11-30 «а сделай темную наоборот»)
 const wallDark = wall && wallPick === 'dark';
+// the default since 2026-11-30: «Winter Light», dark (lib/winter-light.ts); ?wall=shutters keeps the white louvres to compare
+const winter = wall && !wallPick;
 const wallImg = wallPick === 'relief' ? '/media/hero/hero-relief.jpg' : wallPick === 'dawn' ? '/media/hero/hero-dawn.jpg' : '';
 
 // 🛡️ Η ΤΡΥΠΑ ΤΗΣ ΕΦΕΔΡΕΙΑΣ. Το `home.ts` βάζει `tag: 'hero'` ΜΟΝΟ όταν η
@@ -67,7 +69,7 @@ const src = photo ? clean(photo.url) : '';
 const setBig = photo ? cleanSrcSet(photo.url) : '';
 const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
 ---
-<div class:list={['hero', msg && 'hero--msg', plain && 'hero--plain', wall && 'hero--wall', wallDark && 'hero--dark']} style={focalStyle(photo)} data-hero-msg={msg?.id}>
+<div class:list={['hero', msg && 'hero--msg', plain && 'hero--plain', wall && 'hero--wall', (wallDark || winter) && 'hero--dark']} style={focalStyle(photo)} data-hero-msg={msg?.id}>
   <div class="hero__bg">
     {/* a video message: muted loop over its poster; data saver / reduced motion keep the poster only */}
     {video && (
@@ -79,7 +81,8 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
         4.405 ms σε Slow 4G. Κάτω από 760px δίνουμε μόνο 400/800.
         Το σχόλιο μένει ΕΞΩ από το `{cond && ()}` — μέσα σπάει το build. */}
     {wall && wallImg && <img class="hero__still" src={wallImg} alt="" width="1920" height="1080" fetchpriority="high" decoding="async" />}
-    {wall && !wallImg && (
+    {winter && <canvas class="hero__gl" data-winter aria-hidden="true"></canvas>}
+    {wall && !wallImg && !winter && (
       <video class="hero__wall" src="/media/hero/wall-shutters-wide.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
     )}
     {src && !plain && !video && !wall && (
@@ -94,7 +97,7 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
   </div>
   <div class="scrim scrim--bottom"></div>
 
-  <Header lang={lang} solid={wall && !wallDark} />
+  <Header lang={lang} solid={wall && !wallDark && !winter} />
   <MobileMenu lang={lang} munis={munis} total={total} />
 
   <div class="hero__copy">
@@ -134,6 +137,15 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
     </script>
   )}
 </div>
+
+{winter && (
+  <script>
+    import { mountWinterLight } from '../lib/winter-light';
+    const c = document.querySelector<HTMLCanvasElement>('.hero__gl');
+    const get = c ? mountWinterLight(c, 20) : null;
+    if (get) (window as any).__hpWinterT = get;   // HomePage hands the time to the list (one move)
+  </script>
+)}
 
 <style>
   .hero {
@@ -233,4 +245,5 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
   .hero--dark .hero__copy { color: #fff; }
   .hero--dark :is(.hero__tx, .hero__track::after) { color: rgba(255,255,255,.82); }
   .hero--dark .hero__track::after { color: rgba(255,255,255,.82); }
+  .hero__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 </style>

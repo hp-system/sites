@@ -370,7 +370,7 @@ const saveHref = `${prefix(lang)}/login?next=${encodeURIComponent(saveBack)}&sav
 // the search as the panel keeps it (the list's own parameters) and as the member reads it there
 const saveQ = paramsOf({ ...q, page: undefined, sort: undefined, per: undefined } as Query).replace(/^\?/, '');   // the search itself: no page or order
 const saveText = [...facets.map((f) => f.name[lang]), ...tags.map((g) => g.text)].join('; ');
-const panelHref = `${prefix(lang)}/panel/request`;
+const panelHref = viewer.member ? `${prefix(lang)}/panel/request` : `${prefix(lang)}/login?next=${encodeURIComponent(`${prefix(lang)}/panel/request`)}`;   // a guest: straight to sign-in, no redirect hop
 
 // Pager numbers: 1 … n-1 n n+1 … last (as the design).
 const pgList = (() => {

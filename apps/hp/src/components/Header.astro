@@ -108,13 +108,7 @@ const has = (k: string) => pageExists(k as any);
         Πριν, το μόνο τηλέφωνο ήταν μέσα στο κλειστό μενού και στο υποσέλιδο —
         δηλαδή μετά από πέντε οθόνες κύλισης. Σε αγορά όπου η απόφαση γίνεται με
         ένα τηλεφώνημα, αυτό είναι χαμένος πελάτης. Ένα πάτημα, από την 1η οθόνη. */}
-    <a class="tel" href={co.phoneHref} aria-label={co.phone} data-ev="call:header">
-      <svg viewBox="0 0 18 18" aria-hidden="true">
-        <path d="M5.2 2.6h2.1l1.1 2.8-1.5 1.1a8.4 8.4 0 0 0 4.6 4.6l1.1-1.5 2.8 1.1v2.1a1.3 1.3 0 0 1-1.4 1.3A12.6 12.6 0 0 1 3.9 4A1.3 1.3 0 0 1 5.2 2.6Z"
-              fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
-      </svg>
-      <span class="tel__n num"><bdi dir="ltr">{co.phone}</bdi></span>
-    </a>
+    {/* Sergei 2026-11-30: «номер телефона убрать с шапки» — the number is in the menu, on Contact, in the footer and in the property page's call bar */}
     {/* Ο διακόπτης γλώσσας ζει εδώ στο desktop· στο κινητό είναι ΠΡΩΤΟΣ μέσα στο μενού. */}
     <span class="langslot"><LangSwitch lang={lang} tone={solid ? 'plain' : 'onphoto'} pathFor={pathFor} /></span>
     {/* ⚠️ ΣΗΜΑΝΣΗ: κάθε σημείο εγγραφής έχει ΔΙΚΟ ΤΟΥ όνομα συμβάντος.
@@ -195,12 +189,11 @@ const has = (k: string) => pageExists(k as any);
   .burger i:nth-child(3) { top: 26px; }
 
   /* phone (2026-11-30 mobile pass): the logo never shrinks — it did, and its word ran under the phone number.
-     The row is logo + number + account + menu: 12px apart; below 390px the number shows as its icon (aria-label keeps it). */
+     The row is logo + account + menu, 12px apart. */
   @media (max-width: 759px) {
     .brandlink { flex: none; }
     .site-header__in { gap: 12px; }
   }
-  @media (max-width: 389px) { .tel__n { display: none; } }
 
   @media (min-width: 760px) {
     .site-header__in { padding: 22px var(--gut); }

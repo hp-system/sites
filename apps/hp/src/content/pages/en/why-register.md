@@ -40,4 +40,11 @@ look: wave1
 
 ## Three levels of access
 
-Every visitor sees our properties with their municipality, price, description and the photos we choose to show. A **free member** also sees the village or area, the map at village level and the secret portfolio, and can keep favourites and saved searches. **Exclusive access** is granted by our office on request and opens everything else: the exact location, the price history, videos and documents, and the most discreet listings. Your role — buyer, owner or agent — is separate from your level of access: an owner can be an Exclusive member too.
+<!-- Sergei 2026-11-30: George's paragraph set as the Exclusive list (a name, then its line); the words kept -->
+<ul class="wr-list">
+<li><b>Every visitor</b><span>Sees our properties with their municipality, price, description and the photos we choose to show.</span></li>
+<li><b>Free member</b><span>Also sees the village or area, the map at village level and the secret portfolio, and can keep favourites and saved searches.</span></li>
+<li><b>Exclusive access</b><span>Granted by our office on request. Opens everything else: the exact location, the price history, videos and documents, and the most discreet listings.</span></li>
+</ul>
+
+Your role — buyer, owner or agent — is separate from your level of access: an owner can be an Exclusive member too.

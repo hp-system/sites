@@ -1532,8 +1532,16 @@ if (faqItems.length) {
   /* Why register (Sergei 2026-11-30): George's text centred, the three ways to join in a beige outline */
   .wr { padding-block: var(--s6) var(--s8); background: var(--paper); }
   .wr__in { display: grid; gap: var(--s6); }
-  .wr__txt { max-width: 70ch; margin-inline: auto; text-align: center; color: var(--muted); font-size: var(--fs-s0); line-height: 1.65; }
-  .wr__txt :global(h2) { margin: 0 0 var(--s3); font-size: var(--fs-s3); font-weight: 300; color: var(--ink); }
+  /* the levels as the Exclusive list (Sergei 2026-11-30 «текст сделай как на скриншоте»): a small label, each level's name in
+     ink, its line in muted ink, a hairline between */
+  .wr__txt { width: 100%; max-width: 70ch; margin-inline: auto; color: var(--muted); font-size: var(--fs-s0); line-height: 1.6; }
+  .wr__txt :global(h2) { margin: 0 0 var(--s2); font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .wr__txt :global(.wr-list) { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; }
+  .wr__txt :global(.wr-list li) { display: grid; gap: var(--s1); padding-block: var(--s4); min-width: 0; }
+  .wr__txt :global(.wr-list li + li) { border-top: 1px solid var(--line); }
+  .wr__txt :global(.wr-list b) { font-size: var(--fs-s0); font-weight: 600; line-height: 1.4; color: var(--ink); }
+  .wr__txt :global(.wr-list span) { font-size: var(--fs-s1); line-height: 1.5; color: var(--muted); }
+  .wr__txt :global(p) { margin: 0; color: var(--muted); }
   .wr__txt :global(strong) { color: var(--ink); font-weight: 600; }
   .wr__roles { list-style: none; margin: 0; padding: var(--s5); display: grid; gap: var(--s5); border: 1px solid var(--paper-3); }
   @media (min-width: 900px) { .wr__roles { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 64px; padding: 56px; } }

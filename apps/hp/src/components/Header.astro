@@ -70,10 +70,6 @@ const item = (id: string): Item => ({
   href: pathOf(id, lang) ?? '#',
   label: (lang === 'el' ? LABEL_EL[id] : lang === 'ru' ? LABEL_RU[id] : undefined) ?? LABEL[id] ?? nameOf(id),
 });
-const nav5: Sec[] | null = MENU_LANGS.includes(lang) ? [
-  // Sergei 2026-11-25: the full search, the areas and the types are on the pages below; the header keeps only the most
-  // valuable: everything, the luxury list (the brand's direction) and the areas (the Halkidiki guide, its area tiles first)
-  { label: t(lang, 'nav.buy'), items: [item('P02'), { href: facetUrl(lang, 'luxury'), label: FACETS.find((f) => f.key === 'luxury')!.name[lang] }, { ...item('P21'), label: t(lang, 'nav.g_areas') }] },
 const HOW_BUY: Record<Lang, string> = { en: 'How to buy', el: 'Πώς αγοράζω', bg: 'Как да купя', sr: 'Kako kupiti', de: 'So kaufen Sie', ro: 'Cum cumpăr', tr: 'Nasıl satın alınır', he: 'איך קונים', ru: 'Как купить' };
 const nav5: Sec[] | null = MENU_LANGS.includes(lang) ? [
   // Sergei 2026-11-25: the full search, the areas and the types are on the pages below; the header keeps only the most

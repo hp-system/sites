@@ -164,6 +164,13 @@ const priceText = (p: SiteProperty) => (priceVisible(p.attributes ?? {}) ? eur(p
 <style>
   .pw { margin: var(--s6, 48px) 0 0; }
   .pw h2 { margin-top: var(--s5, 32px); }
+  .pw h2 ~ h2 { margin-top: 96px; }   /* more air between the tables (Sergei 2026-11-30) */
+  /* each row lights up under the pointer (Sergei 2026-11-30) */
+  .pw tbody tr { transition: background-color .15s ease; }
+  .pw tbody tr:hover { background: var(--paper-2); }
+  .pw tbody tr > :first-child { padding-left: 12px; }
+  .pw thead tr > :first-child { padding-left: 12px; }
+  @media (prefers-reduced-motion: reduce) { .pw tbody tr { transition: none; } }
   .pw-scroll { overflow-x: auto; }
   .pw table { display: table; width: 100%; margin: 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .pw th, .pw td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line, #e5e3de); }

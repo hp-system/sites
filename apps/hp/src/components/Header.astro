@@ -70,10 +70,12 @@ const item = (id: string): Item => ({
   href: pathOf(id, lang) ?? '#',
   label: (lang === 'el' ? LABEL_EL[id] : lang === 'ru' ? LABEL_RU[id] : undefined) ?? LABEL[id] ?? nameOf(id),
 });
+const HOW_BUY: Partial<Record<Lang, string>> = { en: 'How to buy', el: 'Πώς αγοράζω', bg: 'Как да купя', sr: 'Kako kupiti', de: 'So kaufen Sie', ro: 'Cum cumpăr', tr: 'Nasıl satın alınır', he: 'איך קונים', ru: 'Как купить' };
 const nav5: Sec[] | null = MENU_LANGS.includes(lang) ? [
   // Sergei 2026-11-25: the full search, the areas and the types are on the pages below; the header keeps only the most
+  // Sergei 2026-11-30: «How to buy» (the buying guide P19, priority A) as the fourth Buy item; short, as the other items
   // valuable: everything, the luxury list (the brand's direction) and the areas (the Halkidiki guide, its area tiles first)
-  { label: t(lang, 'nav.buy'), items: [item('P02'), { href: facetUrl(lang, 'luxury'), label: FACETS.find((f) => f.key === 'luxury')!.name[lang] }, { ...item('P21'), label: t(lang, 'nav.g_areas') }] },
+  { label: t(lang, 'nav.buy'), items: [item('P02'), { href: facetUrl(lang, 'luxury'), label: FACETS.find((f) => f.key === 'luxury')!.name[lang] }, { ...item('P21'), label: t(lang, 'nav.g_areas') }, { ...item('P19'), label: HOW_BUY[lang] ?? HOW_BUY.en }] },
   { label: t(lang, 'nav.sell'), items: ['P24', 'P26', 'P37', 'P40'].map(item) },
   { label: t(lang, 'nav.build'), items: [item('P39')] },
   { label: t(lang, 'nav.exclusive'), items: ['P52', 'P23', 'P53'].map(item) },

@@ -33,24 +33,20 @@
     "Kupovina na Halkidikiju uz našu agenciju"
   ],
   "faqQuestions": [
-    "Da li državljani Srbije, BiH, Crne Gore i Severne Makedonije mogu da kupe nekretninu u Grčkoj?",
-    "Koliki su ukupni troškovi kupovine nekretnine u Grčkoj?",
-    "Da li je moguće kupiti nekretninu u Grčkoj na kredit?",
+    "Koliko traje kupovina nekretnine u Grčkoj?",
+    "Da li mi je potreban advokat za kupovinu nekretnine u Grčkoj?",
     "Da li moram lično da budem u Grčkoj prilikom potpisivanja ugovora?",
-    "Da li kupovinom nekretnine u Grčkoj dobijam boravišnu dozvolu?"
+    "Da li kupovinom nekretnine u Grčkoj dobijam boravišnu dozvolu?",
+    "Mogu li da izdajem nekretninu u Grčkoj?"
   ],
   "faq": [
     {
-      "q": "Da li državljani Srbije, BiH, Crne Gore i Severne Makedonije mogu da kupe nekretninu u Grčkoj?",
-      "a": "Da. Državljani Srbije, BiH, Crne Gore i Severne Makedonije mogu da kupe nekretninu u Grčkoj pod istim osnovnim uslovima kao i drugi kupci: potrebni su grčki poreski broj (AFM) i račun u grčkoj banci. Za neke pogranične oblasti kupci iz zemalja van EU moraju da dobiju posebnu dozvolu. Advokat na početku proverava da li se to odnosi na nekretninu koju ste izabrali, kako ne bi bilo iznenađenja kasnije."
+      "q": "Koliko traje kupovina nekretnine u Grčkoj?",
+      "a": "Obično od nekoliko nedelja do nekoliko meseci. Najviše vremena odlazi na dokumenta: poreski broj (AFM) i račun u banci, proveru vlasništva, dozvola i dugova koju radi advokat, i potvrde koje traži notar. Nekretnina sa sređenim papirima može da se kupi brzo."
     },
     {
-      "q": "Koliki su ukupni troškovi kupovine nekretnine u Grčkoj?",
-      "a": "Prema pravilima od novembra 2026, kod preprodaje se plaća porez na prenos od 3,09%, a PDV na novogradnju je suspendovan do 31.12.2026. Tome se dodaju notar, advokat, upis u katastar i, po potrebi, inženjer. Ukupno to obično iznosi nekoliko procenata cene. Tačan obračun za konkretnu nekretninu daje advokat pre potpisivanja, a sve iznose potvrđuje i naš advokat."
-    },
-    {
-      "q": "Da li je moguće kupiti nekretninu u Grčkoj na kredit?",
-      "a": "Moguće je, ali za nerezidente nije jednostavno. Grčke banke traže dokaz o stalnim prihodima, procenu nekretnine i obično veće učešće, a kredite strancima odobravaju opreznije. Mnogi kupci iz regiona zato koriste kredit u domaćoj banci ili kupuju sopstvenim sredstvima. Mi ne posredujemo u kreditima, pa uslove proverite direktno sa bankom pre rezervacije, a ne posle potpisivanja predugovora."
+      "q": "Da li mi je potreban advokat za kupovinu nekretnine u Grčkoj?",
+      "a": "Preporučujemo nezavisnog advokata koji radi za vas, a ne za prodavca. On proverava vlasništvo u zemljišnim knjigama ili katastru, dugove i hipoteke, i zastupa vas kod notara. Uz inženjera koji proverava dozvolu, to je najbolja zaštita pre potpisivanja."
     },
     {
       "q": "Da li moram lično da budem u Grčkoj prilikom potpisivanja ugovora?",
@@ -59,6 +55,10 @@
     {
       "q": "Da li kupovinom nekretnine u Grčkoj dobijam boravišnu dozvolu?",
       "a": "Ne automatski. Sama kupovina nekretnine ne daje pravo boravka u Grčkoj. Boravišnu dozvolu na osnovu ulaganja daje Zlatna viza: prema pravilima od novembra 2026, na Halkidikiju je prag 400.000 € za jednu stambenu nekretninu od najmanje 120 m². Detalje pročitajte na stranici o Zlatnoj vizi, a uslove za vaš slučaj proverava advokat. Za kraće boravke državljani Srbije i regiona i dalje koriste bezvizni režim."
+    },
+    {
+      "q": "Mogu li da izdajem nekretninu u Grčkoj?",
+      "a": "Da. Za kratkoročno izdavanje turistima nekretnina mora biti registrovana, a prihod prijavljen u Grčkoj; moguće je i dugoročno izdavanje. Prihod od zakupa oporezuje se posebno, po skali koja počinje od 15 %. Stanje u novembru 2026; aktuelna pravila potvrđuje knjigovođa."
     }
   ],
   "intro": "<p>Kupovina nekretnine u Grčkoj jednostavnija je nego što mnogi misle, i za kupce iz Srbije, Bosne i Hercegovine, Crne Gore i Severne Makedonije. Ovaj vodič objašnjava ko može da kupi, koji papiri su potrebni, kojim redom ide postupak i koliki su porezi i troškovi, prema pravilima od novembra 2026.</p><p>Naša agencija radi samo na Halkidikiju, na severu Grčke, ali su osnovni koraci isti u celoj zemlji. Sve iznose i pravila pre potpisivanja potvrđuje advokat, a ovaj tekst služi za orijentaciju i nije pravni savet.</p>",

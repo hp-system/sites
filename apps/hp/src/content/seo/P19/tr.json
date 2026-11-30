@@ -35,32 +35,32 @@
     "Halkidiki'de ev alırken pratik tavsiyeler"
   ],
   "faqQuestions": [
-    "Türk vatandaşları Yunanistan'da ev alabilir mi?",
-    "Yunanistan'da ev alırken hangi vergiler ödenir?",
-    "Yunanistan'da ev alınca vatandaşlık veriliyor mu?",
-    "Yunanistan'da ev almak için vergi numarası (AFM) nasıl alınır?",
-    "Ev alım süreci ne kadar sürer?"
+    "Ev alım süreci ne kadar sürer?",
+    "Yunanistan'da ev almak için orada bulunmam gerekir mi?",
+    "Yabancılar Yunanistan'da konut kredisi alabilir mi?",
+    "Yunanistan'daki evimi kiraya verebilir miyim?",
+    "Yunanistan'da ev alırken nelere dikkat edilmeli?"
   ],
   "faq": [
     {
-      "q": "Türk vatandaşları Yunanistan'da ev alabilir mi?",
-      "a": "Evet. Kasım 2026 itibarıyla Türk vatandaşları da dahil AB dışından gelen alıcılar Yunanistan'da ev satın alabilir. Bazı sınır bölgelerinde AB dışı alıcılar için ek izin gerekebilir; bu yüzden ilgilendiğiniz evin bulunduğu yer için avukatımız durumu her seferinde ayrıca kontrol eder. Alım için bir Yunan vergi numarası (AFM) ve Yunan banka hesabı gerekir; süreci vekaletnameyle avukatınız üzerinden yürütmek de mümkündür."
-    },
-    {
-      "q": "Yunanistan'da ev alırken hangi vergiler ödenir?",
-      "a": "Kasım 2026 itibarıyla ikinci el evlerde %3,09 tapu devir vergisi ödenir; bu oran %3 vergi ve belediye payından oluşur. Yeni yapılarda KDV 31/12/2026'ya kadar askıya alınmıştır. Alımdan sonra her yıl ENFIA adlı emlak vergisi ödenir. Bunlara noter, tapu kaydı ve avukat masrafları eklenir. Toplam tutar evin vergi değerine göre değişir; kesin hesabı avukatınızdan yazılı olarak isteyin. Tüm oranlar avukatımızın teyidine tabidir."
-    },
-    {
-      "q": "Yunanistan'da ev alınca vatandaşlık veriliyor mu?",
-      "a": "Hayır. Yunanistan'da ev almak vatandaşlık sağlamaz. Golden Visa programı ise yalnızca oturum izni verir: Kasım 2026 itibarıyla Halkidiki'de en az 120 m² büyüklüğünde tek bir konuta en az 400.000 € yatırım gerekir. Vatandaşlık ayrı ve genel kurallara bağlı bir süreçtir. AB vatandaşlarının Golden Visa'ya ihtiyacı yoktur. Bu bilgiler avukatımızın teyidine tabidir ve kurallar sık değişebilir."
-    },
-    {
-      "q": "Yunanistan'da ev almak için vergi numarası (AFM) nasıl alınır?",
-      "a": "AFM, Yunan vergi dairesinden pasaportunuz ve adres bilginizle alınır. Yunanistan'da değilseniz vekaletname verdiğiniz bir avukat sizin adınıza da başvurabilir. AFM, banka hesabı açmak, ön sözleşme imzalamak ve vergileri ödemek için gereklidir; bu yüzden sürecin ilk adımlarından biridir. Gerekli belgeleri avukatınız size ayrıca bildirir. AFM'yi erkenden almak, ev seçildiğinde süreci önemli ölçüde hızlandırır."
-    },
-    {
       "q": "Ev alım süreci ne kadar sürer?",
       "a": "Süre, belgelerin ne kadar hazır olduğuna bağlıdır. AFM ve banka hesabı açıldıktan, avukat kontrolleri tamamlandıktan sonra satış genellikle birkaç hafta içinde noterde imzalanabilir. Tapu, izin ya da kadastro belgelerinde eksik varsa süreç uzayabilir. Gerçekçi bir takvimi ev seçildikten sonra avukatınızla birlikte çıkarmanızı öneririz. AFM ve banka hesabını önceden hazırlamak süreci kısaltır."
+    },
+    {
+      "q": "Yunanistan'da ev almak için orada bulunmam gerekir mi?",
+      "a": "Hayır. Yunan konsolosluğunda imzalanan ya da apostille onaylı bir vekaletname ile avukatınız vergi numaranızı alabilir, banka işlemlerini yürütebilir ve noterdeki satış sözleşmesini sizin adınıza imzalayabilir. Birçok alıcı evleri görmek için bir kez gelir, anahtar teslimi için tekrar gelir."
+    },
+    {
+      "q": "Yabancılar Yunanistan'da konut kredisi alabilir mi?",
+      "a": "Mümkün, ancak Yunanistan'da yaşamayanlar için Yunan bankasından kredi almak zordur; bu yüzden yabancı alıcıların çoğu kendi birikimiyle öder. Krediye ihtiyacınız varsa, finansmanın sözleşmeyi geciktirmemesi için Yunanistan'daki ve kendi ülkenizdeki bankalarla erkenden görüşün."
+    },
+    {
+      "q": "Yunanistan'daki evimi kiraya verebilir miyim?",
+      "a": "Evet. Turistlere kısa dönem kiralama için evin kayıt ettirilmesi ve gelirin Yunanistan'da beyan edilmesi gerekir; uzun dönem kiralama da mümkündür. Kira geliri ayrıca vergilendirilir ve oran %15'ten başlar. Kasım 2026 itibarıyla; güncel kuralları muhasebeciniz teyit eder."
+    },
+    {
+      "q": "Yunanistan'da ev alırken nelere dikkat edilmeli?",
+      "a": "İzinsiz eklentiler, tapu ve kadastroyla uyuşmayan arsa, mülk üzerindeki borç veya ipotekler, satışa hepsi onay vermemiş ortak malikler ve eksik belgeler en sık sorunlardır. Sizin için çalışan bir avukat ve mühendis, imzadan önce bunların hepsini kontrol eder."
     }
   ],
   "intro": "<p>Yunanistan'da ev almak, adımları baştan bildiğinizde sanıldığından daha anlaşılır bir süreçtir. Bu rehberde Yunan vergi numarasından (AFM) noterde imzaya kadar tüm adımları, ödenecek vergileri ve ek masrafları sade bir dille anlatıyoruz.</p><p>Biz yalnızca Halkidiki'de satış yapıyoruz; bu yüzden örnekler ve pratik tavsiyeler bu bölgeye göre. Vergi ve hukuk bilgileri Kasım 2026 itibarıyladır ve avukatımızın teyidine tabidir. Bu sayfa hukuki danışmanlık yerine geçmez; her alımda bağımsız bir avukatla çalışmanızı öneririz.</p>",

@@ -61,7 +61,8 @@ try {
   console.error('[αρχική] το EALIDA API δεν απάντησε:', (e as Error).message);
 }
 
-const d = buildHome(items, lang);
+// the property of the week: chosen in the CMS (`week.ref`), else a new one every week (lib/home.ts)
+const d = buildHome(items, lang, { weekRef: await cmsText('en', 'week.ref') });
 
 // 🖼️ Η ΕΙΚΟΝΑ ΤΗΣ ΠΡΩΤΗΣ ΟΘΟΝΗΣ — ΤΟ CMS ΥΠΕΡΙΣΧΥΕΙ **ΜΟΝΟ ΟΤΑΝ ΕΧΕΙ ΤΙΜΗ**.
 //    Η σημερινή δεν είναι σκληροκωδικοποίηση, είναι ΑΠΟΦΑΣΗ: ο George τη διάλεξε

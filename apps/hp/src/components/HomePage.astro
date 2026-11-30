@@ -474,11 +474,15 @@ if (spec?.faq.length) jsonLd.push({
         // the list starts from this exact frame: the hero's height on screen, its photo and focal point
         const hero = document.querySelector<HTMLElement>('.hero');
         const img = hero?.querySelector<HTMLImageElement>('.hero__bg img');
+        const wall = hero?.querySelector<HTMLVideoElement>('.hero__wall');
         const r = hero?.getBoundingClientRect();
         const n: Record<string, unknown> = { t: Date.now() };
         if (r && img && r.top > -40 && r.bottom > 0) {
           n.h = Math.round(r.bottom); n.img = img.currentSrc || img.src; n.pos = getComputedStyle(img).objectPosition;
         }
+        // the light wall (2026-11-30): the list's top is the same wall — it shrinks from this height, the light goes on
+        // from the same moment of the video (Sergei: «анимация перехода … идет как продолжение»)
+        if (r && wall && r.top > -40 && r.bottom > 0) { n.h = Math.round(r.bottom); n.vt = wall.currentTime; }
         localStorage.setItem('hpFromHome', JSON.stringify(n));
       } catch { /* storage off */ }
     };

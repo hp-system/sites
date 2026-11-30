@@ -73,10 +73,6 @@
   "anchorVariants": [],
   "linksOut": [
     {
-      "anchor": "добавить свой объект",
-      "href": "/ru/dobavit-obekt"
-    },
-    {
       "anchor": "купить недвижимость в Халкидики",
       "href": "/ru/nedvizhimost"
     },
@@ -96,7 +92,7 @@
     "header menu Sell"
   ],
   "cta": "Расскажите нам о своём объекте",
-  "ctaHref": "/ru/dobavit-obekt",
+  "ctaHref": "/ru/panel/submit",
   "oldUrls": [],
   "words": 857,
   "editorialLine": "Обновлено в ноябре 2026",

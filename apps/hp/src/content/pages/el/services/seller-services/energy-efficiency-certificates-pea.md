@@ -18,7 +18,7 @@ image_alt: Ενεργειακός επιθεωρητής ελέγχει τον �
 # Related: pages the brief's text does not link already (Sergei 2026-11-11: no link twice)
 related:
 - label: Προσθέστε το ακίνητό σας προς πώληση
-  href: /προσθεσε-το-ακινητο-σου
+  href: /πωληση
   text: Στείλτε μας τα βασικά — ένας μεσίτης σας καλεί.
   image: /pages/sell/cards/add-your-property.webp
 - label: Τιμές ακινήτων Χαλκιδικής

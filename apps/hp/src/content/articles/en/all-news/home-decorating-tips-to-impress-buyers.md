@@ -103,4 +103,4 @@ Selling your home involves more than just sticking a sign on the lawn: it takes 
 
 <!-- widget: video 4_BhuM0PImg | Home Decorating Tips to Impress Buyers -->
 
-When you are ready, [see how we sell](/en/sell) or [add your property](/en/add-your-property), and we will arrange the photos, the video and the viewings with you. Good luck!
+When you are ready, [see how we sell](/en/sell) or [add your property](/en/sell), and we will arrange the photos, the video and the viewings with you. Good luck!

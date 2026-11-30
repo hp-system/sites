@@ -78,10 +78,6 @@
       "href": "/en/services/seller-services/energy-efficiency-certificates-pea"
     },
     {
-      "anchor": "add your property",
-      "href": "/en/add-your-property"
-    },
-    {
       "anchor": "sell your property in Halkidiki",
       "href": "/en/sell"
     },
@@ -95,7 +91,7 @@
     "P67 Energy certificate (PEA)"
   ],
   "cta": "Add your property",
-  "ctaHref": "/en/add-your-property",
+  "ctaHref": "/en/sell",
   "oldUrls": [
     "/en/services/seller-services"
   ],

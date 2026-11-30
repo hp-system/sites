@@ -18,7 +18,7 @@ image_alt: Энергетический инспектор проверяет с
 # Related: pages the brief's text does not link already (Sergei 2026-11-11: no link twice)
 related:
 - label: Выставите свой объект на продажу
-  href: /ru/dobavit-obekt
+  href: /ru/prodat
   text: Пришлите нам основные данные — агент вам перезвонит.
   image: /pages/sell/cards/add-your-property.webp
 - label: Цены на недвижимость в Халкидиках

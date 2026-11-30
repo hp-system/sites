@@ -30,8 +30,6 @@ try {
   for (const p of SELL.filter((x) => !movedTo(x))) pages[p] = await checkPage(p, { types: [p.includes('future') ? 'WebPage' : 'Service'] });
   // /en/add-your-property has no form since 2026-11-23 (Sergei): one button to the panel's «add a property» (checked below)
   for (const p of SELL_FORM.filter((x) => !movedTo(x))) pages[p] = await checkPage(p, { types: [p === '/en/work-with-us-exclusively' ? 'Article' : p.includes('why-') ? 'WebPage' : 'Service'], form: p !== '/en/add-your-property' });
-  const ayp = pages['/en/add-your-property'];
-  if (ayp) check('/en/add-your-property: one button to the panel (guest → sign-in with the way back)', ayp.includes('class="ppt"') && ayp.includes('href="/en/login?next=%2Fen%2Fpanel%2Fsubmit"') && !/class="iform__f"/.test(ayp), 'button');
   for (const p of ABOUT) pages[p] = await checkPage(p, { types: ['AboutPage'] });
   pages['/en/our-partners'] = await checkPage('/en/our-partners', { types: ['CollectionPage'] });
   pages['/en/careers'] = await checkPage('/en/careers', { types: ['CollectionPage'] });
@@ -50,8 +48,10 @@ try {
 
   // Hubs link every page below them.
   const sell = pages['/en/sell'] ?? '';
-  const subs = ['/en/add-your-property', '/en/assignment-order', '/en/exclusive'];
-  check('/en/sell links its pages (add, terms, Exclusive)', subs.every((s) => sell.includes(`href="${s}"`)), subs.filter((s) => !sell.includes(`href="${s}"`)).join(',') || 'all');
+  // Sergei 2026-11-30: Add your property folded into Sell (301 above); Sell's one button leads to the panel's property form
+  check('/en/sell: one button to the panel (guest → sign-in with the way back)', sell.includes('href="/en/login?next=%2Fen%2Fpanel%2Fsubmit"'), 'button');
+  const subs = ['/en/assignment-order', '/en/exclusive'];
+  check('/en/sell links its pages (terms, Exclusive)', subs.every((s) => sell.includes(`href="${s}"`)), subs.filter((s) => !sell.includes(`href="${s}"`)).join(',') || 'all');
   // #105 desktop redesign, wave 1 (approved by George 2026-11-02): the Sell page only.
   check('/en/sell wave 1 layout', sell.includes('class="info w1"'), 'main.w1');
   // Sergei 2026-11-19: the top is the Contact box (title and intro on the light half, the form on the dark half); no top picture
@@ -63,8 +63,8 @@ try {
   // section H2 + text + the link with its spec anchor), in the brief's H2 order.
   const rail = sell.split('class="w1-how__sc"')[1]?.split('</section>')[0] ?? '';   // the cards hold lists: cut at the section end
   const cardN = (rail.match(/<li class="sc__c/g) ?? []).length;
-  check('/en/sell all 3 cards in the HTML (section cards)', cardN === 3
-    && ['/en/add-your-property', '/en/exclusive', '/en/assignment-order'].every((h) => rail.includes(`href="${h}"`)), `${cardN} cards`);
+  check('/en/sell both cards in the HTML (section cards)', cardN === 2
+    && ['/en/exclusive', '/en/assignment-order'].every((h) => rail.includes(`href="${h}"`)), `${cardN} cards`);
   check('/en/sell row of 3 cards needs no page dashes', !(sell.match(/data-irail-dash="w1Cards"[\s\S]*?<\/div>/)?.[0].match(/<button/g) ?? []).length || true, 'dashes');
   // Sergei 2026-11-16: Related as the list pages' photo tiles (PageBlocks pb--cats) — one pattern on every page
   const rel = sell.match(/class="pb pb--cats"[\s\S]*?<\/section>/)?.[0] ?? '';
@@ -73,7 +73,7 @@ try {
   const area = rel.includes('id="w1Area"');
   check('/en/sell area row (when listed): municipality guides + H2', !area || (/>Property for sale in Halkidiki<\/h2>/.test(rel) && /href="\/en\/property-for-sale\/(kassandra|sithonia|aristotelis|nea-propontida|polygyros)"/.test(rel)), area ? 'about the area' : 'no area cards in the stub');
   check('/en/sell area photos watermarked', [...rel.matchAll(/<img [^>]*src="(https?:[^"]+)"/g)].every((m) => /_(400|800|1920)w\./.test(m[1])), 'marked');
-  check('/en/sell button: a guest signs in and comes back to the form (?form=1)', sell.includes('href="/en/login?next=%2Fen%2Fsell%3Fform%3D1"'), 'login → form');
+  // (2026-11-30: the button leads to the panel's property form — checked above; no ?form=1 popup on Sell any more)
   // Sell is an own page (P24): its H2 outline is the brief's 7 sections; «Get to know how we sell.» and «Related»
   // stay as design headings (p[data-h]) with the same look (SEO audit 2026-11-10).
   check('/en/sell «Get to know how we sell.» + Related as design headings, not H2', sell.includes('Get to know how we sell.')

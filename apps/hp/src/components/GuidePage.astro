@@ -59,6 +59,12 @@ const kids = (await Promise.all(kidsReg.map(async (r) => {
   const d = (await findInfoPage(r.paths![lang]))?.data;
   return d ? { href: r.paths![lang], name: d.h1 || d.title } : null;
 }))).filter((k): k is { href: string; name: string } => !!k);
+// Sergei 2026-11-30: the prices page (P60, en/el/ru) as a next step of the buying guide
+const pricesHref = page.id === 'P19' ? (((registry as any).pages.find((r: any) => r.id === 'P60')?.paths?.[lang]) as string | undefined) : undefined;
+if (pricesHref && !kids.some((k) => k.href === pricesHref)) {
+  const pd = (await findInfoPage(pricesHref))?.data;
+  if (pd) kids.push({ href: pricesHref, name: pd.h1 || pd.title });
+}
 const abs = (u: string) => siteRoot + encodeURI(u);
 // the listings: open photos for the posts and the tiles, the by-area block (none when the CRM is down)
 const memberToken = Astro.cookies.get('member_token')?.value;
@@ -78,10 +84,10 @@ const areas = buildAreaTiles(items as any, lang, undefined, 5);
 // bottom); George's links they show leave the sections
 // Sergei 2026-11-30: the child pages as photo tiles, right under the by-area row (they were a line of text at the end).
 // Chosen clean photos (rule 4): Golden Visa — HP-6245, a 400 m² house from above (Sergei 2026-11-30, photo 13); investors — the hotel.
-const KID_PHOTO: Record<string, string> = { P20: '/properties/ums_6245/detached-house-aerial-halkidiki-2981600585.jpg', 'services/investors': COLL_PHOTO.business };
+const KID_PHOTO: Record<string, string> = { P20: '/properties/ums_6245/detached-house-aerial-halkidiki-2981600585.jpg', 'services/investors': COLL_PHOTO.business, P60: COLL_PHOTO.pool };
 const kidUsed = new Set<string>();
 const kidTiles = page.id !== 'P19' ? [] : kids.map((k) => {   // tiles on the buying guide only; other guides keep their links
-  const key = k.href === specOf('P20', lang)?.path ? 'P20' : pageExists383('services/investors') && k.href === contentUrl383('services/investors', lang) ? 'services/investors' : '';
+  const key = k.href === pricesHref ? 'P60' : k.href === specOf('P20', lang)?.path ? 'P20' : pageExists383('services/investors') && k.href === contentUrl383('services/investors', lang) ? 'services/investors' : '';
   const photo: Photo | null = KID_PHOTO[key] ? photoOf(KID_PHOTO[key]) : tilePhoto(k.href, lang, pickCover(items as any, () => true, kidUsed as any));
   return { ...k, photo };
 });

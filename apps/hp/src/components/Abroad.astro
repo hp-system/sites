@@ -519,4 +519,18 @@ const viberLink = viberHref(co.whatsappE164);
     .abc-stage--stage.is-live .abc__p { opacity: calc(.35 + .65 * var(--p, 0)); transform: translateY(calc(16px * (1 - var(--p, 0)))); }
     .abc-stage--stage.is-live :is(.abc__acts, .abc__more) { opacity: calc(.2 + .8 * var(--p, 0)); transform: translateY(calc(16px * (1 - var(--p, 0)))); }
   }
+  /* ── the two bands on phone and tablet (Sergei 2026-11-30 «ближе к пк дизайну»): white as on desktop, the steps
+     numbered 1–7 in a faint narrow column, the name in regular weight and its line in muted ink under it, no hairlines ── */
+  @media (max-width: 1023px) {
+    .abroad--you { background: var(--paper); border-top: 0; }
+    .abroad--us { padding-top: 0; }
+    .abroad__h { font-size: var(--fs-s4); line-height: 1.1; }
+    .abroad__sub { line-height: 1.65; }
+    .two__l li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; align-items: baseline; padding: 10px 0; border-top: 0; }
+    .two__l--us li { padding-block: 6px; }
+    .two__n { display: block; grid-row: span 2; font-size: var(--fs-s-1); font-weight: 600; color: var(--faint); }
+    .two__l--us .two__n { grid-row: auto; }
+    .two__l b { font-weight: 400; line-height: 1.4; color: var(--ink); }
+    .two__l i { margin-top: 2px; font-size: var(--fs-s0); line-height: 1.55; color: var(--muted); }
+  }
 </style>

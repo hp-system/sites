@@ -50,6 +50,9 @@ const video = msg?.look === 'video' ? msg.video : undefined;
 // sun through a louvred window drifting slowly (_media/hero-3d, «Light through shutters», cream ground); the photo
 // stays as the fallback picture for messages. Data saver / reduced motion: the still wall.
 const wall = !msg;
+// preview only (never on production): ?wall=relief | dawn — the two Blender heroes of 2026-11-30 for Sergei to compare
+const wallPick = isProd(Astro.request, Astro.url) ? null : Astro.url.searchParams.get('wall');
+const wallImg = wallPick === 'relief' ? '/media/hero/hero-relief.jpg' : wallPick === 'dawn' ? '/media/hero/hero-dawn.jpg' : '';
 
 // 🛡️ Η ΤΡΥΠΑ ΤΗΣ ΕΦΕΔΡΕΙΑΣ. Το `home.ts` βάζει `tag: 'hero'` ΜΟΝΟ όταν η
 //    φωτογραφία βγαίνει από τον δικό μας πίνακα τοπίων. Αν ο πίνακας αδειάσει,
@@ -73,7 +76,8 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
         ζητούσε 1170px και κατέβαζε το πλήρες **1920×1280, 669 KB** — LCP
         4.405 ms σε Slow 4G. Κάτω από 760px δίνουμε μόνο 400/800.
         Το σχόλιο μένει ΕΞΩ από το `{cond && ()}` — μέσα σπάει το build. */}
-    {wall && (
+    {wall && wallImg && <img class="hero__still" src={wallImg} alt="" width="1920" height="1080" fetchpriority="high" decoding="async" />}
+    {wall && !wallImg && (
       <video class="hero__wall" src="/media/hero/wall-shutters.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
     )}
     {src && !plain && !video && !wall && (
@@ -215,4 +219,9 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
   .hero--wall .hero__copy h1 { font-weight: 300; }
   .hero--wall :is(.hero__tx, .hero__track::after) { color: var(--ink-2); }
   .hero--wall .hero__track::after { color: var(--ink-2); }
+  /* the Blender stills (preview): full bleed, breathing very slowly */
+  .hero__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 55%;
+                 animation: hero-breathe 40s ease-in-out infinite alternate; }
+  @keyframes hero-breathe { from { transform: scale(1); } to { transform: scale(1.06) translate(-1%, 0); } }
+  @media (prefers-reduced-motion: reduce) { .hero__still { animation: none; } }
 </style>

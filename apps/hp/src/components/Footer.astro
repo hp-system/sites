@@ -132,8 +132,8 @@ import { consentText } from '../lib/consent';
   .fcols a { transition: color .15s ease; }
   .fcols nav a:is(:hover, :focus-visible), .fbrand__addr a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   /* the arrow is drawn by CSS, not written in the link, so the link text stays the plain name (2026-11-27) */
-  .fmap { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
-  .fmap svg { width: 13px; height: 13px; flex: none; }
+  .fmap { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); white-space: nowrap; }   /* the pin and «Map» on one line */
+  .fmap svg { display: inline-block; width: 13px; height: 13px; flex: none; vertical-align: -2px; }
   .fcols nav a::after, .fmap::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-4px); transition: opacity .2s ease, transform .3s ease; }
   .fcols nav a:is(:hover, :focus-visible)::after, .fmap:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
   :global([dir='rtl']) .fcols nav a::after, :global([dir='rtl']) .fmap::after { margin-left: 0; margin-right: .3em; transform: translateX(4px) scaleX(-1); }

@@ -41,6 +41,7 @@ import { buildAreaTiles } from '../lib/area-tiles';
 import Areas from './Areas.astro';
 import PageBlocks from './PageBlocks.astro';
 import { pageBlocks, type BlockTile } from '../lib/list-blocks';
+import { serviceLabel, LAND_AREAS, LAND_H } from '../lib/service-labels';
 import { COLL_PHOTO } from '../lib/tile-photos';
 import { money } from '../lib/format';
 import { coverOf, heroReady } from '../lib/photos';
@@ -70,6 +71,17 @@ const d = { ...page.data,
   ...(page.data.cta ? { cta: { ...page.data.cta, href: fin(page.data.cta.href) } } : {}),
 } as typeof page.data;
 const lang: Lang = d.lang;                        // #94: info pages may be in any of the 9 languages
+// #370 (Sergei 2026-11-25): the services left the header; the construction page (now «Build» in the header) links to
+// every service, so none of them is reached only from the footer.
+if (pageExists('services/developers') && d.path === contentUrl('services/developers', lang)) {
+  const more = [
+    pageExists('services') && { href: contentUrl('services', lang), label: t(lang, 'nav.services') },
+    pageExists('services/buyers') && { href: contentUrl('services/buyers', lang), label: t(lang, 'foot.buyers') },
+    pageExists('services/owners') && { href: contentUrl('services/owners', lang), label: t(lang, 'foot.owners') },
+    pageExists('services/investors') && { href: contentUrl('services/investors', lang), label: t(lang, 'foot.investors') },
+  ].filter(Boolean) as { href: string; label: string }[];
+  for (const m of more) if (!d.related.some((r: any) => r.href === m.href)) (d.related as any[]).push({ text: '', image: '', image_alt: '', button: '', ...m });   // the schema's defaults
+}
 
 // Page chrome in the page language (#94). Greek in the singular.
 const UI: Record<Lang, { onPage: string; related: string; forSale: string; forSaleIn: string; ctaH: string; ctaP: string;
@@ -443,7 +455,9 @@ const areas = w1 ? areaCards(items, lang) : [];
 // Sergei 2026-11-16 («паттерн должен быть для всех одинаковый, просто ссылки разные»): «Related» and «Property for sale in
 // Halkidiki» on every info page as the list page's blocks (PageBlocks) — photo tiles with the caption link on the photo,
 // no buttons, no «About the area». Related tiles take a watermarked property cover each (a page has no photo of its own).
-const infoBlocks = w1 ? pageBlocks(items as any, lang, [], [], d.path) : { cats: [], areas: [], areasFrom: 0, consumed: new Set<string>() };
+const landRow = LAND_AREAS.has(d.key);   // Sergei 2026-11-30: the construction page shows land by area
+const landFacet = FACETS.find((f) => f.key === 'land');
+const infoBlocks = w1 ? pageBlocks(items as any, lang, landRow ? ['land'] : [], [], d.path) : { cats: [], areas: [], areasFrom: 0, consumed: new Set<string>() };
 // the related links once per address (the phones' link band; the tiles below do the same)
 const relLinks = d.related.filter((x, i, all) => x.href !== d.path && all.findIndex((y) => y.href === x.href) === i);
 const relTiles: BlockTile[] = (() => {
@@ -1004,7 +1018,7 @@ if (faqItems.length) {
         an owner sees from which price homes sell in the area; the other own pages keep it where it was */}
     {fresh && d.key === 'sell' && homeAreas.tiles.length > 0 && <Areas lang={lang} items={homeAreas.tiles} from={homeAreas.from} headHref={listUrl(lang)} />}
     {fresh && postsPage && <SpecPosts page={postsPage} lang={lang} photos={mosaicPhotos} faqH={ui.faq} member={Boolean(memberToken)} items={items} sectionLinks={postLinks}
-                                    cta={d.section === 'sell' ? undefined : null} />}
+                                    cta={d.section === 'sell' ? undefined : null} label={serviceLabel(d.key, lang)} />}
     {/* No «See also» block on own pages in wave-1 (Sergei 2026-11-10): its links are all in «Related», the
         menu and the buttons already; the one keyword anchor left (to the property list) is the heading below. */}
 
@@ -1019,7 +1033,8 @@ if (faqItems.length) {
 
     {/* «Related» and «Property for sale in Halkidiki» as on the list pages (PageBlocks; Sergei 2026-11-16). Sell shows its
         by-area block above the posts already. Desktop only, as before (phones keep George's link band below). */}
-    <div class="w1-d"><PageBlocks lang={lang} cats={relTiles} catsH={d.widget === 'prices' ? (NEXT_H[lang] ?? ui.related) : ui.related} catsSub="" areas={d.key === 'sell' || coHub ? [] : infoBlocks.areas} areasFrom={infoBlocks.areasFrom} /></div>
+    <div class="w1-d"><PageBlocks lang={lang} cats={relTiles} catsH={d.widget === 'prices' ? (NEXT_H[lang] ?? ui.related) : ui.related} catsSub="" areas={d.key === 'sell' || coHub ? [] : infoBlocks.areas} areasFrom={infoBlocks.areasFrom}
+      {...(landRow && landFacet ? { areasH: LAND_H[lang] ?? LAND_H.en, areasHref: facetUrl(lang, 'land'), areasSub: '' }   /* no «Land · from €» line (Sergei 2026-11-30) */ : {})} /></div>
 
     {/* Phones: George's link band and closing call to action. */}
     {d.related.length > 0 && (
@@ -1529,31 +1544,6 @@ if (faqItems.length) {
   @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
     .w1 .w1-how__cards .cards li, .w1 .w1-how__cards .cards img { transition: none; }
   }
-  /* Why register (Sergei 2026-11-30): George's text centred, the three ways to join in a beige outline */
-  .wr { padding-block: var(--s6) var(--s8); background: var(--paper); }
-  .wr__in { display: grid; gap: var(--s6); }
-  /* the levels as the Exclusive list (Sergei 2026-11-30 «текст сделай как на скриншоте»): a small label, each level's name in
-     ink, its line in muted ink, a hairline between */
-  .wr__txt { width: 100%; max-width: 70ch; margin-inline: auto; color: var(--muted); font-size: var(--fs-s0); line-height: 1.6; }
-  .wr__txt :global(h2) { margin: 0 0 var(--s2); font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
-  .wr__txt :global(.wr-list) { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; }
-  .wr__txt :global(.wr-list li) { display: grid; gap: var(--s1); padding-block: var(--s4); min-width: 0; }
-  .wr__txt :global(.wr-list li + li) { border-top: 1px solid var(--line); }
-  .wr__txt :global(.wr-list b) { font-size: var(--fs-s0); font-weight: 600; line-height: 1.4; color: var(--ink); }
-  .wr__txt :global(.wr-list span) { font-size: var(--fs-s1); line-height: 1.5; color: var(--muted); }
-  .wr__txt :global(p) { margin: 0; color: var(--muted); }
-  .wr__txt :global(strong) { color: var(--ink); font-weight: 600; }
-  .wr__roles { list-style: none; margin: 0; padding: var(--s5); display: grid; gap: var(--s5); border: 1px solid var(--paper-3); }
-  @media (min-width: 900px) { .wr__roles { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 64px; padding: 56px; } }
-  .wr__r { display: grid; gap: var(--s2); align-content: start; min-width: 0; }
-  .wr__r p { margin: 0; color: var(--muted); font-size: var(--fs-s0); line-height: 1.6; }
-  .wr__h { margin: 0; font-size: var(--fs-s3); font-weight: 300; line-height: 1.15; }
-  .wr__h a { color: var(--ink); text-decoration: none; }
-  .wr__h a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  .wr__h a::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .3s ease; }
-  .wr__h a:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
-  :global([dir='rtl']) .wr__h a::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
-  @media (prefers-reduced-motion: reduce) { .wr__h a::after { transition: none; } }
   /* Pre-published top (Sergei 2026-11-27): the Exclusive top (GuidePage .gp--lux) on white — centred, a large faint
      sign behind the words, the same slow rise of the words; the popup in the Services popup's look (ServicesHub .svc-pop) */
   .ppt { position: relative; overflow: hidden; isolation: isolate; background: var(--paper); color: var(--ink);
@@ -1594,6 +1584,31 @@ if (faqItems.length) {
   .ppop__done p { margin: 0; padding: 36px 24px 32px; text-align: center; font-size: var(--fs-s1); font-weight: 300; }
   .ppop__done div { display: flex; justify-content: center; padding: 0 24px 24px; }
   @media (max-width: 560px) { .ppop[open] { width: 100%; max-width: 100%; height: 100%; max-height: 100%; } }
+  /* Why register (Sergei 2026-11-30): George's text centred, the three ways to join in a beige outline */
+  .wr { padding-block: var(--s6) var(--s8); background: var(--paper); }
+  .wr__in { display: grid; gap: var(--s6); }
+  /* the levels as the Exclusive list (Sergei 2026-11-30 «текст сделай как на скриншоте»): a small label, each level's name in
+     ink, its line in muted ink, a hairline between */
+  .wr__txt { width: 100%; max-width: 70ch; margin-inline: auto; color: var(--muted); font-size: var(--fs-s0); line-height: 1.6; }
+  .wr__txt :global(h2) { margin: 0 0 var(--s2); font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .wr__txt :global(.wr-list) { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; }
+  .wr__txt :global(.wr-list li) { display: grid; gap: var(--s1); padding-block: var(--s4); min-width: 0; }
+  .wr__txt :global(.wr-list li + li) { border-top: 1px solid var(--line); }
+  .wr__txt :global(.wr-list b) { font-size: var(--fs-s0); font-weight: 600; line-height: 1.4; color: var(--ink); }
+  .wr__txt :global(.wr-list span) { font-size: var(--fs-s1); line-height: 1.5; color: var(--muted); }
+  .wr__txt :global(p) { margin: 0; color: var(--muted); }
+  .wr__txt :global(strong) { color: var(--ink); font-weight: 600; }
+  .wr__roles { list-style: none; margin: 0; padding: var(--s5); display: grid; gap: var(--s5); border: 1px solid var(--paper-3); }
+  @media (min-width: 900px) { .wr__roles { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 64px; padding: 56px; } }
+  .wr__r { display: grid; gap: var(--s2); align-content: start; min-width: 0; }
+  .wr__r p { margin: 0; color: var(--muted); font-size: var(--fs-s0); line-height: 1.6; }
+  .wr__h { margin: 0; font-size: var(--fs-s3); font-weight: 300; line-height: 1.15; }
+  .wr__h a { color: var(--ink); text-decoration: none; }
+  .wr__h a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .wr__h a::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .3s ease; }
+  .wr__h a:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
+  :global([dir='rtl']) .wr__h a::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
+  @media (prefers-reduced-motion: reduce) { .wr__h a::after { transition: none; } }
 </style>
 
 <script>

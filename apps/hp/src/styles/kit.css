@@ -229,3 +229,9 @@
   .c-notes .ok { background: var(--paper-2); color: var(--ink); }
   .c-notes .warn { background: var(--paper-2); color: var(--ink); font-weight: 600; box-shadow: inset 2px 0 0 var(--ink); }
   .c-fine { font-size: var(--fs-s-1); color: var(--faint); padding: 0 18px 14px; margin: 0; }
+
+/* Phone and tablet rails (Sergei 2026-11-30 «скрол в бока с стабилизацией везде»): every swipe stops on the next item,
+   never between two and never skipping several on a fast fling. The rails already snap (x mandatory); this adds the stop. */
+@media (max-width: 1023px) {
+  [data-hrail] > *, .k-rail > *, .gal > * { scroll-snap-stop: always; }
+}

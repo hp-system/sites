@@ -31,7 +31,7 @@ const href = ((registry as any).pages.find((p: any) => p.id === 'P60')?.paths?.[
   <section class="ptz" aria-labelledby="ptz-h">
     <div class="wrap ptz__in">
       <div class="ptz__head">
-        <h2 id="ptz-h" class="t-h2 ptz__h">{x.h}</h2>
+        <h2 id="ptz-h" class="t-h2 ptz__h">{href ? <a class="ptz__ha" href={href}>{x.h}</a> : x.h}</h2>   {/* the heading links the prices page (Sergei 2026-11-30) */}
         <p class="ptz__sub">{x.sub}</p>
       </div>
       <dl class="ptz__rows" style={`--n: ${rows.length}`}>
@@ -50,6 +50,11 @@ const href = ((registry as any).pages.find((p: any) => p.id === 'P60')?.paths?.[
   .ptz__in { display: grid; gap: var(--s4); }
   .ptz__head { display: grid; gap: var(--s2); }
   .ptz__h { margin: 0; }
+  .ptz__ha { color: inherit; text-decoration: none; }
+  .ptz__ha:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .ptz__ha::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .3s ease; }
+  .ptz__ha:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
+  :global([dir='rtl']) .ptz__ha::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
   .ptz__sub { margin: 0; font-size: var(--fs-s0); color: var(--muted); }
   .ptz__rows { margin: 0; display: grid; gap: var(--s4) var(--s5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 760px) { .ptz__rows { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); } }

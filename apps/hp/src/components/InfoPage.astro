@@ -537,7 +537,40 @@ if (d.widget === 'prices') {
     hasPart: t.homes.map((r) => ({ '@type': 'Dataset', name: `${r.name}: median €/m² ${r.perSqm}`, description: `Homes in ${r.name}, median asking price per m²` })),
   });
 }
-const faqItems = fresh ? fresh.faq : d.faq;
+// Sergei 2026-11-30: the prices page's questions, beside «About these prices» (the accordion's right column). Every answer
+// uses only what the page itself says; the area answer is computed from the same live table, so it never goes stale.
+const pricesFaq: { q: string; a: string }[] = (() => {
+  if (d.widget !== 'prices') return [];
+  const homes = priceTables(items, lang).homes.filter((r) => r.perSqm > 0).sort((x, y) => y.perSqm - x.perSqm);
+  const hi = homes[0], lo = homes[homes.length - 1];
+  const m = (n: number) => money(n, lang);
+  const F: Partial<Record<Lang, { q: string; a: string }[]>> = {
+    en: [
+      { q: 'Are these asking prices or sale prices?', a: 'They are asking prices of the properties we list today, not final sale prices. They show where the market starts a negotiation in each area.' },
+      { q: 'How often are the prices updated?', a: 'Continuously. The tables are computed automatically from our current listings, so they change as properties are added or sold. An area appears only when it has enough listings for a reliable figure.' },
+      { q: 'Why is the price per m² of land so much lower than of homes?', a: 'For homes the price is divided by the floor area of the house; for land it is divided by the size of the plot, which is usually thousands of square metres.' },
+      ...(hi && lo && hi !== lo ? [{ q: 'Which area of Halkidiki is the most expensive?', a: `For homes, ${hi.name} has the highest median asking price per m² right now, about ${m(hi.perSqm)}, and ${lo.name} the lowest, about ${m(lo.perSqm)}. The figures follow our current listings.` }] : []),
+      { q: 'Can I quote these prices?', a: 'Yes. You are free to quote them with "Source: Halkidiki Properties".' },
+    ],
+    el: [
+      { q: 'Είναι ζητούμενες τιμές ή τιμές πώλησης;', a: 'Είναι οι ζητούμενες τιμές των ακινήτων που έχουμε σήμερα στις αγγελίες μας, όχι τελικές τιμές πώλησης. Δείχνουν από πού ξεκινά η διαπραγμάτευση σε κάθε περιοχή.' },
+      { q: 'Πόσο συχνά ενημερώνονται οι τιμές;', a: 'Συνεχώς. Οι πίνακες υπολογίζονται αυτόματα από τις τρέχουσες αγγελίες μας, οπότε αλλάζουν όταν προστίθενται ή πωλούνται ακίνητα. Μια περιοχή εμφανίζεται μόνο όταν έχει αρκετές αγγελίες για αξιόπιστο αποτέλεσμα.' },
+      { q: 'Γιατί η τιμή ανά τ.μ. της γης είναι πολύ χαμηλότερη από των κατοικιών;', a: 'Για τις κατοικίες η τιμή διαιρείται με το εμβαδόν του σπιτιού· για τη γη διαιρείται με το εμβαδόν του οικοπέδου, που συνήθως είναι χιλιάδες τετραγωνικά μέτρα.' },
+      ...(hi && lo && hi !== lo ? [{ q: 'Ποια περιοχή της Χαλκιδικής είναι η ακριβότερη;', a: `Στις κατοικίες, αυτή τη στιγμή η ${hi.name} έχει την υψηλότερη διάμεση ζητούμενη τιμή ανά τ.μ., περίπου ${m(hi.perSqm)}, και η ${lo.name} τη χαμηλότερη, περίπου ${m(lo.perSqm)}. Τα στοιχεία ακολουθούν τις τρέχουσες αγγελίες μας.` }] : []),
+      { q: 'Μπορώ να χρησιμοποιήσω αυτές τις τιμές;', a: 'Ναι. Μπορείτε να τις αναφέρετε ελεύθερα με την ένδειξη «Πηγή: Halkidiki Properties».' },
+    ],
+    ru: [
+      { q: 'Это цены предложения или цены сделок?', a: 'Это цены предложения по объектам, которые есть у нас в продаже сейчас, а не итоговые цены сделок. Они показывают, с чего начинается торг в каждом районе.' },
+      { q: 'Как часто обновляются цены?', a: 'Постоянно. Таблицы рассчитываются автоматически по нашим текущим объявлениям и меняются, когда объекты добавляются или продаются. Район появляется только тогда, когда объявлений достаточно для надёжной цифры.' },
+      { q: 'Почему цена за м² земли намного ниже, чем жилья?', a: 'Для жилья цена делится на площадь дома, а для земли — на площадь участка, которая обычно составляет тысячи квадратных метров.' },
+      ...(hi && lo && hi !== lo ? [{ q: 'Какой район Халкидики самый дорогой?', a: `По жилью сейчас самая высокая медианная цена за м² в районе ${hi.name}, около ${m(hi.perSqm)}, а самая низкая — в районе ${lo.name}, около ${m(lo.perSqm)}. Цифры следуют за нашими текущими объявлениями.` }] : []),
+      { q: 'Можно ли цитировать эти цены?', a: 'Да. Их можно свободно цитировать со ссылкой «Источник: Halkidiki Properties».' },
+    ],
+  };
+  return F[lang] ?? [];
+})();
+if (readCar && pricesFaq.length) readCar.faq = pricesFaq;
+const faqItems = fresh ? fresh.faq : pricesFaq.length ? pricesFaq : d.faq;
 // Mosaic photos, one per section by topic (the page's photoThemes, Sergei 2026-11-09: «по тематике,
 // а не рандомно»): the first guest property in the site order whose OPEN photo carries one of the
 // theme's tags (and is land / at least the minimum price, when the theme says so). Never a locked

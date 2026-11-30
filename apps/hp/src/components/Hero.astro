@@ -52,6 +52,8 @@ const video = msg?.look === 'video' ? msg.video : undefined;
 const wall = !msg;
 // preview only (never on production): ?wall=relief | dawn — the two Blender heroes of 2026-11-30 for Sergei to compare
 const wallPick = isProd(Astro.request, Astro.url) ? null : Astro.url.searchParams.get('wall');
+// ?wall=dark: the same louvres reversed — light stripes on a dark wall (Sergei 2026-11-30 «а сделай темную наоборот»)
+const wallDark = wall && wallPick === 'dark';
 const wallImg = wallPick === 'relief' ? '/media/hero/hero-relief.jpg' : wallPick === 'dawn' ? '/media/hero/hero-dawn.jpg' : '';
 
 // 🛡️ Η ΤΡΥΠΑ ΤΗΣ ΕΦΕΔΡΕΙΑΣ. Το `home.ts` βάζει `tag: 'hero'` ΜΟΝΟ όταν η
@@ -65,7 +67,7 @@ const src = photo ? clean(photo.url) : '';
 const setBig = photo ? cleanSrcSet(photo.url) : '';
 const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
 ---
-<div class:list={['hero', msg && 'hero--msg', plain && 'hero--plain', wall && 'hero--wall']} style={focalStyle(photo)} data-hero-msg={msg?.id}>
+<div class:list={['hero', msg && 'hero--msg', plain && 'hero--plain', wall && 'hero--wall', wallDark && 'hero--dark']} style={focalStyle(photo)} data-hero-msg={msg?.id}>
   <div class="hero__bg">
     {/* a video message: muted loop over its poster; data saver / reduced motion keep the poster only */}
     {video && (
@@ -92,7 +94,7 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
   </div>
   <div class="scrim scrim--bottom"></div>
 
-  <Header lang={lang} solid={wall} />
+  <Header lang={lang} solid={wall && !wallDark} />
   <MobileMenu lang={lang} munis={munis} total={total} />
 
   <div class="hero__copy">
@@ -224,4 +226,11 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
                  animation: hero-breathe 40s ease-in-out infinite alternate; }
   @keyframes hero-breathe { from { transform: scale(1); } to { transform: scale(1.06) translate(-1%, 0); } }
   @media (prefers-reduced-motion: reduce) { .hero__still { animation: none; } }
+  /* the dark wall (preview ?wall=dark): ink ground, the louvres as thin light, white words, the header over it */
+  .hero--dark { justify-content: flex-end; }
+  .hero--dark .hero__bg { background: var(--ink-deep); }
+  .hero--dark .hero__wall { mix-blend-mode: screen; filter: invert(1) brightness(1.9) contrast(1.1); }
+  .hero--dark .hero__copy { color: #fff; }
+  .hero--dark :is(.hero__tx, .hero__track::after) { color: rgba(255,255,255,.82); }
+  .hero--dark .hero__track::after { color: rgba(255,255,255,.82); }
 </style>

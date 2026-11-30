@@ -32,7 +32,7 @@ sources:
   url: https://www.ktimatologio.gr/
 internal_links:
 - https://www.halkidikiproperties.com/en
-- https://www.halkidikiproperties.com/en/add-your-property
+- https://www.halkidikiproperties.com/en/sell
 - https://www.halkidikiproperties.com/en/properties
 - https://www.halkidikiproperties.com/en/properties-in-halkidiki-greece
 - https://www.halkidikiproperties.com/en/sell

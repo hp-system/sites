@@ -73,10 +73,6 @@
   "anchorVariants": [],
   "linksOut": [
     {
-      "anchor": "add your property",
-      "href": "/en/add-your-property"
-    },
-    {
       "anchor": "Halkidiki property for sale",
       "href": "/en/properties"
     },
@@ -96,7 +92,7 @@
     "header menu Sell"
   ],
   "cta": "Tell us about your property",
-  "ctaHref": "/en/add-your-property",
+  "ctaHref": "/en/panel/submit",
   "oldUrls": [
     "/en/sell",
     "/el/πωληση",

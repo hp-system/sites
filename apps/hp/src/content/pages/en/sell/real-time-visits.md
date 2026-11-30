@@ -18,7 +18,7 @@ related:
 - label: Exclusive assignment of your property
   href: /en/work-with-us-exclusively
 - label: Add your property for sale
-  href: /en/add-your-property
+  href: /en/sell
 - label: Advertise on portals worldwide
   href: /en/sell/advertise-your-property-worldwide
 - label: Assignment order terms
@@ -52,6 +52,6 @@ Selling is easier when you know what buyers think. After your property is publis
 - Have the documents ready: title deed, topographic plan and energy certificate (PEA).
 - Keep the property easy to visit, or allow [online viewings by video call](/en/book-an-online-appointment) for buyers abroad.
 
-Buyers who live abroad often decide after a video viewing, so a property that is ready to be shown online sells faster. Ready to start? [Add your property](/en/add-your-property) or [talk to an adviser](/en/contact).
+Buyers who live abroad often decide after a video viewing, so a property that is ready to be shown online sells faster. Ready to start? [Add your property](/en/sell) or [talk to an adviser](/en/contact).
 
 <img src="/pages/sell-real-time-visits/37818ed8-1623745980.webp" alt="Buyer looking at a property for sale on a tablet" width="400" height="300" loading="lazy" decoding="async" />

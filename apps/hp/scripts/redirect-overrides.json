@@ -642,6 +642,24 @@
       "to": "/he/services/developers",
       "status": 301,
       "reason": "#340 (Sergei 2026-11-23): construction projects merged into construction services (one page; the address with the search history: GSC 9,453 impressions, P39 brief); «Our latest projects» removed"
+    },
+    {
+      "from": "/en/add-your-property",
+      "to": "/en/sell",
+      "status": 301,
+      "reason": "Sergei 2026-11-30: Add your property folded into Sell (the same owner action); Sell's button leads to the panel's property form"
+    },
+    {
+      "from": "/προσθεσε-το-ακινητο-σου",
+      "to": "/πωληση",
+      "status": 301,
+      "reason": "Sergei 2026-11-30: Add your property folded into Sell (the same owner action); Sell's button leads to the panel's property form"
+    },
+    {
+      "from": "/ru/dobavit-obekt",
+      "to": "/ru/prodat",
+      "status": 301,
+      "reason": "Sergei 2026-11-30: Add your property folded into Sell (the same owner action); Sell's button leads to the panel's property form"
     }
   ],
   "moves": [],

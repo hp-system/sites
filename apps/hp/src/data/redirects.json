@@ -3,6 +3,33 @@
  "checkedAgainst": "http://127.0.0.1:4330",
  "rows": [
   {
+   "from": "/ru/dobavit-obekt",
+   "to": "/ru/prodat",
+   "status": 301,
+   "lang": "ru",
+   "src": "override",
+   "clicks": 0,
+   "note": "Sergei 2026-11-30: Add your property folded into Sell (the same owner action); Sell's button leads to the panel's property form"
+  },
+  {
+   "from": "/προσθεσε-το-ακινητο-σου",
+   "to": "/πωληση",
+   "status": 301,
+   "lang": "el",
+   "src": "override",
+   "clicks": 0,
+   "note": "Sergei 2026-11-30: Add your property folded into Sell (the same owner action); Sell's button leads to the panel's property form"
+  },
+  {
+   "from": "/en/add-your-property",
+   "to": "/en/sell",
+   "status": 301,
+   "lang": "en",
+   "src": "override",
+   "clicks": 0,
+   "note": "Sergei 2026-11-30: Add your property folded into Sell (the same owner action); Sell's button leads to the panel's property form"
+  },
+  {
    "from": "/about",
    "to": "/about-us",
    "status": 301,
@@ -3145,7 +3172,7 @@
   },
   {
    "from": "/el/προσθεσε-το-ακινητο-σου",
-   "to": "/προσθεσε-το-ακινητο-σου",
+   "to": "/πωληση",
    "status": 301,
    "lang": "el",
    "src": "override",

@@ -39,7 +39,7 @@ try {
     check(`/en/services hub photo ${id}`, hub.includes(`${id}_800w.jpg 800w`) && hub.includes(`${id}_1920w.jpg 1920w`), 'srcset');
   }
   check('/en/services hub: no prototype images', !hub.includes('/_blob/'), 'no /_blob/');
-  for (const s of ['/en/book-an-online-appointment', '/en/add-your-property', '/en/services/buyer-services/full-property-management', '/en/faq']) {
+  for (const s of ['/en/book-an-online-appointment', '/en/sell', '/en/services/buyer-services/full-property-management', '/en/faq']) {
     check(`/en/services hub links ${s}`, hub.includes(`href="${s}"`), 'door / faq');
   }
   const qs = (hub.match(/<details class="k-faq__q/g) ?? []).length;   // kit FAQ list (#186)

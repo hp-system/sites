@@ -17,7 +17,7 @@ image_alt: Energy inspector checking the wall of a house with a thermal camera
 # Related: pages the brief's text does not link already (Sergei 2026-11-11: no link twice)
 related:
 - label: Add your property for sale
-  href: /en/add-your-property
+  href: /en/sell
   text: Send us the essentials — an agent calls you.
   image: /pages/sell/cards/add-your-property.webp
 - label: Halkidiki property prices

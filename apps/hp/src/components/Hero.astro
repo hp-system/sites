@@ -46,6 +46,21 @@ const msg = heroMessage(lang, new Date(), isProd(Astro.request, Astro.url) ? nul
 const photo = msg?.look === 'photo' && msg.shot ? { url: msg.shot.url, tag: 'hero', focal: msg.shot.focal } as Photo : basePhoto;
 const plain = msg?.look === 'plain';
 const video = msg?.look === 'video' ? msg.video : undefined;
+// Sergei 2026-11-30 («поставь светлые ставни на главную»): with no dated message the home top is a light wall with afternoon
+// sun through a louvred window drifting slowly (_media/hero-3d, «Light through shutters», cream ground); the photo
+// stays as the fallback picture for messages. Data saver / reduced motion: the still wall.
+const wall = !msg;
+// preview only (never on production): ?wall=relief | dawn — the two Blender heroes of 2026-11-30 for Sergei to compare
+const wallPick = isProd(Astro.request, Astro.url) ? null : Astro.url.searchParams.get('wall');
+// ?wall=dark: the same louvres reversed — light stripes on a dark wall (Sergei 2026-11-30 «а сделай темную наоборот»)
+const wallDark = wall && wallPick === 'dark';
+// the default since 2026-11-30: «Winter Light», dark (lib/winter-light.ts); ?wall=shutters keeps the white louvres to compare
+// ?wall=winter: the dark «Winter Light» shader (kept to compare)
+const winter = wall && wallPick === 'winter';
+// the default since 2026-11-30 («сделай вот такой как было изначально … но без домика»): the hero studio's first look —
+// a dark wall, the shutters' light large and soft (wall-shutters.mp4 screened onto ink), Halkidiki time and today's sunset
+const night = wall && !wallPick;
+const wallImg = wallPick === 'relief' ? '/media/hero/hero-relief.jpg' : wallPick === 'dawn' ? '/media/hero/hero-dawn.jpg' : '';
 
 // 🛡️ Η ΤΡΥΠΑ ΤΗΣ ΕΦΕΔΡΕΙΑΣ. Το `home.ts` βάζει `tag: 'hero'` ΜΟΝΟ όταν η
 //    φωτογραφία βγαίνει από τον δικό μας πίνακα τοπίων. Αν ο πίνακας αδειάσει,
@@ -58,7 +73,7 @@ const src = photo ? clean(photo.url) : '';
 const setBig = photo ? cleanSrcSet(photo.url) : '';
 const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
 ---
-<div class:list={['hero', msg && 'hero--msg', plain && 'hero--plain']} style={focalStyle(photo)} data-hero-msg={msg?.id}>
+<div class:list={['hero', msg && 'hero--msg', plain && 'hero--plain', wall && 'hero--wall', (wallDark || winter || night) && 'hero--dark', night && 'hero--night']} style={focalStyle(photo)} data-hero-msg={msg?.id}>
   <div class="hero__bg">
     {/* a video message: muted loop over its poster; data saver / reduced motion keep the poster only */}
     {video && (
@@ -69,7 +84,12 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
         ζητούσε 1170px και κατέβαζε το πλήρες **1920×1280, 669 KB** — LCP
         4.405 ms σε Slow 4G. Κάτω από 760px δίνουμε μόνο 400/800.
         Το σχόλιο μένει ΕΞΩ από το `{cond && ()}` — μέσα σπάει το build. */}
-    {src && !plain && !video && (
+    {wall && wallImg && <img class="hero__still" src={wallImg} alt="" width="1920" height="1080" fetchpriority="high" decoding="async" />}
+    {winter && <canvas class="hero__gl" data-winter aria-hidden="true"></canvas>}
+    {wall && !wallImg && !winter && (
+      <video class="hero__wall" src={night ? '/media/hero/wall-shutters.mp4' : '/media/hero/wall-shutters-wide.mp4'} muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    )}
+    {src && !plain && !video && !wall && (
       <picture>
         <source media="(max-width: 759px)" srcset={setSmall} sizes="100vw" />
         <img src={src}
@@ -81,7 +101,7 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
   </div>
   <div class="scrim scrim--bottom"></div>
 
-  <Header lang={lang} />
+  <Header lang={lang} solid={wall && !wallDark && !winter && !night} />
   <MobileMenu lang={lang} munis={munis} total={total} />
 
   <div class="hero__copy">
@@ -98,6 +118,7 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
       </>
     ) : (
       <>
+        {night && <p class="hero__when" data-when aria-hidden="true"></p>}
         <h1 class="t-display">{h1b ? <>{h1a}<span class="sr-only">:</span>{' '}<br />{h1b}</> : H1}</h1>   {/* the colon stays in the text for search engines and screen readers, hidden on screen (#347) */}
         {/* Sergei 08/11: «hero.sub» («Singular collections…») removed — the ticker below carries the spec intro */}
       </>
@@ -111,16 +132,42 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
       </div>
     )}
   </div>
-  {video && (
+  {(video || wall) && (
     <script is:inline>
       (function () {
-        var v = document.querySelector('.hero__vid'); if (!v) return;
+        var v = document.querySelector('.hero__vid, .hero__wall'); if (!v) return;
         var save = navigator.connection && navigator.connection.saveData;
         if (save || matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.preload = 'none'; }
       })();
     </script>
   )}
 </div>
+
+{night && (
+  <script is:inline>
+    // Halkidiki time and today's sunset at Polygyros (NOAA formula), as in the hero studio
+    const el = document.querySelector('[data-when]');
+    const fmt = (d) => d.toLocaleTimeString('en-GB', { timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit' });
+    function sunset(d) {
+      const lat = 40.38, lng = 23.44, rad = Math.PI / 180;
+      const day = Math.floor((d.getTime() - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5), g = 2 * Math.PI / 365 * (day - 1);
+      const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+      const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+      const ha = Math.acos(Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(decl)) - Math.tan(lat * rad) * Math.tan(decl)) / rad;
+      return fmt(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) + (720 - 4 * (lng - ha) - eq) * 6e4));
+    }
+    const tick = () => { if (!el) return; const n = new Date(); el.innerHTML = `<span>Halkidiki</span><span>${fmt(n)}</span><span>Sunset ${sunset(n)}</span>`; };
+    tick(); setInterval(tick, 15000);
+  </script>
+)}
+{winter && (
+  <script>
+    import { mountWinterLight } from '../lib/winter-light';
+    const c = document.querySelector<HTMLCanvasElement>('.hero__gl');
+    const get = c ? mountWinterLight(c, 20) : null;
+    if (get) (window as any).__hpWinterT = get;   // HomePage hands the time to the list (one move)
+  </script>
+)}
 
 <style>
   .hero {
@@ -198,4 +245,31 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
     }
     .hero__sub { max-width: none; }
   }
+  /* the light wall (Sergei 2026-11-30): a cream ground, the shutters' light multiplied onto it, dark words, the solid header */
+  .hero--wall { justify-content: space-between; }
+  .hero--wall .hero__bg { background: var(--paper); }
+  .hero__wall { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply;
+                }   /* white wall, thin soft louvre shadows (wall-shutters-wide, 2026-11-30) */
+  .hero--wall .scrim { display: none; }
+  .hero--wall .hero__copy { color: var(--ink); }
+  .hero--wall .hero__copy h1 { font-weight: 300; }
+  .hero--wall :is(.hero__tx, .hero__track::after) { color: var(--ink-2); }
+  .hero--wall .hero__track::after { color: var(--ink-2); }
+  /* the Blender stills (preview): full bleed, breathing very slowly */
+  .hero__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 55%;
+                 animation: hero-breathe 40s ease-in-out infinite alternate; }
+  @keyframes hero-breathe { from { transform: scale(1); } to { transform: scale(1.06) translate(-1%, 0); } }
+  @media (prefers-reduced-motion: reduce) { .hero__still { animation: none; } }
+  /* the dark wall (preview ?wall=dark): ink ground, the louvres as thin light, white words, the header over it */
+  .hero--dark { justify-content: flex-end; }
+  .hero--dark .hero__bg { background: var(--ink-deep); }
+  .hero--dark .hero__wall { mix-blend-mode: screen; filter: invert(1) brightness(1.9) contrast(1.1); }
+  .hero--dark .hero__copy { color: #fff; }
+  .hero--dark :is(.hero__tx, .hero__track::after) { color: rgba(255,255,255,.82); }
+  .hero--dark .hero__track::after { color: rgba(255,255,255,.82); }
+  .hero__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* the first look (default): the shutters' light large and soft on a dark wall */
+  .hero--night .hero__wall { mix-blend-mode: screen; filter: contrast(2.2) brightness(.3); }
+  .hero__when { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 var(--s4); min-height: 1.5em; font-size: var(--fs-s-1);
+                letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.78); font-variant-numeric: tabular-nums; }
 </style>

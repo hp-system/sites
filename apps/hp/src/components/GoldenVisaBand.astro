@@ -71,21 +71,24 @@ const facts: [string, string][] = [[money(400000, lang), x.c[0]], ['120 m²', x.
 
 <style>
   /* calm, as the site (D: quiet, assured): the beige band, thin large figures, one dark button (a call to action) */
-  .gv { background: var(--paper-2); padding-block: var(--s7); }
+  .gv { background: var(--paper); padding-block: var(--s7); }   /* white (Sergei 2026-11-30) */
   .gv__in { display: grid; gap: var(--s6); }
   .gv__txt { display: grid; gap: var(--s3); align-content: start; justify-items: start; min-width: 0; }
   .gv__l { margin: 0; color: var(--faint); }
   .gv__h { margin: 0; font-size: var(--fs-s4); font-weight: 300; line-height: 1.15; color: var(--ink); text-wrap: balance; max-width: 18ch; }
   .gv__p { margin: 0; font-size: var(--fs-s0); line-height: 1.6; color: var(--muted); max-width: 46ch; }
-  .gv__btn { margin-top: var(--s2); }
+  .gv__btn { margin-top: var(--s2); transition: background-color .18s ease, color .18s ease; }
+  .gv__btn:is(:hover, :focus-visible) { opacity: 1; background: var(--paper); color: var(--ink); }   /* white on hover (Sergei 2026-11-30) */
   .gv__facts { margin: 0; display: grid; min-width: 0; }
-  .gv__f { display: grid; gap: 4px; padding-block: var(--s4); border-top: 1px solid var(--line); }
-  .gv__f:first-child { border-top: 0; padding-top: 0; }
+  .gv__f { display: grid; gap: 4px; padding-block: var(--s3); }   /* no lines between the facts (Sergei 2026-11-30) */
+  .gv__f:first-child { padding-top: 0; }
   .gv__v { font-size: var(--fs-s4); font-weight: 300; line-height: 1.1; color: var(--ink); }
   .gv__c { margin: 0; font-size: var(--fs-s0); color: var(--muted); }
   .gv__n { margin: var(--s2) 0 0; font-size: var(--fs-s-1); color: var(--faint); }
   @media (min-width: 1024px) {
     .gv { padding-block: 96px; }
-    .gv__in { grid-template-columns: 1.1fr .9fr; column-gap: 96px; align-items: center; }
+    /* a thin vertical line at each side of the block (Sergei 2026-11-30) */
+    .gv__in { grid-template-columns: 1.1fr .9fr; column-gap: 96px; align-items: center;
+      border-inline: 1px solid var(--line); padding-inline: 64px; padding-block: var(--s4); }
   }
 </style>

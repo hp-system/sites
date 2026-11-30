@@ -1,0 +1,94 @@
+---
+// Golden Visa band on the «Halkidiki Beaches and Living» guide (P21). Sergei 2026-11-30: «на ету страницу нужно добавить
+// блок что б вынести на него чтото интересное, например golden visa … сделать интереснее для пользователей».
+// The facts are those of George's Golden Visa page (P20, «as of November 2026»): Halkidiki is in the €400,000 zone,
+// one residential property of 120 m² or more, a permit usually issued for five years and renewed while the property is
+// kept, the family included. The button is George's own link from this guide to P20, with his exact anchor (rule 15).
+import { money } from '../lib/format';
+import type { Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; href: string; anchor: string }
+const { lang, href, anchor } = Astro.props;
+
+type Copy = { l: string; h: string; p: string; c: [string, string, string]; y: string; n: string };
+const TEXT: Record<Lang, Copy> = {
+  en: { l: 'Golden Visa', h: 'Live in Greece with a home in Halkidiki',
+    p: 'For non-EU buyers, a home here can bring a Greek residence permit for the whole family: spouse, children under 21 and the parents of both spouses.',
+    c: ['the minimum in Halkidiki', 'one residential property', 'renewable while you keep the home'], y: '5 years',
+    n: 'As of November 2026. Your lawyer confirms each property.' },
+  el: { l: 'Golden Visa', h: 'Ζήστε στην Ελλάδα με ένα σπίτι στη Χαλκιδική',
+    p: 'Για αγοραστές εκτός ΕΕ, ένα σπίτι εδώ μπορεί να φέρει άδεια διαμονής για όλη την οικογένεια: σύζυγο, παιδιά κάτω των 21 και τους γονείς και των δύο συζύγων.',
+    c: ['το ελάχιστο στη Χαλκιδική', 'ένα ακίνητο κατοικίας', 'ανανεώνεται όσο κρατάτε το σπίτι'], y: '5 χρόνια',
+    n: 'Ισχύει τον Νοέμβριο 2026. Ο δικηγόρος σας επιβεβαιώνει κάθε ακίνητο.' },
+  bg: { l: 'Златна виза', h: 'Живейте в Гърция с дом в Халкидики',
+    p: 'За купувачи извън ЕС дом тук може да донесе разрешение за пребиваване в Гърция за цялото семейство: съпруг или съпруга, деца под 21 години и родителите на двамата съпрузи.',
+    c: ['минимумът в Халкидики', 'един жилищен имот', 'подновява се, докато имате дома'], y: '5 години',
+    n: 'Към ноември 2026 г. Вашият адвокат потвърждава всеки имот.' },
+  sr: { l: 'Zlatna viza', h: 'Živite u Grčkoj uz kuću na Halkidikiju',
+    p: 'Kupcima izvan EU kuća ovde može doneti boravišnu dozvolu u Grčkoj za celu porodicu: supružnika, decu mlađu od 21 godine i roditelje oba supružnika.',
+    c: ['minimum na Halkidikiju', 'jedna stambena nekretnina', 'obnavlja se dok zadržite kuću'], y: '5 godina',
+    n: 'Stanje u novembru 2026. Vaš advokat potvrđuje svaku nekretninu.' },
+  de: { l: 'Golden Visa', h: 'In Griechenland leben – mit einem Haus auf Chalkidiki',
+    p: 'Käufern aus Nicht-EU-Ländern kann ein Haus hier eine griechische Aufenthaltserlaubnis für die ganze Familie bringen: Ehepartner, Kinder unter 21 und die Eltern beider Ehepartner.',
+    c: ['Mindestbetrag auf Chalkidiki', 'eine Wohnimmobilie', 'verlängerbar, solange Sie das Haus behalten'], y: '5 Jahre',
+    n: 'Stand November 2026. Ihr Anwalt prüft jede Immobilie.' },
+  ro: { l: 'Viza de aur', h: 'Locuiți în Grecia cu o casă în Halkidiki',
+    p: 'Pentru cumpărătorii din afara UE, o casă aici poate aduce permis de ședere în Grecia pentru întreaga familie: soțul sau soția, copiii sub 21 de ani și părinții ambilor soți.',
+    c: ['minimul în Halkidiki', 'o singură locuință', 'se reînnoiește cât păstrați casa'], y: '5 ani',
+    n: 'Situația din noiembrie 2026. Avocatul dumneavoastră confirmă fiecare proprietate.' },
+  tr: { l: 'Golden Visa', h: "Halkidiki'de bir evle Yunanistan'da yaşayın",
+    p: 'AB dışından alıcılar için buradaki bir ev, tüm aileye Yunanistan oturum izni sağlayabilir: eş, 21 yaş altı çocuklar ve her iki eşin ebeveynleri.',
+    c: ["Halkidiki'de alt sınır", 'tek bir konut', 'ev sizde kaldıkça yenilenir'], y: '5 yıl',
+    n: 'Kasım 2026 itibarıyla. Her mülkü avukatınız teyit eder.' },
+  he: { l: 'גולדן ויזה', h: 'לחיות ביוון עם בית בחלקידיקי',
+    p: 'לרוכשים מחוץ לאיחוד האירופי, בית כאן יכול להעניק היתר שהייה ביוון לכל המשפחה: בן או בת הזוג, ילדים עד גיל 21 וההורים של שני בני הזוג.',
+    c: ['המינימום בחלקידיקי', 'נכס מגורים אחד', 'מתחדש כל עוד הבית שלכם'], y: '5 שנים',
+    n: 'נכון לנובמבר 2026. עורך הדין שלכם מאשר כל נכס.' },
+  ru: { l: 'Золотая виза', h: 'Живите в Греции с домом на Халкидики',
+    p: 'Покупателям не из ЕС дом здесь может дать ВНЖ в Греции для всей семьи: супруга, детей до 21 года и родителей обоих супругов.',
+    c: ['минимум на Халкидики', 'один жилой объект', 'с продлением, пока дом ваш'], y: '5 лет',
+    n: 'По состоянию на ноябрь 2026 года. Каждый объект проверяет ваш юрист.' },
+};
+const x = TEXT[lang] ?? TEXT.en;
+const facts: [string, string][] = [[money(400000, lang), x.c[0]], ['120 m²', x.c[1]], [x.y, x.c[2]]];
+---
+<section class="gv" aria-labelledby="gv-h">
+  <div class="wrap gv__in">
+    <div class="gv__txt">
+      <p class="t-label gv__l">{x.l}</p>
+      <h2 id="gv-h" class="gv__h">{x.h}</h2>
+      <p class="gv__p">{x.p}</p>
+      <a class="btn gv__btn" href={href}>{anchor}</a>
+    </div>
+    <dl class="gv__facts">
+      {facts.map(([v, c]) => (
+        <div class="gv__f"><dt class="gv__v"><bdi>{v}</bdi></dt><dd class="gv__c">{c}</dd></div>
+      ))}
+      <p class="gv__n">{x.n}</p>
+    </dl>
+  </div>
+</section>
+
+<style>
+  /* calm, as the site (D: quiet, assured): the beige band, thin large figures, one dark button (a call to action) */
+  .gv { background: var(--paper); padding-block: var(--s7); }   /* white (Sergei 2026-11-30) */
+  .gv__in { display: grid; gap: var(--s6); }
+  .gv__txt { display: grid; gap: var(--s3); align-content: start; justify-items: start; min-width: 0; }
+  .gv__l { margin: 0; color: var(--faint); }
+  .gv__h { margin: 0; font-size: var(--fs-s4); font-weight: 300; line-height: 1.15; color: var(--ink); text-wrap: balance; max-width: 18ch; }
+  .gv__p { margin: 0; font-size: var(--fs-s0); line-height: 1.6; color: var(--muted); max-width: 46ch; }
+  .gv__btn { margin-top: var(--s2); transition: background-color .18s ease, color .18s ease; }
+  .gv__btn:is(:hover, :focus-visible) { opacity: 1; background: var(--paper); color: var(--ink); }   /* white on hover (Sergei 2026-11-30) */
+  .gv__facts { margin: 0; display: grid; min-width: 0; }
+  .gv__f { display: grid; gap: 4px; padding-block: var(--s3); }   /* no lines between the facts (Sergei 2026-11-30) */
+  .gv__f:first-child { padding-top: 0; }
+  .gv__v { font-size: var(--fs-s4); font-weight: 300; line-height: 1.1; color: var(--ink); }
+  .gv__c { margin: 0; font-size: var(--fs-s0); color: var(--muted); }
+  .gv__n { margin: var(--s2) 0 0; font-size: var(--fs-s-1); color: var(--faint); }
+  @media (min-width: 1024px) {
+    .gv { padding-block: 96px; }
+    /* a thin vertical line at each side of the block (Sergei 2026-11-30) */
+    .gv__in { grid-template-columns: 1.1fr .9fr; column-gap: 96px; align-items: center;
+      border-inline: 1px solid var(--line); padding-inline: 64px; padding-block: var(--s4); }
+  }
+</style>

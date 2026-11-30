@@ -55,7 +55,7 @@ import { consentText } from '../lib/consent';
             έσπαγαν σε τυχαίο σημείο ανάλογα με το πλάτος. */}
         <p class="fbrand__addr">
           <span class="fbrand__hq">{t(lang, 'foot.addr')} <i>·</i> <a class="fmap" href={mapUrl} target="_blank" rel="noopener" data-ev="map:footer">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s4.5-4.3 4.5-8a4.5 4.5 0 0 0-9 0c0 3.7 4.5 8 4.5 8Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8" cy="6.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>{t(lang, 'foot.map')}</a></span>
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 14.5s4.5-4.3 4.5-8a4.5 4.5 0 0 0-9 0c0 3.7 4.5 8 4.5 8Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8" cy="6.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>{t(lang, 'foot.map')}</a></span>
           <a class="num" href={co.phoneHref} data-ev="call:footer"><bdi dir="ltr">{co.phone}</bdi></a>
           <a href={`mailto:${co.email}`}>{co.email}</a>
         </p>
@@ -132,6 +132,8 @@ import { consentText } from '../lib/consent';
   .fcols a { transition: color .15s ease; }
   .fcols nav a:is(:hover, :focus-visible), .fbrand__addr a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   /* the arrow is drawn by CSS, not written in the link, so the link text stays the plain name (2026-11-27) */
+  .fmap { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
+  .fmap svg { width: 13px; height: 13px; flex: none; }
   .fcols nav a::after, .fmap::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-4px); transition: opacity .2s ease, transform .3s ease; }
   .fcols nav a:is(:hover, :focus-visible)::after, .fmap:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
   :global([dir='rtl']) .fcols nav a::after, :global([dir='rtl']) .fmap::after { margin-left: 0; margin-right: .3em; transform: translateX(4px) scaleX(-1); }

@@ -4,7 +4,7 @@ key: why-register
 title: Why Register – Free Membership
 description: 'Why register with Halkidiki Properties: free membership for buyers and owners, exclusive access by request, and a partnership for real estate agents.'
 h1: Why register
-lead: Membership is free and gives you more of every property — where it is, the secret portfolio and your own saved searches. There are three ways to join.
+lead: Membership is free and gives you more of every property — where it is, the secret portfolio and your own saved searches.
 section: members
 schema: WebPage
 parents: []

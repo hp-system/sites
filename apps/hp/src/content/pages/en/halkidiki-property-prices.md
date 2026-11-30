@@ -12,16 +12,12 @@ image: ''
 image_alt: ''
 widget: prices
 related:
-- label: Property for sale in Kassandra
-  href: /en/property-for-sale/kassandra
-- label: Property for sale in Sithonia
-  href: /en/property-for-sale/sithonia
-- label: Property for sale in Aristotelis
-  href: /en/property-for-sale/aristotelis
-- label: Property for sale in Nea Propontida
-  href: /en/property-for-sale/nea-propontida
-- label: Property taxes and buying costs
-  href: /en/articles/business-news/taxes-foreigners-properties-greece
+- label: How to buy
+  href: /en/buying-property-in-greece
+- label: Living in Halkidiki
+  href: /en/halkidiki
+- label: Sell your property
+  href: /en/sell
 toc: false
 old_url: /en/halkidiki-property-prices
 # On the kit (D-20261110-SS-1, Sergei 2026-11-11 «все остальное да»)

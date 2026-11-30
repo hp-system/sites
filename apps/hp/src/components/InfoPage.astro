@@ -41,6 +41,7 @@ import { buildAreaTiles } from '../lib/area-tiles';
 import Areas from './Areas.astro';
 import PageBlocks from './PageBlocks.astro';
 import { pageBlocks, type BlockTile } from '../lib/list-blocks';
+import { COLL_PHOTO } from '../lib/tile-photos';
 import { coverOf, heroReady } from '../lib/photos';
 import ServicesHub, { type Role } from './ServicesHub.astro';
 import CompanyHub from './CompanyHub.astro';
@@ -137,6 +138,9 @@ const prtPre = prtLogos.length ? readPreAll.replace(prtVid, '').trim() : '';
 // block too — one section is enough there (Philosophy), and the cards (Careers' open positions) stand as a block under it
 const coPage = d.section === 'company';
 // the label over the prices page's text sections (Sergei 2026-11-30: the page on the common look)
+// the prices page's next steps (Sergei 2026-11-30): how to buy, living in Halkidiki, selling — chosen clean photos (rule 4)
+const PRICES_REL = [COLL_PHOTO.houses, COLL_PHOTO.sea, COLL_PHOTO.maisonettes];
+const NEXT_H: Partial<Record<Lang, string>> = { en: 'Next steps', el: 'Τα επόμενα βήματα', ru: 'Следующие шаги' };
 const PRICES_LBL: Partial<Record<Lang, string>> = { en: 'About these prices', el: 'Σχετικά με τις τιμές', ru: 'Об этих ценах' };
 // a company page without a lead (Careers): its text before the first H2 stands under the H1 (Sergei 2026-11-19 «перенеси к
 // заголовку»), not above the posts
@@ -449,7 +453,7 @@ const relTiles: BlockTile[] = (() => {
   // link to this very page is no tile (Sergei 2026-11-16 saw three tiles to /en/sell)
   const seen = new Set<string>([d.path]);
   return d.related.filter((x) => !seen.has(x.href) && (seen.add(x.href), true))
-    .map((x, i) => ({ href: x.href, text: x.label, sub: '', photo: pool.length ? pool[(i * 7 + d.path.length) % pool.length] : null, from: 0 }));
+    .map((x, i) => ({ href: x.href, text: x.label, sub: '', photo: d.widget === 'prices' && PRICES_REL[i] ? { url: `${brand.web.mediaOrigin}${PRICES_REL[i]}`, alt: null } : pool.length ? pool[(i * 7 + d.path.length) % pool.length] : null, from: 0 }));
 })();
 // SEO (Sergei 2026-11-10: «этот блок там для этого»): every municipality, Polygyros too, and the heading links the list
 const homeAreas = fresh ? buildAreaTiles(items, lang, undefined, 5) : { tiles: [], from: 0 };
@@ -897,7 +901,7 @@ if (faqItems.length) {
 
     {/* «Related» and «Property for sale in Halkidiki» as on the list pages (PageBlocks; Sergei 2026-11-16). Sell shows its
         by-area block above the posts already. Desktop only, as before (phones keep George's link band below). */}
-    <div class="w1-d"><PageBlocks lang={lang} cats={relTiles} catsH={ui.related} catsSub="" areas={d.key === 'sell' || coHub ? [] : infoBlocks.areas} areasFrom={infoBlocks.areasFrom} /></div>
+    <div class="w1-d"><PageBlocks lang={lang} cats={relTiles} catsH={d.widget === 'prices' ? (NEXT_H[lang] ?? ui.related) : ui.related} catsSub="" areas={d.key === 'sell' || coHub ? [] : infoBlocks.areas} areasFrom={infoBlocks.areasFrom} /></div>
 
     {/* Phones: George's link band and closing call to action. */}
     {d.related.length > 0 && (

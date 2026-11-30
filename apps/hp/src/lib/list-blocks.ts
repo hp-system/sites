@@ -8,9 +8,11 @@
 //   · areas      — a topic page (seafront, villas …): the five areas for THAT topic, «from €» of the topic
 //                  only (the approved pair page where George's sheet has one, else the filtered list, noindex);
 //                  any other page: the five area pages with «from €» of the whole area.
-// George's links (spec rule 15: exact anchor, exact target): a tile that is one of his links carries his
-// anchor as its link text; the links a block shows leave the SEO sections (`consumed`), which keep the rest
-// as text links.
+// George's links (spec rule 15: exact anchor, exact target). Until 2026-11-30 a tile that was one of his links
+// carried his anchor as its caption («Real estate in Kassandra, Halkidiki» over the photo) and the link left the
+// SEO sections. Sergei 2026-11-30 («почему здесь такие заголовки в картинках?»): a tile is navigation and shows
+// the short name, as on the home page; George's links stay in the SEO sections as text links with his exact
+// anchors, so `consumed` stays empty.
 // 🔢 Prices only — no counts (George 17/10). 🔒 Photos watermarked; municipality only, never a village.
 // ═══════════════════════════════════════════════════════════════════════════
 import type { Lang } from './i18n';
@@ -32,22 +34,18 @@ const MUNI_ORDER = ['kassandra', 'sithonia', 'aristotelis', 'propontida', 'polyg
 /** The path of a link (decoded, no query): how a link and a tile are matched. */
 export const linkPath = (href: string): string => { try { return decodeURI(new URL(href, 'https://x').pathname); } catch { return href; } };
 
-export function pageBlocks(items: Item[], lang: Lang, facetKeys: string[], links: { href: string; text: string }[], self = ''): PageBlocks {
+export function pageBlocks(items: Item[], lang: Lang, facetKeys: string[], _links: { href: string; text: string }[], self = ''): PageBlocks {
   const used = new Set<string>();
   const facets = facetKeys.map((k) => FACETS.find((x) => x.key === k)).filter(Boolean) as Facet[];
   const muni = facets.find((x) => x.q.municipality);
   const topic = facets.find((x) => !x.q.municipality);
   const isPair = (a: string, b: string) => PAIRS.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
   const consumed = new Set<string>();
-  // George's link to exactly this address (a filtered list «?muni=» is never his page)
-  const anchorFor = (href: string) => (href.includes('?') ? undefined : links.find((l) => linkPath(l.href) === linkPath(href)));
   const tile = (href: string, name: string, q: object): BlockTile | null => {
     const keep = (a: any) => matches({ attributes: a } as any, q as any);
     const from = fromPrice(items as any, keep);
     if (!from) return null;
-    const own = anchorFor(href);
-    if (own) consumed.add(linkPath(own.href));
-    return { href, text: own?.text ?? name, sub: t(lang, 'home.from', { price: money(from, lang) }), photo: pickCover(items, keep, used), from };
+    return { href, text: name, sub: t(lang, 'home.from', { price: money(from, lang) }), photo: pickCover(items, keep, used), from };
   };
   // #278: a filtered list (…/seafront?muni=…) is not the page itself, though its path is the page's: compare whole addresses
   const notSelf = (x: BlockTile | null): x is BlockTile => !!x && (x.href.includes('?') || linkPath(x.href) !== linkPath(self));
@@ -74,9 +72,7 @@ export function pageBlocks(items: Item[], lang: Lang, facetKeys: string[], links
     const built = buildAreaTiles(items as any, lang, (f) => pickCover(items, f, used), 5);
     wholeFrom = built.from;
     areas = built.tiles.map((a) => {
-      const own = anchorFor(a.href);
-      if (own) consumed.add(linkPath(own.href));
-      return { href: a.href, text: own?.text ?? a.name, sub: a.fromText, photo: a.photo, from: 0 };
+      return { href: a.href, text: a.name, sub: a.fromText, photo: a.photo, from: 0 };
     }).filter((x) => linkPath(x.href) !== linkPath(self));
   }
   const froms = areas.map((a) => a.from).filter(Boolean);

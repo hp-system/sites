@@ -420,6 +420,8 @@ const tilePhoto = (() => {
         if (n.h) r.style.setProperty('--lf-h', n.h + 'px');
         if (n.img && /^https?:\/\//.test(n.img)) r.style.setProperty('--lf-img', 'url("' + String(n.img).replace(/"/g, '') + '")');
         if (n.pos) r.style.setProperty('--lf-pos', String(n.pos).replace(/[^0-9.% a-z-]/gi, ''));
+        if (typeof n.vt === 'number') r.dataset.lfVt = String(n.vt);
+        if (typeof n.wt === 'number') r.dataset.lfWt = String(n.wt);
         r.classList.add('hp-lfrom');
         setTimeout(function () { r.classList.remove('hp-lfrom'); }, 1300);
       } catch (e) { /* storage off: no move */ }
@@ -427,7 +429,16 @@ const tilePhoto = (() => {
   </script>
   {/* #102 desktop: the top as on the home page — the end of the home photo with
       the breadcrumb and the H1 on it. On phones this box is just George's column. */}
-  <div class="ltop" style={heroBg} data-lswap="top">
+  {/* Sergei 2026-11-30: the top is the home's light wall with the sun through shutters, so home → list reads as one move */}
+  <div class="ltop ltop--winter ltop--night" data-lswap="top">
+  <video class="ltop__night" src="/media/hero/wall-shutters.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+  <script is:inline>
+    (function () {
+      var v = document.currentScript && document.currentScript.previousElementSibling; if (!v) return;
+      if ((navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+      var t = Number(document.documentElement.dataset.lfVt); if (t > 0) { try { v.currentTime = t; } catch (e) {} }
+    })();
+  </script>
   <div class="wrap ltop__in">
     {/* 🪤 ΕΠΑΝΕΛΑΜΒΑΝΕ ΤΟΝ ΤΙΤΛΟ. Στη γυμνή λίστα έγραφε «Halkidiki Properties ·
         Ακίνητα προς πώληση στη Χαλκιδική» και ΑΜΕΣΩΣ από κάτω ο H1 έλεγε το ίδιο
@@ -858,6 +869,12 @@ const tilePhoto = (() => {
   <Footer lang={lang} munis={munis} />
 </Base>
 
+<script>
+  import { mountWinterLight } from '../lib/winter-light';
+  const lc = document.querySelector<HTMLCanvasElement>('.ltop__gl');
+  if (lc && matchMedia('(min-width: 1024px)').matches) mountWinterLight(lc, Number(document.documentElement.dataset.lfWt) || 20);   // (only when the canvas is there)
+</script>
+
 <style>
   .lres { display: none; }
 
@@ -1077,6 +1094,9 @@ const tilePhoto = (() => {
      ═══════════════════════════════════════════════════════════════════════ */
   .lbarwrap, .lpg, .l-totop, .join__bg, .join__ic { display: none; }
 
+  .ltop__wall { display: none; }   /* phones: George's column, no wall */
+  .ltop__gl { display: none; }
+  .ltop__night { display: none; }
   @media (min-width: 1024px) {
     /* ── top strip: the end of the home photo, header + breadcrumb + H1 on it ── */
     .lhead { position: absolute; top: 0; left: 0; right: 0; z-index: 900; }   /* #250: as the header — its dropdowns over the filters (30–50) */
@@ -1094,6 +1114,21 @@ const tilePhoto = (() => {
                                   rgba(10,14,16,0) 46%, rgba(10,14,16,.5) 100%);
     }
     .ltop__in { position: relative; width: 100%; padding-top: 0; padding-bottom: 52px; }
+    /* the light wall (Sergei 2026-11-30): the home's top continued — cream, the shutters' light, dark words, a white header bar */
+    /* «Winter Light», dark (2026-11-30): the home's canvas goes on here; white words as before */
+    .ltop.ltop--winter { background-image: none; background-color: var(--ink-deep); overflow: hidden; }
+    .ltop--winter::before { background: linear-gradient(180deg, rgba(10,14,16,.35) 0%, rgba(10,14,16,0) 40%); }
+    .ltop__gl { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+    /* the first look (default since 2026-11-30): the home's dark shutters go on here */
+    .ltop__night { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; filter: contrast(2.2) brightness(.3); pointer-events: none; }
+    .ltop.ltop--wall { color: var(--ink); background-image: none; background-color: var(--paper); overflow: hidden; }
+    .ltop--wall::before { display: none; }
+    .ltop__wall { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply;
+                  pointer-events: none; }
+    .ltop.ltop--wall :global(.crumb), .ltop--wall :global(.crumb a) { color: var(--muted); }
+    .ltop.ltop--wall .head__h { color: var(--ink); }
+    .ltop.ltop--wall .count { color: var(--muted); }
+    .ltop.ltop--wall .head :global(.itk) { color: var(--ink-2); }
     .ltop :global(.crumb), .ltop :global(.crumb a) { color: rgba(255,255,255,.88); }
     .ltop :global(.crumb--top) { display: none; }   /* #298: on desktop it sits in the Sort / Per page row */
     .ltop .head { margin-top: 6px; }

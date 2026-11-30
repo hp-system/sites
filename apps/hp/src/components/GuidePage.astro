@@ -134,6 +134,8 @@ const stepSrc = page.id === 'P19'
   ? (page.body.split(/(?=<h2>)/).map((sc) => {
       const m = sc.match(/<p>([^<]*)<\/p>\s*<ul>([\s\S]*?)<\/ul>/);
       if (!sc.startsWith('<h2>') || !m) return null;
+      // only a section about the steps (2026-11-30: in bg the first bold list was the costs, shown as «steps 01–07»)
+      if (!/step|βήμα|шаг|schritt|стъп|korak|paș|adım|שלב/i.test(sc.match(/<h2>([\s\S]*?)<\/h2>/)?.[1] ?? '')) return null;
       const lis = [...m[2].matchAll(/<li>\s*<strong>([\s\S]*?)<\/strong>\s*([\s\S]*?)<\/li>/g)];
       const all = (m[2].match(/<li>/g) ?? []).length;
       return lis.length >= 6 && lis.length === all

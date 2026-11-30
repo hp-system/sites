@@ -189,6 +189,8 @@
 .ra__b::before { content: ''; position: absolute; inset-block: -16px; }
 .ra__b--p::before { inset-inline-start: -24px; inset-inline-end: 0; }
 .ra__b--n::before { inset-inline-start: 0; inset-inline-end: -24px; }
+/* phone: the arrow sits at the page edge — the wider hit area made the page scroll sideways by 24 px */
+@media (max-width: 767px) { .ra__b--p::before { inset-inline-start: 0; } .ra__b--n::before { inset-inline-end: 0; } }
 
 /* ── #365 the questions on every page look like the SEO rows (Sergei 2026-11-24): hairlines between rows only, regular
    weight in the quiet ink, a thin plus that turns into a minus, the answer in muted text ── */
@@ -227,3 +229,9 @@
   .c-notes .ok { background: var(--paper-2); color: var(--ink); }
   .c-notes .warn { background: var(--paper-2); color: var(--ink); font-weight: 600; box-shadow: inset 2px 0 0 var(--ink); }
   .c-fine { font-size: var(--fs-s-1); color: var(--faint); padding: 0 18px 14px; margin: 0; }
+
+/* Phone and tablet rails (Sergei 2026-11-30 «скрол в бока с стабилизацией везде»): every swipe stops on the next item,
+   never between two and never skipping several on a fast fling. The rails already snap (x mandatory); this adds the stop. */
+@media (max-width: 1023px) {
+  [data-hrail] > *, .k-rail > *, .gal > * { scroll-snap-stop: always; }
+}

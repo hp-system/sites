@@ -103,7 +103,15 @@ if (count < 1) return null;
   .off__btn { display: inline-flex; align-items: center; gap: 10px; }
   .off__bl { flex: none; width: 14px; height: 18px; margin-top: -3px; }
   .off__ask { margin: 0 0 var(--s4); font-size: var(--fs-s0); color: rgba(255,255,255,.86); max-width: 40ch; }
-  .off__act .btn { background: #fff; color: var(--ink-deep); border-color: #fff; }
+  /* gilded edge on the dark band, on every width (Sergei 2026-11-30: the phone as the desktop); on desktop the gradient
+     turns once on entering the band and once on entering the button (script + keyframes in HomePage.astro) */
+  .off__act .btn {
+    background: transparent; color: var(--gold-dk-text); border: 1px solid var(--gold-dk);
+    border-image: conic-gradient(from var(--gilda, 0deg), var(--gold-dk-hi), var(--gold-dk) 25%, var(--gold-dk-lo) 50%, var(--gold-dk) 75%, var(--gold-dk-hi)) 1;
+    transition: color .9s ease-in-out;
+  }
+  .off__act .btn:hover, .off__act .btn:focus-visible { color: var(--gold-dk-hover); opacity: 1; }
+  .off__act .btn:focus-visible { outline-color: var(--gold-dk); outline-offset: 3px; }
   .off__fine { margin: var(--s3) 0 0; font-size: var(--fs-s-1); color: rgba(255,255,255,.42); }
 
   .off__seller {
@@ -118,6 +126,17 @@ if (count < 1) return null;
     .off__grid { grid-template-columns: 1.3fr 1fr; gap: var(--s8); align-items: end; }
   }
   .off__biglock { display: none; }
+  /* phone and tablet (Sergei 2026-11-30 «ближе к пк версии»): the desktop's heading size and its big faint lock
+     (still, top right) instead of the small one */
+  @media (max-width: 1023px) {
+    .off { position: relative; overflow: hidden; }
+    .off .wrap { position: relative; z-index: 1; }
+    .off__lock { display: none; }
+    .off__eyebrow { margin-top: 0; }
+    .off__h { font-size: var(--fs-s3); max-width: none; text-wrap: balance; }
+    .off__biglock { display: block; position: absolute; right: var(--gut); top: var(--s5); width: 72px; height: 72px;
+                    color: #fff; opacity: .07; pointer-events: none; z-index: 0; }
+  }
 
   /* ── #101 desktop ─────────────────────────────────────────────────────── */
   @media (min-width: 1024px) {
@@ -137,14 +156,5 @@ if (count < 1) return null;
       display: block; position: absolute; left: calc(50% + 13px); top: 0; width: 100px; height: 100px;
       color: #fff; opacity: .07; pointer-events: none; z-index: 0; will-change: transform;
     }
-    /* gilded edge on the dark band; the gradient turns once on entering the band
-       and once on entering the button (script + keyframes in HomePage.astro) */
-    .off__act .btn {
-      background: transparent; color: var(--gold-dk-text); border: 1px solid var(--gold-dk);
-      border-image: conic-gradient(from var(--gilda), var(--gold-dk-hi), var(--gold-dk) 25%, var(--gold-dk-lo) 50%, var(--gold-dk) 75%, var(--gold-dk-hi)) 1;
-      transition: color .9s ease-in-out;
-    }
-    .off__act .btn:hover, .off__act .btn:focus-visible { color: var(--gold-dk-hover); opacity: 1; }
-    .off__act .btn:focus-visible { outline-color: var(--gold-dk); outline-offset: 3px; }
   }
 </style>

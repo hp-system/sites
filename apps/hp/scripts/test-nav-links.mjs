@@ -37,7 +37,9 @@ const status = new Map(); const from = new Map(); const linked = new Set();
 const queue = ['/', '/en', '/bg', '/sr', '/de', '/ro', '/tr', '/he', '/ru'];
 let props = 0;
 try {
-  while (queue.length && status.size < 4000) {
+  // 6000, was 4000 (2026-11-30, #418): both dev and the phone-menu branch stopped at the cap (4002 / 4005 pages); the
+  // category area pages are reached only through deep articles, so the crawl order decided the «linked» check.
+  while (queue.length && status.size < 6000) {
     const batch = queue.splice(0, 12);
     await Promise.all(batch.map(async (p) => {
       const r = await fetch(SITE + encodeURI(decodeURI(p)), { redirect: 'manual' });

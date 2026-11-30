@@ -380,6 +380,10 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
         <div class="tt__l">
           <h1 class="t-h2 tt__h">{h1Text}</h1>
           {luxury && <span class="lux">{pui(lang, 'luxury')}</span>}
+          {/* phone and tablet: the price under the title — the price box comes only at the end of the page there (2026-11-30 mobile pass) */}
+          <p class="mprice">{priceOk && price > 0
+            ? (<><b class="num">{money(price, lang)}</b>{perSqm && <span class="num">{money(perSqm, lang)} {pui(lang, 'perSqm')}</span>}</>)
+            : <b>{t(lang, 'card.price_request')}</b>}</p>
           {/* Ο κλειδωμένος τόπος δηλώνεται ΡΗΤΑ — ο επισκέπτης πρέπει να ξέρει
               ότι υπάρχει κάτι πιο συγκεκριμένο, αλλιώς νομίζει ότι αυτό είναι όλο. */}
           {!viewer.member && (
@@ -1045,6 +1049,12 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
         gap: var(--s4); flex-wrap: wrap; margin: var(--s3) 0 var(--s4); }
   .tt__h { margin: 0; }
   .tt__l { min-width: 0; }
+  .mprice { margin: var(--s2) 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+  .mprice b { font-size: var(--fs-s2); font-weight: 600; line-height: 1.1; letter-spacing: -.012em; font-variant-numeric: lining-nums proportional-nums; }
+  .mprice span { font-size: var(--fs-s-1); color: var(--muted); }
+  @media (min-width: 1024px) { .mprice { display: none; } }
+  /* phone: four similar properties, not eight cards one under another; «All properties in …» sits above */
+  @media (max-width: 1023px) { .sim > li:nth-child(n+5) { display: none; } }
   .tt__r { display: flex; gap: var(--s2); flex: none; }
   .chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 7px;
           border: 1px solid var(--line); padding: 4px 10px; font-size: var(--fs-s-1); color: var(--ink-2); }

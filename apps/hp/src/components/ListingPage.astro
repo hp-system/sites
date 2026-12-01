@@ -850,17 +850,18 @@ const tilePhoto = (() => {
               <>
                 {res.page > 1
                   ? <a class="pgw" href={pageUrl(res.page - 1)} aria-label={ui(lang, 'prev')} data-lx data-top><i class="pgd"></i><svg class="pga pga--l" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 1L1 6l5 5" /></svg></a>
-                  : <span class="pgw" aria-disabled="true"><i class="pgd"></i></span>}
+                  : <span class="pgw" aria-disabled="true"><i class="pgd"></i><svg class="pga pga--l" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 1L1 6l5 5" /></svg></span>}
                 <span class="lpg__nums">
                   {pgList.map((n) => n === 0
                     ? <span class="pgn pgg" aria-hidden="true">…</span>
                     : n === res.page
                       ? <span class="pgn" aria-current="page">{n}</span>
                       : <a class="pgn" href={pageUrl(n)} aria-label={t(lang, 'home.page', { n })} data-lx data-top>{n}</a>)}
+                  <span class="pgt" aria-hidden="true">/ {res.pages}</span>
                 </span>
                 {res.page < res.pages
                   ? <a class="pgw" href={pageUrl(res.page + 1)} aria-label={ui(lang, 'next')} data-lx data-top><i class="pgd"></i><svg class="pga pga--r" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M1 1l5 5-5 5" /></svg></a>
-                  : <span class="pgw" aria-disabled="true"><i class="pgd"></i></span>}
+                  : <span class="pgw" aria-disabled="true"><i class="pgd"></i><svg class="pga pga--r" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M1 1l5 5-5 5" /></svg></span>}
               </>
             )}
           </div>
@@ -1193,14 +1194,14 @@ const tilePhoto = (() => {
   }
 
   .empty { margin: var(--s6) 0; text-align: center; display: grid; gap: var(--s3); justify-items: center; }
-  .pager { display: flex; gap: var(--s3); align-items: center; justify-content: center; margin: var(--s6) 0 0; }
+  .pager { display: none; }   /* George's «Page 1 of N · Next» gave way to the numbered pager everywhere (2026-12-01) */
 
 
   /* ═══════════════════════════════════════════════════════════════════════
      #102 PROPERTY LIST — DESKTOP REDESIGN (approved by George 2026-11-02).
      Everything new is hidden below 1024px; phones keep George's layout.
      ═══════════════════════════════════════════════════════════════════════ */
-  .lbarwrap, .lpg, .l-totop, .join__bg, .join__ic { display: none; }
+  .lbarwrap, .l-totop, .join__bg, .join__ic { display: none; }
 
   .ltop__wall { display: none; }   /* phones: George's column, no wall */
   .ltop__gl { display: none; }
@@ -1646,6 +1647,26 @@ const tilePhoto = (() => {
   @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
     .l-gild.grun { animation: l-gturn 1.1s ease-in-out 1; }
   }
+
+  /* the pager everywhere (Sergei 2026-12-01 «пагинация ВЕЗДЕ … просто стрелочки как в пк версии но без анимации»): numbers
+     and two plain arrows, no dash that stretches into an arrow */
+  .lpg { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: var(--s6); padding-top: 20px; border-top: 1px solid var(--line); }
+  .lpg__c { display: flex; gap: 4px; align-items: center; }
+  .lpg__nums { display: flex; align-items: center; gap: 2px; margin: 0 10px; }
+  .pgn { position: relative; min-width: 34px; height: 40px; display: flex; align-items: center; justify-content: center;
+         font-size: var(--fs-s0); color: var(--faint); font-variant-numeric: tabular-nums; text-decoration: none; }
+  .pgn[aria-current='page'] { color: var(--ink); font-weight: 600; }
+  /* only the current page and the total between the arrows (Sergei 2026-12-01 «не удобно столько кнопок») — the other numbers stay
+     in the page as links for search engines, out of sight */
+  .lpg a.pgn, .lpg .pgg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lpg .pgn[aria-current='page'] { min-width: 0; padding-inline-end: 6px; }
+  .pgt { font-size: var(--fs-s0); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .lpg .pgw { position: relative; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); }
+  .lpg .pgw .pgd { display: none; }
+  .lpg .pgw .pga { position: static; margin: 0; width: 9px; height: 16px; opacity: 1; transition: none; }
+  .lpg .pgw[aria-disabled='true'] .pga { opacity: .2; }
+  @media (max-width: 1023px) { .lpg .lpg__side { display: none; } .lpg { justify-content: center; } }
+  @media (max-width: 479px) { .lpg .lpg__nums { margin: 0 2px; gap: 0; } .lpg .pgn { min-width: 30px; } .lpg .pgw { width: 32px; } }
 </style>
 
 <script>

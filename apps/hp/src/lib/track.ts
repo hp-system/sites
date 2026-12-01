@@ -90,6 +90,7 @@ export const EVENTS = {
   CALL_FOOTER: 'call:footer',
   CALL_PROPERTY: 'call:property',
   CALL_PROPERTY_BAR: 'call:property_bar',
+  PROPERTY_ID_COPY: 'property:id_copy',   // the ID button beside Favorite / Share copies the number (2026-12-01)
   CALL_404: 'call:404',
   // The close of «Buying from abroad» on the home page (Sergei 08/11): three direct channels in
   // place of the single «Speak to us» → /contact (was CONTACT_ABROAD 'contact:abroad').

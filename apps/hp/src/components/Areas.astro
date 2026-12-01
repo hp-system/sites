@@ -78,6 +78,17 @@ const { lang, items, from, headHref } = Astro.props;
   .atile__t span { font-size: var(--fs-s-1); letter-spacing: .06em; opacity: .95;
                    text-shadow: 0 1px 2px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.5); }
   .atile:hover .atile__t b { transform: translateY(-2px); }
+  /* phones and tablets (Sergei 2026-12-01 «3 горизонтальных во всю ширину … по одной на этаж и потом 2 вместе»): three areas a
+     wide tile each, then two side by side, every tile the same lower height */
+  @media (max-width: 1023px) {
+    .atiles.atiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .atiles.atiles > li { grid-column: 1 / -1; }   /* Kassandra, Sithonia, Aristotelis: one wide tile a row */
+    .atiles.atiles > li:nth-child(n+4) { grid-column: auto; }   /* then Nea Propontida and Polygyros side by side */
+    .atile { aspect-ratio: auto; height: 120px; }
+    .atile__t { padding: 28px 6px 8px; }
+    .atile__t b { line-height: 1.2; font-size: var(--fs-s-1); font-weight: 400; letter-spacing: .02em; }
+  }
+  @media (min-width: 760px) and (max-width: 1023px) { .atile { height: 170px; } }
   .area-ha { color: inherit; text-decoration: none; }
   .area-ha:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   /* the hover arrow, as the footer links (Sergei 2026-11-30); drawn by CSS so the link text stays exact */

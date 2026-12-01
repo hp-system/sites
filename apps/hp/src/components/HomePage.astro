@@ -289,7 +289,7 @@ if (spec?.faq.length) jsonLd.push({
     {d.week && <FeatureProperty p={d.week} lang={lang} viewer={viewer} eyebrow={FEATURE_LABEL} />}
 
     {/* 5 SECRET PORTFOLIO — καμία κάρτα, κανένας γρίφος, και από 28/7 κανένας αριθμός. */}
-    <OffMarket lang={lang} count={OFF_MARKET} />
+    <OffMarket lang={lang} count={OFF_MARKET} member={viewer.member} />
 
     {/* 6 ⛔ Ο ΧΑΡΤΗΣ ΤΩΝ ΖΩΝΩΝ ΑΦΑΙΡΕΘΗΚΕ (George, 28/7: «όλο αυτό το πράγμα
         θεωρώ ότι πρέπει να φύγει τελείως και να μην υπάρχει»).

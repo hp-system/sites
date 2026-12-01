@@ -917,16 +917,16 @@ if (faqItems.length) {
             <a class="ct__row" href={viberHref()} data-ev="lead:viber"><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={ICON_VIBER} /></svg><span><small>Viber</small><bdi dir="ltr">{brand.contact.mobileText}</bdi></span></a>
             <a class="ct__row" href={`mailto:${brand.contact.email}`}><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><span><small>{CARD.mail}</small><span>{brand.contact.email.split('@')[0]}@<wbr />{brand.contact.email.split('@')[1]}</span></span></a>
           </address>
-          {/* the office (left) and the working hours (right), two blocks (Sergei 2026-12-01) */}
+          {/* the working hours (left) and the office (right), two blocks (Sergei 2026-12-01) */}
           <div class="cx__two">
+            <div class="cx__blk">
+              <span class="cx__l">{CARD.hours}</span>
+              <dl class="cx__hrs">{CARD.days.map(([dd, hh]) => <><dt>{dd}</dt><dd>{hh}</dd></>)}</dl>
+            </div>
             <div class="cx__blk">
               <span class="cx__l">{CARD.office}</span>
               <p class="cx__v">{addr.street}, {brand.address.postalCode} {addr.city}, {addr.country}</p>
               <a class="ct__row ct__map" href={mapUrl} rel="noopener" target="_blank" aria-label={CARD.map}><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>{CARD.mapShort}</span></a>
-            </div>
-            <div class="cx__blk">
-              <span class="cx__l">{CARD.hours}</span>
-              <dl class="cx__hrs">{CARD.days.map(([dd, hh]) => <><dt>{dd}</dt><dd>{hh}</dd></>)}</dl>
             </div>
           </div>
         </div>
@@ -1480,7 +1480,7 @@ if (faqItems.length) {
     .cx__reach .ct__row > span > :last-child { white-space: nowrap; }
     .cx__reach wbr { display: none; }   /* the e-mail's break point is for phones only */
     .cx__two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
-    .cx__blk:last-child { justify-self: end; }   /* the hours on the right edge of the column */
+    .cx__blk:last-child { justify-self: end; }   /* the office on the right edge of the column */
     .cx__hrs { font-size: var(--fs-s1); font-weight: 300; }
   }
   @media (min-width: 1024px) { .cx-f { background: var(--ink-deep); color: #fff; border-top: 0; } .cx-f__in { padding-block: 64px 72px; } }   /* the site's dark form band (its form is drawn for it) */

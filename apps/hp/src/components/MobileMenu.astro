@@ -228,6 +228,7 @@ const secs = menuSections(lang);
   /* account in one row (Sergei 2026-12-01): Sign out left, My account right; a guest has Sign in alone */
   .mm__foot { flex-direction: row-reverse; justify-content: space-between; align-items: center; }
   .mm__foot:has(> :only-child) { flex-direction: row; }
+  .mm__foot > .btn:only-child { flex: 1; justify-content: center; text-align: center; }   /* a guest's Sign in: full width (Sergei 2026-12-01) */
   /* tablet: a side panel as wide as a phone, not a full 820 px sheet with phone-size words */
   @media (min-width: 760px) {
     .mm { width: min(440px, 100%); margin-inline-start: auto; box-shadow: -20px 0 60px rgba(0,0,0,.18); }

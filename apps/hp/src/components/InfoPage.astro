@@ -740,7 +740,7 @@ if (faqItems.length) {
           </p>
         </div>
         {memberToken && !d.form_panel && (
-          <dialog class="ppop" id="ppop" aria-labelledby="ppop-t" data-auto={Astro.url.searchParams.get('form') === '1' ? '1' : undefined}>
+          <dialog class="ppop" id="ppop" data-sheet="center" aria-labelledby="ppop-t" data-auto={Astro.url.searchParams.get('form') === '1' ? '1' : undefined}>
             <div class="ppop__hd">
               <p class="ppop__t" id="ppop-t">{d.form.title || t(lang, 'form.title')}</p>
               <button type="button" class="ppop__x" data-pop-x aria-label={t(lang, 'ui.close')}>

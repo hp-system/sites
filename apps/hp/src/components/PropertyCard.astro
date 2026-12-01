@@ -214,7 +214,10 @@ const backTo = `${prefix(lang)}/login?next=${encodeURIComponent(Astro.url.pathna
   .row1 {
     margin: 12px 0 0; display: flex; align-items: baseline; gap: 10px;
   }
-  .price { flex: 1 1 auto; min-width: 0; }
+  /* the price never shrinks under the sea tag: when both do not fit (4 cards on a 1024–1280 tablet),
+     the tag moves to its own line (Sergei 2026-12-01, the tag sat over «€790,000») */
+  .row1 { flex-wrap: wrap; row-gap: 6px; justify-content: space-between; }
+  .price { flex: 0 0 auto; white-space: nowrap; }
   .sea {
     flex: 0 0 auto; border: 1px solid var(--line); padding: 2px 7px;
     font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .08em;

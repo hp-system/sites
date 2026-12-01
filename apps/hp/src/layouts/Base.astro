@@ -230,6 +230,10 @@ const tf = typeface();   // 'mont' | 'fallback' — μία ρύθμιση, δε�
     document.addEventListener('astro:page-load', raRun);
   </script>
   <script>
+    // app-like windows: a finger closes a window the way it came in (Sergei 2026-12-01)
+    import '../lib/sheet-swipe';
+  </script>
+  <script>
     // Every pop-up menu closes on a click outside it and on Esc (Sergei 2026-11-23 «все попапы должны закрываться
     // когда клик вне попапа»): the account menu, the language switch, the list's sort and per-page boxes, and any
     // <details data-pop>. FAQ answers are <details> too, but not menus — they are left alone. (The list's filter

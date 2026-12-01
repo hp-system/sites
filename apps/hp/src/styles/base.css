@@ -182,3 +182,44 @@ h1, h2, h3, h4 { margin: 0; font-weight: inherit; text-wrap: balance; }
   font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .06em;
   outline: 2px solid var(--paper); outline-offset: -4px;
 }
+
+/* ── App-like windows (Sergei 2026-12-01 «сделать все выпадающие окна как у приложения») ──────────
+   One motion for every <dialog data-sheet>; each window keeps its own size and place.
+   · side   — slides in from the end edge (the menu), swipe it back to close
+   · bottom — phones: rises from the bottom with a grab bar, swipe down to close; from 760 px as «center»
+   · center — phones: rises from the bottom (a full-screen form slides up); from 760 px: fades in with a small lift
+   `translate` (not `transform`) so it adds to a window's own centring transform. @starting-style + allow-discrete
+   give the opening and the closing; browsers without them (Safari < 17.5) simply show the window, as before.
+   The swipe is the script in layouts/Base.astro. */
+dialog[data-sheet] {
+  --sh-t: .34s; --sh-e: cubic-bezier(.2, .8, .2, 1);
+  transition: translate var(--sh-t) var(--sh-e), opacity var(--sh-t) var(--sh-e),
+              display var(--sh-t) allow-discrete, overlay var(--sh-t) allow-discrete;
+}
+dialog[data-sheet]::backdrop {
+  transition: opacity .34s ease, display .34s allow-discrete, overlay .34s allow-discrete;
+}
+dialog[data-sheet]:not([open])::backdrop { opacity: 0; }
+@starting-style { dialog[data-sheet][open]::backdrop { opacity: 0; } }
+
+dialog[data-sheet='side']:not([open]) { translate: 100% 0; }
+@starting-style { dialog[data-sheet='side'][open] { translate: 100% 0; } }
+[dir='rtl'] dialog[data-sheet='side']:not([open]) { translate: -100% 0; }
+@starting-style { [dir='rtl'] dialog[data-sheet='side'][open] { translate: -100% 0; } }
+
+@media (max-width: 759px) {
+  dialog[data-sheet='bottom']:not([open]), dialog[data-sheet='center']:not([open]) { translate: 0 100%; }
+  @starting-style { dialog[data-sheet='bottom'][open], dialog[data-sheet='center'][open] { translate: 0 100%; } }
+  /* the grab bar: says «you can pull this down» */
+  dialog[data-sheet='bottom']::before {
+    content: ''; display: block; flex: none; justify-self: center;
+    width: 36px; height: 4px; margin: 8px auto 0; border-radius: 2px; background: var(--line);
+  }
+}
+@media (min-width: 760px) {
+  dialog[data-sheet='bottom']:not([open]), dialog[data-sheet='center']:not([open]) { opacity: 0; translate: 0 18px; }
+  @starting-style { dialog[data-sheet='bottom'][open], dialog[data-sheet='center'][open] { opacity: 0; translate: 0 18px; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[data-sheet], dialog[data-sheet]::backdrop { transition: none; }
+}

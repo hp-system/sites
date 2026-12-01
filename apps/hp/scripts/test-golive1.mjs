@@ -45,7 +45,7 @@ try {
   const privCount = (en.html.match(/class="[^"]*\bqf__priv\b[^"]*"[^>]*>We use your details only to answer you\. <a href="\/en\/privacy-policy"/g) ?? []).length;
   check('privacy line under the info form and the visit dialog', privCount === 2, `${privCount}`);
   const cbPriv = (en.html.match(/class="cb__fine"[^>]*>[^<]*We use your details only to answer you\. <a href="\/en\/privacy-policy"/g) ?? []).length;
-  check('privacy line in both call-me panels', cbPriv === 2, `${cbPriv}`);
+  check('privacy line in the call-me panel (desktop only since #421)', cbPriv === 1, `${cbPriv}`);
   check('Greek privacy line in the singular', el.text.includes('Τα στοιχεία σου τα χρησιμοποιούμε μόνο για να σου απαντήσουμε.'), 'el');
 } finally {
   site.kill();

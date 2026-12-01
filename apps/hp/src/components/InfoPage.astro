@@ -1045,7 +1045,7 @@ if (faqItems.length) {
         <div class="wrap"><div class="prose w1-form__in">
           <InfoForm source={d.form.source} when={isMeet} headTag={fresh ? 'p' : 'h2'} title={d.form.title || undefined} message={d.form.message} terms={terms} privacy={privacy}
                     look="wave1" lang={lang} eyebrow={short}
-                    {...(isMeet ? { pitch: t(lang, 'info.meet_pitch'), contactHref: contact } : {})} />
+                    {...(isMeet ? { pitch: t(lang, 'info.meet_pitch'), contactHref: contact, msgPh: t(lang, 'info.meet_msg') } : {})} />
         </div></div>
       </section>
     )}

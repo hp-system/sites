@@ -33,9 +33,11 @@ interface Props { source: string; title?: string; message?: boolean; terms: stri
   /** Online meeting (Sergei 2026-12-01): a line that sells the meeting instead of «It goes to our advisers…» */
   pitch?: string;
   /** Online meeting: «Contact us →» to the Contact page instead of the phone and WhatsApp line */
-  contactHref?: string }
+  contactHref?: string;
+  /** Online meeting: the message box's own invitation instead of «Message» */
+  msgPh?: string }
 const { source, title: titleIn, message = true, terms, privacy, look, lang = 'en', eyebrow = '', headTag = 'h2', when = false,
-  roles = false, bare = false, tone = 'dark', pitch, contactHref } = Astro.props;
+  roles = false, bare = false, tone = 'dark', pitch, contactHref, msgPh } = Astro.props;
 // the registration's own three answers (auth.role_*), in every language already
 const ROLES = roles ? [t(lang, 'auth.role_buy'), t(lang, 'auth.role_sell'), t(lang, 'auth.role_agent')] : [];
 // the visitor picks the time in their own clock; the browser sends it as an exact moment (ISO, UTC)
@@ -191,7 +193,7 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
         <input type="hidden" name="when" value="" />
       </div>
     )}
-    {message && <div class="iform__fld wide"><label class="iform__l" for={`${id}-m`}>{pui(lang, 'msgL')}</label><textarea id={`${id}-m`} name="message" rows="5" maxlength="1900" placeholder={pui(lang, 'msgL')}></textarea></div>}
+    {message && <div class="iform__fld wide"><label class="iform__l" for={`${id}-m`}>{pui(lang, 'msgL')}</label><textarea id={`${id}-m`} name="message" rows="5" maxlength="1900" placeholder={msgPh || pui(lang, 'msgL')}></textarea></div>}
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <input type="hidden" name="source" value={source} /><input type="hidden" name="lang" value={lang} /><input type="hidden" name="t" value={openedAt} />
     <div class="wide iform__end">

@@ -78,12 +78,12 @@ const { lang, items, from, headHref } = Astro.props;
   .atile__t span { font-size: var(--fs-s-1); letter-spacing: .06em; opacity: .95;
                    text-shadow: 0 1px 2px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.5); }
   .atile:hover .atile__t b { transform: translateY(-2px); }
-  /* phones and tablets (Sergei 2026-12-01 «3 горизонтальных плитки … потом 2 плитки такие же по высоте, везде»): three areas in
-     a row, then two, every tile the same lower height */
+  /* phones and tablets (Sergei 2026-12-01 «3 горизонтальных во всю ширину … по одной на этаж и потом 2 вместе»): three areas a
+     wide tile each, then two side by side, every tile the same lower height */
   @media (max-width: 1023px) {
-    .atiles.atiles { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-    .atiles.atiles > li { grid-column: span 2; }
-    .atiles.atiles > li:nth-child(n+4) { grid-column: span 3; }
+    .atiles.atiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .atiles.atiles > li { grid-column: 1 / -1; }   /* Kassandra, Sithonia, Aristotelis: one wide tile a row */
+    .atiles.atiles > li:nth-child(n+4) { grid-column: auto; }   /* then Nea Propontida and Polygyros side by side */
     .atile { aspect-ratio: auto; height: 120px; }
     .atile__t { padding: 28px 6px 8px; }
     .atile__t b { line-height: 1.2; font-size: var(--fs-s-1); font-weight: 400; letter-spacing: .02em; }

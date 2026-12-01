@@ -857,6 +857,7 @@ const tilePhoto = (() => {
                     : n === res.page
                       ? <span class="pgn" aria-current="page">{n}</span>
                       : <a class="pgn" href={pageUrl(n)} aria-label={t(lang, 'home.page', { n })} data-lx data-top>{n}</a>)}
+                  <span class="pgt" aria-hidden="true">/ {res.pages}</span>
                 </span>
                 {res.page < res.pages
                   ? <a class="pgw" href={pageUrl(res.page + 1)} aria-label={ui(lang, 'next')} data-lx data-top><i class="pgd"></i><svg class="pga pga--r" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M1 1l5 5-5 5" /></svg></a>
@@ -1655,8 +1656,11 @@ const tilePhoto = (() => {
   .pgn { position: relative; min-width: 34px; height: 40px; display: flex; align-items: center; justify-content: center;
          font-size: var(--fs-s0); color: var(--faint); font-variant-numeric: tabular-nums; text-decoration: none; }
   .pgn[aria-current='page'] { color: var(--ink); font-weight: 600; }
-  .pgn[aria-current='page']::after { content: ''; position: absolute; left: 50%; bottom: 6px; width: 22px; height: 2px; margin-left: -11px; background: var(--ink); }
-  a.pgn:hover { color: var(--ink); }
+  /* only the current page and the total between the arrows (Sergei 2026-12-01 «не удобно столько кнопок») — the other numbers stay
+     in the page as links for search engines, out of sight */
+  .lpg a.pgn, .lpg .pgg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lpg .pgn[aria-current='page'] { min-width: 0; padding-inline-end: 6px; }
+  .pgt { font-size: var(--fs-s0); color: var(--muted); font-variant-numeric: tabular-nums; }
   .lpg .pgw { position: relative; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); }
   .lpg .pgw .pgd { display: none; }
   .lpg .pgw .pga { position: static; margin: 0; width: 9px; height: 16px; opacity: 1; transition: none; }

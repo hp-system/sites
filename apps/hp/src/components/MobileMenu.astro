@@ -136,7 +136,8 @@ const secs = menuSections(lang);
       </form>
     )}
     </div>
-    {has('contact') && <a class="btn btn--ghost mm__contact" href={contentUrl('contact', lang)} data-ev="contact:menu">{t(lang, 'co.contact')}</a>}
+    {/* a link with the arrow, as the home's door links (Sergei 2026-12-01) */}
+    {has('contact') && <a class="shead__link mm__contact" href={contentUrl('contact', lang)} data-ev="contact:menu">{t(lang, 'co.contact')}<span class="mm__ar" aria-hidden="true">→</span></a>}
     {/* the phone number moved to Contact (it is on that page, in the footer and in the property call bar) */}
   </nav>
 </dialog>
@@ -215,7 +216,17 @@ const secs = menuSections(lang);
   @media (prefers-reduced-motion: reduce) { .mm__sh i::before, .mm__sh i::after { transition: none; } }
   .mm__foot { display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start; }
   .mm__lab--acc { margin-top: var(--s6); }
-  .mm__contact { display: flex; width: 100%; justify-content: center; margin-top: var(--s7); }
+  .mm__contact { display: inline-flex; align-items: center; gap: 10px; margin-top: var(--s7); }
+  .mm__ar { font-size: var(--fs-s0); letter-spacing: 0; transition: transform .3s ease; }
+  .mm__contact:is(:hover, :focus-visible) .mm__ar { transform: translateX(6px); }
+  :global([dir='rtl']) .mm__ar { transform: scaleX(-1); }
+  /* account in one row (Sergei 2026-12-01): Sign out left, My account right; a guest has Sign in alone */
+  .mm__foot { flex-direction: row-reverse; justify-content: space-between; align-items: center; }
+  .mm__foot:has(> :only-child) { flex-direction: row; }
+  /* tablet: a side panel as wide as a phone, not a full 820 px sheet with phone-size words */
+  @media (min-width: 760px) {
+    .mm { width: min(440px, 100%); margin-inline-start: auto; box-shadow: -20px 0 60px rgba(0,0,0,.18); }
+  }
   .mm__tel { font-size: var(--fs-s0); color: var(--muted); }
 
   /* 🔴🔴 ΤΟ ΚΑΤΩΦΛΙ ΠΡΕΠΕΙ ΝΑ ΤΑΥΤΙΖΕΤΑΙ ΜΕ ΤΟΥ BURGER (Header.astro: 1080px).

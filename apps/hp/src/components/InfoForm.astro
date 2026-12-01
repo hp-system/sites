@@ -34,10 +34,12 @@ interface Props { source: string; title?: string; message?: boolean; terms: stri
   pitch?: string;
   /** Online meeting: «Contact us →» to the Contact page instead of the phone and WhatsApp line */
   contactHref?: string;
+  /** the words of that link (default «Contact us») — Contact links to the online meeting instead */
+  linkLabel?: string;
   /** Online meeting: the message box's own invitation instead of «Message» */
   msgPh?: string }
 const { source, title: titleIn, message = true, terms, privacy, look, lang = 'en', eyebrow = '', headTag = 'h2', when = false,
-  roles = false, bare = false, tone = 'dark', pitch, contactHref, msgPh } = Astro.props;
+  roles = false, bare = false, tone = 'dark', pitch, contactHref, linkLabel, msgPh } = Astro.props;
 // the registration's own three answers (auth.role_*), in every language already
 const ROLES = roles ? [t(lang, 'auth.role_buy'), t(lang, 'auth.role_sell'), t(lang, 'auth.role_agent')] : [];
 // the visitor picks the time in their own clock; the browser sends it as an exact moment (ISO, UTC)
@@ -134,7 +136,7 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
     {pitch === '' ? null : pitch ? <p class="iform__note iform__pitch">{pitch}</p>
            : <p class="iform__note">{`${t(lang, 'info.form_note')} `}<b>{t(lang, 'info.form_priv')}</b>{` ${t(lang, 'info.form_priv2')}`}</p>}
     {!bare && (contactHref
-      ? <p class="iform__ct"><a class="iform__cl" href={contactHref}>{t(lang, 'co.contact')}<span aria-hidden="true">→</span></a></p>
+      ? <p class="iform__ct"><a class="iform__cl" href={contactHref}>{linkLabel || t(lang, 'co.contact')}<span aria-hidden="true">→</span></a></p>
       : <p class="iform__ct"><a href={brand.contact.phoneHref} data-ev="call:footer"><bdi dir="ltr">{brand.contact.phoneText}</bdi></a><WaLink dark /></p>)}
   </div>
   <form class="iform__f" data-source={source} method="post" action="/api/inquiry" data-msg={JSON.stringify(MSG)} data-w1 novalidate>

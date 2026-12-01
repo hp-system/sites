@@ -909,7 +909,10 @@ if (faqItems.length) {
           </nav>
           <h1 id="ppt-h" class="t-display info-h1 ppt__h">{h1Pre2(fresh?.h1 ?? d.h1) ? <><span class="info-h1k">{h1Pre2(fresh?.h1 ?? d.h1)}</span> <span class="info-h1m">{brand.name}</span></> : fresh?.h1 ?? d.h1}</h1>
           {/* no line under the title: «It goes to our advisers…» belongs to the form, not here (Sergei 2026-12-01) */}
-          <p class="ppt__cta cx__acts">
+          {isMeet && <p class="ppt__lead cx__pitch">{t(lang, 'info.meet_pitch')}</p>}
+          {/* Online meeting (Sergei 2026-12-01 «не странно ли … показывать телефоны и 2 кнопки если форма сразу вот внизу?»):
+              no buttons, no phone row — the form follows at once; the contacts live on Contact (the form links there) */}
+          {!isMeet && <p class="ppt__cta cx__acts">
             {isMeet ? <>
               <a class="cx__b" href="#form" data-ev="lead:form_open"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="1"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg><span>{d.form?.title || t(lang, 'form.title')}</span></a>
               <a class="cx__b" href={contact}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><span>{t(lang, 'co.contact')}</span></a>
@@ -917,13 +920,13 @@ if (faqItems.length) {
               <a class="cx__b" href="#form" data-ev="contact:menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><span>{CARD.write}</span></a>
               {meet && <a class="cx__b" href={`${meet.data.path}#form`}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="1"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg><span>{meet.data.h1}</span></a>}
             </>}
-          </p>
-          <address class="cx__reach">
+          </p>}
+          {!isMeet && <address class="cx__reach">
             <a class="ct__row" href={brand.contact.phoneHref} data-ev="call:footer"><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span><small>{CARD.phone}</small><bdi dir="ltr">{brand.contact.phoneText}</bdi></span></a>
             <a class="ct__row" href={waHref()} rel="noopener" target="_blank" data-ev="lead:whatsapp_content"><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={ICON_WA} /></svg><span><small>WhatsApp</small><bdi dir="ltr">{brand.contact.mobileText}</bdi></span></a>
             <a class="ct__row" href={viberHref()} data-ev="lead:viber"><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={ICON_VIBER} /></svg><span><small>Viber</small><bdi dir="ltr">{brand.contact.mobileText}</bdi></span></a>
             <a class="ct__row" href={`mailto:${brand.contact.email}`}><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><span><small>{CARD.mail}</small><span>{brand.contact.email.split('@')[0]}@<wbr />{brand.contact.email.split('@')[1]}</span></span></a>
-          </address>
+          </address>}
           {/* the working hours (left) and the office (right), two blocks (Sergei 2026-12-01) */}
           {d.contact_card && <div class="cx__two">
             <div class="cx__blk">
@@ -954,7 +957,7 @@ if (faqItems.length) {
         <div class="wrap"><div class="prose w1-form__in">
           <InfoForm source={d.form.source} when={isMeet} headTag={fresh ? 'p' : 'h2'} title={d.form.title || undefined} message={d.form.message} terms={terms} privacy={privacy}
                     look="wave1" lang={lang} eyebrow={short}
-                    {...(isMeet ? { pitch: t(lang, 'info.meet_pitch'), contactHref: contact, msgPh: t(lang, 'info.meet_msg') } : {})} />
+                    {...(isMeet ? { pitch: '', contactHref: contact, msgPh: t(lang, 'info.meet_msg') } : {})} />
         </div></div>
       </section>
     )}
@@ -1056,7 +1059,7 @@ if (faqItems.length) {
         <div class="wrap"><div class="prose w1-form__in">
           <InfoForm source={d.form.source} when={isMeet} headTag={fresh ? 'p' : 'h2'} title={d.form.title || undefined} message={d.form.message} terms={terms} privacy={privacy}
                     look="wave1" lang={lang} eyebrow={short}
-                    {...(isMeet ? { pitch: t(lang, 'info.meet_pitch'), contactHref: contact, msgPh: t(lang, 'info.meet_msg') } : {})} />
+                    {...(isMeet ? { pitch: '', contactHref: contact, msgPh: t(lang, 'info.meet_msg') } : {})} />
         </div></div>
       </section>
     )}
@@ -1456,7 +1459,8 @@ if (faqItems.length) {
   /* Contact, the Pre-published top (2026-12-01): small buttons, the ways to reach us in one row, office + hours in a line */
   /* two buttons of one size; the first ink, the second white — and on hover they swap: the one under the pointer is ink,
      the other white (Sergei 2026-12-01 «при онховере они просто зеркалят друг друга») */
-  .ppt.cx { min-height: 0; padding-block: 64px 48px; }   /* Contact / Online meeting: as tall as their content, not a full first screen */
+  .ppt.cx { min-height: 0; padding-block: 64px 48px; }
+  .cx__pitch { max-width: 48ch; font-size: var(--fs-s1); font-weight: 300; line-height: 1.45; color: var(--ink-2); text-wrap: balance; }   /* Contact / Online meeting: as tall as their content, not a full first screen */
   @media (min-width: 1024px) { .ppt.cx { padding-block: 88px 64px; } }
   .cx__acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .cx__acts:has(> :only-child) { grid-template-columns: auto; }

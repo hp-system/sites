@@ -131,7 +131,7 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
   <div class="iform__intro">
     {eyebrow && <p class="iform__eb">{eyebrow}</p>}
     <HT id={`${id}-h`} class="iform__h" data-h>{title}</HT>
-    {pitch ? <p class="iform__note iform__pitch">{pitch}</p>
+    {pitch === '' ? null : pitch ? <p class="iform__note iform__pitch">{pitch}</p>
            : <p class="iform__note">{`${t(lang, 'info.form_note')} `}<b>{t(lang, 'info.form_priv')}</b>{` ${t(lang, 'info.form_priv2')}`}</p>}
     {!bare && (contactHref
       ? <p class="iform__ct"><a class="iform__cl" href={contactHref}>{t(lang, 'co.contact')}<span aria-hidden="true">→</span></a></p>

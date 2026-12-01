@@ -1,0 +1,100 @@
+{
+  "id": "P57",
+  "lang": "en",
+  "buildOrder": "",
+  "priority": "",
+  "name": "Book an online appointment",
+  "pageType": "service",
+  "path": "/en/book-an-online-appointment",
+  "keyword": "online property viewing Halkidiki",
+  "titleFocus": "See the homes live by video call, from anywhere",
+  "title": "Online Property Viewing in Halkidiki by Video Call",
+  "meta": "Book an online appointment: wherever you are, see the properties you select live by video call with an agent, or ask for a phone call with an adviser.",
+  "h1": "Book an online appointment",
+  "h2": [
+    "E-viewings: see properties by video call",
+    "Anything you need immediately: a phone call with an agent",
+    "How an online viewing works",
+    "What you see on the call",
+    "After the call"
+  ],
+  "faqQuestions": [
+    "Is an online viewing free?",
+    "Which apps can we use for the call?",
+    "Can my family or my lawyer join?",
+    "How many properties can I see in one call?",
+    "Can I buy without travelling to Greece?"
+  ],
+  "faq": [
+    {
+      "q": "Is an online viewing free?",
+      "a": "Yes. Online viewings and phone calls with our advisers are free and do not oblige you to anything."
+    },
+    {
+      "q": "Which apps can we use for the call?",
+      "a": "WhatsApp, Viber or a video link — whatever you already use. You can join from a phone, a tablet or a computer."
+    },
+    {
+      "q": "Can my family or my lawyer join?",
+      "a": "Yes. You can invite family, a friend or your lawyer to the same call, wherever they are."
+    },
+    {
+      "q": "How many properties can I see in one call?",
+      "a": "Usually two or three properties near each other in one call, depending on the distances. We plan the order with you."
+    },
+    {
+      "q": "Can I buy without travelling to Greece?",
+      "a": "For most steps, yes. After an online viewing, a power of attorney lets your lawyer apply for your tax number, deal with the bank and sign the final deed for you."
+    }
+  ],
+  "intro": "<p>Wherever you are in the world, you can see the properties you selected in Halkidiki live, by video call with one of our advisers, or ask for a phone call. Online viewings are free, and they save you a trip until you have a real shortlist.</p>",
+  "body": "<h2>E-viewings: see properties by video call</h2><p>Select your properties, tell us when it suits you, and we go there for you. An adviser who knows each house walks through it with the camera: the rooms, the view, the garden, the street and the way to the sea, and answers your questions on the spot.</p><h2>Anything you need immediately: a phone call with an agent</h2><p>If you need an answer now — about a property, an area, the costs or the steps of the purchase — ask for a phone call. Choose the way you prefer to talk: phone, WhatsApp, Viber or e-mail, and an adviser contacts you.</p><h2>How an online viewing works</h2><ol><li><strong>Choose the properties.</strong> Browse <a href=\"/en/properties\">properties for sale in Halkidiki</a> and note the ones you like.</li><li><strong>Book a time.</strong> Pick your preferred date and time in the form; an adviser confirms it with you.</li><li><strong>See them live.</strong> The adviser visits the properties and shows them to you by video call.</li><li><strong>Decide your next step.</strong> If you like a property, we send you the documents and the costs, and arrange an in-person viewing or the next steps of the purchase.</li></ol><h2>What you see on the call</h2><p>More than the photos show: the light at that hour, the noise of the street, the distance to the neighbours, the condition of the walls and the windows, the view from each room. You can ask us to open a cupboard, step onto the balcony or walk to the beach. For land, we show you the boundaries and the access road.</p><h2>After the call</h2><p>You keep a shortlist that you have really seen. We send you the documents and the full costs of the properties you liked, and when you are ready we plan a viewing trip for those only — or, if you prefer, many steps of the purchase can be done from abroad. Read more about <a href=\"/en/buying-property-in-greece\">buying property in Greece</a>.</p>",
+  "listingFilter": "",
+  "indexing": "index",
+  "canonical": "/en/book-an-online-appointment",
+  "hreflang": [
+    "en"
+  ],
+  "schema": [
+    "Service",
+    "BreadcrumbList",
+    "FAQPage"
+  ],
+  "breadcrumb": [
+    "Home",
+    "Contact",
+    "Online meeting"
+  ],
+  "heroAlt": "",
+  "galleryAltPattern": "",
+  "ogTitle": "Online Property Viewing in Halkidiki — See the Homes Live",
+  "anchor": "book an online appointment",
+  "anchorVariants": [],
+  "linksOut": [
+    {
+      "anchor": "properties for sale in Halkidiki",
+      "href": "/en/properties"
+    },
+    {
+      "anchor": "buying property in Greece",
+      "href": "/en/buying-property-in-greece"
+    }
+  ],
+  "linkedFrom": [
+    "P56 Contact (the second button)",
+    "P36 Buyer services"
+  ],
+  "cta": "Book a video viewing or a call",
+  "ctaHref": "/en/book-an-online-appointment#form",
+  "oldUrls": [
+    "/en/book-an-online-appointment"
+  ],
+  "words": 510,
+  "editorialLine": "Updated December 2026",
+  "lawyerCheck": "No new legal lines: the power-of-attorney answer is the one already on P36 (George's purchase steps).",
+  "source": "own brief, Sergei 2026-12-01 («сео блок … там должно быть сео и faq»), from the page's own text",
+  "photoThemes": [],
+  "standout": [],
+  "postPhotos": [],
+  "questionMarks": []
+}

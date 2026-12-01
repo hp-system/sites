@@ -863,6 +863,9 @@ const tilePhoto = (() => {
       {spec && <SpecPosts page={spec} lang={lang} photos={specPhotos} faqH={FAQ_H[lang]} member={viewer.member} cta={specCta} items={items as any} facets={facets.map((f) => f.key)} drop={blocks.consumed} />}
     </>
   )}</div>
+  {/* phones / tablets (Sergei 2026-12-01 «хлебные крошки уходят вниз страници»): the breadcrumb at the end of the
+      page; the top one shows only when nothing matches (then the page is short anyway). Desktop keeps the Sort row. */}
+  {res.items.length > 0 && <div class="wrap lcrumb-foot"><ListCrumb label={t(lang, 'a11y.crumb')} crumbs={crumbList} cls="crumb--foot" /></div>}
   </main>
 
   {/* #102 desktop: back to top — a square that appears after the first screen. */}
@@ -895,6 +898,12 @@ const tilePhoto = (() => {
   .ltop :global(.crumb), .lres :global(.crumb) { font-size: var(--fs-s-1); color: var(--muted); display: flex; gap: 7px; flex-wrap: wrap; }
   .ltop :global(.crumb a), .lres :global(.crumb a) { color: var(--ink-2); text-decoration: none; }
   .ltop :global(.crumb a:hover), .lres :global(.crumb a:hover) { text-decoration: underline; }
+  .lcrumb-foot { padding-block: var(--s6) var(--s4); }
+  .lcrumb-foot :global(.crumb) { font-size: var(--fs-s-1); color: var(--muted); display: flex; gap: 7px; flex-wrap: wrap;
+                                 padding-top: var(--s4); border-top: 1px solid var(--line-soft); }
+  .lcrumb-foot :global(.crumb a) { color: var(--ink-2); text-decoration: none; }
+  @media (max-width: 1023px) { .ltop :global(.crumb--top) { display: none; } }
+  @media (min-width: 1024px) { .lcrumb-foot { display: none; } }
   /* Τίτλος αριστερά, πλήθος τέρμα δεξιά, στην ίδια οπτική γραμμή.
      `baseline` και όχι `center`: τα δύο κείμενα κάθονται στην ίδια γραμμή
      γραφής, όσο κι αν διαφέρουν σε μέγεθος. Σε στενή οθόνη το πλήθος πέφτει

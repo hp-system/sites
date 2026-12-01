@@ -909,7 +909,7 @@ if (faqItems.length) {
           </nav>
           <h1 id="ppt-h" class="t-display info-h1 ppt__h">{h1Pre2(fresh?.h1 ?? d.h1) ? <><span class="info-h1k">{h1Pre2(fresh?.h1 ?? d.h1)}</span> <span class="info-h1m">{brand.name}</span></> : fresh?.h1 ?? d.h1}</h1>
           {/* no line under the title: «It goes to our advisers…» belongs to the form, not here (Sergei 2026-12-01) */}
-          {isMeet && <p class="ppt__lead cx__pitch">{t(lang, 'info.meet_pitch')}</p>}
+          {isMeet && <p class="ppt__lead cx__pitch">{t(lang, 'info.meet_pitch').split(/(?<=[.!?])\s+/).map((x) => <span>{x}</span>)}</p>}   {/* one sentence a line (Sergei 2026-12-01) */}
           {/* Online meeting (Sergei 2026-12-01 «не странно ли … показывать телефоны и 2 кнопки если форма сразу вот внизу?»):
               no buttons, no phone row — the form follows at once; the contacts live on Contact (the form links there) */}
           {!isMeet && <p class="ppt__cta cx__acts">
@@ -1460,7 +1460,8 @@ if (faqItems.length) {
   /* two buttons of one size; the first ink, the second white — and on hover they swap: the one under the pointer is ink,
      the other white (Sergei 2026-12-01 «при онховере они просто зеркалят друг друга») */
   .ppt.cx { min-height: 0; padding-block: 64px 48px; }
-  .cx__pitch { max-width: 48ch; font-size: var(--fs-s1); font-weight: 300; line-height: 1.45; color: var(--ink-2); text-wrap: balance; }   /* Contact / Online meeting: as tall as their content, not a full first screen */
+  .cx__pitch { max-width: 48ch; font-size: var(--fs-s1); font-weight: 300; line-height: 1.45; color: var(--ink-2); text-wrap: balance; }
+  @media (min-width: 1024px) { .cx__pitch { max-width: none; } .cx__pitch span { white-space: nowrap; } }   /* each sentence on its own line, unbroken on desktop */   /* Contact / Online meeting: as tall as their content, not a full first screen */
   @media (min-width: 1024px) { .ppt.cx { padding-block: 88px 64px; } }
   .cx__acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .cx__acts:has(> :only-child) { grid-template-columns: auto; }

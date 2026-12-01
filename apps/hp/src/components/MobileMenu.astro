@@ -79,6 +79,7 @@ const secs = menuSections(lang);
         Ανοίγει ΣΕ ΡΟΗ (`block`), όχι ως αιωρούμενο πάνελ: μέσα σε φύλλο που
         κυλάει, ένα απόλυτο πάνελ σκέπαζε τη λίστα των δήμων. */}
     {secs ? (<>
+      <p class="mm__lab">{t(lang, 'ui.menu')}</p>
       <ul class="mm__secs">
         {secs.map((sec) => sec.items!.length === 1 ? (
           <li><a class="mm__sh" href={sec.items![0].href}>{sec.label}</a></li>
@@ -123,6 +124,8 @@ const secs = menuSections(lang);
     </ul>
     </>)}
 
+    {/* Sergei 2026-12-01: named groups (Menu · Language · Account), «Contact us» last */}
+    <p class="mm__lab mm__lab--acc">{t(lang, 'mm.account')}</p>
     <div class="mm__foot">
       {inside
       ? <a class="btn" href={`${p}/panel`} data-ev="panel:menu">{t(lang, 'pnl.title')}</a>
@@ -132,8 +135,9 @@ const secs = menuSections(lang);
         <button type="submit">{t(lang, 'pnl.logout')}</button>
       </form>
     )}
-    <a class="mm__tel num" href={co.phoneHref} data-ev="call:menu"><bdi dir="ltr">{co.phone}</bdi></a>
     </div>
+    {has('contact') && <a class="btn btn--ghost mm__contact" href={contentUrl('contact', lang)} data-ev="contact:menu">{t(lang, 'co.contact')}</a>}
+    {/* the phone number moved to Contact (it is on that page, in the footer and in the property call bar) */}
   </nav>
 </dialog>
 
@@ -209,7 +213,9 @@ const secs = menuSections(lang);
   .mm__list--sub a:is(:hover, :focus-visible) { color: var(--ink); }
   .mm__lab--lang { margin-top: var(--s6); }
   @media (prefers-reduced-motion: reduce) { .mm__sh i::before, .mm__sh i::after { transition: none; } }
-  .mm__foot { margin-top: var(--s7); display: flex; flex-direction: column; gap: var(--s4); align-items: flex-start; }
+  .mm__foot { display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start; }
+  .mm__lab--acc { margin-top: var(--s6); }
+  .mm__contact { display: flex; width: 100%; justify-content: center; margin-top: var(--s7); }
   .mm__tel { font-size: var(--fs-s0); color: var(--muted); }
 
   /* 🔴🔴 ΤΟ ΚΑΤΩΦΛΙ ΠΡΕΠΕΙ ΝΑ ΤΑΥΤΙΖΕΤΑΙ ΜΕ ΤΟΥ BURGER (Header.astro: 1080px).
@@ -229,7 +235,7 @@ const secs = menuSections(lang);
 <style>
   /* Η έξοδος υπάρχει και εδώ: στο κινητό ο πίνακας είναι δύο πατήματα μακριά, και
      όποιος θέλει να βγει το θέλει ΤΩΡΑ — συνήθως επειδή δεν είναι δικό του τηλέφωνο. */
-  .mm__out { margin-top: 14px; }
+  .mm__out { margin-top: 0; }
   .mm__out button { all: unset; cursor: pointer; text-decoration: underline;
                     font-size: var(--fs-s0); opacity: .7; }
   .mm__out button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

@@ -247,6 +247,8 @@ const has = (k: string) => pageExists(k as any);
      όχι εικονίδιο: το εικονίδιο «άνθρωπος» θα ζητούσε δεύτερο χρώμα και θα τραβούσε
      το μάτι από το τηλέφωνο, που είναι ο πρώτος στόχος της κεφαλίδας. */
   .acct { position: relative; padding-left: 13px; }
+  /* where the burger shows, the account is in the menu (Sergei 2026-12-01 «убери кнопку sergei») */
+  @media (max-width: 1079px) { .acct { display: none; } }
   .acct::before {
     content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
     width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55;

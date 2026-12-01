@@ -1079,7 +1079,7 @@ const tilePhoto = (() => {
     .tools__chev { color: var(--faint); transition: transform .2s ease; }
     .sortbox[open] .tools__chev { transform: rotate(180deg); }
     .sort__k { display: none; }
-    .tools .badge { margin-inline-start: 2px; }
+    .tools .badge { margin-inline-start: 2px; min-width: 0; padding: 0; background: none; color: var(--ink); font-size: var(--fs-s-1); }   /* the number alone, in ink (Sergei 2026-12-01) */
     /* the sort menu: under the whole bar, its full width, big rows */
     .tools .sortbox > ul { left: 0; right: 0; top: calc(var(--toolh) + 6px); min-width: 0; z-index: 20; }
     .tools .sortbox li a { padding: 14px 16px; font-size: var(--fs-s0); }

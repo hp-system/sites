@@ -32,3 +32,5 @@ function start() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
 else start();
+
+export {};   // a module: its names stay its own

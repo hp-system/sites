@@ -917,11 +917,18 @@ if (faqItems.length) {
             <a class="ct__row" href={viberHref()} data-ev="lead:viber"><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={ICON_VIBER} /></svg><span><small>Viber</small><bdi dir="ltr">{brand.contact.mobileText}</bdi></span></a>
             <a class="ct__row" href={`mailto:${brand.contact.email}`}><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><span><small>{CARD.mail}</small><span>{brand.contact.email.split('@')[0]}@<wbr />{brand.contact.email.split('@')[1]}</span></span></a>
           </address>
-          <p class="cx__where">
-            <span>{addr.street}, {brand.address.postalCode} {addr.city}</span>
-            <a class="ct__row ct__map" href={mapUrl} rel="noopener" target="_blank" aria-label={CARD.map}><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>{CARD.mapShort}</span></a>
-          </p>
-          <p class="cx__hours">{CARD.days.map(([dd, hh]) => <span><b>{dd}</b> {hh}</span>)}</p>
+          {/* the office (left) and the working hours (right), two blocks (Sergei 2026-12-01) */}
+          <div class="cx__two">
+            <div class="cx__blk">
+              <span class="cx__l">{CARD.office}</span>
+              <p class="cx__v">{addr.street}, {brand.address.postalCode} {addr.city}, {addr.country}</p>
+              <a class="ct__row ct__map" href={mapUrl} rel="noopener" target="_blank" aria-label={CARD.map}><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>{CARD.mapShort}</span></a>
+            </div>
+            <div class="cx__blk">
+              <span class="cx__l">{CARD.hours}</span>
+              <dl class="cx__hrs">{CARD.days.map(([dd, hh]) => <><dt>{dd}</dt><dd>{hh}</dd></>)}</dl>
+            </div>
+          </div>
         </div>
       </section>
     )}
@@ -1440,18 +1447,21 @@ if (faqItems.length) {
   .cx__b:first-child { background: var(--ink); color: var(--paper); }
   .cx__acts:has(.cx__b:hover, .cx__b:focus-visible) .cx__b { background: var(--paper); color: var(--ink); }
   .cx__acts:has(.cx__b:hover, .cx__b:focus-visible) .cx__b:is(:hover, :focus-visible) { background: var(--ink); color: var(--paper); }
-  .cx__reach { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 36px; margin-top: var(--s5); padding-top: var(--s5);
+  .cx__reach { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 36px; margin-top: var(--s5); padding-top: var(--s5); width: 100%;
                border-top: 1px solid var(--line-soft); font-style: normal; }
   .cx .ct__row { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: var(--fs-s0); }
   .cx .ct__row > span { display: grid; line-height: 1.25; text-align: start; }
   .cx .ct__row small { font-size: var(--fs-s-1); color: var(--muted); }
   .cx .ct__row:hover > span > :last-child { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .cx .ct__ic { flex: none; width: 20px; height: 20px; color: var(--ink-2); }
-  .cx__where, .cx__hours { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 24px; margin: 0;
-                           font-size: var(--fs-s-1); color: var(--ink-2); }
-  .cx__where .ct__row { font-size: var(--fs-s-1); }
-  .cx__where .ct__ic { width: 16px; height: 16px; }
-  .cx__hours b { font-weight: 400; color: var(--muted); }
+  .cx__two { display: grid; gap: 28px; width: 100%; margin-top: var(--s4); padding-top: var(--s5); border-top: 1px solid var(--line-soft); text-align: start; }
+  .cx__blk { display: grid; gap: 12px; align-content: start; }
+  .cx__l { font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .cx__v { margin: 0; font-size: var(--fs-s1); font-weight: 300; line-height: 1.35; }
+  .cx__blk .ct__map { font-size: var(--fs-s0); }
+  .cx__hrs { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 10px 32px; margin: 0; font-size: var(--fs-s0); }
+  .cx__hrs dt { color: var(--ink-2); }
+  .cx__hrs dd { margin: 0; font-weight: 600; color: var(--ink); white-space: nowrap; }
   @media (max-width: 759px) {
     .cx__reach { display: grid; justify-items: start; gap: 12px; width: fit-content; margin-inline: auto; }
     .cx .ct__row bdi { white-space: nowrap; }
@@ -1461,6 +1471,18 @@ if (faqItems.length) {
   .cx-f { background: var(--paper); scroll-margin-top: 24px; border-top: 1px solid var(--line-soft); }
   .cx-f__in { max-width: 760px; margin: 0 auto; padding: 48px var(--gut) 64px; }
   .cx-f__in :global(.iform) { margin: 0; }
+  /* desktop (Sergei 2026-12-01 «увеличить и сделать во всю ширину рабочего пространства»): the four ways across the page column, larger */
+  @media (min-width: 1024px) {
+    .cx__reach { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 32px; }   /* wraps on a narrow desktop */
+    .cx__reach .ct__row { gap: 14px; font-size: var(--fs-s1); font-weight: 300; }
+    .cx__reach .ct__row small { font-size: var(--fs-s-1); letter-spacing: .02em; }
+    .cx__reach .ct__ic { width: 28px; height: 28px; }
+    .cx__reach .ct__row > span > :last-child { white-space: nowrap; }
+    .cx__reach wbr { display: none; }   /* the e-mail's break point is for phones only */
+    .cx__two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+    .cx__blk:last-child { justify-self: end; }   /* the hours on the right edge of the column */
+    .cx__hrs { font-size: var(--fs-s1); font-weight: 300; }
+  }
   @media (min-width: 1024px) { .cx-f { background: var(--ink-deep); color: #fff; border-top: 0; } .cx-f__in { padding-block: 64px 72px; } }   /* the site's dark form band (its form is drawn for it) */
   .ctb__ct, .ctb__f { padding: 40px var(--gut); min-width: 0; }
   .ctb__ct { display: grid; gap: 32px; align-content: start; background: var(--paper-2); color: var(--ink); font-style: normal; }

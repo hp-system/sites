@@ -948,6 +948,17 @@ if (faqItems.length) {
       </section>
     )}
 
+    {/* Online meeting (Sergei 2026-12-01 «эта часть идет под форму»): the form right after the top, the text sections under it */}
+    {isMeet && d.form && (
+      <section class="w1-form" id="form">
+        <div class="wrap"><div class="prose w1-form__in">
+          <InfoForm source={d.form.source} when={isMeet} headTag={fresh ? 'p' : 'h2'} title={d.form.title || undefined} message={d.form.message} terms={terms} privacy={privacy}
+                    look="wave1" lang={lang} eyebrow={short}
+                    {...(isMeet ? { pitch: t(lang, 'info.meet_pitch'), contactHref: contact, msgPh: t(lang, 'info.meet_msg') } : {})} />
+        </div></div>
+      </section>
+    )}
+
     {/* a page of the kit without an own brief: the reading layout (its widget under the text, at the full width of
         the white column); an own brief without cards, heading or widget: no empty band */}
     {!fresh ? (
@@ -1040,7 +1051,7 @@ if (faqItems.length) {
     {/* No «See also» block on own pages in wave-1 (Sergei 2026-11-10): its links are all in «Related», the
         menu and the buttons already; the one keyword anchor left (to the property list) is the heading below. */}
 
-    {d.form && !d.contact_card && !d.form_top && (
+    {d.form && !d.contact_card && !d.form_top && !isMeet && (
       <section class="w1-form" id="form">
         <div class="wrap"><div class="prose w1-form__in">
           <InfoForm source={d.form.source} when={isMeet} headTag={fresh ? 'p' : 'h2'} title={d.form.title || undefined} message={d.form.message} terms={terms} privacy={privacy}

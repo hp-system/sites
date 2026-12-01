@@ -65,7 +65,7 @@ const has = (k: string) => pageExists(k as any);
 // then the language, the account and the phone. Languages without those pages keep the menu below (areas, kinds, company).
 const secs = menuSections(lang);
 ---
-<dialog class="mm" id="mobile-menu" aria-label={t(lang, 'ui.menu')}>
+<dialog class="mm" id="mobile-menu" data-sheet="side" aria-label={t(lang, 'ui.menu')}>
   <div class="mm__bar">
     <span class="mm__brand"><Logo variant="mono" size="sm" /></span>   {/* black and white, as the header (2026-11-30) */}
     <button class="mm__x" type="button" data-close aria-label={t(lang, 'ui.close')}>
@@ -78,7 +78,21 @@ const secs = menuSections(lang);
         προσγειώνεται σε ελληνική σελίδα· αν δεν βρει τη γλώσσα αμέσως, φεύγει.
         Ανοίγει ΣΕ ΡΟΗ (`block`), όχι ως αιωρούμενο πάνελ: μέσα σε φύλλο που
         κυλάει, ένα απόλυτο πάνελ σκέπαζε τη λίστα των δήμων. */}
+    {/* one hand (Sergei 2026-12-01): the account and the language at the top, the menu and «Contact us» pushed down
+        to the thumb. A guest's «Sign in» is a call to register: the gilded edge (rule: gold only for registration). */}
+    {/* Sergei 2026-12-01: no «Account» label — one full-width button on top (white with an ink edge for a member,
+        gilded for a guest); «Sign out» with its icon at the very bottom */}
+    {/* the language first, at the very top (Sergei 2026-12-01), then the account button */}
+    <p class="mm__lab">{t(lang, 'mm.lang')}</p>
+    <LangSwitch lang={lang} block pathFor={pathFor} />
+    <div class="mm__foot mm__foot--top">
+      {inside
+      ? <a class="btn btn--ghost" href={`${p}/panel`} data-ev="panel:menu">{t(lang, 'pnl.title')}</a>
+      : <a class="btn k-gild" href={`${p}/login`} rel="nofollow" data-ev="register:menu">{t(lang, 'nav.login')}</a>}
+    </div>
     {secs ? (<>
+      <div class="mm__main">
+      <p class="mm__lab">{t(lang, 'ui.menu')}</p>
       <ul class="mm__secs">
         {secs.map((sec) => sec.items!.length === 1 ? (
           <li><a class="mm__sh" href={sec.items![0].href}>{sec.label}</a></li>
@@ -89,11 +103,8 @@ const secs = menuSections(lang);
           </details></li>
         ))}
       </ul>
-      <p class="mm__lab mm__lab--lang">{t(lang, 'mm.lang')}</p>
-      <LangSwitch lang={lang} block pathFor={pathFor} />
+      </div>
     </>) : (<>
-    <p class="mm__lab">{t(lang, 'mm.lang')}</p>
-    <LangSwitch lang={lang} block pathFor={pathFor} />
 
     {/* Η γεωγραφία μετά — ο τόπος είναι η κατηγορία. */}
     <p class="mm__lab">{t(lang, 'mm.where')}</p>
@@ -123,17 +134,17 @@ const secs = menuSections(lang);
     </ul>
     </>)}
 
-    <div class="mm__foot">
-      {inside
-      ? <a class="btn" href={`${p}/panel`} data-ev="panel:menu">{t(lang, 'pnl.title')}</a>
-      : <a class="btn" href={`${p}/login`} rel="nofollow" data-ev="register:menu">{t(lang, 'nav.login')}</a>}
-      {inside && (
+    {/* a link with the arrow, as the home's door links (Sergei 2026-12-01) */}
+    {has('contact') && <a class="shead__link mm__contact" href={contentUrl('contact', lang)} data-ev="contact:menu">{t(lang, 'co.contact')}<span class="mm__ar" aria-hidden="true">→</span></a>}
+    {inside && (
       <form method="post" action="/api/auth/logout" class="mm__out">
-        <button type="submit">{t(lang, 'pnl.logout')}</button>
+        <button type="submit">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5H4.5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1H8M13 6.5 16.5 10 13 13.5M16.5 10H8" /></svg>
+          {t(lang, 'pnl.logout')}
+        </button>
       </form>
     )}
-    <a class="mm__tel num" href={co.phoneHref} data-ev="call:menu"><bdi dir="ltr">{co.phone}</bdi></a>
-    </div>
+    {/* the phone number moved to Contact (it is on that page, in the footer and in the property call bar) */}
   </nav>
 </dialog>
 
@@ -143,6 +154,14 @@ const secs = menuSections(lang);
   if (dlg && open) {
     open.addEventListener('click', () => {
       dlg.showModal();
+      // the space above the menu is measured once, with every section closed, and then held: opening «Buy» grows the
+      // menu downwards (the sheet scrolls) instead of pushing Buy / Sell up — «почему гуляет пространство» (Sergei 2026-12-01)
+      const main = dlg.querySelector<HTMLElement>('.mm__main');
+      if (main) {
+        dlg.querySelectorAll<HTMLDetailsElement>('details.mm__sec[open]').forEach((d) => { d.open = false; });
+        main.style.marginTop = '';
+        main.style.marginTop = getComputedStyle(main).marginTop;
+      }
       open.setAttribute('aria-expanded', 'true');
       document.documentElement.style.overflow = 'hidden';
     });
@@ -171,6 +190,7 @@ const secs = menuSections(lang);
   }
   .mm::backdrop { background: rgba(14, 18, 20, .5); }
   .mm[open] { display: flex; flex-direction: column; }
+  /* the slide in / out is the shared window motion (base.css, data-sheet="side") */
 
   .mm__bar {
     display: flex; align-items: center; justify-content: space-between;
@@ -209,7 +229,23 @@ const secs = menuSections(lang);
   .mm__list--sub a:is(:hover, :focus-visible) { color: var(--ink); }
   .mm__lab--lang { margin-top: var(--s6); }
   @media (prefers-reduced-motion: reduce) { .mm__sh i::before, .mm__sh i::after { transition: none; } }
-  .mm__foot { margin-top: var(--s7); display: flex; flex-direction: column; gap: var(--s4); align-items: flex-start; }
+  .mm__foot { display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start; }
+  .mm__body { display: flex; flex-direction: column; scrollbar-gutter: stable; }
+  .mm__body > * { flex-shrink: 0; }
+  .mm__foot--top { margin-top: var(--s5); }   /* blocks keep their height; only the space above the menu gives (no jump on open) */
+  .mm__main { margin-top: auto; padding-top: var(--s6); }   /* the menu sits low, where the thumb is */
+  .mm__contact { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; margin-top: var(--s7); }
+  .mm__ar { font-size: var(--fs-s0); letter-spacing: 0; transition: transform .3s ease; }
+  .mm__contact:is(:hover, :focus-visible) .mm__ar { transform: translateX(6px); }
+  :global([dir='rtl']) .mm__ar { transform: scaleX(-1); }
+  /* account in one row (Sergei 2026-12-01): Sign out left, My account right; a guest has Sign in alone */
+  .mm__foot { flex-direction: row-reverse; justify-content: space-between; align-items: center; }
+  .mm__foot:has(> :only-child) { flex-direction: row; }
+  .mm__foot > .btn:only-child { flex: 1; justify-content: center; text-align: center; }   /* a guest's Sign in: full width (Sergei 2026-12-01) */
+  /* tablet: a side panel as wide as a phone, not a full 820 px sheet with phone-size words */
+  @media (min-width: 760px) {
+    .mm { width: min(440px, 100%); margin-inline-start: auto; box-shadow: -20px 0 60px rgba(0,0,0,.18); }
+  }
   .mm__tel { font-size: var(--fs-s0); color: var(--muted); }
 
   /* 🔴🔴 ΤΟ ΚΑΤΩΦΛΙ ΠΡΕΠΕΙ ΝΑ ΤΑΥΤΙΖΕΤΑΙ ΜΕ ΤΟΥ BURGER (Header.astro: 1080px).
@@ -229,8 +265,10 @@ const secs = menuSections(lang);
 <style>
   /* Η έξοδος υπάρχει και εδώ: στο κινητό ο πίνακας είναι δύο πατήματα μακριά, και
      όποιος θέλει να βγει το θέλει ΤΩΡΑ — συνήθως επειδή δεν είναι δικό του τηλέφωνο. */
-  .mm__out { margin-top: 14px; }
-  .mm__out button { all: unset; cursor: pointer; text-decoration: underline;
-                    font-size: var(--fs-s0); opacity: .7; }
+  .mm__out { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line); }
+  .mm__out button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+                    font-size: var(--fs-s0); color: var(--muted); }
+  .mm__out button:hover { color: var(--ink); }
+  :global([dir='rtl']) .mm__out svg { transform: scaleX(-1); }
   .mm__out button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 </style>

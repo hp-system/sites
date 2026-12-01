@@ -30,8 +30,9 @@ try {
   check('panel title with the property', el.includes('Να σε καλέσουμε για το #10005'), 'title');
   check('three time choices', ['Όσο πιο σύντομα', 'Πρωί', 'Απόγευμα'].every((x) => el.includes(x)), 'when');
   check('country list with Greece and Germany', el.includes('value="30" data-cc="GR"') && el.includes('value="49" data-cc="DE"'), 'dial');
-  check('mobile bar Call opens the sheet', /data-callsheet[^>]*data-ev="lead:callsheet_open"/.test(el) && el.includes('id="callsheet"'), 'sheet');
-  check('sheet: call us now + we call you', el.includes('Πάρε μας τώρα') && el.includes('ή να σε καλέσουμε εμείς') && el.includes('id="cb-m"'), 'both');
+  // Sergei 2026-12-01: the phone bar's Call dials directly, as on desktop — the «call us now / we call you» sheet left (#421)
+  check('mobile bar Call dials directly', /<a class="bar__i" href="tel:[^"]+" data-ev="call:property_bar"/.test(el) && !el.includes('id="callsheet"'), 'tel');
+  check('no phone «we call you» form', !el.includes('id="cb-m"'), 'no cb-m');
   check('honeypot in the panel', /id="cb-d"[\s\S]*?name="website"/.test(el), 'hp');
   const en = await (await fetch(SITE + '/en/property/10005')).text();
   check('English texts', en.includes('we call you') && en.includes('Call me') && en.includes('When suits you?'), 'en');

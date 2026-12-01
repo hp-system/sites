@@ -11,7 +11,7 @@ import { t, type Lang } from '../lib/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
-<dialog id="lgd" class="lgd" aria-label={t(lang, 'auth.meta_title')}>
+<dialog id="lgd" class="lgd" data-sheet="center" aria-label={t(lang, 'auth.meta_title')}>
   <button class="lgd__x" type="button" aria-label={t(lang, 'ui.close')}><span class="lgd__xt" aria-hidden="true">×</span><svg class="lgd__xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <iframe class="lgd__f" title={t(lang, 'auth.meta_title')}></iframe>
 </dialog>
@@ -30,8 +30,8 @@ const { lang } = Astro.props;
   /* #104 desktop popup */
   @media (min-width: 1024px) {
     .lgd.lgd--pop { width: 500px; height: min(660px, calc(100dvh - 24px)); max-height: calc(100dvh - 24px);
-                    box-shadow: 0 30px 80px rgba(0,0,0,.35); animation: lgd-in .4s cubic-bezier(.2,.8,.2,1) both; }
-    .lgd.lgd--pop::backdrop { background: rgba(11,14,16,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: lgd-ov .3s ease both; }
+                    box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+    .lgd.lgd--pop::backdrop { background: rgba(11,14,16,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
     .lgd--pop .lgd__f { opacity: 0; transition: opacity .2s ease; }
     .lgd--pop.is-ready .lgd__f { opacity: 1; }
     .lgd--pop .lgd__x { top: 12px; right: auto; inset-inline-end: 12px; display: flex; align-items: center; justify-content: center;

@@ -343,6 +343,26 @@ import { ui } from '../lib/listing';
   @media (max-width: 759px) { .search :global(.sel__val) { white-space: normal; text-overflow: clip; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; } }
 
   /* Όταν γράφεται κωδικός, τα κριτήρια σβήνουν: δεν ισχύουν πια. */
+  /* phone (Sergei 2026-12-01 «такой поиск являеться не сильно удобным»): no narrow side button —
+     the two choices, then ID and filters each on half the width (the ID was cut to «Property II»),
+     then one full-width «Search» under the thumb. */
+  @media (max-width: 759px) {
+    /* no transform on phones: a transformed parent would hold the bottom-sheet list (Select.astro) inside the bar.
+       The bar's height is fixed here, so a margin puts its middle on the photo's bottom edge just the same. */
+    .searchwrap { --bar: 148px; transform: none; margin-top: calc((var(--bar) + 2px) / -2); margin-bottom: 0; }
+    .searchwrap:has(.sel[data-open]) { z-index: 1000; }   /* the open list's shade covers the header too */
+    .search__row {
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      grid-template-rows: 56px 44px 48px;
+      grid-template-areas: "what price" "id more" "go go";
+    }
+    .search__more, .search__id { min-height: 0; }
+    .search__more { border-inline-start: 1px solid var(--line); }
+    .search__more { font-size: var(--fs-s0); }   /* the same size as «Property ID» (Sergei 2026-12-01) */
+    .search__more .ico { width: 16px; height: 16px; }
+    .search__go { gap: 10px; }
+    .search__go .search__golabel:not([hidden]) { display: inline; }
+  }
   .search[data-id-mode] .search__f { opacity: .38; }
   .search[data-id-mode] .search__more { opacity: .38; }
 

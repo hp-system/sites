@@ -386,6 +386,14 @@ if (spec?.faq.length) jsonLd.push({
 
   .h-totop { display: none; }
 
+  /* tablet portrait (Sergei 2026-12-01): the carousels' page dashes, as on desktop (the stacks stay lists here) */
+  @media (min-width: 760px) and (max-width: 1023px) {
+    .h-dash { display: flex; gap: 6px; flex: none; }
+    .h-dash button { all: unset; cursor: pointer; padding: 10px 0; }
+    .h-dash button span { display: block; width: 6px; height: 2px; background: rgba(14,18,20,.2); transition: width .35s cubic-bezier(.4,0,.2,1), background .2s ease; }
+    .h-dash button.on span { width: 22px; background: var(--ink); }
+    .h-dash button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  }
   @media (min-width: 1024px) {
     /* page dashes (carousels) and step dashes (stacks): short marks, the active one
        long; the change slides; hovering the group makes them taller — nothing else */
@@ -504,6 +512,9 @@ if (spec?.faq.length) jsonLd.push({
   const desk = window.matchMedia('(min-width: 1024px)');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const moving = () => desk.matches && !still.matches;
+  // the carousels turn from 760 px (tablet portrait too, Sergei 2026-12-01); the stacks stay desktop-only
+  const railWide = window.matchMedia('(min-width: 760px)');
+  const railMoving = () => railWide.matches && !still.matches;
 
   // ── A sideways swipe (trackpad, or shift + wheel) as one step, the same on every rotating block
   //    (Sergei 03/11): `step(+1 | -1)` is called once per gesture; vertical scrolling is left alone.
@@ -550,7 +561,7 @@ if (spec?.faq.length) jsonLd.push({
     rail.addEventListener('pointerdown', () => { t0 = Date.now(); }, { passive: true });
     onSwipe(rail, (d) => { t0 = Date.now(); to(Math.max(0, Math.min(max(), pos() + d * (rail.clientWidth + gap)))); });
     window.setInterval(() => {
-      if (!moving() || document.hidden || hold || Date.now() - t0 < 5000) return;
+      if (!railMoving() || document.hidden || hold || Date.now() - t0 < 5000) return;
       const r = rail.getBoundingClientRect();
       t0 = Date.now();
       if (r.bottom < 0 || r.top > window.innerHeight) return;
@@ -559,7 +570,7 @@ if (spec?.faq.length) jsonLd.push({
     }, 250);
     // Attention: the row starts on its last page and slides back to the first the
     // first time it comes into view.
-    if (moving() && 'IntersectionObserver' in window && max() > 0) {
+    if (railMoving() && 'IntersectionObserver' in window && max() > 0) {
       rail.style.scrollBehavior = 'auto';
       rail.scrollLeft = rtl() ? -max() : max();
       rail.style.scrollBehavior = '';
@@ -569,6 +580,25 @@ if (spec?.faq.length) jsonLd.push({
         window.setTimeout(() => { t0 = Date.now(); to(0); }, 350);
       }, { threshold: 0.6 });
       io.observe(rail);
+    }
+    // phones (Sergei 2026-12-01): the row does not turn by itself (a finger is often on it), but the first time it
+    // comes into view its cards nudge sideways and back once — «you can swipe this». Once per row per visit.
+    const hintKey = `hpHint:${rail.id}`;
+    let hinted = false;
+    try { hinted = sessionStorage.getItem(hintKey) === '1'; } catch {}
+    if (!railWide.matches && !still.matches && !hinted && 'IntersectionObserver' in window && max() > 0) {
+      const ioh = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        ioh.disconnect();
+        try { sessionStorage.setItem(hintKey, '1'); } catch {}
+        const dx = rtl() ? 56 : -56;
+        window.setTimeout(() => {
+          Array.from(rail.children).slice(0, 3).forEach((c) => (c as HTMLElement).animate(
+            [{ translate: '0 0' }, { translate: `${dx}px 0`, offset: 0.45 }, { translate: '0 0' }],
+            { duration: 1100, easing: 'cubic-bezier(.4,0,.2,1)' }));
+        }, 400);
+      }, { threshold: 0.6 });
+      ioh.observe(rail);
     }
     sync();
   });

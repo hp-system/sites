@@ -801,6 +801,7 @@ const U: Record<Lang, Dict> = {
     'mm.what': 'Τι',
     'mm.company': 'Η εταιρεία',
     'mm.lang': 'Γλώσσα',
+    'mm.account': 'Λογαριασμός',
     // ── /login ──────────────────────────────────────────────────────────
     'auth.meta_title': 'Πλήρης πρόσβαση',
     'auth.meta_desc': 'Δωρεάν λογαριασμός για να δεις την περιοχή κάθε ακινήτου, όλες τις φωτογραφίες και τα κρυφά ακίνητα.',
@@ -1304,6 +1305,7 @@ const U: Record<Lang, Dict> = {
     'mm.what': 'What',
     'mm.company': 'Company',
     'mm.lang': 'Language',
+    'mm.account': 'Account',
     // ── /login + /panel* ────────────────────────────────────────────────
     'auth.meta_title': 'Full access',
     'auth.meta_desc': 'A free account to see the area of every property, all the photographs and the properties we do not publish.',
@@ -1798,6 +1800,7 @@ const U: Record<Lang, Dict> = {
     'mm.what': 'Какво',
     'mm.company': 'Компанията',
     'mm.lang': 'Език',
+    'mm.account': 'Профил',
     // ── /login + /panel* ────────────────────────────────────────────────
     'auth.meta_title': 'Пълен достъп',
     'auth.meta_desc': 'Безплатен профил, за да видите района на всеки имот, всички снимки и имотите, които не публикуваме.',
@@ -2292,6 +2295,7 @@ const U: Record<Lang, Dict> = {
     'mm.what': 'Šta',
     'mm.company': 'Kompanija',
     'mm.lang': 'Jezik',
+    'mm.account': 'Nalog',
     // ── /login + /panel* ────────────────────────────────────────────────
     'auth.meta_title': 'Pun pristup',
     'auth.meta_desc': 'Besplatan nalog da vidite lokaciju svake nekretnine, sve fotografije i nekretnine koje ne objavljujemo.',
@@ -2786,6 +2790,7 @@ const U: Record<Lang, Dict> = {
     'mm.what': 'Was',
     'mm.company': 'Unternehmen',
     'mm.lang': 'Sprache',
+    'mm.account': 'Konto',
     // ── /login + /panel* ────────────────────────────────────────────────
     'auth.meta_title': 'Voller Zugang',
     'auth.meta_desc': 'Ein kostenloses Konto, um die Lage jeder Immobilie, alle Fotos und die nicht veröffentlichten Immobilien zu sehen.',
@@ -3280,6 +3285,7 @@ const U: Record<Lang, Dict> = {
     'mm.what': 'Ce',
     'mm.company': 'Compania',
     'mm.lang': 'Limbă',
+    'mm.account': 'Cont',
     // ── /login + /panel* ────────────────────────────────────────────────
     'auth.meta_title': 'Acces complet',
     'auth.meta_desc': 'Un cont gratuit pentru a vedea zona fiecărei proprietăți, toate fotografiile și proprietățile pe care nu le publicăm.',
@@ -3775,6 +3781,7 @@ const U: Record<Lang, Dict> = {
     'mm.what': 'Ne',
     'mm.company': 'Şirket',
     'mm.lang': 'Dil',
+    'mm.account': 'Hesap',
     // ── /login + /panel* ────────────────────────────────────────────────
     'auth.meta_title': 'Tam erişim',
     'auth.meta_desc': 'Her mülkün bölgesini, tüm fotoğrafları ve yayımlamadığımız mülkleri görmek için ücretsiz hesap.',
@@ -4270,6 +4277,7 @@ const U: Record<Lang, Dict> = {
     'mm.what': 'מה',
     'mm.company': 'החברה',
     'mm.lang': 'שפה',
+    'mm.account': 'חשבון',
     // ── /login + /panel* ────────────────────────────────────────────────
     'auth.meta_title': 'גישה מלאה',
     'auth.meta_desc': 'חשבון חינם כדי לראות את האזור של כל נכס, את כל התמונות ואת הנכסים שאיננו מפרסמים.',
@@ -4765,6 +4773,7 @@ const U: Record<Lang, Dict> = {
     'mm.what': 'Что',
     'mm.company': 'Компания',
     'mm.lang': 'Язык',
+    'mm.account': 'Аккаунт',
     // ── /login + /panel* ────────────────────────────────────────────────
     'auth.meta_title': 'Полный доступ',
     'auth.meta_desc': 'Бесплатный аккаунт, чтобы видеть район каждого объекта, все фотографии и объекты, которые мы не публикуем.',

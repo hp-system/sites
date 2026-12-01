@@ -54,6 +54,14 @@ const pages = Math.ceil(items.length / 4);
     .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 26px; }
   }
   .np__head .h-dash { display: none; }
+  /* tablet portrait (Sergei 2026-12-01): a row of three that turns by itself, as the desktop's row of four */
+  @media (min-width: 760px) and (max-width: 1023px) {
+    .np__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+    .np__head .h-dash { display: flex; }
+    .grid { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .grid::-webkit-scrollbar { display: none; }
+    .grid > :global(.card) { flex: none; width: calc((100% - 40px) / 3); scroll-snap-align: start; }
+  }
 
   /* ── #101 desktop ─────────────────────────────────────────────────────── */
   @media (min-width: 1024px) {

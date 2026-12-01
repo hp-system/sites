@@ -76,7 +76,7 @@ const PRICE_STEPS = steps([0, 1000000, 25000], [1100000, 3000000, 100000], [3500
 const SQM_STEPS = steps([0, 300, 10], [325, 1000, 25]);
 const PLOT_STEPS = steps([0, 10000, 500], [15000, 100000, 5000]);
 ---
-<dialog class="fs" id="filter-sheet" aria-label={t(lang, 'ui.filters')}>
+<dialog class="fs" id="filter-sheet" data-sheet="bottom" aria-label={t(lang, 'ui.filters')}>
   <form class="fs__form" action={listUrl(lang)} method="get" data-ev={isReq ? 'member:request_filters' : 'search:submit'}
         data-family={JSON.stringify(FAMILY)} data-mode={mode} data-sent={t(lang, 'req.sent')} data-fail={t(lang, 'sb.e.fail')}
         data-from={t(lang, 'list.from')} data-upto={t(lang, 'list.upto')}>

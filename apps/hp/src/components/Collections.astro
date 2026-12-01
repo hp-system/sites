@@ -107,6 +107,11 @@ const pages = Math.ceil(items.length / 4);
     .colls > li { flex: none; width: 80%; scroll-snap-align: start; }
   }
   @media (min-width: 760px) and (max-width: 1023px) { .colls > li { width: calc((100% - 24px) / 2.4); } }
+  /* tablet portrait (Sergei 2026-12-01): the row turns by itself, with the page dashes, as on desktop */
+  @media (min-width: 760px) and (max-width: 1023px) {
+    .hz-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+    .hz-head .h-dash { display: flex; }
+  }
 
   /* ── #101 desktop ─────────────────────────────────────────────────────── */
   @media (min-width: 1024px) {

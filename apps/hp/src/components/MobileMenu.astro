@@ -159,8 +159,10 @@ const secs = menuSections(lang);
       const main = dlg.querySelector<HTMLElement>('.mm__main');
       if (main) {
         dlg.querySelectorAll<HTMLDetailsElement>('details.mm__sec[open]').forEach((d) => { d.open = false; });
-        main.style.marginTop = '';
-        main.style.marginTop = getComputedStyle(main).marginTop;
+        main.style.marginTop = ''; main.style.marginBottom = '';
+        const cs = getComputedStyle(main);
+        const top = cs.marginTop, bottom = cs.marginBottom;   // read both before writing (centred: the two are equal)
+        main.style.marginTop = top; main.style.marginBottom = bottom;
       }
       open.setAttribute('aria-expanded', 'true');
       document.documentElement.style.overflow = 'hidden';
@@ -233,7 +235,10 @@ const secs = menuSections(lang);
   .mm__body { display: flex; flex-direction: column; scrollbar-gutter: stable; }
   .mm__body > * { flex-shrink: 0; }
   .mm__foot--top { margin-top: var(--s5); }   /* blocks keep their height; only the space above the menu gives (no jump on open) */
-  .mm__main { margin-top: auto; padding-top: var(--s6); }   /* the menu sits low, where the thumb is */
+  /* the menu in the middle between the account button and «Contact us» (Sergei 2026-12-01): equal auto margins above and
+     below; «Contact us» and «Sign out» sit at the bottom. The script holds both margins once the menu is open. */
+  .mm__main { margin-block: auto; padding-block: var(--s6); }
+  .mm__main + .mm__contact { margin-top: 0; }
   .mm__contact { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; margin-top: var(--s7); }
   .mm__ar { font-size: var(--fs-s0); letter-spacing: 0; transition: transform .3s ease; }
   .mm__contact:is(:hover, :focus-visible) .mm__ar { transform: translateX(6px); }

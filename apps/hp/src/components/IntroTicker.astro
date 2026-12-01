@@ -24,6 +24,8 @@ const text = Astro.props.html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').r
   .itk:hover .itk__track { animation-play-state: paused; }
   .itk__tx, .itk__track::after { margin: 0; flex: none; font-size: var(--fs-s0); line-height: 1.55; color: inherit; opacity: .88; }
   .itk__track::after { content: attr(data-copy); }
+  /* phones: the same running line as the home page's — 13 px, quieter (Sergei 2026-12-01) */
+  @media (max-width: 759px) { .itk__tx, .itk__track::after { font-size: var(--fs-s-1); opacity: .7; } }
   @keyframes itk { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 2em)); } }
   @media (prefers-reduced-motion: reduce) {
     .itk__track { animation: none; display: block; }

@@ -25,8 +25,11 @@
 // ═══════════════════════════════════════════════════════════════════════════
 import { t, prefix, type Lang } from '../lib/i18n';
 
-interface Props { lang: Lang; count: number }
-const { lang, count } = Astro.props;
+interface Props { lang: Lang; count: number; member?: boolean }
+const { lang, count, member = false } = Astro.props;
+// Sergei 2026-12-01: the button opens the Secret Portfolio itself (the closed collection). A guest signs in first —
+// the sign-in popup honours ?next and lands them there; a member goes straight in (a /login link would open the popup).
+const offHref = member ? `${prefix(lang)}/panel/collection` : `${prefix(lang)}/login?next=${encodeURIComponent(`${prefix(lang)}/panel/collection`)}`;
 
 // Ο παλιός φρουρός ήταν «κάτω από 6 δεν αντέχει να είναι ήρωας ο αριθμός».
 // Αριθμός δεν υπάρχει πια — μένει μόνο ο έλεγχος αλήθειας: αν δεν έχουμε ούτε
@@ -66,7 +69,7 @@ if (count < 1) return null;
 
       <div class="off__act">
         <p class="off__ask">{t(lang, 'off.ask2')}</p>
-        <a class="btn h-gild off__btn" href={`${prefix(lang)}/login`} rel="nofollow" data-ev="register:off_market">
+        <a class="btn h-gild off__btn" href={offHref} rel="nofollow" data-ev="register:off_market">
           {/* the lock on the button too (Sergei 2026-11-23), drawn like the band's lock, in the text's colour, a little larger */}
           <svg class="off__bl" width="14" height="18" viewBox="0 0 24 30" aria-hidden="true">
             <path d="M6 13V8.5a6 6 0 0 1 12 0V13" fill="none" stroke="currentColor" stroke-width="2" />

@@ -256,5 +256,7 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
   @media (max-width: 759px) { .hero .t-display { font-size: var(--fs-s4); } }
   /* phone (Sergei 2026-12-01 «поднять поиск к центру екрана»): the dark top no longer fills the screen —
      the search sits in the middle and the first new properties show under it. Desktop / tablet unchanged. */
+  /* phone (Sergei 2026-12-01): the running line one step smaller */
+  @media (max-width: 759px) { .hero__tx, .hero__track::after { font-size: var(--fs-s-1); } }
   @media (max-width: 759px) { .hero { min-height: 52svh; } .hero .hero__copy { padding-bottom: calc(74px + var(--s5)); } }   /* 74 = half the phone search bar */
 </style>

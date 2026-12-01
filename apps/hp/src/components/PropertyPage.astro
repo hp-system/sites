@@ -1055,8 +1055,9 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
   .mprice span { font-size: var(--fs-s-1); color: var(--muted); }
   @media (min-width: 1024px) { .mprice { display: none; } }
   /* phone: four similar properties, not eight cards one under another; «All properties in …» sits above */
-  @media (max-width: 1023px) { .sim > li:nth-child(n+5) { display: none; } }
+  /* (2026-12-01: all similar homes on phones too — was four) */
   .tt__r { display: flex; gap: var(--s2); flex: none; }
+  @media (max-width: 1023px) { .tt__r { flex: 1 1 100%; min-width: 0; gap: 8px; } .tt__r .btn { flex: 1 1 0; min-width: 0; justify-content: center; padding-inline: 8px; white-space: nowrap; } }   /* ID · Favorite · Share share the width on phones */
   .chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 7px;
           border: 1px solid var(--line); padding: 4px 10px; font-size: var(--fs-s-1); color: var(--ink-2); }
   .chip svg { width: 12px; height: 12px; flex: none; }
@@ -1324,9 +1325,59 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
      Everything new is hidden below 1024px; phones keep George's layout above.
      ═══════════════════════════════════════════════════════════════════════ */
   .chip { text-decoration: none; }
-  .hl, .feats .feats__all, .near__h, .near__open, .band__win, .muni__pr, .full__lock, .full__k, .zone,
-  .qf__d, .dial, .dial__pop, .p-totop { display: none; }
-  .qf__ph { display: contents; }
+  /* Sergei 2026-12-01 «контент должен быть идентичным»: the desktop content shows on phones too (highlights, the area's
+     prices, the locked-text label, «Property for sale in Halkidiki», name + surname with the dialling code and the
+     message); only desktop chrome stays desktop: the «all features» toggle, the map panel's heading and button, the
+     band's still photo, the dial list until opened, back-to-top */
+  .feats .feats__all, .near__h, .near__open, .band__win, .dial__pop, .p-totop { display: none; }
+  @media (max-width: 1023px) {
+    .hl { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 10px; }
+    .hl__c { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 6px 12px;
+             border: 1px solid var(--line); font-size: var(--fs-s-1); font-weight: 600; }
+    .hl__c svg { width: 18px; height: 18px; flex: none; }
+    .muni__pr { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; padding: 16px; background: var(--paper-2); }
+    .pr__h { margin: 0; font-size: var(--fs-s1); font-weight: 300; line-height: 1.2; }
+    .pr__h span { font-size: var(--fs-s0); color: var(--muted); }
+    .pr__big { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pr__big div { display: flex; flex-direction: column; gap: 2px; }
+    .pr__big b { font-size: var(--fs-s2); font-weight: 600; line-height: 1.05; }
+    .pr__big span { font-size: var(--fs-s-1); color: var(--muted); }
+    .pr__line { margin: 0; color: var(--ink-2); font-size: var(--fs-s-1); }
+    .pr__bars { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px solid rgba(14,18,20,.10); }
+    .pr__bar { display: grid; grid-template-columns: 104px 1fr 64px; align-items: center; gap: 8px; font-size: var(--fs-s-1); color: var(--muted); }
+    .pr__bar i { display: block; height: 6px; width: var(--w); background: rgba(14,18,20,.16); }
+    .pr__bar span:last-child { text-align: end; }
+    .pr__bar--on { color: var(--ink); font-weight: 600; }
+    .pr__bar--on i { background: var(--ink); }
+    .pr__all { align-self: flex-end; font-size: var(--fs-s-1); color: var(--ink); }
+    .full__k { display: block; margin-bottom: 6px; font-size: var(--fs-s-1); letter-spacing: .13em; text-transform: uppercase; font-weight: 600; opacity: .7; }
+    .zone { display: block; margin-top: 32px; padding: 20px var(--gut) 18px; margin-inline: calc(-1 * var(--gut)); background: var(--paper-2); }
+    .zone__h { margin-bottom: 12px; }
+    .zone__t { margin: 0; font-size: var(--fs-s1); font-weight: 300; }
+    .zone .rdash { display: none; }
+    .zone__rail { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .zone__rail::-webkit-scrollbar { display: none; }
+    .zone__track { display: flex; gap: 12px; transform: none !important; }
+    .pc { flex: none; width: 70%; scroll-snap-align: start; display: flex; flex-direction: column; }
+    .pci { display: block; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper); }
+    .pci img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pct { display: block; margin: 10px 0 0; color: var(--ink); text-decoration: none; font-size: var(--fs-s0); font-weight: 600; line-height: 1.25; }
+    .pct::first-letter { text-transform: uppercase; }
+    /* the request form as desktop: name + surname, the dialling code, the message (no «I am interested» line, the
+       message carries it) */
+    .qf #qf-n, .qf__int { display: none; }
+    .qf__msg { width: 100%; box-sizing: border-box; min-height: 88px; padding: 8px 11px; border: 1px solid var(--line); background: var(--paper);
+               color: var(--ink); font: inherit; font-size: var(--fs-s0); line-height: 1.5; resize: vertical; }
+    .qf__ph { position: relative; display: flex; min-height: 44px; border: 1px solid var(--line); background: var(--paper); box-sizing: border-box; }
+    .qf__ph #qf-p { flex: 1; min-width: 0; border: 0; background: transparent; }
+    .qf .dial { display: flex; flex: none; width: 88px; align-items: center; justify-content: space-between; gap: 4px; padding: 0 8px;
+                background: transparent; border: 0; border-inline-end: 1px solid var(--line); font: inherit; font-size: var(--fs-s-1); color: var(--ink); }
+    .qf .dial[hidden] { display: none; }
+    .qf .dial svg { width: 10px; height: 10px; flex: none; }
+    .dial__pop:not([hidden]) { display: block; position: absolute; left: -1px; right: -1px; top: calc(100% + 4px); z-index: 40; background: var(--paper);
+                               border: 1px solid rgba(14,18,20,.16); box-shadow: 0 12px 28px rgba(10,14,16,.14); }
+    .tel { display: none; }   /* the price box has no phone line on desktop; the phone bar keeps Call */
+  }
   .gpop:not([open]) { display: none; }
 
   @media (min-width: 1024px) {
@@ -1844,7 +1895,7 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
       // (one per number, #82): with `<property>@lead.local` the CRM attached every later visitor
       // on the same property to the first one and dropped their phone. The phone also goes in the message.
       // #103 desktop: name + surname, the dialling code in front of the number, the message.
-      if (form.id === 'qf' && desk.matches) {
+      if (form.id === 'qf') {   // name + surname and the dialling code on every width (2026-12-01)
         body.name = `${String(fd.get('first') ?? '').trim()} ${String(fd.get('last') ?? '').trim()}`.trim();
         const ph = body.phone.trim();
         if (ph) body.phone = /^(\+|00)/.test(ph) ? ph : `+${dialW?.code() ?? '30'} ${ph}`;
@@ -2011,7 +2062,7 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
   // ── The form: on desktop «Name» + «Surname» are required, George's one field on phones.
   const qfN = document.getElementById('qf-n') as HTMLInputElement | null;
   const qfF = document.getElementById('qf-f') as HTMLInputElement | null;
-  const syncReq = () => { if (qfN) qfN.required = !desk.matches; if (qfF) qfF.required = desk.matches; };
+  const syncReq = () => { if (qfN) qfN.required = false; if (qfF) qfF.required = true; };   // the desktop form on every width (2026-12-01)
   syncReq(); desk.addEventListener?.('change', syncReq);
 
   // ── About band: the photo loads only near the screen, only on desktop; the glass cards and

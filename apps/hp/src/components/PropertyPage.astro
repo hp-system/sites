@@ -831,6 +831,8 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
             μετράμε 2-3 μήνες και μετά αποφασίζουμε τι πάει πρώτο. */}
         <aside class="side" id="side">
           <div class="card">
+            {/* the property's ID where the eye is while scrolling — people quote it on the phone (Sergei 2026-12-01) */}
+            <p class="pid num">ID {id}</p>
             {/* #103 desktop: one line, level with the highlight chips. */}
             <div class="pbp">
               {priceOk && price > 0 ? (<>
@@ -1038,6 +1040,8 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
   .crumb { font-size: var(--fs-s-1); color: var(--muted); display: flex; gap: 7px; flex-wrap: wrap; }
   .crumb a { color: var(--ink-2); text-decoration: none; }
   .crumb a:hover { text-decoration: underline; }
+  .crumb [aria-current='page'] { color: var(--ink); font-weight: 600; }   /* the ID stands out (Sergei 2026-12-01 «айди обьекта не видно») */
+  .pid { margin: 0 0 6px; font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .12em; color: var(--ink-2); }
 
   .tt { display: flex; align-items: flex-start; justify-content: space-between;
         gap: var(--s4); flex-wrap: wrap; margin: var(--s3) 0 var(--s4); }

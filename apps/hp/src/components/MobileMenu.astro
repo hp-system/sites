@@ -176,6 +176,18 @@ const secs = menuSections(lang);
   }
   .mm::backdrop { background: rgba(14, 18, 20, .5); }
   .mm[open] { display: flex; flex-direction: column; }
+  /* app-like motion (Sergei 2026-12-01 «пусть выезжает сбоку»): the panel slides in from the side and back out,
+     the shade fades. @starting-style + allow-discrete: browsers without them (Safari < 17.5) just show it, as before. */
+  .mm { transform: translateX(100%);
+        transition: transform .34s cubic-bezier(.2,.8,.2,1), display .34s allow-discrete, overlay .34s allow-discrete; }
+  .mm[open] { transform: none; }
+  @starting-style { .mm[open] { transform: translateX(100%); } }
+  :global([dir='rtl']) .mm:not([open]) { transform: translateX(-100%); }
+  @starting-style { :global([dir='rtl']) .mm[open] { transform: translateX(-100%); } }
+  .mm::backdrop { transition: background-color .34s ease, display .34s allow-discrete, overlay .34s allow-discrete; }
+  .mm:not([open])::backdrop { background: rgba(14, 18, 20, 0); }
+  @starting-style { .mm[open]::backdrop { background: rgba(14, 18, 20, 0); } }
+  @media (prefers-reduced-motion: reduce) { .mm, .mm::backdrop { transition: none; } }
 
   .mm__bar {
     display: flex; align-items: center; justify-content: space-between;

@@ -254,4 +254,7 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
   .hero--night .hero__wall { mix-blend-mode: screen; filter: contrast(2.2) brightness(.3); }
   /* phone (2026-11-30 mobile pass): the title one step down (35 instead of 44) — it took six lines */
   @media (max-width: 759px) { .hero .t-display { font-size: var(--fs-s4); } }
+  /* phone (Sergei 2026-12-01 «поднять поиск к центру екрана»): the dark top no longer fills the screen —
+     the search sits in the middle and the first new properties show under it. Desktop / tablet unchanged. */
+  @media (max-width: 759px) { .hero { min-height: 52svh; } .hero .hero__copy { padding-bottom: calc(74px + var(--s5)); } }   /* 74 = half the phone search bar */
 </style>

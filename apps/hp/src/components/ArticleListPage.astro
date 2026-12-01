@@ -144,11 +144,11 @@ const index = every.map((a) => ({ t: a.data.h1, x: excerptOf(a), u: articleUrl(a
           </ul>
           {pages > 1 && (
             <nav class="pager" aria-label="Pages">
-              {page > 1 && <a href={categoryUrl(category, page - 1)} rel="prev">Previous</a>}
+              {page > 1 ? <a class="pga-w" href={categoryUrl(category, page - 1)} rel="prev" aria-label="Previous"><svg class="pga pga--l" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 1L1 6l5 5" /></svg></a> : <span class="pga-w" aria-disabled="true"><svg class="pga pga--l" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 1L1 6l5 5" /></svg></span>}
               {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
                 n === page ? <span aria-current="page">{n}</span> : <a href={categoryUrl(category, n)}>{n}</a>
               ))}
-              {page < pages && <a href={categoryUrl(category, page + 1)} rel="next">Next</a>}
+              {page < pages ? <a class="pga-w" href={categoryUrl(category, page + 1)} rel="next" aria-label="Next"><svg class="pga pga--r" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M1 1l5 5-5 5" /></svg></a> : <span class="pga-w" aria-disabled="true"><svg class="pga pga--r" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M1 1l5 5-5 5" /></svg></span>}
             </nav>
           )}
         </>
@@ -242,7 +242,15 @@ const index = every.map((a) => ({ t: a.data.h1, x: excerptOf(a), u: articleUrl(a
   .card__x { font-size: var(--fs-s0); color: var(--muted); }
   .meta { font-size: var(--fs-s-1); color: var(--faint); font-variant-numeric: tabular-nums; }
   .card:hover .card__t, .feat:hover .feat__t { text-decoration: underline; text-underline-offset: 3px; }
-  .pager { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s7); }
-  .pager a, .pager span { border: 1px solid var(--line); padding: 6px 12px; font-size: var(--fs-s0); color: var(--ink); text-decoration: none; }
-  .pager span[aria-current] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  /* the site's pager (2026-12-01): numbers, the current one bold with a dash, two plain arrows */
+  .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px; margin-top: var(--s7); padding-top: 20px; border-top: 1px solid var(--line); }
+  .pager a, .pager span { position: relative; min-width: 34px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+                          font-size: var(--fs-s0); color: var(--faint); text-decoration: none; font-variant-numeric: tabular-nums; }
+  .pager a:hover { color: var(--ink); }
+  .pager span[aria-current] { color: var(--ink); font-weight: 600; }
+  .pager span[aria-current]::after { content: ''; position: absolute; left: 50%; bottom: 6px; width: 22px; height: 2px; margin-left: -11px; background: var(--ink); }
+  .pager .pga-w { width: 40px; color: var(--ink); }
+  .pager .pga-w[aria-disabled] { opacity: .2; }
+  .pager .pga { width: 9px; height: 16px; }
+  :global([dir='rtl']) .pager .pga { transform: scaleX(-1); }
 </style>

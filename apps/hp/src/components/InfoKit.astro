@@ -17,11 +17,12 @@ const { lang } = Astro.props;
 </button>
 
 <style is:global>
-  .w1-totop, .w1 .ir-dash, .w1 .w1-d { display: none; }
+  .w1-totop, .w1 .ir-dash { display: none; }
+  /* Sergei 2026-12-01 «контент должен быть идентичным»: the desktop blocks (.w1-d) show on every width, George's
+     phone-only blocks (.w1-m) on none — the phone reads the same page as the desktop, laid out for its width */
+  .w1 .w1-m { display: none !important; }
 
   @media (min-width: 1024px) {
-    .w1 .w1-d { display: revert; }
-    .w1 .w1-m { display: none !important; }
 
     /* ── headings and buttons ───────────────────────────────────────────── */
     .w1 .w1-h2 { margin: 0; font-size: var(--fs-s4); font-weight: 300; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; flex: none; }

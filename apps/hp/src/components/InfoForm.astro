@@ -339,7 +339,7 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
     });
   }
   import { initDial, guessCc, type Dial } from '../lib/dial';
-  const desk = window.matchMedia('(min-width: 1024px)');
+  const desk = window.matchMedia('all');   // name + surname and the dialling code on every width (2026-12-01)
   document.querySelectorAll<HTMLFormElement>('.iform__f').forEach((f) => {
     const opened = Date.now();
     const msg = f.querySelector<HTMLElement>('.iform__msg')!;
@@ -442,6 +442,18 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
   .when :global(.tl__o[aria-selected='true']) { font-weight: 600; }
   .when__you { margin: 8px 0 0; font-size: var(--fs-s-1); opacity: .75; }
   @media (max-width: 520px) { .when__row { grid-template-columns: minmax(0, 1fr); } .when__cal { width: 100%; } }
+  /* phones and tablets: the band's words over the form, one column of fields under 640 px */
+  @media (max-width: 1023px) {
+    .iform--w1.iform--w1 { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .iform--w1 .iform__intro { position: static; }
+    .iform--w1 .iform__intro.iform__intro { margin-bottom: 24px; }
+  }
+  @media (max-width: 639px) {
+    .iform--w1 .iform__f.iform__f { grid-template-columns: minmax(0, 1fr); }
+    .iform--w1 .iform__end.iform__end { flex-direction: column; align-items: stretch; gap: 14px; }
+    .iform--w1 .iform__go.iform__go { justify-self: stretch; }
+    .iform--w1 .iform__go .btn { width: 100%; justify-content: center; }
+  }
   .iform__cl { display: inline-flex; align-items: center; gap: 10px; color: inherit; font-size: var(--fs-s-1); font-weight: 600;
                letter-spacing: .14em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 6px; }
   .iform__cl span { transition: transform .3s ease; }
@@ -451,7 +463,7 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
   .iform--w1 .iform__f ::placeholder { color: transparent; }
   .dial__pop[hidden] { display: none; }
   .dial[hidden] { display: none !important; }   /* a member's verified phone needs no code picker */
-  @media (min-width: 1024px) {
+  @media all {   /* every width since 2026-12-01 (was desktop only): the phone shows the same form */
     .iform--w1 { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; align-items: start;
                  border-top: 0; padding: 0; margin: 0; max-width: none; color: #fff; }
     /* the words on the left travel with the scroll, from the band's top to its bottom (Sergei 2026-12-01) */
@@ -517,7 +529,7 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
   .iform__role:hover span { border-color: var(--ink); }
   .iform__role input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 600; }
   .iform__role input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
-  @media (min-width: 1024px) {
+  @media all {   /* every width since 2026-12-01 (was desktop only): the phone shows the same form */
     .iform--bare { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .iform--bare .iform__intro p.iform__note { margin-top: 12px; max-width: 52ch; }
     .iform--w1 .iform__roles legend { color: rgba(255,255,255,.55); }

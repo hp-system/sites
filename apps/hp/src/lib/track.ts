@@ -79,7 +79,7 @@ export const EVENTS = {
   // Ξεχωριστό όνομα ΑΝΑ ΣΗΜΕΙΟ: αν όλα λέγονταν «κλικ στο τηλέφωνο», δεν θα
   // μαθαίναμε ποτέ αν αξίζει το τηλέφωνο στην κεφαλίδα του κινητού.
   CALL_HEADER: 'call:header',
-  CALL_MENU: 'call:menu',
+  CONTACT_MENU: 'contact:menu',   // the phone menu's «Contact us» (2026-12-01, in place of the number)
   // Area and category pages (/en/property-for-sale/…, 20/10/2026).
   AREA_SHOW_ALL: 'area:show_all',
   AREA_BOOK_VIEWING: 'area:book_viewing',
@@ -109,7 +109,7 @@ export const EVENTS = {
 // EVENTS together with its element:
 //   REGISTER_WHY_PAGE 'register:why_page' («Γιατί να εγγραφείτε» — 10× απόδοση) · SEARCH_ID
 //   'search:by_id' · VALUATION_START 'seller:valuation_start' · SELL_DOOR 'seller:door_click' ·
-//   CONTACT_TRUST 'contact:trust'
+//   CONTACT_TRUST 'contact:trust' · CALL_MENU 'call:menu' (the number left the phone menu 2026-12-01)
 
 /** Όλα τα επιτρεπτά ονόματα — ο έλεγχος γίνεται στον browser, δες πιο κάτω. */
 export const EVENT_NAMES: string[] = Object.values(EVENTS);

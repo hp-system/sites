@@ -65,7 +65,7 @@ const has = (k: string) => pageExists(k as any);
 // then the language, the account and the phone. Languages without those pages keep the menu below (areas, kinds, company).
 const secs = menuSections(lang);
 ---
-<dialog class="mm" id="mobile-menu" aria-label={t(lang, 'ui.menu')}>
+<dialog class="mm" id="mobile-menu" data-sheet="side" aria-label={t(lang, 'ui.menu')}>
   <div class="mm__bar">
     <span class="mm__brand"><Logo variant="mono" size="sm" /></span>   {/* black and white, as the header (2026-11-30) */}
     <button class="mm__x" type="button" data-close aria-label={t(lang, 'ui.close')}>
@@ -176,18 +176,7 @@ const secs = menuSections(lang);
   }
   .mm::backdrop { background: rgba(14, 18, 20, .5); }
   .mm[open] { display: flex; flex-direction: column; }
-  /* app-like motion (Sergei 2026-12-01 «пусть выезжает сбоку»): the panel slides in from the side and back out,
-     the shade fades. @starting-style + allow-discrete: browsers without them (Safari < 17.5) just show it, as before. */
-  .mm { transform: translateX(100%);
-        transition: transform .34s cubic-bezier(.2,.8,.2,1), display .34s allow-discrete, overlay .34s allow-discrete; }
-  .mm[open] { transform: none; }
-  @starting-style { .mm[open] { transform: translateX(100%); } }
-  :global([dir='rtl']) .mm:not([open]) { transform: translateX(-100%); }
-  @starting-style { :global([dir='rtl']) .mm[open] { transform: translateX(-100%); } }
-  .mm::backdrop { transition: background-color .34s ease, display .34s allow-discrete, overlay .34s allow-discrete; }
-  .mm:not([open])::backdrop { background: rgba(14, 18, 20, 0); }
-  @starting-style { .mm[open]::backdrop { background: rgba(14, 18, 20, 0); } }
-  @media (prefers-reduced-motion: reduce) { .mm, .mm::backdrop { transition: none; } }
+  /* the slide in / out is the shared window motion (base.css, data-sheet="side") */
 
   .mm__bar {
     display: flex; align-items: center; justify-content: space-between;

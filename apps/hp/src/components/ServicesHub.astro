@@ -172,7 +172,7 @@ const GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABA
     </div>
   </section>
 
-  <dialog class="svc-pop" id="svcPop" aria-labelledby="svcPopT">
+  <dialog class="svc-pop" id="svcPop" data-sheet="center" aria-labelledby="svcPopT">
     <div class="svc-pop__hd">
       <p class="svc-pop__t" id="svcPopT"></p>
       <button type="button" class="svc-pop__x" data-pop-x aria-label={tt('ui.close')}>
@@ -301,7 +301,7 @@ const GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABA
 
     /* ── the window ── */
     .svc-pop[open] { display: flex; flex-direction: column; width: 760px; max-width: calc(100% - 48px); max-height: calc(100vh - 48px); padding: 0; border: 0;
-      background: var(--paper); color: var(--ink); box-shadow: 0 18px 44px rgba(0,0,0,.16); line-height: 1.4; overflow: visible; animation: svc-pin .3s ease both; }
+      background: var(--paper); color: var(--ink); box-shadow: 0 18px 44px rgba(0,0,0,.16); line-height: 1.4; overflow: visible; }
     .svc-pop::backdrop { background: rgba(14,18,20,.5); }
     .svc-pop__hd { display: flex; align-items: center; justify-content: space-between; padding: 12px 28px; border-bottom: 1px solid var(--line); }
     .svc-pop__t { margin: 0; font-size: var(--fs-s0); font-weight: 300; }

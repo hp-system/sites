@@ -347,7 +347,10 @@ import { ui } from '../lib/listing';
      the two choices, then ID and filters each on half the width (the ID was cut to «Property II»),
      then one full-width «Search» under the thumb. */
   @media (max-width: 759px) {
-    .searchwrap { --bar: 148px; }
+    /* no transform on phones: a transformed parent would hold the bottom-sheet list (Select.astro) inside the bar.
+       The bar's height is fixed here, so a margin puts its middle on the photo's bottom edge just the same. */
+    .searchwrap { --bar: 148px; transform: none; margin-top: calc((var(--bar) + 2px) / -2); margin-bottom: 0; }
+    .searchwrap:has(.sel[data-open]) { z-index: 1000; }   /* the open list's shade covers the header too */
     .search__row {
       grid-template-columns: minmax(0,1fr) minmax(0,1fr);
       grid-template-rows: 56px 44px 48px;

@@ -452,6 +452,8 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
   @media (min-width: 1024px) {
     .iform--w1 { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; align-items: start;
                  border-top: 0; padding: 0; margin: 0; max-width: none; color: #fff; }
+    /* the words on the left travel with the scroll, from the band's top to its bottom (Sergei 2026-12-01) */
+    .iform--w1 .iform__intro { position: sticky; top: 120px; }
     .iform--w1 .iform__eb { display: block; font-size: var(--fs-s-1); font-weight: 600; line-height: 1.4; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.55); }
     .iform--w1 .iform__h { margin: 14px 0 0; font-size: var(--fs-s3); font-weight: 300; line-height: 1.14; letter-spacing: -.016em; color: #fff; }
     .iform--w1 .iform__intro p.iform__note { display: block; margin: 18px 0 0; font-size: var(--fs-s0); line-height: 1.65; color: rgba(255,255,255,.75); max-width: 40ch; }

@@ -398,6 +398,10 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
               196 αποθηκεύσεις / 282.790 προβολές, 43 στα 60 με τουλάχιστον μία.
               Είχε δίκιο. ⏭️ Οι πραγματικοί μετρητές έρχονται από το EALIDA (Φ2)·
               μέχρι τότε δεν τυπώνεται ΨΕΥΤΙΚΟΣ αριθμός — απλώς λείπει. */}
+          {/* the ID first, then Favorite / Share; a tap copies the number (Sergei 2026-12-01) */}
+          <button class="btn" id="pidc" type="button" data-id={id} data-copied={pui(lang, 'copied')} data-ev="property:id_copy">
+            <span class="num">ID {id}</span>
+          </button>
           {meFav ? (
             /* Member: a real toggle (#59). Guest: the same look, but it leads to sign-up. */
             <button class="btn btn--fav" id="fav" type="button" data-ref={id} aria-pressed={meFav.favorites.includes(id) ? 'true' : 'false'}
@@ -831,8 +835,6 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
             μετράμε 2-3 μήνες και μετά αποφασίζουμε τι πάει πρώτο. */}
         <aside class="side" id="side">
           <div class="card">
-            {/* the property's ID where the eye is while scrolling — people quote it on the phone (Sergei 2026-12-01) */}
-            <p class="pid num">ID {id}</p>
             {/* #103 desktop: one line, level with the highlight chips. */}
             <div class="pbp">
               {priceOk && price > 0 ? (<>
@@ -1041,7 +1043,7 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
   .crumb a { color: var(--ink-2); text-decoration: none; }
   .crumb a:hover { text-decoration: underline; }
   .crumb [aria-current='page'] { color: var(--ink); font-weight: 600; }   /* the ID stands out (Sergei 2026-12-01 «айди обьекта не видно») */
-  .pid { margin: 0 0 6px; font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .12em; color: var(--ink-2); }
+  #pidc .num { font-variant-numeric: lining-nums proportional-nums; }
 
   .tt { display: flex; align-items: flex-start; justify-content: space-between;
         gap: var(--s4); flex-wrap: wrap; margin: var(--s3) 0 var(--s4); }
@@ -1782,10 +1784,20 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
     try {
       if (navigator.share) { await navigator.share({ title, url }); return; }
       await navigator.clipboard.writeText(url);
-      const old = sh.textContent;
+      const old = sh.innerHTML;   // innerHTML, not textContent: the icon came back missing
       sh.textContent = sh.getAttribute('data-copied') || 'OK';
-      setTimeout(() => { sh.textContent = old; }, 1600);
+      setTimeout(() => { sh.innerHTML = old; }, 1600);
     } catch { /* ο χρήστης ακύρωσε — καμία ενέργεια */ }
+  });
+
+  // ── the ID button: a tap copies the number (Sergei 2026-12-01) ──
+  const pidc = document.getElementById('pidc');
+  pidc?.addEventListener('click', async () => {
+    const lab = pidc.querySelector('span'); if (!lab) return;
+    try { await navigator.clipboard.writeText(pidc.dataset.id ?? ''); } catch { return; }
+    const old = lab.textContent;
+    lab.textContent = pidc.dataset.copied || 'OK';
+    setTimeout(() => { lab.textContent = old; }, 1600);
   });
 
   // ── ΤΟ ΠΑΡΑΘΥΡΟ ΤΗΣ ΕΠΙΣΚΕΨΗΣ ──────────────────────────────────────────

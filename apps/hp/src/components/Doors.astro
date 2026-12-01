@@ -82,7 +82,8 @@ const DOORS = [
   .door { background: var(--paper); padding: var(--s5) var(--s4); }
   .door__h { font-size: var(--fs-s2); }
   .door p:not([data-h]) { margin: var(--s2) 0 var(--s4); color: var(--muted); font-size: var(--fs-s0); }
-  .doors__lbl, .ar { display: none; }
+  .ar { display: none; }
+  .doors__lbl { display: block; margin: 0 0 var(--s3); color: var(--faint); }   /* «Three paths» on phones too (2026-12-01, same content) */
   @media (min-width: 760px) {
     .doors { grid-template-columns: repeat(3, 1fr); }
     .door { padding: var(--s6) var(--s5); }

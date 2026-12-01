@@ -869,7 +869,7 @@ if (faqItems.length) {
         {fresh ? <SpecText page={fresh} part="intro" lang={lang} /> : d.lead ? <p class="info-lead">{d.lead}</p> : headPre && <div class="info-lead info-lead--pre" set:html={headPre} />}
         {d.cta && <p class="info-cta-top"><a class="k-act k-gild" href={d.cta.href} rel="nofollow" data-ev="register:info">{d.cta.label}</a></p>}
         {d.form && !d.contact_card && (
-          <p class="w1-acts w1-d">
+          <p class="w1-acts">
             {/* Contact (Sergei 2026-11-16): only the button on the left, every detail in the card on the right */}
             <a class="btn" href="#form" data-ev="content:sell">{d.contact_card ? CARD.write : d.form.title || ui.adviser}</a>
             {/* the phone on the WhatsApp line, under the button (Sergei 2026-11-16) */}
@@ -882,9 +882,9 @@ if (faqItems.length) {
       </div>
       {topVid && <div class="w1-top__vid" set:html={topVid} />}
       {deskImg && d.widget !== 'prices' && d.key !== 'why-register' && d.section !== 'legal' && (
-        /* Desktop only: phones get a 1-pixel placeholder and never download the photo. */
+        /* every width since 2026-12-01 (was desktop only, the phone got a 1-pixel placeholder) */
         <picture class="w1-top__img w1-d">
-          <source media="(min-width: 1024px)" srcset={deskSet} sizes="(min-width: 1280px) 584px, 46vw" />
+          <source srcset={deskSet} sizes="(min-width: 1280px) 584px, (min-width: 1024px) 46vw, 100vw" />
           <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt={deskAlt}
                width="1920" height="1280" fetchpriority="high" decoding="async" />
         </picture>
@@ -1068,34 +1068,11 @@ if (faqItems.length) {
     )}
 
     {/* «Related» and «Property for sale in Halkidiki» as on the list pages (PageBlocks; Sergei 2026-11-16). Sell shows its
-        by-area block above the posts already. Desktop only, as before (phones keep George's link band below). */}
-    <div class="w1-d"><PageBlocks lang={lang} cats={relTiles} catsH={d.widget === 'prices' ? (NEXT_H[lang] ?? ui.related) : ui.related} catsSub="" areas={d.key === 'sell' || coHub ? [] : infoBlocks.areas} areasFrom={infoBlocks.areasFrom}
+        by-area block above the posts already. On every width since 2026-12-01 (Sergei «контент должен быть идентичным»). */}
+    <div class="w1-pb"><PageBlocks lang={lang} cats={relTiles} catsH={d.widget === 'prices' ? (NEXT_H[lang] ?? ui.related) : ui.related} catsSub="" areas={d.key === 'sell' || coHub ? [] : infoBlocks.areas} areasFrom={infoBlocks.areasFrom}
       {...(landRow && landFacet ? { areasH: LAND_H[lang] ?? LAND_H.en, areasHref: facetUrl(lang, 'land'), areasSub: '' }   /* no «Land · from €» line (Sergei 2026-11-30) */ : {})} /></div>
 
-    {/* Phones: George's link band and closing call to action. */}
-    {d.related.length > 0 && (
-      <section class="info-band w1-m">
-        <div class="wrap">
-          <p class="t-label">{ui.related}</p>
-          <ul class="links">{relLinks.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
-          <p class="t-label info-areas-l">{ui.forSale}</p>
-          <ul class="links">{muniLinks.map((p) => <li><a href={p.href}>{ui.forSaleIn.replace('{m}', p.name)}</a></li>)}</ul>
-        </div>
-      </section>
-    )}
-
-    <section class="info-cta w1-m">
-      <div class="wrap">
-        <HT class="t-h2" data-h>{ui.ctaH}</HT>
-        <p>{ui.ctaP}</p>
-        <p class="row">
-          <a class="btn btn--onphoto" href={contact} data-ev="content:phone">{ui.adviser}</a>
-          <a class="btn btn--line" href={listUrl(lang)} data-ev="content:list">{ui.seeAll}</a>
-          <a class="phone" href={brand.contact.phoneHref} data-ev="call:footer"><bdi dir="ltr">{brand.contact.phoneText}</bdi></a>
-          <a class="phone" href={waHref()} rel="noopener" target="_blank" data-ev="lead:whatsapp_content">WhatsApp</a>
-        </p>
-      </div>
-    </section>
+    {/* (2026-12-01: George's phone-only link band and closing call left — the phone shows the same blocks as desktop) */}
 
   </>
   ) : (
@@ -1113,7 +1090,7 @@ if (faqItems.length) {
         <h1 class="t-display info-h1">{h1Pre2(d.h1) ? <><span class="info-h1k">{h1Pre2(d.h1)}</span> <span class="info-h1m">{brand.name}</span></> : d.h1}</h1>
         {d.lead && <p class="info-lead">{d.lead}</p>}
         {coLead && <p class="info-lead w1-d">{coLead}</p>}
-        <p class="w1-acts w1-d">
+        <p class="w1-acts">
           <a class="btn" href={contact} data-ev="content:phone">{coContact}</a>
           <a class="lnkg" href={brand.contact.phoneHref} data-ev="call:footer"><bdi dir="ltr">{brand.contact.phoneText}</bdi></a>
           <WaLink />
@@ -1121,7 +1098,7 @@ if (faqItems.length) {
       </div>
       {deskImg && (
         <picture class="w1-top__img w1-d">
-          <source media="(min-width: 1024px)" srcset={deskSet} sizes="(min-width: 1280px) 584px, 46vw" />
+          <source srcset={deskSet} sizes="(min-width: 1280px) 584px, (min-width: 1024px) 46vw, 100vw" />
           <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt={deskAlt}
                width="1200" height="900" fetchpriority="high" decoding="async" />
         </picture>
@@ -1578,7 +1555,12 @@ if (faqItems.length) {
   }
   .w1-how { padding-top: var(--s5); }
   .w1-how__head .prose :global(p:last-child) { margin-bottom: var(--s4); }
-  .w1-form { padding-bottom: var(--s7); }
+  /* the form band, dark on every width (2026-12-01: the phone shows the desktop form) */
+  .w1-form { background: var(--ink-deep); color: #fff; padding: 48px 0; scroll-margin-top: 24px; }
+  .w1 .w1-form__in { max-width: none; color: #fff; }
+  .w1-form :global(.consent a) { color: #fff; }   /* the prose link colour hid Terms / Privacy on the dark band */
+  .w1-form__in :global(.iform) { margin-top: 0; }
+  .w1-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 22px 0 0; font-size: var(--fs-s0); }
   @media (min-width: 1024px) {
     .w1-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 56px; }
     .w1-top .info-h1 { margin: 18px 0; font-size: var(--fs-s5); font-weight: 300; line-height: 1.06; letter-spacing: -.021em; max-width: 12em; }
@@ -1616,10 +1598,7 @@ if (faqItems.length) {
     .w1 .w1-how__cards .cards img { order: 3; margin: auto 0 0; width: 100%; height: 220px; aspect-ratio: auto; object-fit: cover; flex: none; transition: transform .45s ease; }
     .w1 .w1-how__cards .cards li:hover img { transform: scale(1.03); }
 
-    .w1-form { background: var(--ink-deep); color: #fff; padding: 64px 0; scroll-margin-top: 24px; }
-    .w1 .w1-form__in { max-width: none; color: #fff; }
-    .w1-form :global(.consent a) { color: #fff; }   /* the prose link colour hid Terms / Privacy on the dark band */
-    .w1-form__in :global(.iform) { margin-top: 0; }
+    .w1-form { padding: 64px 0; }
 
     .w1-more { background: var(--paper-2); padding: 56px 0 64px; }
     .w1-more__blk + .w1-more__blk { margin-top: 40px; }

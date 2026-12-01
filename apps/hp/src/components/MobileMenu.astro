@@ -82,14 +82,15 @@ const secs = menuSections(lang);
         to the thumb. A guest's «Sign in» is a call to register: the gilded edge (rule: gold only for registration). */}
     {/* Sergei 2026-12-01: no «Account» label — one full-width button on top (white with an ink edge for a member,
         gilded for a guest); «Sign out» with its icon at the very bottom */}
-    <div class="mm__foot">
+    {/* the language first, at the very top (Sergei 2026-12-01), then the account button */}
+    <p class="mm__lab">{t(lang, 'mm.lang')}</p>
+    <LangSwitch lang={lang} block pathFor={pathFor} />
+    <div class="mm__foot mm__foot--top">
       {inside
       ? <a class="btn btn--ghost" href={`${p}/panel`} data-ev="panel:menu">{t(lang, 'pnl.title')}</a>
       : <a class="btn k-gild" href={`${p}/login`} rel="nofollow" data-ev="register:menu">{t(lang, 'nav.login')}</a>}
     </div>
     {secs ? (<>
-      <p class="mm__lab mm__lab--lang">{t(lang, 'mm.lang')}</p>
-      <LangSwitch lang={lang} block pathFor={pathFor} />
       <div class="mm__main">
       <p class="mm__lab">{t(lang, 'ui.menu')}</p>
       <ul class="mm__secs">
@@ -104,8 +105,6 @@ const secs = menuSections(lang);
       </ul>
       </div>
     </>) : (<>
-    <p class="mm__lab">{t(lang, 'mm.lang')}</p>
-    <LangSwitch lang={lang} block pathFor={pathFor} />
 
     {/* Η γεωγραφία μετά — ο τόπος είναι η κατηγορία. */}
     <p class="mm__lab">{t(lang, 'mm.where')}</p>
@@ -232,7 +231,8 @@ const secs = menuSections(lang);
   @media (prefers-reduced-motion: reduce) { .mm__sh i::before, .mm__sh i::after { transition: none; } }
   .mm__foot { display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start; }
   .mm__body { display: flex; flex-direction: column; scrollbar-gutter: stable; }
-  .mm__body > * { flex-shrink: 0; }   /* blocks keep their height; only the space above the menu gives (no jump on open) */
+  .mm__body > * { flex-shrink: 0; }
+  .mm__foot--top { margin-top: var(--s5); }   /* blocks keep their height; only the space above the menu gives (no jump on open) */
   .mm__main { margin-top: auto; padding-top: var(--s6); }   /* the menu sits low, where the thumb is */
   .mm__contact { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; margin-top: var(--s7); }
   .mm__ar { font-size: var(--fs-s0); letter-spacing: 0; transition: transform .3s ease; }

@@ -29,9 +29,13 @@ interface Props { source: string; title?: string; message?: boolean; terms: stri
   /** Contact band: the form alone in its half (title and note above it, no phone line: the details sit beside it) */
   bare?: boolean;
   /** Contact band: the form on a light ground instead of the dark band (desktop) */
-  tone?: 'dark' | 'light' }
+  tone?: 'dark' | 'light';
+  /** Online meeting (Sergei 2026-12-01): a line that sells the meeting instead of «It goes to our advisers…» */
+  pitch?: string;
+  /** Online meeting: «Contact us →» to the Contact page instead of the phone and WhatsApp line */
+  contactHref?: string }
 const { source, title: titleIn, message = true, terms, privacy, look, lang = 'en', eyebrow = '', headTag = 'h2', when = false,
-  roles = false, bare = false, tone = 'dark' } = Astro.props;
+  roles = false, bare = false, tone = 'dark', pitch, contactHref } = Astro.props;
 // the registration's own three answers (auth.role_*), in every language already
 const ROLES = roles ? [t(lang, 'auth.role_buy'), t(lang, 'auth.role_sell'), t(lang, 'auth.role_agent')] : [];
 // the visitor picks the time in their own clock; the browser sends it as an exact moment (ISO, UTC)
@@ -125,8 +129,11 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
   <div class="iform__intro">
     {eyebrow && <p class="iform__eb">{eyebrow}</p>}
     <HT id={`${id}-h`} class="iform__h" data-h>{title}</HT>
-    <p class="iform__note">{`${t(lang, 'info.form_note')} `}<b>{t(lang, 'info.form_priv')}</b>{` ${t(lang, 'info.form_priv2')}`}</p>
-    {!bare && <p class="iform__ct"><a href={brand.contact.phoneHref} data-ev="call:footer"><bdi dir="ltr">{brand.contact.phoneText}</bdi></a><WaLink dark /></p>}
+    {pitch ? <p class="iform__note iform__pitch">{pitch}</p>
+           : <p class="iform__note">{`${t(lang, 'info.form_note')} `}<b>{t(lang, 'info.form_priv')}</b>{` ${t(lang, 'info.form_priv2')}`}</p>}
+    {!bare && (contactHref
+      ? <p class="iform__ct"><a class="iform__cl" href={contactHref}>{t(lang, 'co.contact')}<span aria-hidden="true">→</span></a></p>
+      : <p class="iform__ct"><a href={brand.contact.phoneHref} data-ev="call:footer"><bdi dir="ltr">{brand.contact.phoneText}</bdi></a><WaLink dark /></p>)}
   </div>
   <form class="iform__f" data-source={source} method="post" action="/api/inquiry" data-msg={JSON.stringify(MSG)} data-w1 novalidate>
     {roles && (
@@ -162,7 +169,17 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
         </div>
       </div>
     </div>
-    {when && <div class="iform__fld wide"><label class="iform__l" for={`${id}-w`}>{whenL}</label><input id={`${id}-w`} name="when" type="datetime-local" required step="900" aria-label={whenL} /></div>}
+    {/* Online meeting (Sergei 2026-12-01 «механизм выбора удобный»): days as a row, then the office's time slots in Greek
+        time; the visitor's own clock under the choice; the moment goes as ISO (UTC). Built by the script below. */}
+    {when && (
+      <div class="iform__fld wide when" data-when data-you={t(lang, 'info.when_you')}>
+        <span class="iform__l">{t(lang, 'info.when_l')}</span>
+        <div class="when__days" role="radiogroup" aria-label={t(lang, 'info.when_l')}></div>
+        <div class="when__times" role="radiogroup" aria-label={t(lang, 'info.when_l')}></div>
+        <p class="when__you" aria-live="polite"></p>
+        <input type="hidden" name="when" value="" />
+      </div>
+    )}
     {message && <div class="iform__fld wide"><label class="iform__l" for={`${id}-m`}>{pui(lang, 'msgL')}</label><textarea id={`${id}-m`} name="message" rows="5" maxlength="1900" placeholder={pui(lang, 'msgL')}></textarea></div>}
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <input type="hidden" name="source" value={source} /><input type="hidden" name="lang" value={lang} /><input type="hidden" name="t" value={openedAt} />
@@ -198,6 +215,77 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
 )}
 
 <script>
+  // ── the meeting picker: the next open days of the office (Mon–Fri 10:00–18:30, Sat 10:00–13:30, Greek time),
+  // half-hour slots, from two hours ahead; Sunday is closed
+  {
+    const TZ = 'Europe/Athens';
+    const offMin = (utc: Date) => {
+      const n = new Intl.DateTimeFormat('en-US', { timeZone: TZ, timeZoneName: 'shortOffset' }).formatToParts(utc)
+        .find((x) => x.type === 'timeZoneName')?.value ?? 'GMT+2';
+      const m = n.match(/GMT([+-])(\d+)(?::(\d+))?/);
+      return m ? (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] ?? 0)) : 120;
+    };
+    const athens = (y: number, mo: number, d: number, h: number, mi: number) => {
+      const guess = Date.UTC(y, mo, d, h, mi);
+      return new Date(guess - offMin(new Date(guess)) * 60000);
+    };
+    const ymdAthens = (dt: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' })
+      .format(dt).split('-').map(Number);
+    document.querySelectorAll<HTMLElement>('[data-when]').forEach((box) => {
+      const lang = box.closest<HTMLElement>('[data-lang]')?.dataset.lang || document.documentElement.lang || 'en';
+      const days = box.querySelector<HTMLElement>('.when__days')!;
+      const times = box.querySelector<HTMLElement>('.when__times')!;
+      const you = box.querySelector<HTMLElement>('.when__you')!;
+      const input = box.querySelector<HTMLInputElement>('input[name=when]')!;
+      const soon = Date.now() + 2 * 3600000;
+      const [y0, m0, d0] = ymdAthens(new Date());
+      const slots = (dow: number): number[][] => dow === 0 ? []
+        : dow === 6 ? Array.from({ length: 8 }, (_, i) => [10 + Math.floor(i / 2), (i % 2) * 30])
+        : Array.from({ length: 18 }, (_, i) => [10 + Math.floor(i / 2), (i % 2) * 30]);
+      const list: { y: number; mo: number; d: number; free: number[][] }[] = [];
+      for (let k = 0; list.length < 12 && k < 21; k++) {
+        const base = new Date(Date.UTC(y0, m0 - 1, d0 + k, 12));
+        const y = base.getUTCFullYear(), mo = base.getUTCMonth(), d = base.getUTCDate();
+        const free = slots(base.getUTCDay()).filter(([h, mi]) => athens(y, mo, d, h, mi).getTime() > soon);
+        if (free.length) list.push({ y, mo, d, free });
+      }
+      const fDay = new Intl.DateTimeFormat(lang, { weekday: 'short', timeZone: 'UTC' });
+      const fNum = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+      const fYou = new Intl.DateTimeFormat(lang, { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+      const pad = (n: number) => String(n).padStart(2, '0');
+      const pick = (btns: HTMLElement[], b: HTMLElement) => btns.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      const mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const showTimes = (i: number) => {
+        const day = list[i];
+        times.innerHTML = ''; input.value = ''; you.textContent = '';
+        const tb: HTMLElement[] = [];
+        day.free.forEach(([h, mi]) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'when__t'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
+          b.textContent = `${pad(h)}:${pad(mi)}`;
+          b.addEventListener('click', () => {
+            pick(tb, b);
+            const at = athens(day.y, day.mo, day.d, h, mi);
+            input.value = at.toISOString();
+            you.textContent = mine && mine !== TZ ? (box.dataset.you || '{t}').replace('{t}', fYou.format(at)) : '';
+          });
+          times.appendChild(b); tb.push(b);
+        });
+      };
+      const db: HTMLElement[] = [];
+      list.forEach((day, i) => {
+        const b = document.createElement('button');
+        const at = new Date(Date.UTC(day.y, day.mo, day.d, 12));
+        b.type = 'button'; b.className = 'when__d'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
+        const s1 = document.createElement('small'); s1.textContent = fDay.format(at);
+        const s2 = document.createElement('span'); s2.textContent = fNum.format(at);
+        b.append(s1, s2);
+        b.addEventListener('click', () => { pick(db, b); showTimes(i); });
+        days.appendChild(b); db.push(b);
+      });
+      if (db[0]) { pick(db, db[0]); showTimes(0); }
+    });
+  }
   import { initDial, guessCc, type Dial } from '../lib/dial';
   const desk = window.matchMedia('(min-width: 1024px)');
   document.querySelectorAll<HTMLFormElement>('.iform__f').forEach((f) => {
@@ -270,6 +358,24 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
   /* ── look: wave1 (#105). Below 1024px it draws exactly George's form above. ── */
   .iform__fld { display: grid; gap: 4px; font-size: var(--fs-s-1); color: var(--muted); min-width: 0; }
   .iform__d, .iform--w1 .dial, .iform__eb, .iform__note, .iform__ct { display: none; }
+  /* the meeting picker (2026-12-01): days in a row you swipe, then the time slots; the chosen one filled */
+  .when { display: grid; gap: 10px; }
+  .when__days { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .when__days::-webkit-scrollbar { display: none; }
+  .when :global(.when__d), .when :global(.when__t) { flex: none; appearance: none; font: inherit; cursor: pointer; background: transparent;
+    color: inherit; border: 1px solid var(--line); transition: border-color .2s ease, background .2s ease, color .2s ease; }
+  .when :global(.when__d) { display: grid; justify-items: center; gap: 2px; min-width: 64px; padding: 8px 10px; }
+  .when :global(.when__d small) { font-size: var(--fs-s-1); text-transform: uppercase; letter-spacing: .1em; opacity: .7; }
+  .when :global(.when__d span) { font-size: var(--fs-s0); white-space: nowrap; }
+  .when__times { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
+  .when :global(.when__t) { min-height: 40px; padding: 0 8px; font-size: var(--fs-s0); font-variant-numeric: lining-nums tabular-nums; }
+  .when :global(.when__d:hover), .when :global(.when__t:hover) { border-color: currentColor; }
+  .when :global([aria-checked='true']) { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .when__you { margin: 0; min-height: 1.4em; font-size: var(--fs-s-1); opacity: .75; }
+  .iform__cl { display: inline-flex; align-items: center; gap: 10px; color: inherit; font-size: var(--fs-s-1); font-weight: 600;
+               letter-spacing: .14em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 6px; }
+  .iform__cl span { transition: transform .3s ease; }
+  .iform__cl:hover span { transform: translateX(6px); }
   .iform__end { display: grid; gap: 14px; }
   .iform__end p, .iform__intro p { margin: 0; }
   .iform--w1 .iform__f ::placeholder { color: transparent; }
@@ -289,6 +395,8 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
     .iform--w1 .iform__d { display: block; }
     .iform--w1 .iform__fld { gap: 0; }
     .iform__l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+    .when > .iform__l { position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; white-space: normal;
+                        font-size: var(--fs-s-1); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }   /* the picker has no placeholder: its label shows */
     .iform--w1 .iform__f ::placeholder { color: rgba(255,255,255,.55); opacity: 1; }
     .iform--w1 .iform__f input, .iform--w1 .iform__f textarea { color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.25); padding: 12px;
       box-sizing: border-box; transition: border-color .15s ease; }
@@ -320,6 +428,10 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
     .iform--w1 .iform__end { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
     .iform--w1 .consent { font-size: var(--fs-s-1); color: rgba(255,255,255,.7); }
     .iform--w1 .consent a { color: #fff; }
+    /* on the dark band: hairlines in white, the chosen chip white with ink words */
+    .iform--w1:not(.iform--lt) .when :global(.when__d), .iform--w1:not(.iform--lt) .when :global(.when__t) { border-color: rgba(255,255,255,.25); }
+    .iform--w1:not(.iform--lt) .when :global([aria-checked='true']) { background: #fff; color: var(--ink); border-color: #fff; }
+    .iform--w1 .iform__intro p.iform__pitch { font-size: var(--fs-s1); font-weight: 300; line-height: 1.4; color: #fff; max-width: 30ch; }
     .iform--w1 .iform__go { flex: none; }
     .iform--w1 .btn { background: #fff; color: var(--ink-deep); border-color: #fff; transition: background .2s ease, color .2s ease, border-color .2s ease; }
     .iform--w1 .btn:hover { opacity: 1; background: var(--paper-2); color: var(--ink); border-color: var(--paper-2); }

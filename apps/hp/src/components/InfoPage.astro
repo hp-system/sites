@@ -1043,8 +1043,9 @@ if (faqItems.length) {
     {d.form && !d.contact_card && !d.form_top && (
       <section class="w1-form" id="form">
         <div class="wrap"><div class="prose w1-form__in">
-          <InfoForm source={d.form.source} when={d.key === 'book-an-online-appointment'} headTag={fresh ? 'p' : 'h2'} title={d.form.title || undefined} message={d.form.message} terms={terms} privacy={privacy}
-                    look="wave1" lang={lang} eyebrow={short} />
+          <InfoForm source={d.form.source} when={isMeet} headTag={fresh ? 'p' : 'h2'} title={d.form.title || undefined} message={d.form.message} terms={terms} privacy={privacy}
+                    look="wave1" lang={lang} eyebrow={short}
+                    {...(isMeet ? { pitch: t(lang, 'info.meet_pitch'), contactHref: contact } : {})} />
         </div></div>
       </section>
     )}
@@ -1598,6 +1599,7 @@ if (faqItems.length) {
 
     .w1-form { background: var(--ink-deep); color: #fff; padding: 64px 0; scroll-margin-top: 24px; }
     .w1 .w1-form__in { max-width: none; color: #fff; }
+    .w1-form :global(.consent a) { color: #fff; }   /* the prose link colour hid Terms / Privacy on the dark band */
     .w1-form__in :global(.iform) { margin-top: 0; }
 
     .w1-more { background: var(--paper-2); padding: 56px 0 64px; }

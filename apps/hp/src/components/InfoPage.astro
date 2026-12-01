@@ -27,7 +27,7 @@ import { brand } from '../brand/index';
 import { waHref, viberHref } from '../lib/contact';
 import { HERO_SHOTS } from '../lib/hero';
 import { company } from '../lib/company';
-import { infoCluster, findInfoPage, type InfoPage } from '../lib/infopages';
+import { infoCluster, findInfoPage, allInfoPages, type InfoPage } from '../lib/infopages';
 import { FACETS, facetUrl } from '../lib/listing';
 import { privacyPath } from '../lib/legal';
 import { AREA_PAGES, areaUrl } from '../content/areas/en';
@@ -385,6 +385,10 @@ const CARD = lang === 'ru'
 // the brands' own marks in one colour (Simple Icons, CC0; Sergei 2026-11-16 «иконки оригинальные но чернобелые»)
 const ICON_WA = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';
 const ICON_VIBER = 'M11.4 0C9.473.028 5.333.344 3.02 2.467 1.302 4.187.696 6.7.633 9.817.57 12.933.488 18.776 6.12 20.36h.003l-.004 2.416s-.037.977.61 1.177c.777.242 1.234-.5 1.98-1.302.407-.44.972-1.084 1.397-1.58 3.85.326 6.812-.416 7.15-.525.776-.252 5.176-.816 5.892-6.657.74-6.02-.36-9.83-2.34-11.546-.596-.55-3.006-2.3-8.375-2.323 0 0-.395-.025-1.037-.017zm.058 1.693c.545-.004.88.017.88.017 4.542.02 6.717 1.388 7.222 1.846 1.675 1.435 2.53 4.868 1.906 9.897v.002c-.604 4.878-4.174 5.184-4.832 5.395-.28.09-2.882.737-6.153.524 0 0-2.436 2.94-3.197 3.704-.12.12-.26.167-.352.144-.13-.033-.166-.188-.165-.414l.02-4.018c-4.762-1.32-4.485-6.292-4.43-8.895.054-2.604.543-4.738 1.996-6.173 1.96-1.773 5.474-2.018 7.11-2.03zm.38 2.602c-.167 0-.303.135-.304.302 0 .167.133.303.3.305 1.624.01 2.946.537 4.028 1.592 1.073 1.046 1.62 2.468 1.633 4.334.002.167.14.3.307.3.166-.002.3-.138.3-.304-.014-1.984-.618-3.596-1.816-4.764-1.19-1.16-2.692-1.753-4.447-1.765zm-3.96.695c-.19-.032-.4.005-.616.117l-.01.002c-.43.247-.816.562-1.146.932-.002.004-.006.004-.008.008-.267.323-.42.638-.46.948-.008.046-.01.093-.007.14 0 .136.022.27.065.4l.013.01c.135.48.473 1.276 1.205 2.604.42.768.903 1.5 1.446 2.186.27.344.56.673.87.984l.132.132c.31.308.64.6.984.87.686.543 1.418 1.027 2.186 1.447 1.328.733 2.126 1.07 2.604 1.206l.01.014c.13.042.265.064.402.063.046.002.092 0 .138-.008.31-.036.627-.19.948-.46.004 0 .003-.002.008-.005.37-.33.683-.72.93-1.148l.003-.01c.225-.432.15-.842-.18-1.12-.004 0-.698-.58-1.037-.83-.36-.255-.73-.492-1.113-.71-.51-.285-1.032-.106-1.248.174l-.447.564c-.23.283-.657.246-.657.246-3.12-.796-3.955-3.955-3.955-3.955s-.037-.426.248-.656l.563-.448c.277-.215.456-.737.17-1.248-.217-.383-.454-.756-.71-1.115-.25-.34-.826-1.033-.83-1.035-.137-.165-.31-.265-.502-.297zm4.49.88c-.158.002-.29.124-.3.282-.01.167.115.312.282.324 1.16.085 2.017.466 2.645 1.15.63.688.93 1.524.906 2.57-.002.168.13.306.3.31.166.003.305-.13.31-.297.025-1.175-.334-2.193-1.067-2.994-.74-.81-1.777-1.253-3.05-1.346h-.024zm.463 1.63c-.16.002-.29.127-.3.287-.008.167.12.31.288.32.523.028.875.175 1.113.422.24.245.388.62.416 1.164.01.167.15.295.318.287.167-.008.295-.15.287-.317-.03-.644-.215-1.178-.58-1.557-.367-.378-.893-.574-1.52-.607h-.018z';
+// Contact: the second way in — the «Online meeting» page (P57) of this language, its own title and description
+// Online meeting (P57, Sergei 2026-12-01 «в такой же стиль … картинка не нужна»): the Contact top too, no photo
+const isMeet = d.key === 'book-an-online-appointment';
+const meet = d.contact_card ? (await allInfoPages()).find((x) => x.data.key === 'book-an-online-appointment' && x.id.startsWith(`${lang}/`)) ?? null : null;
 const mapUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${brand.name}, ${addrLatin.street} ${brand.address.postalCode}, ${addrLatin.city}`)}`;
 
 let munis: { name: string; key: string }[] = [];
@@ -534,7 +538,7 @@ if (d.schema === 'Service') {
       itemListElement: d.catalog.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, url: abs(c.url) } })),
     } } : {}),
   });
-} else if (fresh && ![fresh.schema].flat().includes('CollectionPage')) {
+} else if (fresh && ![fresh.schema].flat().includes('CollectionPage') && d.schema !== 'ContactPage') {   // Contact keeps ContactPage → RealEstateAgent with its own brief (#430)
   jsonLd.push({ '@context': 'https://schema.org', '@type': 'Article', headline: fresh.h1, description: fresh.meta, url: abs(url), inLanguage: lang, author: org, publisher: org });
 } else if (d.schema !== 'FAQPage') {
   jsonLd.push({
@@ -853,7 +857,7 @@ if (faqItems.length) {
         </div>
       </section>
     )}
-    {!(d.contact_card && d.form) && !(readCar && prtLogos.length > 0 && !fresh) && !(d.form_top && d.form) && d.key !== 'why-register' && <header class:list={['wrap info-top w1-top', { 'w1-top--c': d.widget === 'prices' || d.section === 'legal' }]}>
+    {!(d.contact_card && d.form) && !isMeet && !(readCar && prtLogos.length > 0 && !fresh) && !(d.form_top && d.form) && d.key !== 'why-register' && <header class:list={['wrap info-top w1-top', { 'w1-top--c': d.widget === 'prices' || d.section === 'legal' }]}>
       <div class="w1-top__txt">
         <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
           {crumbs.slice(0, -1).map((c, i) => (
@@ -890,43 +894,74 @@ if (faqItems.length) {
     {/* #340 (Sergei 2026-11-23): the home page's «Design & construction» block lives on the construction services page */}
     {d.construction_block && <Construction lang={lang} portfolio={false} />}
 
-    {/* Contact (Sergei 2026-11-18): the details (light) and the form (dark) in one full-width box that opens the page;
-        chosen of four looks tried on the dev server («split»); the button «Send us a message» is gone. */}
-    {d.contact_card && d.form && (
-      <section class="ctb" id="form" aria-labelledby="ctb-h">
-        <div class="ctb__ct">
-          <div class="ctb__hd">
-            <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
-              {crumbs.slice(0, -1).map((c, i) => (
-                <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
-              ))}
-              <span class="w1-d" aria-hidden="true">·</span><span class="w1-d" aria-current="page">{short}</span>
-            </nav>
-            <h1 id="ctb-h" class="t-display info-h1">{h1Pre2(fresh?.h1 ?? d.h1) ? <><span class="info-h1k">{h1Pre2(fresh?.h1 ?? d.h1)}</span> <span class="info-h1m">{brand.name}</span></> : fresh?.h1 ?? d.h1}</h1>
-          </div>
-          <address class="ctb__ad">
-          <div class="ctb__sec">
-            <span class="ctb__l">{CARD.office}</span>
-            <p class="ctb__v">{addr.street}, {brand.address.postalCode} {addr.city}, {addr.country}</p>
-            <a class="ct__row ct__map" href={mapUrl} rel="noopener" target="_blank" aria-label={CARD.map}><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>{CARD.mapShort}</span></a>
-          </div>
-          <div class="ctb__sec">
-            <span class="ctb__l">{CARD.reach}</span>
+    {/* Contact (Sergei 2026-12-01 «страница выпадает из дизайна сайта … фон белый … кнопки маленькие и акуратные как на
+        страницах exclusive и pre publish … групировать более компактно»): the Pre-published top — white, centred, the
+        title, two small buttons (write to us → the form below; an online meeting → its page's form); the ways to reach
+        us in one row, the office and the hours in one line; the form on white. Was 2026-11-18 → 12-01 a split box. */}
+    {((d.contact_card && d.form) || isMeet) && (
+      <section class="ppt cx" aria-labelledby="ppt-h">
+        <div class="ppt__in">
+          <nav class="crumb ppt__crumb" aria-label={t(lang, 'a11y.crumb')}>
+            {crumbs.slice(0, -1).map((c, i) => (
+              <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+            ))}
+            <span aria-hidden="true">·</span><span aria-current="page">{short}</span>
+          </nav>
+          <h1 id="ppt-h" class="t-display info-h1 ppt__h">{h1Pre2(fresh?.h1 ?? d.h1) ? <><span class="info-h1k">{h1Pre2(fresh?.h1 ?? d.h1)}</span> <span class="info-h1m">{brand.name}</span></> : fresh?.h1 ?? d.h1}</h1>
+          {/* no line under the title: «It goes to our advisers…» belongs to the form, not here (Sergei 2026-12-01) */}
+          {isMeet && <p class="ppt__lead cx__pitch">{t(lang, 'info.meet_pitch').split(/(?<=[.!?])\s+/).map((x) => <span>{x}</span>)}</p>}   {/* one sentence a line (Sergei 2026-12-01) */}
+          {/* Online meeting (Sergei 2026-12-01 «не странно ли … показывать телефоны и 2 кнопки если форма сразу вот внизу?»):
+              no buttons, no phone row — the form follows at once; the contacts live on Contact (the form links there) */}
+          {!isMeet && <p class="ppt__cta cx__acts">
+            {isMeet ? <>
+              <a class="cx__b" href="#form" data-ev="lead:form_open"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="1"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg><span>{d.form?.title || t(lang, 'form.title')}</span></a>
+              <a class="cx__b" href={contact}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><span>{t(lang, 'co.contact')}</span></a>
+            </> : <>
+              <a class="cx__b" href="#form" data-ev="contact:menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><span>{CARD.write}</span></a>
+              {meet && <a class="cx__b" href={`${meet.data.path}#form`}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="1"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg><span>{meet.data.h1}</span></a>}
+            </>}
+          </p>}
+          {!isMeet && <address class="cx__reach">
             <a class="ct__row" href={brand.contact.phoneHref} data-ev="call:footer"><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span><small>{CARD.phone}</small><bdi dir="ltr">{brand.contact.phoneText}</bdi></span></a>
             <a class="ct__row" href={waHref()} rel="noopener" target="_blank" data-ev="lead:whatsapp_content"><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={ICON_WA} /></svg><span><small>WhatsApp</small><bdi dir="ltr">{brand.contact.mobileText}</bdi></span></a>
             <a class="ct__row" href={viberHref()} data-ev="lead:viber"><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={ICON_VIBER} /></svg><span><small>Viber</small><bdi dir="ltr">{brand.contact.mobileText}</bdi></span></a>
             <a class="ct__row" href={`mailto:${brand.contact.email}`}><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><span><small>{CARD.mail}</small><span>{brand.contact.email.split('@')[0]}@<wbr />{brand.contact.email.split('@')[1]}</span></span></a>
-          </div>
-          <div class="ctb__sec">
-            <span class="ctb__l">{CARD.hours}</span>
-            <dl class="ct__hours">{CARD.days.map(([dd, hh]) => <><dt>{dd}</dt><dd>{hh}</dd></>)}</dl>
-          </div>
-          </address>
+          </address>}
+          {/* the working hours (left) and the office (right), two blocks (Sergei 2026-12-01) */}
+          {d.contact_card && <div class="cx__two">
+            <div class="cx__blk">
+              <span class="cx__l">{CARD.hours}</span>
+              <dl class="cx__hrs">{CARD.days.map(([dd, hh]) => <><dt>{dd}</dt><dd>{hh}</dd></>)}</dl>
+            </div>
+            <div class="cx__blk">
+              <span class="cx__l">{CARD.office}</span>
+              <p class="cx__v">{addr.street}, {brand.address.postalCode} {addr.city}, {addr.country}</p>
+              <a class="ct__row ct__map" href={mapUrl} rel="noopener" target="_blank" aria-label={CARD.map}><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>{CARD.mapShort}</span></a>
+            </div>
+          </div>}
         </div>
-        <div class="ctb__f">
+      </section>
+    )}
+    {/* Contact's form as the online meeting's (Sergei 2026-12-01 «форма справа, надпись слева … нужен призыв»): the band
+        with the words and a link to the online meeting on the left, the form on the right */}
+    {d.contact_card && d.form && (
+      <section class="w1-form" id="form">
+        <div class="wrap"><div class="prose w1-form__in">
           <InfoForm source={d.form.source} headTag={fresh ? 'p' : 'h2'} title={CARD.write} message={d.form.message} terms={terms} privacy={privacy}
-                    look="wave1" lang={lang} roles bare />
-        </div>
+                    look="wave1" lang={lang} eyebrow={short} roles pitch={t(lang, 'info.contact_pitch')} msgPh={t(lang, 'info.meet_msg')}
+                    {...(meet ? { contactHref: `${meet.data.path}#form`, linkLabel: meet.data.h1 } : {})} />
+        </div></div>
+      </section>
+    )}
+
+    {/* Online meeting (Sergei 2026-12-01 «эта часть идет под форму»): the form right after the top, the text sections under it */}
+    {isMeet && d.form && (
+      <section class="w1-form" id="form">
+        <div class="wrap"><div class="prose w1-form__in">
+          <InfoForm source={d.form.source} when={isMeet} headTag={fresh ? 'p' : 'h2'} title={d.form.title || undefined} message={d.form.message} terms={terms} privacy={privacy}
+                    look="wave1" lang={lang} eyebrow={short}
+                    {...(isMeet ? { pitch: '', contactHref: contact, msgPh: t(lang, 'info.meet_msg') } : {})} />
+        </div></div>
       </section>
     )}
 
@@ -1022,11 +1057,12 @@ if (faqItems.length) {
     {/* No «See also» block on own pages in wave-1 (Sergei 2026-11-10): its links are all in «Related», the
         menu and the buttons already; the one keyword anchor left (to the property list) is the heading below. */}
 
-    {d.form && !d.contact_card && !d.form_top && (
+    {d.form && !d.contact_card && !d.form_top && !isMeet && (
       <section class="w1-form" id="form">
         <div class="wrap"><div class="prose w1-form__in">
-          <InfoForm source={d.form.source} when={d.key === 'book-an-online-appointment'} headTag={fresh ? 'p' : 'h2'} title={d.form.title || undefined} message={d.form.message} terms={terms} privacy={privacy}
-                    look="wave1" lang={lang} eyebrow={short} />
+          <InfoForm source={d.form.source} when={isMeet} headTag={fresh ? 'p' : 'h2'} title={d.form.title || undefined} message={d.form.message} terms={terms} privacy={privacy}
+                    look="wave1" lang={lang} eyebrow={short}
+                    {...(isMeet ? { pitch: '', contactHref: contact, msgPh: t(lang, 'info.meet_msg') } : {})} />
         </div></div>
       </section>
     )}
@@ -1423,6 +1459,60 @@ if (faqItems.length) {
   @media (min-width: 760px) { .w1-top__card.ct { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 32px; padding: 32px; } }
   /* ── Contact band (Sergei 2026-11-18) ── */
   .ctb { display: grid; scroll-margin-top: 24px; }
+  /* Contact, the Pre-published top (2026-12-01): small buttons, the ways to reach us in one row, office + hours in a line */
+  /* two buttons of one size; the first ink, the second white — and on hover they swap: the one under the pointer is ink,
+     the other white (Sergei 2026-12-01 «при онховере они просто зеркалят друг друга») */
+  .ppt.cx { min-height: 0; padding-block: 64px 48px; }
+  .cx__pitch { max-width: 48ch; font-size: var(--fs-s1); font-weight: 300; line-height: 1.45; color: var(--ink-2); text-wrap: balance; }
+  @media (min-width: 1024px) { .cx__pitch { max-width: none; } .cx__pitch span { white-space: nowrap; } }   /* each sentence on its own line, unbroken on desktop */   /* Contact / Online meeting: as tall as their content, not a full first screen */
+  @media (min-width: 1024px) { .ppt.cx { padding-block: 88px 64px; } }
+  .cx__acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cx__acts:has(> :only-child) { grid-template-columns: auto; }
+  .cx__b { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px;
+           box-sizing: border-box; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); text-decoration: none;
+           font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+           transition: background .25s ease, color .25s ease; }
+  .cx__b svg { flex: none; }
+  .cx__b:first-child { background: var(--ink); color: var(--paper); }
+  .cx__acts:has(.cx__b:hover, .cx__b:focus-visible) .cx__b { background: var(--paper); color: var(--ink); }
+  .cx__acts:has(.cx__b:hover, .cx__b:focus-visible) .cx__b:is(:hover, :focus-visible) { background: var(--ink); color: var(--paper); }
+  .cx__reach { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 36px; margin-top: var(--s5); padding-top: var(--s5); width: 100%;
+               border-top: 1px solid var(--line-soft); font-style: normal; }
+  .cx .ct__row { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: var(--fs-s0); }
+  .cx .ct__row > span { display: grid; line-height: 1.25; text-align: start; }
+  .cx .ct__row small { font-size: var(--fs-s-1); color: var(--muted); }
+  .cx .ct__row:hover > span > :last-child { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .cx .ct__ic { flex: none; width: 20px; height: 20px; color: var(--ink-2); }
+  .cx__two { display: grid; gap: 28px; width: 100%; margin-top: var(--s4); padding-top: var(--s5); border-top: 1px solid var(--line-soft); text-align: start; }
+  .cx__blk { display: grid; gap: 12px; align-content: start; }
+  .cx__l { font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .cx__v { margin: 0; font-size: var(--fs-s1); font-weight: 300; line-height: 1.35; }
+  .cx__blk .ct__map { font-size: var(--fs-s0); }
+  .cx__hrs { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 10px 32px; margin: 0; font-size: var(--fs-s0); }
+  .cx__hrs dt { color: var(--ink-2); }
+  .cx__hrs dd { margin: 0; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  @media (max-width: 759px) {
+    .cx__reach { display: grid; justify-items: start; gap: 12px; width: fit-content; margin-inline: auto; }
+    .cx .ct__row bdi { white-space: nowrap; }
+    .cx__acts { grid-template-columns: minmax(0, 1fr); width: 100%; }
+    .cx__b { white-space: normal; text-align: center; }
+  }
+  .cx-f { background: var(--paper); scroll-margin-top: 24px; border-top: 1px solid var(--line-soft); }
+  .cx-f__in { max-width: 760px; margin: 0 auto; padding: 48px var(--gut) 64px; }
+  .cx-f__in :global(.iform) { margin: 0; }
+  /* desktop (Sergei 2026-12-01 «увеличить и сделать во всю ширину рабочего пространства»): the four ways across the page column, larger */
+  @media (min-width: 1024px) {
+    .cx__reach { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 32px; }   /* wraps on a narrow desktop */
+    .cx__reach .ct__row { gap: 14px; font-size: var(--fs-s1); font-weight: 300; }
+    .cx__reach .ct__row small { font-size: var(--fs-s-1); letter-spacing: .02em; }
+    .cx__reach .ct__ic { width: 28px; height: 28px; }
+    .cx__reach .ct__row > span > :last-child { white-space: nowrap; }
+    .cx__reach wbr { display: none; }   /* the e-mail's break point is for phones only */
+    .cx__two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+    .cx__blk:last-child { justify-self: end; }   /* the office on the right edge of the column */
+    .cx__hrs { font-size: var(--fs-s1); font-weight: 300; }
+  }
+  @media (min-width: 1024px) { .cx-f { background: var(--ink-deep); color: #fff; border-top: 0; } .cx-f__in { padding-block: 64px 72px; } }   /* the site's dark form band (its form is drawn for it) */
   .ctb__ct, .ctb__f { padding: 40px var(--gut); min-width: 0; }
   .ctb__ct { display: grid; gap: 32px; align-content: start; background: var(--paper-2); color: var(--ink); font-style: normal; }
   .ctb__sec { display: grid; gap: 12px; align-content: start; }
@@ -1528,6 +1618,7 @@ if (faqItems.length) {
 
     .w1-form { background: var(--ink-deep); color: #fff; padding: 64px 0; scroll-margin-top: 24px; }
     .w1 .w1-form__in { max-width: none; color: #fff; }
+    .w1-form :global(.consent a) { color: #fff; }   /* the prose link colour hid Terms / Privacy on the dark band */
     .w1-form__in :global(.iform) { margin-top: 0; }
 
     .w1-more { background: var(--paper-2); padding: 56px 0 64px; }

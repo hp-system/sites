@@ -1,0 +1,90 @@
+{
+  "id": "P56",
+  "lang": "en",
+  "buildOrder": "",
+  "priority": "",
+  "name": "Contact",
+  "pageType": "contact",
+  "path": "/en/contact",
+  "keyword": "contact Halkidiki Properties",
+  "titleFocus": "Call, write or visit — an adviser in your language",
+  "title": "Contact Our Estate Agents",
+  "meta": "Contact Halkidiki Properties: call, e-mail or send us a message. We guide you whether you are buying or selling a property in Halkidiki or need an adviser.",
+  "h1": "Contact Halkidiki Properties",
+  "h2": [
+    "How to reach us",
+    "Visit our office",
+    "What to send us"
+  ],
+  "faqQuestions": [
+    "Which languages do you speak?",
+    "When can I call you?",
+    "How quickly do you reply?",
+    "Where is your office?",
+    "Can I talk to you without coming to Greece?"
+  ],
+  "faq": [
+    {
+      "q": "Which languages do you speak?",
+      "a": "Greek, English, German, Russian, Bulgarian and Serbian. Write or call in your language and an adviser who speaks it answers you."
+    },
+    {
+      "q": "When can I call you?",
+      "a": "Monday to Friday from 09:30 to 19:00 and Saturday from 10:00 to 14:00, Greek time. E-mail, WhatsApp and Viber messages are welcome at any time."
+    },
+    {
+      "q": "How quickly do you reply?",
+      "a": "We reply within two hours on business days."
+    },
+    {
+      "q": "Where is your office?",
+      "a": "In Neo Rysio, next to Thessaloniki airport «Macedonia», on the way to the Halkidiki peninsulas. Tell us when you plan to come so that the right adviser is there for you."
+    },
+    {
+      "q": "Can I talk to you without coming to Greece?",
+      "a": "Yes. Book an online appointment and see the properties live by video call, or ask for a phone call."
+    }
+  ],
+  "intro": "<p>We are ready to guide you in any process, whether you are interested in buying or selling a property, or are looking for a real estate adviser in Halkidiki.</p>",
+  "body": "<h2>How to reach us</h2><p>Call our office on the phone number above during opening hours, Monday to Friday from 09:30 to 19:00 and Saturday from 10:00 to 14:00, or send us an e-mail at any time. If you prefer a message, write to us on WhatsApp or Viber: an adviser answers in your language — we speak Greek, English, German, Russian, Bulgarian and Serbian.</p><h2>Visit our office</h2><p>Our office is in Neo Rysio, next to Thessaloniki airport \"Macedonia\", on the way to the Halkidiki peninsulas. Every service around a property is in one place: sales advisers, our legal and accounting support, and the engineering and architecture department. Use the map link above to get directions, and tell us when you plan to come so that the right adviser is there for you.</p><h2>What to send us</h2><p>The more we know, the faster we can help:</p><ul><li><strong>Buying:</strong> the area you like (<a href=\"/en/properties/kassandra\">Kassandra</a>, <a href=\"/en/properties/sithonia\">Sithonia</a>, <a href=\"/en/properties/aristotelis\">Aristotelis</a>, <a href=\"/en/properties/nea-propontida\">Nea Propontida</a>), the type of property, your budget and when you would like to buy. You can also browse <a href=\"/en/properties\">all properties for sale</a> first.</li><li><strong>Selling:</strong> the location of your property, its size and a few photos. Read how we <a href=\"/en/sell\">sell your property</a> and advertise it worldwide.</li><li><strong>Building or renovating:</strong> what you have in mind and where. See our <a href=\"/en/services/construction-services\">construction services</a>.</li></ul><p>An adviser replies with a shortlist or the next steps, and can arrange a viewing in person or by video call.</p>",
+  "listingFilter": "",
+  "indexing": "index",
+  "canonical": "/en/contact",
+  "hreflang": [
+    "en"
+  ],
+  "schema": [
+    "ContactPage",
+    "BreadcrumbList",
+    "FAQPage"
+  ],
+  "breadcrumb": [
+    "Home",
+    "Company",
+    "Contact"
+  ],
+  "heroAlt": "",
+  "galleryAltPattern": "",
+  "ogTitle": "Contact Halkidiki Properties — Advisers in Your Language",
+  "anchor": "contact us",
+  "anchorVariants": [],
+  "linksOut": [],
+  "linkedFrom": [
+    "footer",
+    "menu Contact",
+    "P57 Online meeting"
+  ],
+  "cta": "",
+  "ctaHref": "",
+  "oldUrls": [
+    "/en/contact"
+  ],
+  "words": 402,
+  "editorialLine": "Updated December 2026",
+  "lawyerCheck": "No legal lines. Facts from the page itself and the site (hours, languages, office; «we reply within 2 hours on business days» is the property page's form note).",
+  "source": "own brief, Sergei 2026-12-01 («сео блок … там должно быть сео и faq»), the Contact page's own text + FAQ",
+  "photoThemes": [],
+  "standout": [],
+  "postPhotos": [],
+  "questionMarks": []
+}

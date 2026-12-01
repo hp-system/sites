@@ -235,3 +235,10 @@
 @media (max-width: 1023px) {
   [data-hrail] > *, .k-rail > *, .gal > * { scroll-snap-stop: always; }
 }
+
+/* touch screens (Sergei 2026-12-01 «на телефоне горизонтальный скрол происходит свайпом а не кнопками, это убрать ВЕЗДЕ»):
+   no page dashes and no arrows on any carousel — the finger swipes, and lib/rail-hint.ts nudges each row once. The groups
+   stay in the HTML (the carousels' scripts read their pages from them). */
+@media (hover: none), (max-width: 759px) {
+  .h-dash, .k-dash, .ir-dash, .rdash, .ra { display: none !important; }
+}

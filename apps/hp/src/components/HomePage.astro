@@ -581,25 +581,7 @@ if (spec?.faq.length) jsonLd.push({
       }, { threshold: 0.6 });
       io.observe(rail);
     }
-    // phones (Sergei 2026-12-01): the row does not turn by itself (a finger is often on it), but the first time it
-    // comes into view its cards nudge sideways and back once — «you can swipe this». Once per row per visit.
-    const hintKey = `hpHint:${rail.id}`;
-    let hinted = false;
-    try { hinted = sessionStorage.getItem(hintKey) === '1'; } catch {}
-    if (!railWide.matches && !still.matches && !hinted && 'IntersectionObserver' in window && max() > 0) {
-      const ioh = new IntersectionObserver((es) => {
-        if (!es.some((e) => e.isIntersecting)) return;
-        ioh.disconnect();
-        try { sessionStorage.setItem(hintKey, '1'); } catch {}
-        const dx = rtl() ? 56 : -56;
-        window.setTimeout(() => {
-          Array.from(rail.children).slice(0, 3).forEach((c) => (c as HTMLElement).animate(
-            [{ translate: '0 0' }, { translate: `${dx}px 0`, offset: 0.45 }, { translate: '0 0' }],
-            { duration: 1100, easing: 'cubic-bezier(.4,0,.2,1)' }));
-        }, 400);
-      }, { threshold: 0.6 });
-      ioh.observe(rail);
-    }
+    // phones: the one-time «you can swipe this» nudge is lib/rail-hint.ts now, for every rail of the site (2026-12-01)
     sync();
   });
 

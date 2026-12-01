@@ -116,7 +116,7 @@ const has = (k: string) => pageExists(k as any);
         δεν μπορέσαμε να απαντήσουμε ποιο σημείο αποδίδει. Δες lib/track.ts. */}
     {inside
       ? <a class="acct" href={`${p}/panel`} data-ev="panel:header">{who || t(lang, 'pnl.title')}</a>
-      : <a href={`${p}/login`} rel="nofollow" data-ev="register:header">{t(lang, 'nav.login')}</a>}
+      : <a class="hlogin" href={`${p}/login`} rel="nofollow" data-ev="register:header">{t(lang, 'nav.login')}</a>}
     <button class="burger" type="button" data-menu-open
             aria-label={t(lang, 'ui.menu')} aria-expanded="false" aria-controls="mobile-menu">
       <i></i><i></i><i></i>
@@ -249,7 +249,7 @@ const has = (k: string) => pageExists(k as any);
      το μάτι από το τηλέφωνο, που είναι ο πρώτος στόχος της κεφαλίδας. */
   .acct { position: relative; padding-left: 13px; }
   /* where the burger shows, the account is in the menu (Sergei 2026-12-01 «убери кнопку sergei») */
-  @media (max-width: 1079px) { .acct { display: none; } }
+  @media (max-width: 1079px) { .acct, .hlogin { display: none; } }   /* a guest's «Sign in» too: it sat next to the burger and is in the menu */
   .acct::before {
     content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
     width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55;

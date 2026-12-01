@@ -78,7 +78,23 @@ const secs = menuSections(lang);
         προσγειώνεται σε ελληνική σελίδα· αν δεν βρει τη γλώσσα αμέσως, φεύγει.
         Ανοίγει ΣΕ ΡΟΗ (`block`), όχι ως αιωρούμενο πάνελ: μέσα σε φύλλο που
         κυλάει, ένα απόλυτο πάνελ σκέπαζε τη λίστα των δήμων. */}
+    {/* one hand (Sergei 2026-12-01): the account and the language at the top, the menu and «Contact us» pushed down
+        to the thumb. A guest's «Sign in» is a call to register: the gilded edge (rule: gold only for registration). */}
+    <p class="mm__lab mm__lab--acc">{t(lang, 'mm.account')}</p>
+    <div class="mm__foot">
+      {inside
+      ? <a class="btn" href={`${p}/panel`} data-ev="panel:menu">{t(lang, 'pnl.title')}</a>
+      : <a class="btn k-gild" href={`${p}/login`} rel="nofollow" data-ev="register:menu">{t(lang, 'nav.login')}</a>}
+      {inside && (
+      <form method="post" action="/api/auth/logout" class="mm__out">
+        <button type="submit">{t(lang, 'pnl.logout')}</button>
+      </form>
+    )}
+    </div>
     {secs ? (<>
+      <p class="mm__lab mm__lab--lang">{t(lang, 'mm.lang')}</p>
+      <LangSwitch lang={lang} block pathFor={pathFor} />
+      <div class="mm__main">
       <p class="mm__lab">{t(lang, 'ui.menu')}</p>
       <ul class="mm__secs">
         {secs.map((sec) => sec.items!.length === 1 ? (
@@ -90,8 +106,7 @@ const secs = menuSections(lang);
           </details></li>
         ))}
       </ul>
-      <p class="mm__lab mm__lab--lang">{t(lang, 'mm.lang')}</p>
-      <LangSwitch lang={lang} block pathFor={pathFor} />
+      </div>
     </>) : (<>
     <p class="mm__lab">{t(lang, 'mm.lang')}</p>
     <LangSwitch lang={lang} block pathFor={pathFor} />
@@ -124,18 +139,6 @@ const secs = menuSections(lang);
     </ul>
     </>)}
 
-    {/* Sergei 2026-12-01: named groups (Menu · Language · Account), «Contact us» last */}
-    <p class="mm__lab mm__lab--acc">{t(lang, 'mm.account')}</p>
-    <div class="mm__foot">
-      {inside
-      ? <a class="btn" href={`${p}/panel`} data-ev="panel:menu">{t(lang, 'pnl.title')}</a>
-      : <a class="btn" href={`${p}/login`} rel="nofollow" data-ev="register:menu">{t(lang, 'nav.login')}</a>}
-      {inside && (
-      <form method="post" action="/api/auth/logout" class="mm__out">
-        <button type="submit">{t(lang, 'pnl.logout')}</button>
-      </form>
-    )}
-    </div>
     {/* a link with the arrow, as the home's door links (Sergei 2026-12-01) */}
     {has('contact') && <a class="shead__link mm__contact" href={contentUrl('contact', lang)} data-ev="contact:menu">{t(lang, 'co.contact')}<span class="mm__ar" aria-hidden="true">→</span></a>}
     {/* the phone number moved to Contact (it is on that page, in the footer and in the property call bar) */}
@@ -216,8 +219,9 @@ const secs = menuSections(lang);
   .mm__lab--lang { margin-top: var(--s6); }
   @media (prefers-reduced-motion: reduce) { .mm__sh i::before, .mm__sh i::after { transition: none; } }
   .mm__foot { display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start; }
-  .mm__lab--acc { margin-top: var(--s6); }
-  .mm__contact { display: inline-flex; align-items: center; gap: 10px; margin-top: var(--s7); }
+  .mm__body { display: flex; flex-direction: column; }
+  .mm__main { margin-top: auto; padding-top: var(--s6); }   /* the menu sits low, where the thumb is */
+  .mm__contact { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; margin-top: var(--s7); }
   .mm__ar { font-size: var(--fs-s0); letter-spacing: 0; transition: transform .3s ease; }
   .mm__contact:is(:hover, :focus-visible) .mm__ar { transform: translateX(6px); }
   :global([dir='rtl']) .mm__ar { transform: scaleX(-1); }

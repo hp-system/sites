@@ -400,7 +400,7 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
               μέχρι τότε δεν τυπώνεται ΨΕΥΤΙΚΟΣ αριθμός — απλώς λείπει. */}
           {/* the ID first, then Favorite / Share; a tap copies the number (Sergei 2026-12-01) */}
           <button class="btn" id="pidc" type="button" data-id={id} data-copied={pui(lang, 'copied')} data-ev="property:id_copy">
-            <span class="num">ID {id}</span>
+            <span class="num"><span class="pid__l">ID</span> {id}</span>
           </button>
           {meFav ? (
             /* Member: a real toggle (#59). Guest: the same look, but it leads to sign-up. */
@@ -1044,6 +1044,7 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
   .crumb a:hover { text-decoration: underline; }
   .crumb [aria-current='page'] { color: var(--ink); font-weight: 600; }   /* the ID stands out (Sergei 2026-12-01 «айди обьекта не видно») */
   #pidc .num { font-variant-numeric: lining-nums proportional-nums; }
+  #pidc .pid__l { font-weight: 400; }   /* «ID» light, the number bold (Sergei 2026-12-01) */
 
   .tt { display: flex; align-items: flex-start; justify-content: space-between;
         gap: var(--s4); flex-wrap: wrap; margin: var(--s3) 0 var(--s4); }
@@ -1795,9 +1796,9 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
   pidc?.addEventListener('click', async () => {
     const lab = pidc.querySelector('span'); if (!lab) return;
     try { await navigator.clipboard.writeText(pidc.dataset.id ?? ''); } catch { return; }
-    const old = lab.textContent;
+    const old = lab.innerHTML;
     lab.textContent = pidc.dataset.copied || 'OK';
-    setTimeout(() => { lab.textContent = old; }, 1600);
+    setTimeout(() => { lab.innerHTML = old; }, 1600);
   });
 
   // ── ΤΟ ΠΑΡΑΘΥΡΟ ΤΗΣ ΕΠΙΣΚΕΨΗΣ ──────────────────────────────────────────

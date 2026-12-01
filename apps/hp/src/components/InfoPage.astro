@@ -538,7 +538,7 @@ if (d.schema === 'Service') {
       itemListElement: d.catalog.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, url: abs(c.url) } })),
     } } : {}),
   });
-} else if (fresh && ![fresh.schema].flat().includes('CollectionPage')) {
+} else if (fresh && ![fresh.schema].flat().includes('CollectionPage') && d.schema !== 'ContactPage') {   // Contact keeps ContactPage → RealEstateAgent with its own brief (#430)
   jsonLd.push({ '@context': 'https://schema.org', '@type': 'Article', headline: fresh.h1, description: fresh.meta, url: abs(url), inLanguage: lang, author: org, publisher: org });
 } else if (d.schema !== 'FAQPage') {
   jsonLd.push({

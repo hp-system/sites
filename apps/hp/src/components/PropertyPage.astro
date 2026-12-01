@@ -366,7 +366,7 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
 
   <main id="main" class="prop" data-mev-prop={id}>
     <div class="wrap">
-      <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
+      <nav class="crumb crumb--top" aria-label={t(lang, 'a11y.crumb')}>
         <a href={prefix(lang) || '/'}>{brand.name}</a>
         <span aria-hidden="true">·</span>
         <a href={listUrl(lang)}>{ui(lang, 'all')}</a>
@@ -1011,6 +1011,18 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
     </button>
 
     {/* the phone «call us now / we call you» sheet (#82) left on 2026-12-01: «Call» in the bar dials directly, as on desktop */}
+    {/* phones (Sergei 2026-12-01 «хлебные крошки уходят в конец страницы»): the breadcrumb at the end, as the list page */}
+    <div class="wrap pcrumb-foot">
+      <nav class="crumb crumb--foot" aria-label={t(lang, 'a11y.crumb')}>
+        <a href={prefix(lang) || '/'}>{brand.name}</a>
+        <span aria-hidden="true">·</span>
+        <a href={listUrl(lang)}>{ui(lang, 'all')}</a>
+        <span aria-hidden="true">·</span>
+        {/* #103 (SEO): the municipality level, as in the BreadcrumbList JSON-LD. */}
+        {muniFacet && (<><a href={facetUrl(lang, muniFacet.key)}>{muniFacet.name[lang]}</a><span aria-hidden="true">·</span></>)}
+        <span aria-current="page">#{id}</span>
+      </nav>
+    </div>
   </main>
 
   <Footer lang={lang} munis={munis} />
@@ -1287,6 +1299,8 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
   .bar svg { width: 17px; height: 17px; }
   .bar__i[href^='https://wa.me'] { color: var(--wa-green); }
   @media (min-width: 900px) { .bar { display: none; } }
+  /* the fixed bar must not cover the end of the page (Sergei 2026-12-01 «скрол в конце не доходит до конца»): room for it under the footer */
+  @media (max-width: 899px) { :global(body:has(.bar)) { padding-bottom: calc(var(--bar-h, 64px) + env(safe-area-inset-bottom, 0px)); } }
   /* Χώρος ώστε η μπάρα να μην κρύβει το τέλος της σελίδας. */
   @media (max-width: 899px) { .prop { padding-bottom: 60px; } }
 
@@ -1379,6 +1393,34 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
     .tel { display: none; }   /* the price box has no phone line on desktop; the phone bar keeps Call */
   }
   .gpop:not([open]) { display: none; }
+  /* gilded edge (same accent as home and the list) — every width since 2026-12-01 (calls to register) */
+  .p-gild { background: transparent; border: 1px solid var(--gold);
+    border-image: conic-gradient(from var(--gilda), var(--gold-hi), var(--gold) 25%, var(--gold-lo) 50%, var(--gold) 75%, var(--gold-hi)) 1;
+    color: var(--gold-lo); transition: color .9s ease-in-out; }
+  .p-gild:hover { color: var(--gold); }
+  .p-gild:focus-visible { outline: 2px solid var(--gold-dk); outline-offset: 3px; }
+  .p-gild--dk { border-color: var(--gold-dk);
+    border-image: conic-gradient(from var(--gilda), var(--gold-dk-hi), var(--gold-dk) 25%, var(--gold-dk-lo) 50%, var(--gold-dk) 75%, var(--gold-dk-hi)) 1;
+    color: var(--gold-dk-text); }
+  .p-gild--dk:hover { color: var(--gold-dk-hover); background: transparent; box-shadow: none; }
+
+  @media (max-width: 1023px) {
+    /* the breadcrumb at the end (2026-12-01) */
+    .crumb--top { display: none; }
+    .pcrumb-foot { padding-block: var(--s5) var(--s6); }
+    .pcrumb-foot .crumb { padding-top: var(--s4); border-top: 1px solid var(--line-soft); }
+    /* the description: four lines with a fade, the rest under «Read more» (Sergei 2026-12-01 «слишком много показывается») */
+    .dsc:not(.open) > .desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+                              -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+    .dsc__more { max-height: 0; margin-top: 0; }
+    .dsc.open .dsc__more { margin-top: 1em; }
+    /* the locked block: the big lock faint behind the words, as on desktop; no small lock badge */
+    .full { position: relative; overflow: hidden; }
+    .full__i { display: none; }
+    .full__lock { display: block; position: absolute; top: 12px; inset-inline-end: 12px; width: 120px; height: 120px; opacity: .07;
+                  color: var(--paper); pointer-events: none; }
+    .full__k, .full__h, .full__l, .full__b { position: relative; }
+  }
 
   @media (min-width: 1024px) {
     .prop { padding-top: 0; overflow-x: clip; }
@@ -1714,16 +1756,6 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
     .p-totop:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
     :global([dir='rtl']) .p-totop { right: auto; left: 24px; }
 
-    /* gilded edge (same accent as home and the list) */
-    .p-gild { background: transparent; border: 1px solid var(--gold);
-      border-image: conic-gradient(from var(--gilda), var(--gold-hi), var(--gold) 25%, var(--gold-lo) 50%, var(--gold) 75%, var(--gold-hi)) 1;
-      color: var(--gold-lo); transition: color .9s ease-in-out; }
-    .p-gild:hover { color: var(--gold); }
-    .p-gild:focus-visible { outline: 2px solid var(--gold-dk); outline-offset: 3px; }
-    .p-gild--dk { border-color: var(--gold-dk);
-      border-image: conic-gradient(from var(--gilda), var(--gold-dk-hi), var(--gold-dk) 25%, var(--gold-dk-lo) 50%, var(--gold-dk) 75%, var(--gold-dk-hi)) 1;
-      color: var(--gold-dk-text); }
-    .p-gild--dk:hover { color: var(--gold-dk-hover); background: transparent; box-shadow: none; }
   }
   @keyframes gpin { from { opacity: 0; } to { opacity: 1; } }
   @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {

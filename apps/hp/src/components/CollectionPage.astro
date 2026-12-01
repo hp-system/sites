@@ -36,9 +36,12 @@ const p = prefix(lang);
 const co = await company();
 const viewer = viewerFor(me.level);
 const isExclusive = me.level === 'exclusive';
-// Everyone opens the closed collection (Sergei 2026-11-23); only Exclusive members see the homes. For the rest each
-// card is locked: the 24-pixel copy blurred (lib/blur — no real photo address in the page), a lock, the municipality.
-const open = isExclusive;
+// Who sees what (Sergei 2026-12-01 «на секретное портфолио … нужно быть просто залогиненым», back to George's rule
+// D-20261020-GT-2 and the visibility matrix): every signed-in member sees the Secret Portfolio homes; `ultra_secret`
+// stays Exclusive-only; an agent sees them locked. (2026-11-23 to 2026-12-01 the whole collection was Exclusive-only.)
+// A locked card: the 24-pixel copy blurred (lib/blur — no real photo address in the page), a lock, the municipality.
+const ultraIds = new Set<SiteProperty>();
+const canSee = (it: SiteProperty) => !it.locked && (isExclusive || (me.level === 'member' && !ultraIds.has(it)));
 
 let secret: SiteProperty[] = [];
 let ultra: SiteProperty[] = [];
@@ -47,7 +50,7 @@ try {
   const all = await allProperties(token, visitorCountry(Astro.request));   // #18
   for (const it of all) {
     const a = it.attributes ?? {};
-    if (isSecretFlag(a.ultra_secret)) ultra.push(it);
+    if (isSecretFlag(a.ultra_secret)) { ultra.push(it); ultraIds.add(it); }
     else if (isSecretFlag(a.secret_portfolio) || it.locked) secret.push(it);
   }
 } catch {
@@ -87,9 +90,9 @@ const total = secret.length + ultra.length;
         <>
           {/* No count here either: "never property counts" (George 17/10; q14 21/10). */}
           <div class="grid">
-            {open
-              ? [...ultra, ...secret].map((it, i) => <PropertyCard p={it} lang={lang} viewer={viewer} eager={i < 2} />)
-              : [...ultra, ...secret].map((it) => {
+            {[...ultra, ...secret].map((it, i) => canSee(it)
+              ? <PropertyCard p={it} lang={lang} viewer={viewer} eager={i < 2} />
+              : (() => {
                   const muni = municipalityOf(it.attributes ?? {}, lang);
                   return (
                     <a class="lk" href={`${p}/panel/exclusive`} data-ev="register:collection_locked">
@@ -103,7 +106,7 @@ const total = secret.length + ultra.length;
                       {muni && <span class="lk__m">{muni}</span>}
                     </a>
                   );
-                })}
+                })())}
           </div>
         </>
       )}

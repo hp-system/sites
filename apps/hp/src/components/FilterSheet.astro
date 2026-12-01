@@ -405,7 +405,7 @@ const PLOT_STEPS = steps([0, 10000, 500], [15000, 100000, 5000]);
     // The two number fields stay the form (GET, works without JS); the sliders
     // have no `name` and only write into the fields. An end of the scale = empty
     // field = no limit, as the server reads it (`num()` ignores empty / 0).
-    const desk = window.matchMedia('(min-width: 1024px)');
+    const desk = window.matchMedia('all');   // the desktop fields + sliders on every width since 2026-12-01
     const nf = new Intl.NumberFormat(document.documentElement.lang || 'en');
     type Rng = { el: HTMLElement; lo: HTMLInputElement; hi: HTMLInputElement; min: HTMLInputElement; max: HTMLInputElement; steps: number[] };
     const ranges: Rng[] = [...form.querySelectorAll<HTMLElement>('[data-range]')].map((el) => {
@@ -576,9 +576,87 @@ const PLOT_STEPS = steps([0, 10000, 500], [15000, 100000, 5000]);
      as two boxes + a dual slider, «Clear» link left and the black button right.
      Below 1024px nothing here applies: phones keep George's sheet as it was. */
   .fs-desk { display: none; }
+  /* Sergei 2026-12-01 «фильтры … больше похоже на пк версию, но в том же выезжающем окне»: the desktop look on every
+     width — beige bars over the groups, plain-text options (the chosen one framed in ink), Price / Built area as
+     from – to + a dual slider, Features — in the phone's bottom sheet as one column. Only the two-column layout,
+     the window size and the small button stay desktop-only. */
+  .fs-mob { display: none; }
+  span.fs-desk { display: inline; }
+  .fs__a-feat.fs-desk { display: block; }
+
+  /* the beige bar over every group */
+  .fs__g > .fs__l, .fs .fs__h {
+    display: block; box-sizing: border-box; width: 100%; float: none;
+    margin: 0 0 10px; padding: 7px 12px; background: var(--paper-2);
+    font-size: var(--fs-s-1); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink); font-weight: 600; line-height: 1.4;
+  }
+
+  /* options as plain text; the chosen one framed in ink, never filled */
+  .chips { margin-top: 0; }
+  .chip > span {
+    min-height: 36px; padding: 0 12px; border-color: transparent;
+    font-size: var(--fs-s-1); line-height: 1.2; color: var(--ink-2);
+  }
+  .chip:hover > span { border-color: var(--ink-2); color: var(--ink); }
+  .chip input:checked + span,
+  .chip input[value='']:checked + span {
+    background: var(--paper); border-color: var(--ink); color: var(--ink); font-weight: 400;
+  }
+
+  /* Price / Built area: bar · [from] – [to] · slider */
+  .fs__pair {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 8px; align-items: center;
+  }
+  .fs__pair > .fs__h { grid-column: 1 / -1; }
+  .fs__pair .fs__f {
+    display: flex; align-items: center; box-sizing: border-box; height: 38px; padding: 0 10px; min-width: 0;
+  }
+  .fs__pair .fs__f > .fs__l {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .fs__pair .fs__f input { margin: 0; font-size: var(--fs-s0); min-height: 0; -moz-appearance: textfield; }
+  .fs__pair .fs__f input::-webkit-outer-spin-button,
+  .fs__pair .fs__f input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .fs__pair .fs__f input::placeholder { color: var(--ink); opacity: 1; }
+  .fs__pair .fs__f:focus-within { border-color: var(--ink); }
+  /* Sergei 03/11: a typed or slid value reads like the placeholder («€2,500,000», «250 m²»);
+     the raw number shows only while the field is being edited */
+  .fs__pair .fs__f { position: relative; }
+  :global(.fs__fmt) { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: var(--fs-s0); color: var(--ink);
+             pointer-events: none; white-space: nowrap; display: none; }
+  .fs__pair .fs__f[data-fmt]:not(:focus-within) :global(.fs__fmt) { display: block; }
+  .fs__pair .fs__f[data-fmt]:not(:focus-within) input { color: transparent; }
+  .fs__dash { color: var(--faint); }
+  .fs__rng { display: block; grid-column: 1 / -1; position: relative; height: 24px; margin-top: 10px; }
+  .fs__track, .fs__fill { position: absolute; top: 11px; height: 2px; }
+  .fs__track { inset-inline: 9px; background: var(--line); }
+  .fs__fill {
+    background: var(--ink);
+    inset-inline-start: calc(9px + (100% - 18px) * var(--lo, 0));
+    inset-inline-end: calc(9px + (100% - 18px) * (1 - var(--hi, 1)));
+  }
+  .fs__rng input {
+    position: absolute; inset: 0; width: 100%; height: 24px; margin: 0; background: none;
+    pointer-events: none; -webkit-appearance: none; appearance: none;
+  }
+  .fs__rng input::-webkit-slider-runnable-track { background: none; }
+  .fs__rng input::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; pointer-events: auto; cursor: pointer;
+    width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink);
+  }
+  .fs__rng input::-moz-range-thumb {
+    pointer-events: auto; cursor: pointer; box-sizing: border-box;
+    width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink);
+  }
+
+  .fs__reset {
+    padding: 0; min-height: 0; font-size: var(--fs-s-1); color: var(--ink-2);
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  @media (max-width: 1023px) { .chip > span { min-height: 40px; } }   /* a finger, not a pointer */
   @media (min-width: 1024px) {
-    .fs-mob { display: none; }
-    span.fs-desk { display: inline; }
     .fs {
       width: calc(100% - 48px); max-width: 920px; max-height: 86vh;
     }
@@ -593,79 +671,7 @@ const PLOT_STEPS = steps([0, 10000, 500], [15000, 100000, 5000]);
     .fs__a-beds { grid-area: beds; }   .fs__a-rooms { grid-area: rooms; }
     .fs__a-sea { grid-area: sea; }     .fs__a-feat { grid-area: feat; display: block; }
     .fs__a-price { grid-area: price; } .fs__a-sqm { grid-area: sqm; }
-
-    /* the beige bar over every group */
-    .fs__g > .fs__l, .fs .fs__h {
-      display: block; box-sizing: border-box; width: 100%; float: none;
-      margin: 0 0 10px; padding: 7px 12px; background: var(--paper-2);
-      font-size: var(--fs-s-1); letter-spacing: .14em; text-transform: uppercase;
-      color: var(--ink); font-weight: 600; line-height: 1.4;
-    }
-
-    /* options as plain text; the chosen one framed in ink, never filled */
-    .chips { margin-top: 0; }
-    .chip > span {
-      min-height: 36px; padding: 0 12px; border-color: transparent;
-      font-size: var(--fs-s-1); line-height: 1.2; color: var(--ink-2);
-    }
-    .chip:hover > span { border-color: var(--ink-2); color: var(--ink); }
-    .chip input:checked + span,
-    .chip input[value='']:checked + span {
-      background: var(--paper); border-color: var(--ink); color: var(--ink); font-weight: 400;
-    }
-
-    /* Price / Built area: bar · [from] – [to] · slider */
-    .fs__pair {
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 8px; align-items: center;
-    }
-    .fs__pair > .fs__h { grid-column: 1 / -1; }
-    .fs__pair .fs__f {
-      display: flex; align-items: center; box-sizing: border-box; height: 38px; padding: 0 10px; min-width: 0;
-    }
-    .fs__pair .fs__f > .fs__l {
-      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
-      clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-    }
-    .fs__pair .fs__f input { margin: 0; font-size: var(--fs-s0); min-height: 0; -moz-appearance: textfield; }
-    .fs__pair .fs__f input::-webkit-outer-spin-button,
-    .fs__pair .fs__f input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .fs__pair .fs__f input::placeholder { color: var(--ink); opacity: 1; }
-    .fs__pair .fs__f:focus-within { border-color: var(--ink); }
-    /* Sergei 03/11: a typed or slid value reads like the placeholder («€2,500,000», «250 m²»);
-       the raw number shows only while the field is being edited */
-    .fs__pair .fs__f { position: relative; }
-    :global(.fs__fmt) { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: var(--fs-s0); color: var(--ink);
-               pointer-events: none; white-space: nowrap; display: none; }
-    .fs__pair .fs__f[data-fmt]:not(:focus-within) :global(.fs__fmt) { display: block; }
-    .fs__pair .fs__f[data-fmt]:not(:focus-within) input { color: transparent; }
-    .fs__dash { color: var(--faint); }
-    .fs__rng { display: block; grid-column: 1 / -1; position: relative; height: 24px; margin-top: 10px; }
-    .fs__track, .fs__fill { position: absolute; top: 11px; height: 2px; }
-    .fs__track { inset-inline: 9px; background: var(--line); }
-    .fs__fill {
-      background: var(--ink);
-      inset-inline-start: calc(9px + (100% - 18px) * var(--lo, 0));
-      inset-inline-end: calc(9px + (100% - 18px) * (1 - var(--hi, 1)));
-    }
-    .fs__rng input {
-      position: absolute; inset: 0; width: 100%; height: 24px; margin: 0; background: none;
-      pointer-events: none; -webkit-appearance: none; appearance: none;
-    }
-    .fs__rng input::-webkit-slider-runnable-track { background: none; }
-    .fs__rng input::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none; pointer-events: auto; cursor: pointer;
-      width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink);
-    }
-    .fs__rng input::-moz-range-thumb {
-      pointer-events: auto; cursor: pointer; box-sizing: border-box;
-      width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink);
-    }
-
     .fs__foot { padding: 10px 28px 12px; gap: 12px; }
-    .fs__reset {
-      padding: 0; min-height: 0; font-size: var(--fs-s-1); color: var(--ink-2);
-      text-decoration: underline; text-underline-offset: 3px;
-    }
     .fs__go { flex: none; margin-inline-start: auto; min-height: 44px; padding: 0 22px; font-size: var(--fs-s-1); letter-spacing: .16em; }
   }
 </style>

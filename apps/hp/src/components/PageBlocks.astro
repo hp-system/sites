@@ -110,6 +110,15 @@ const areas2 = areas.map((x) => ({ ...x, photo: tilePhoto(x.href, lang, x.photo)
   /* as many columns as tiles, so a row without the page's own area still fills the width (Sergei 2026-11-24) */
   @media (min-width: 1024px) { .pb__areas { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); } }
   .pb__areas :global(.k-tile) { aspect-ratio: 4 / 3; }
+  /* phones and tablets (Sergei 2026-12-01): three areas in a row, then two, every tile the same lower height */
+  @media (max-width: 1023px) {
+    .pb__areas.pb__areas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+    .pb__areas > :global(.k-tile) { grid-column: span 2; aspect-ratio: auto; height: 120px; }
+    .pb__areas > :global(.k-tile:nth-child(n+4)) { grid-column: span 3; }
+    .pb__areas :global(.k-tile__t) { padding: 28px 6px 8px; text-align: center; }
+    .pb .pb__areas :global(.k-tile__l) { line-height: 1.2; font-size: var(--fs-s-1); font-weight: 400; letter-spacing: .02em; }
+  }
+  @media (min-width: 760px) and (max-width: 1023px) { .pb__areas > :global(.k-tile) { height: 170px; } }
   .pb :global(.k-tile__l) { font-size: var(--fs-s1); line-height: 1.2; }
   @media (min-width: 1024px) { .pb { padding-block: var(--s7); } }
 </style>

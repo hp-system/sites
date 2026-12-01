@@ -906,7 +906,7 @@ if (faqItems.length) {
             <span aria-hidden="true">·</span><span aria-current="page">{short}</span>
           </nav>
           <h1 id="ppt-h" class="t-display info-h1 ppt__h">{h1Pre2(fresh?.h1 ?? d.h1) ? <><span class="info-h1k">{h1Pre2(fresh?.h1 ?? d.h1)}</span> <span class="info-h1m">{brand.name}</span></> : fresh?.h1 ?? d.h1}</h1>
-          <p class="ppt__lead"><span>{t(lang, 'info.form_note')} {t(lang, 'info.form_priv')} {t(lang, 'info.form_priv2')}</span></p>
+          {/* no line under the title: «It goes to our advisers…» belongs to the form, not here (Sergei 2026-12-01) */}
           <p class="ppt__cta cx__acts">
             <a class="cx__b" href="#form" data-ev="contact:menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><span>{CARD.write}</span></a>
             {meet && <a class="cx__b" href={`${meet.data.path}#form`}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="1"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg><span>{meet.data.h1}</span></a>}

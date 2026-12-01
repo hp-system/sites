@@ -892,57 +892,36 @@ if (faqItems.length) {
     {/* #340 (Sergei 2026-11-23): the home page's «Design & construction» block lives on the construction services page */}
     {d.construction_block && <Construction lang={lang} portfolio={false} />}
 
-    {/* Contact (Sergei 2026-12-01 «мне не нравиться что екран поделен на 2 части … 2 кнопки с предложением»): one column —
-        the title, two ways in (write to us → the form below; an online meeting → its page's form), the details in three
-        columns, then the form across the page. Was (2026-11-18 → 12-01): details and form split in two halves («ctb»). */}
+    {/* Contact (Sergei 2026-12-01 «страница выпадает из дизайна сайта … фон белый … кнопки маленькие и акуратные как на
+        страницах exclusive и pre publish … групировать более компактно»): the Pre-published top — white, centred, the
+        title, two small buttons (write to us → the form below; an online meeting → its page's form); the ways to reach
+        us in one row, the office and the hours in one line; the form on white. Was 2026-11-18 → 12-01 a split box. */}
     {d.contact_card && d.form && (
-      <section class="ctb cx" aria-labelledby="ctb-h">
-        <div class="wrap cx__top">
-          <div class="ctb__hd">
-            <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
-              {crumbs.slice(0, -1).map((c, i) => (
-                <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
-              ))}
-              <span class="w1-d" aria-hidden="true">·</span><span class="w1-d" aria-current="page">{short}</span>
-            </nav>
-            <h1 id="ctb-h" class="t-display info-h1">{h1Pre2(fresh?.h1 ?? d.h1) ? <><span class="info-h1k">{h1Pre2(fresh?.h1 ?? d.h1)}</span> <span class="info-h1m">{brand.name}</span></> : fresh?.h1 ?? d.h1}</h1>
-          </div>
-          <div class="cx__ways">
-            <a class="cx__way" href="#form" data-ev="contact:menu">
-              <svg class="cx__ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg>
-              <b class="cx__t">{CARD.write}</b>
-              <span class="cx__p">{t(lang, 'info.form_note')} {t(lang, 'info.form_priv')} {t(lang, 'info.form_priv2')}</span>
-              <span class="cx__go" aria-hidden="true">→</span>
-            </a>
-            {meet && (
-              <a class="cx__way" href={`${meet.data.path}#form`}>
-                <svg class="cx__ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="1"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>
-                <b class="cx__t">{meet.data.h1}</b>
-                <span class="cx__p">{meet.data.description}</span>
-                <span class="cx__go" aria-hidden="true">→</span>
-              </a>
-            )}
-          </div>
-        </div>
-        <div class="wrap">
-          <address class="cx__ad">
-          <div class="ctb__sec">
-            <span class="ctb__l">{CARD.office}</span>
-            <p class="ctb__v">{addr.street}, {brand.address.postalCode} {addr.city}, {addr.country}</p>
-            <a class="ct__row ct__map" href={mapUrl} rel="noopener" target="_blank" aria-label={CARD.map}><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>{CARD.mapShort}</span></a>
-          </div>
-          <div class="ctb__sec">
-            <span class="ctb__l">{CARD.reach}</span>
+      <section class="ppt cx" aria-labelledby="ppt-h">
+        <div class="ppt__in">
+          <nav class="crumb ppt__crumb" aria-label={t(lang, 'a11y.crumb')}>
+            {crumbs.slice(0, -1).map((c, i) => (
+              <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+            ))}
+            <span aria-hidden="true">·</span><span aria-current="page">{short}</span>
+          </nav>
+          <h1 id="ppt-h" class="t-display info-h1 ppt__h">{h1Pre2(fresh?.h1 ?? d.h1) ? <><span class="info-h1k">{h1Pre2(fresh?.h1 ?? d.h1)}</span> <span class="info-h1m">{brand.name}</span></> : fresh?.h1 ?? d.h1}</h1>
+          <p class="ppt__lead"><span>{t(lang, 'info.form_note')} {t(lang, 'info.form_priv')} {t(lang, 'info.form_priv2')}</span></p>
+          <p class="ppt__cta cx__acts">
+            <a class="k-act" href="#form" data-ev="contact:menu">{CARD.write}</a>
+            {meet && <a class="k-line" href={`${meet.data.path}#form`}>{meet.data.h1}</a>}
+          </p>
+          <address class="cx__reach">
             <a class="ct__row" href={brand.contact.phoneHref} data-ev="call:footer"><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span><small>{CARD.phone}</small><bdi dir="ltr">{brand.contact.phoneText}</bdi></span></a>
             <a class="ct__row" href={waHref()} rel="noopener" target="_blank" data-ev="lead:whatsapp_content"><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={ICON_WA} /></svg><span><small>WhatsApp</small><bdi dir="ltr">{brand.contact.mobileText}</bdi></span></a>
             <a class="ct__row" href={viberHref()} data-ev="lead:viber"><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d={ICON_VIBER} /></svg><span><small>Viber</small><bdi dir="ltr">{brand.contact.mobileText}</bdi></span></a>
             <a class="ct__row" href={`mailto:${brand.contact.email}`}><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><span><small>{CARD.mail}</small><span>{brand.contact.email.split('@')[0]}@<wbr />{brand.contact.email.split('@')[1]}</span></span></a>
-          </div>
-          <div class="ctb__sec">
-            <span class="ctb__l">{CARD.hours}</span>
-            <dl class="ct__hours">{CARD.days.map(([dd, hh]) => <><dt>{dd}</dt><dd>{hh}</dd></>)}</dl>
-          </div>
           </address>
+          <p class="cx__where">
+            <span>{addr.street}, {brand.address.postalCode} {addr.city}</span>
+            <a class="ct__row ct__map" href={mapUrl} rel="noopener" target="_blank" aria-label={CARD.map}><svg class="ct__ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>{CARD.mapShort}</span></a>
+          </p>
+          <p class="cx__hours">{CARD.days.map(([dd, hh]) => <span><b>{dd}</b> {hh}</span>)}</p>
         </div>
       </section>
     )}
@@ -1448,34 +1427,31 @@ if (faqItems.length) {
   @media (min-width: 760px) { .w1-top__card.ct { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 32px; padding: 32px; } }
   /* ── Contact band (Sergei 2026-11-18) ── */
   .ctb { display: grid; scroll-margin-top: 24px; }
-  /* Contact, one column (2026-12-01) */
-  .ctb.cx { display: block; background: var(--paper-2); color: var(--ink); }
-  .cx__top { padding-block: 40px 8px; }
-  .cx__ways { display: grid; gap: 16px; margin-top: 36px; }
-  .cx__way { position: relative; display: grid; gap: 10px; align-content: start; padding: 28px 28px 64px; background: var(--paper);
-             border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .2s ease; }
-  .cx__way:hover, .cx__way:focus-visible { border-color: var(--ink); }
-  .cx__ic { color: var(--ink); }
-  .cx__t { font-size: var(--fs-s2); font-weight: 300; line-height: 1.2; letter-spacing: -.012em; }
-  .cx__p { font-size: var(--fs-s0); line-height: 1.55; color: var(--ink-2); max-width: 46ch; }
-  .cx__go { position: absolute; left: 28px; bottom: 24px; font-size: var(--fs-s1); transition: transform .3s ease; }
-  .cx__way:hover .cx__go { transform: translateX(6px); }
-  :global([dir='rtl']) .cx__go { left: auto; right: 28px; transform: scaleX(-1); }
-  .cx__ad { display: grid; gap: 32px; padding-block: 40px 48px; font-style: normal; }
-  .cx__ad .ctb__sec:nth-child(2) { order: -1; }   /* call or write first, then the office, then the hours */
-  .cx-f { scroll-margin-top: 24px; }
-  .cx-f__in { max-width: 760px; margin: 0 auto; padding: 48px var(--gut) 56px; }
-  @media (min-width: 760px) {
-    .cx__ways { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
-    .cx__ad { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Contact, the Pre-published top (2026-12-01): small buttons, the ways to reach us in one row, office + hours in a line */
+  .cx__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .cx__acts :is(.k-act, .k-line) { display: inline-flex; width: auto; padding: 0 24px; }
+  .cx__reach { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 36px; margin-top: var(--s5); padding-top: var(--s5);
+               border-top: 1px solid var(--line-soft); font-style: normal; }
+  .cx .ct__row { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: var(--fs-s0); }
+  .cx .ct__row > span { display: grid; line-height: 1.25; text-align: start; }
+  .cx .ct__row small { font-size: var(--fs-s-1); color: var(--muted); }
+  .cx .ct__row:hover > span > :last-child { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .cx .ct__ic { flex: none; width: 20px; height: 20px; color: var(--ink-2); }
+  .cx__where, .cx__hours { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 24px; margin: 0;
+                           font-size: var(--fs-s-1); color: var(--ink-2); }
+  .cx__where .ct__row { font-size: var(--fs-s-1); }
+  .cx__where .ct__ic { width: 16px; height: 16px; }
+  .cx__hours b { font-weight: 400; color: var(--muted); }
+  @media (max-width: 759px) {
+    .cx__reach { display: grid; justify-items: start; gap: 12px; width: fit-content; margin-inline: auto; }
+    .cx .ct__row bdi { white-space: nowrap; }
+    .cx__acts { display: grid; width: 100%; }
+    .cx__acts :is(.k-act, .k-line) { justify-content: center; }
   }
-  @media (min-width: 1024px) {
-    .cx__top { padding-top: 56px; }
-    .cx-f { background: var(--ink-deep); color: #fff; }   /* the dark band the site uses for its forms (phones: light, as before) */
-    .cx-f__in { padding-block: 64px 72px; }
-    .cx-f__in :global(.iform) { margin: 0; }
-    .cx .ctb__hd .info-h1 { font-size: var(--fs-s5); }
-  }
+  .cx-f { background: var(--paper); scroll-margin-top: 24px; border-top: 1px solid var(--line-soft); }
+  .cx-f__in { max-width: 760px; margin: 0 auto; padding: 48px var(--gut) 64px; }
+  .cx-f__in :global(.iform) { margin: 0; }
+  @media (min-width: 1024px) { .cx-f { background: var(--ink-deep); color: #fff; border-top: 0; } .cx-f__in { padding-block: 64px 72px; } }   /* the site's dark form band (its form is drawn for it) */
   .ctb__ct, .ctb__f { padding: 40px var(--gut); min-width: 0; }
   .ctb__ct { display: grid; gap: 32px; align-content: start; background: var(--paper-2); color: var(--ink); font-style: normal; }
   .ctb__sec { display: grid; gap: 12px; align-content: start; }

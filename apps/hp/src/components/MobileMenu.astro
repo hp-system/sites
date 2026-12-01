@@ -151,6 +151,14 @@ const secs = menuSections(lang);
   if (dlg && open) {
     open.addEventListener('click', () => {
       dlg.showModal();
+      // the space above the menu is measured once, with every section closed, and then held: opening «Buy» grows the
+      // menu downwards (the sheet scrolls) instead of pushing Buy / Sell up — «почему гуляет пространство» (Sergei 2026-12-01)
+      const main = dlg.querySelector<HTMLElement>('.mm__main');
+      if (main) {
+        dlg.querySelectorAll<HTMLDetailsElement>('details.mm__sec[open]').forEach((d) => { d.open = false; });
+        main.style.marginTop = '';
+        main.style.marginTop = getComputedStyle(main).marginTop;
+      }
       open.setAttribute('aria-expanded', 'true');
       document.documentElement.style.overflow = 'hidden';
     });
@@ -219,7 +227,8 @@ const secs = menuSections(lang);
   .mm__lab--lang { margin-top: var(--s6); }
   @media (prefers-reduced-motion: reduce) { .mm__sh i::before, .mm__sh i::after { transition: none; } }
   .mm__foot { display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start; }
-  .mm__body { display: flex; flex-direction: column; }
+  .mm__body { display: flex; flex-direction: column; scrollbar-gutter: stable; }
+  .mm__body > * { flex-shrink: 0; }   /* blocks keep their height; only the space above the menu gives (no jump on open) */
   .mm__main { margin-top: auto; padding-top: var(--s6); }   /* the menu sits low, where the thumb is */
   .mm__contact { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; margin-top: var(--s7); }
   .mm__ar { font-size: var(--fs-s0); letter-spacing: 0; transition: transform .3s ease; }

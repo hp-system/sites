@@ -56,6 +56,20 @@ const DOORS = [
 </section>
 
 <script>
+  // phones: the arrow passes through the three doors one after the other, once, when they come into view
+  {
+    const phone = matchMedia('(max-width: 1023px)');
+    document.querySelectorAll<HTMLElement>('[data-doors]').forEach((box) => {
+      const doors = Array.from(box.querySelectorAll<HTMLElement>('.door'));
+      if (!doors.length || !('IntersectionObserver' in window)) { doors.forEach((d) => d.classList.add('pass')); return; }
+      const io = new IntersectionObserver((es) => {
+        if (!phone.matches || !es.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        doors.forEach((d, i) => window.setTimeout(() => d.classList.add('pass'), 250 + i * 450));
+      }, { threshold: 0.5 });
+      io.observe(box);
+    });
+  }
   document.querySelectorAll<HTMLElement>('[data-doors-w]').forEach((w) => {
     const lbl = w.querySelector<HTMLElement>('[data-doors-lbl]');
     if (!lbl) return;
@@ -84,6 +98,23 @@ const DOORS = [
   .door p:not([data-h]) { margin: var(--s2) 0 var(--s4); color: var(--muted); font-size: var(--fs-s0); }
   .ar { display: none; }
   .doors__lbl { display: block; margin: 0 0 var(--s3); color: var(--faint); }   /* «Three paths» on phones too (2026-12-01, same content) */
+  /* phones (Sergei 2026-12-01 «убери кнопки ссылки … весь бокс становится кнопкой … стрелочка поочереди»): as on desktop
+     the link words stay out of sight (they show on hover there) — the whole door is the link; an arrow passes through
+     the doors one after the other when they come into view, then stays */
+  @media (max-width: 1023px) {
+    .door { position: relative; }
+    .door p:not([data-h]) { margin-bottom: 0; }
+    .door .dl { display: block; }
+    .door .door__a { position: absolute; inset: 0; margin: 0; padding: 0; min-height: 0; border: 0; color: transparent; overflow: hidden; white-space: nowrap; text-indent: 110%; }
+    .door .door__a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+    .door .ar { display: block; position: absolute; top: var(--s5); inset-inline-end: var(--s4); font-size: var(--fs-s1); line-height: 1;
+                color: var(--ink); opacity: 0; pointer-events: none; }
+    .door.pass .ar { animation: door-pass .9s cubic-bezier(.2,.8,.2,1) both; }
+    .door__h { padding-inline-end: 32px; }
+    :global([dir='rtl']) .door .ar { transform: scaleX(-1); }
+  }
+  @keyframes door-pass { 0% { opacity: 0; translate: -36px 0; } 60% { opacity: 1; } 100% { opacity: 1; translate: 0 0; } }
+  @media (max-width: 1023px) and (prefers-reduced-motion: reduce) { .door .ar { opacity: 1; } .door.pass .ar { animation: none; } }
   @media (min-width: 760px) {
     .doors { grid-template-columns: repeat(3, 1fr); }
     .door { padding: var(--s6) var(--s5); }

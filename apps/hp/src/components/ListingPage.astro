@@ -1175,6 +1175,22 @@ const tilePhoto = (() => {
     text-decoration: none; white-space: nowrap;
   }
   .join__b:hover { background: transparent; color: var(--paper); }
+  /* phones (Sergei 2026-12-01 «реклама должна быть в стиле про и с нормальным замочком»): as the desktop tile — the blurred
+     photo behind, a dark veil, the gilded button; the small boxed lock becomes a large faint one in the corner, as the
+     home's Secret Portfolio */
+  @media (max-width: 1023px) {
+    .join { position: relative; overflow: hidden; isolation: isolate; background: var(--ink-deep); }
+    .join .join__bg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+                      filter: blur(7px) saturate(.92); transform: scale(1.08); }
+    .join::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(10,14,16,.55); }
+    .join .join__lock { position: absolute; top: 14px; inset-inline-end: 14px; width: 110px; height: 110px; border: 0; opacity: .08; z-index: -1; }
+    .join .join__lock svg { width: 100%; height: 100%; }
+    .join__list--un li :global(b) { color: #fff; }
+    .join .join__b { background: transparent; color: var(--gold-dk-text); border: 1px solid var(--gold-dk);
+      border-image: conic-gradient(from var(--gilda), var(--gold-dk-hi), var(--gold-dk) 25%, var(--gold-dk-lo) 50%, var(--gold-dk) 75%, var(--gold-dk-hi)) 1;
+      font-weight: 600; letter-spacing: .09em; }
+    .join .join__b:hover { color: var(--gold-dk-hover); background: transparent; }
+  }
 
   .empty { margin: var(--s6) 0; text-align: center; display: grid; gap: var(--s3); justify-items: center; }
   .pager { display: flex; gap: var(--s3); align-items: center; justify-content: center; margin: var(--s6) 0 0; }

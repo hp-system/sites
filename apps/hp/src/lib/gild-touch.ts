@@ -1,9 +1,8 @@
-// The gilded «PRO» edge on touch screens (Sergei 2026-12-01 «в мобильной версии все кнопки ПРО должны иметь анимацию
-// которая работает на пк при онховере»). On desktop the brass gradient of the edge turns one lap on hover
-// (kit.css .k-gild and the page variants). A phone has no hover, so the same lap plays when the button comes
-// into view, and again when it is touched. Every gilded edge is found by its computed border-image (a conic
-// gradient driven by --gilda), whatever class the page gives it. No motion with reduced motion.
-const TOUCH = matchMedia('(hover: none)');
+// The gilded «PRO» edge turns on every device (Sergei 2026-12-01: first «в мобильной версии все кнопки ПРО должны иметь
+// анимацию которая работает на пк при онховере», then «все кнопки про должны делать анимацию везде»). The brass gradient
+// of the edge turns one lap when the button comes into view, on touch, and on mouse hover. Every gilded edge is found by
+// its computed border-image (a conic gradient driven by --gilda), whatever class the page gives it. No motion with
+// reduced motion.
 const STILL = matchMedia('(prefers-reduced-motion: reduce)');
 
 function turn(el: Element) {
@@ -15,7 +14,7 @@ function turn(el: Element) {
 }
 
 function start() {
-  if (!TOUCH.matches || STILL.matches || !('IntersectionObserver' in window) || typeof Element.prototype.animate !== 'function') return;
+  if (STILL.matches || !('IntersectionObserver' in window) || typeof Element.prototype.animate !== 'function') return;
   const gilded = Array.from(document.querySelectorAll<HTMLElement>('a, button, .btn')).filter((el) => {
     const src = getComputedStyle(el).borderImageSource;
     return src.includes('conic-gradient');
@@ -27,8 +26,11 @@ function start() {
   gilded.forEach((el) => {
     io.observe(el);
     el.addEventListener('pointerdown', () => turn(el), { passive: true });
+    el.addEventListener('pointerenter', (e) => { if ((e as PointerEvent).pointerType === 'mouse') turn(el); });
   });
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
 else start();
+
+export {};   // a module: its names stay its own

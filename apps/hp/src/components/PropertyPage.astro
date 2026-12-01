@@ -923,10 +923,10 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
       <a class="bar__i" href={waHref} target="_blank" rel="noopener" data-ev="lead:whatsapp_bar">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Z"/></svg>WhatsApp
       </a>
-      {/* Call opens a choice (#82): call us now, or we call you. */}
-      <button class="bar__i" type="button" data-callsheet aria-controls="callsheet" data-ev="lead:callsheet_open">
+      {/* Call dials the office straight away — no «we call you» (as on desktop, Sergei 2026-12-01; was a choice sheet, #82) */}
+      <a class="bar__i" href={co.phoneHref} data-ev="call:property_bar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 4 5a2 2 0 0 1 2-2Z"/></svg>{pui(lang, 'call')}
-      </button>
+      </a>
     </div>
 
     {/* ═══ ΤΟ ΠΑΡΑΘΥΡΟ ΤΗΣ ΕΠΙΣΚΕΨΗΣ — δύο βήματα, χωρίς λογαριασμό ═══
@@ -1006,13 +1006,7 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
       <svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M7 15V2M1.5 7.5L7 2l5.5 5.5"/></svg>
     </button>
 
-    {/* ═══ ΚΙΝΗΤΟ: ΤΟ «ΚΛΗΣΗ» — πάρε μας τώρα ή να σε καλέσουμε (#82) ═══ */}
-    <dialog class="sheet" id="callsheet" data-sheet="bottom">
-      <form method="dialog" class="sheet__x"><button aria-label="×">×</button></form>
-      <a class="sheet__now num" href={co.phoneHref} data-ev="call:property_bar"><span>{pui(lang, 'callNow')}</span><small><bdi dir="ltr">{co.phone}</bdi></small></a>
-      <span class="lab">{pui(lang, 'orWeCall')}</span>
-      <CallBack lang={lang} id={id} k="m" phone={meFav?.phone} tel={co.phone} telHref={co.phoneHref} />
-    </dialog>
+    {/* the phone «call us now / we call you» sheet (#82) left on 2026-12-01: «Call» in the bar dials directly, as on desktop */}
   </main>
 
   <Footer lang={lang} munis={munis} />
@@ -1241,6 +1235,7 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
   .cta:hover { opacity: .88; }
   .cta--wa { background: none; color: var(--wa-green); border-color: var(--wa-green); }
   .cta--sec { background: none; color: var(--ink); }
+  .tel__cb { display: none; }   /* no «Call me» on any width (desktop 03/11, phone 2026-12-01) */
   .tel { display: block; text-align: center; font-size: var(--fs-s-1); color: var(--ink-2); margin: 9px 0 0; }
   .tel a { color: inherit; text-decoration: none; }
   .tel__ic { display: none; }
@@ -1868,8 +1863,6 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
   wire(document.getElementById('qf') as HTMLFormElement, '.qf__ok', () => '');
 
   // ── «ΝΑ ΣΕ ΚΑΛΕΣΟΥΜΕ» (#82) → /api/callback ─────────────────────────────
-  const sheet = document.getElementById('callsheet') as HTMLDialogElement | null;
-  document.querySelector('[data-callsheet]')?.addEventListener('click', () => sheet?.showModal());
   const opener = document.querySelector<HTMLButtonElement>('.cb-open');
   const panel = document.getElementById('cb-d');
   const toggle = (open: boolean) => {

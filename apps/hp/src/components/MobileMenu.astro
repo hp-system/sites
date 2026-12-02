@@ -177,6 +177,19 @@ const secs = menuSections(lang);
       open.setAttribute('aria-expanded', 'false');
       document.documentElement.style.overflow = '';
     });
+    // An opened section that ends below the screen scrolls into view to its last line (Sergei 2026-12-02 «скрол происходит
+    // автоматически до конца выпадающего раздела»); never past its own heading.
+    const body = dlg.querySelector<HTMLElement>('.mm__body');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    dlg.querySelectorAll<HTMLDetailsElement>('details.mm__sec').forEach((d) => d.addEventListener('toggle', () => {
+      if (!d.open || !body) return;
+      requestAnimationFrame(() => {
+        const box = body.getBoundingClientRect(), r = d.getBoundingClientRect();
+        const pad = 16;
+        const down = Math.min(r.bottom + pad - box.bottom, r.top - box.top - pad);   // to the end, but the heading stays in view
+        if (down > 0) body.scrollBy({ top: down, behavior: still.matches ? 'auto' : 'smooth' });
+      });
+    }));
     // Κλικ στο backdrop — το <dialog> δίνει το κλικ στον εαυτό του, όχι στα παιδιά.
     dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
   }

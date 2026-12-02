@@ -223,3 +223,11 @@ dialog[data-sheet='side']:not([open]) { translate: 100% 0; }
 @media (prefers-reduced-motion: reduce) {
   dialog[data-sheet], dialog[data-sheet]::backdrop { transition: none; }
 }
+
+/* phones and tablets: the breadcrumb moved to the end of the page (lib/crumb-foot.ts, 2026-12-02) — as at the top of a white
+   page: small, grey, the links dark grey, the current page dark; the light colours of a breadcrumb that sat on a photo give way */
+.m-crumbs { max-width: var(--max); margin: 0 auto; padding: var(--s5) var(--gut) var(--s6); box-sizing: border-box; }
+.m-crumbs > nav { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-start; margin: 0; padding: 0; position: static;
+                  font-size: var(--fs-s-1); color: var(--muted) !important; text-shadow: none; }
+.m-crumbs > nav a { color: var(--ink-2) !important; text-decoration: none; }
+.m-crumbs > nav [aria-current='page'] { color: var(--ink) !important; }

@@ -1682,6 +1682,16 @@ if (faqItems.length) {
   .wr__h a:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
   :global([dir='rtl']) .wr__h a::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
   @media (prefers-reduced-motion: reduce) { .wr__h a::after { transition: none; } }
+
+  /* phones and tablets (Sergei 2026-12-02 «над заголовками пустое пространство нужно уменьшить в 2 раза а то и чуть больше»):
+     half the room above the page title or less; the breadcrumb now sits at the end of the page there */
+  @media (max-width: 1023px) {
+    .ppt { min-height: 0; padding-block: 12px 40px; }
+    .ppt.cx { padding-block: 12px 40px; }
+    .info-top { padding-top: 12px; }
+    .info-h1 { margin-top: 8px; }
+    .prt-hd { padding-top: 16px; }
+  }
 </style>
 
 <script>

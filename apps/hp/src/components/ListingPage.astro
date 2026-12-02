@@ -1650,6 +1650,10 @@ const tilePhoto = (() => {
     .lintro__more { display: inline-block; margin-top: var(--s2); padding: 6px 12px; border: 1px solid var(--line); cursor: pointer; }
     .lintro__t:checked ~ .lintro__more { display: none; }
   }
+
+  /* phones and tablets (Sergei 2026-12-02 «над заголовками пустое пространство нужно уменьшить в 2 раза а то и чуть больше»):
+     half the room above the page title or less; the breadcrumb now sits at the end of the page there */
+  @media (max-width: 1023px) { .ltop__in { padding-top: 0; } }
 </style>
 
 <style is:global>

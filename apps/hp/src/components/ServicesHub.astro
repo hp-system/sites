@@ -405,6 +405,11 @@ const GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABA
     main.w1-svc > .info-top .svc-intro .st-intro { max-width: 96ch; margin-inline: auto; }
     main.w1-svc > .info-top .svc-intro .st-intro p { text-wrap: balance; color: var(--ink-2); }
   }
+
+  /* phones and tablets: the desktop's eyebrow «Services» above the title too (2026-12-02, same content on every device) */
+  @media (max-width: 1023px) {
+    main.w1-svc > .info-top .svc-eb { display: block; margin: 0; font-size: var(--fs-s-1); font-weight: 600; line-height: 1.4; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
+  }
 </style>
 
 <script>

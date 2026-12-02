@@ -810,10 +810,11 @@ const tilePhoto = (() => {
                       επισκέπτης έχει ήδη δει τρία ακίνητα και ξέρει τι χάνει —
                       όχι αναδυόμενο παράθυρο που τον διακόπτει. */}
                   <span class="join__lock" aria-hidden="true">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="1.4">
-                      <rect x="4" y="10.5" width="16" height="10.5" rx="1" />
-                      <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
+                    {/* the home's Secret Portfolio lock, large and faint behind the words (Sergei 2026-12-02) */}
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7"
+                         stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4.5" y="10.5" width="15" height="11" /><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5" />
+                      <circle cx="12" cy="15.4" r="1.3" /><path d="M12 16.7v2.1" />
                     </svg>
                   </span>
                   <b class="join__h join__h--un t-h3">{t(lang, 'auth.unlock')}</b>
@@ -823,6 +824,12 @@ const tilePhoto = (() => {
                   </div>
                   <a class="join__b l-gild" href={`${prefix(lang)}/login?next=${encodeURIComponent(here)}`}
                      data-ev="member:join_from_list">
+                    {/* the lock on the button too, as the home's Secret Portfolio button (Sergei 2026-12-02) */}
+                    <svg class="join__bl" width="14" height="18" viewBox="0 0 24 30" aria-hidden="true">
+                      <path d="M6 13V8.5a6 6 0 0 1 12 0V13" fill="none" stroke="currentColor" stroke-width="2" />
+                      <rect x="2.5" y="13" width="19" height="15" fill="none" stroke="currentColor" stroke-width="2" />
+                      <circle cx="12" cy="19.5" r="1.8" fill="currentColor" />
+                    </svg>
                     {ui(lang, 'joinCta')}
                   </a>
                 </li>
@@ -1176,6 +1183,8 @@ const tilePhoto = (() => {
     text-decoration: none; white-space: nowrap;
   }
   .join__b:hover { background: transparent; color: var(--paper); }
+  .join__b { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+  .join__bl { flex: none; width: 13px; height: 17px; }
   /* phones (Sergei 2026-12-01 «реклама должна быть в стиле про и с нормальным замочком»): as the desktop tile — the blurred
      photo behind, a dark veil, the gilded button; the small boxed lock becomes a large faint one in the corner, as the
      home's Secret Portfolio */
@@ -1464,7 +1473,10 @@ const tilePhoto = (() => {
     }
     .join__ph::before { content: ''; position: absolute; inset: 0; background: rgba(10,14,16,.46); z-index: 1; }
     .join__ph > :not(.join__bg) { position: relative; z-index: 2; }
-    .join__lock { display: none; }
+    /* the big faint lock in the photo's corner, as on phones and the home's Secret Portfolio (Sergei 2026-12-02) */
+    .join__ph > .join__lock { display: block; position: absolute; top: 10px; inset-inline-end: 10px; width: 120px; height: 120px;
+                              border: 0; color: var(--paper); opacity: .14; z-index: 1; pointer-events: none; }
+    .join__lock svg { width: 100%; height: 100%; }
     .join__h { font-size: var(--fs-s0); font-weight: 600; line-height: 1.3; }
     .join__list { gap: 6px; font-size: var(--fs-s-1); line-height: 1.35; }
     .join__list li { grid-template-columns: 18px 1fr; gap: 9px; }

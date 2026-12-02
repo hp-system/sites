@@ -298,4 +298,8 @@ if (a.has_calculator) {
   .row { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin: var(--s5) 0 0; }
   .btn--line { background: transparent; color: var(--paper); border-color: var(--paper); }
   .phone { color: var(--paper); font-variant-numeric: tabular-nums; }
+
+  /* phones and tablets (Sergei 2026-12-02 «над заголовками пустое пространство нужно уменьшить в 2 раза а то и чуть больше»):
+     half the room above the page title or less; the breadcrumb now sits at the end of the page there */
+  @media (max-width: 1023px) { .art-top { padding-top: 12px; } }
 </style>

@@ -258,4 +258,8 @@ const index = every.map((a) => ({ t: a.data.h1, x: excerptOf(a), u: articleUrl(a
   .pager .pga-w[aria-disabled] { opacity: .2; }
   .pager .pga { width: 9px; height: 16px; }
   :global([dir='rtl']) .pager .pga { transform: scaleX(-1); }
+
+  /* phones and tablets (Sergei 2026-12-02 «над заголовками пустое пространство нужно уменьшить в 2 раза а то и чуть больше»):
+     half the room above the page title or less; the breadcrumb now sits at the end of the page there */
+  @media (max-width: 1023px) { .al-top { padding-top: 12px; } .al-hd { margin-top: 8px; } }
 </style>

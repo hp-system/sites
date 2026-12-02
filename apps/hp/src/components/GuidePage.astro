@@ -415,6 +415,13 @@ const jsonLd: unknown[] = [
     .gst__path.is-on .gst__st.at .gst__tx b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   }
   @media (prefers-reduced-motion: reduce) { .gst__st { transition: none; } }
+
+  /* phones and tablets (Sergei 2026-12-02 «над заголовками пустое пространство нужно уменьшить в 2 раза а то и чуть больше»):
+     half the room above the page title or less; the breadcrumb now sits at the end of the page there */
+  @media (max-width: 1023px) {
+    .gp__top { padding-top: 16px; }
+    .gp--lux .gp__top { min-height: 0; padding-block: 16px 40px; }
+  }
 </style>
 
 <script>

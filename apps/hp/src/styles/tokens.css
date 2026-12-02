@@ -72,7 +72,7 @@
   --fs-s2:  22px;   /* prices, sub-headings (28 from 760) */
   --fs-s3:  22px;   /* section headings, fact tiles (35 from 760; 28 on phones until 2026-12-02) */
   --fs-s4:  28px;   /* big statement lines (44 from 760; 35 on phones until 2026-12-02) */
-  --fs-s5:  35px;   /* page title, hero (56 from 760; 44 on phones until 2026-12-02) */
+  --fs-s5:  28px;   /* page title, hero (56 from 760; on phones 44 until 2026-12-02, then 35, then 28 — Sergei «все названия страниц») */
 
   /* ── Τυπογραφία ──────────────────────────────────────────────────────── */
   --f: 'Mont', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;

@@ -45,6 +45,10 @@ try {
   const g = caps.at(-1)?.body ?? {};
   check('guest: filed under one address per number', g.email === 'p306945123456@lead.local', g.email);
   check('guest: message has time and number', g.message === '[Call back] when=morning; phone=+306945123456' && g.propertyId === '10005', g.message);
+  // #330: a Greek mobile under a preselected +1 (en-US browser) is Greek; typed with + it is taken as typed
+  const us = await post({ code: '1', phone: '6945123457', when: 'morning', propertyId: '10005', lang: 'en', t });
+  const usj = await us.json();
+  check('Greek mobile under +1 goes out as +30', us.status === 200 && usj.phone === '+306945123457', `${us.status} ${JSON.stringify(usj)}`);
 
   const bad = await post({ code: '30', phone: '694 512', when: 'asap', propertyId: '10005', lang: 'el', t });
   check('short Greek number refused with code gr', bad.status === 400 && (await bad.json()).code === 'gr', `${bad.status}`);

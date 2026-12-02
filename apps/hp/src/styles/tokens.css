@@ -62,16 +62,17 @@
 
   /* ── Type canon (Sergei 08/11/2026; page «HP Type Canon»): eight sizes, base 17 (audience
      45–64, mostly phones), each step ×√φ (1.272), two steps ×φ. 13 is the floor — nothing
-     smaller anywhere. Steps above 22 drop one step on phones (the @media below).
+     smaller anywhere. Steps above 22 drop one step on phones (the @media below) — and since 2026-12-02 the headings
+     (s3–s5) drop two on phones (Sergei «все заголовки на телефоне сделать меньше»).
      Use ONLY these for font-size; scripts/check-font-sizes.mjs refuses a raw px size.
      A side case (a word sized to its neighbours, e.g. the shared «The») uses em and is marked. */
   --fs-s-1: 13px;   /* labels, buttons, data, captions */
   --fs-s0:  17px;   /* running text, card titles, form fields */
   --fs-s1:  22px;   /* lead lines, big tile titles */
   --fs-s2:  22px;   /* prices, sub-headings (28 from 760) */
-  --fs-s3:  28px;   /* section headings, fact tiles (35 from 760) */
-  --fs-s4:  35px;   /* big statement lines (44 from 760) */
-  --fs-s5:  44px;   /* page title, hero (56 from 760) */
+  --fs-s3:  22px;   /* section headings, fact tiles (35 from 760; 28 on phones until 2026-12-02) */
+  --fs-s4:  28px;   /* big statement lines (44 from 760; 35 on phones until 2026-12-02) */
+  --fs-s5:  35px;   /* page title, hero (56 from 760; 44 on phones until 2026-12-02) */
 
   /* ── Τυπογραφία ──────────────────────────────────────────────────────── */
   --f: 'Mont', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;

@@ -478,4 +478,26 @@ const contactHref = pageExists('contact') ? contentUrl('contact', lang) : (await
     .cx__gp { margin: 0; max-width: none; font-size: var(--fs-s0); font-weight: 400; line-height: 1.55; letter-spacing: 0; color: var(--muted); }
     .cx__rw { display: none; }
   }
+
+  /* ── phones and tablets (Sergei 2026-12-02 «не переняла инфу с пк версии … есть инфа которой нет на пк»; D-20261201-SS-1):
+        the desktop content — the label, the heading, the paragraph, the buttons, the photo, the three groups (What we
+        build · How we build · What we promise); the ten boxes and the turning facts, which desktop does not show, go.
+        The white band of desktop, one column. ── */
+  @media (max-width: 1023px) {
+    .cx { background: var(--paper); color: var(--ink); padding: var(--s6) 0; }
+    .cx .cx__top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .cx .cx__lead, .cx .cx__acts, .cx .cx__fig, .cx .cx__groups { grid-column: 1; grid-row: auto; }
+    .cx .cx__eyebrow { color: var(--muted); }
+    .cx .cx__h { color: var(--ink); max-width: none; }
+    .cx .cx__p { color: var(--ink-2); max-width: none; }
+    .cx .cx__acts { margin: var(--s5) 0 0; }
+    .cx .cx__btn { background: var(--ink); color: #fff; border: 1px solid var(--ink); }
+    .cx .cx__btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+    .cx .cx__caps, .cx .cx__strip { display: none; }
+    .cx__fig { display: block; margin: var(--s5) 0 0; }
+    .cx__fig img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .cx__groups { display: grid; gap: var(--s4); margin-top: var(--s5); }
+    .cx .cx__gl { margin: 0 0 4px; font-size: var(--fs-s0); font-weight: 600; line-height: 1.4; letter-spacing: 0; text-transform: none; color: var(--ink); }
+    .cx__gp { margin: 0; font-size: var(--fs-s0); line-height: 1.55; color: var(--muted); }
+  }
 </style>

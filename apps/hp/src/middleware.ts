@@ -30,6 +30,7 @@ import { originHeader } from './lib/origin';
 import { redirectFor } from './lib/redirects';
 import { skeletonOn, findByPath } from './lib/skeleton';
 import { brand } from './brand/index';
+import { splitHeadingColons } from './lib/heading-colon';
 
 const GONE_LINK = brand.name.replace(/[<&"]/g, '');
 
@@ -79,7 +80,12 @@ export const onRequest: MiddlewareHandler = async (ctx, next) => {
       return new Response(null, { status: r.status, headers: { location: loc, 'cache-control': r.status === 301 ? 'public, max-age=3600' : 'no-store' } });
     }
   }
-  const res = await next();
+  let res = await next();
+  // Headings show no colon: the part after it starts a new line, the colon stays for search engines (lib/heading-colon.ts).
+  if (ctx.request.method === 'GET' && res.status === 200 && (res.headers.get('content-type') ?? '').startsWith('text/html')) {
+    const html = await res.text();
+    res = new Response(splitHeadingColons(html), { status: res.status, statusText: res.statusText, headers: res.headers });
+  }
   // The login page opens inside our own sign-in popup (q05); no other site may frame it (clickjacking).
   if (/(^|\/)login\/?$/.test(ctx.url.pathname)) res.headers.set('Content-Security-Policy', "frame-ancestors 'self'");
   if (!isProd(ctx.request, ctx.url)) {

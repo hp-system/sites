@@ -13,7 +13,8 @@ export const decode = (s) => String(s ?? '')
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
   .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
-export const text = (html) => decode(String(html ?? '').replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+export const text = (html) => decode(String(html ?? '').replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').replace(/ ([:;,.!?])/g, '$1').trim();
+// (a tag before punctuation — a heading's hidden colon, lib/heading-colon.ts — leaves no space before it)
 const norm = (s) => text(s).toLowerCase();
 const len = (s) => [...s].length;
 const decUrl = (u) => { try { return decodeURI(u); } catch { return u; } };

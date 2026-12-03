@@ -1208,6 +1208,9 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
   .dsc__t { margin-top: 10px; padding: 6px 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: var(--fs-s-1); font-weight: 600;
             letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
   .dsc__t:hover { color: var(--ink); }   /* the grey of the area links (Sergei 03/11) */
+  /* a 44 px tap area around the 33 px button, nothing moves (rules-phone P-07; found on the live site 2026-12-03, #468) */
+  .dsc__t { position: relative; }
+  .dsc__t::after { content: ''; position: absolute; inset: -6px 0; }
   @media (prefers-reduced-motion: reduce) { .dsc__more { transition: none; } }
 
   /* Χαρακτηριστικά με εικονίδια — «αισθητικά πολύ γλυκό» (George). */

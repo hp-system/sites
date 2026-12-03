@@ -92,6 +92,8 @@ const ctaHref = page.cta
 
 <style>
   .cp { padding: var(--s7) 0 var(--s9); }
+  /* phones and tablets: 12 px under the header (rules-phone P-03, Sergei 2026-12-02 «уменьшить в 2 раза») */
+  @media (max-width: 1023px) { .cp { padding-top: 12px; } }
   .cp .wrap { max-width: 760px; }
   .cp__h { margin: 0 0 var(--s3); text-wrap: balance; }
   .lead { font-size: var(--fs-s0); line-height: 1.6; color: var(--ink-2);

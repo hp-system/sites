@@ -121,9 +121,9 @@ if (a.has_calculator) {
       <div class="art-top__txt">
       <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
         <a href={prefix(lang) || '/'}>{brand.name}</a>
-        <span aria-hidden="true">·</span>
+        <span aria-hidden="true">›</span>
         <a href={categoryUrl('all-news')}>Articles</a>
-        {catLive && <><span aria-hidden="true">·</span>
+        {catLive && <><span aria-hidden="true">›</span>
         <a href={categoryUrl(a.category)}>{categoryName(a.category)}</a></>}
       </nav>
       <p class="t-label art-cat">{categoryName(a.category)}</p>
@@ -245,8 +245,9 @@ if (a.has_calculator) {
   .art-hero img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--paper-2); }
 
   /* the side panel's extras (related articles, areas); on phones the same links come at the end (George 20/10) */
-  .art-side { display: none; }
-  @media (min-width: 1000px) { .art-side { display: grid; gap: var(--s4); } }
+  /* every width (D-20261201-SS-1, rules-cross-device X-01): under 1000 px the side boxes follow the text */
+  .art-side { display: grid; gap: var(--s4); }
+  @media (max-width: 999px) { .art-side { order: 2; margin-top: var(--s5); } }
   .side-box { padding: 0; }
   .side-box .t-label { margin: 0; color: var(--faint); }
   .side-box ul { list-style: none; margin: var(--s2) 0 0; padding: 0; display: grid; gap: 6px; font-size: var(--fs-s-1); line-height: 1.4; }
@@ -301,5 +302,5 @@ if (a.has_calculator) {
 
   /* phones and tablets (Sergei 2026-12-02 «над заголовками пустое пространство нужно уменьшить в 2 раза а то и чуть больше»):
      half the room above the page title or less; the breadcrumb now sits at the end of the page there */
-  @media (max-width: 1023px) { .art-top { padding-top: 12px; } }
+  @media (max-width: 1023px) { .art-top { padding-top: 12px; } .art-cat { margin-top: 0; } }   /* rules-phone P-03: ≤ 24 px */
 </style>

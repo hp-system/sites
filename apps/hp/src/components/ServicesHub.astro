@@ -251,12 +251,12 @@ const GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABA
     .svc-lbl { margin: 0; font-size: var(--fs-s-1); font-weight: 600; line-height: 1.4; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
     .lk2 { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; transition: color .15s ease, border-color .15s ease; }
     .lk2:hover { color: var(--ink); border-bottom-color: var(--ink); }
-    .btnw { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 20px; box-sizing: border-box; background: var(--paper);
+    .btnw { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; box-sizing: border-box; background: var(--paper);
       color: var(--ink); border: 1px solid var(--line); font: inherit; font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
       text-decoration: none; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
     .btnw:hover { background: var(--paper-2); border-color: var(--ink); }
     .btnw:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-    .svc-acts .btn { min-height: 40px; }
+    .svc-acts .btn { min-height: 44px; }
 
     /* ── three doors: the hovered one grows and turns dark; the row's height is fixed (280px) ── */
     .svc-doors-s { background: var(--paper-2); padding: 40px 0 44px; }
@@ -346,7 +346,7 @@ const GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABA
     .svc--m .lk2 { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
     .svc--m .svc-nav { display: flex; gap: 8px; overflow-x: auto; margin: 16px -16px 0; padding: 0 16px 14px; scroll-padding-inline: 16px; scroll-snap-type: x proximity; scrollbar-width: none; }
     .svc--m .svc-nav::-webkit-scrollbar { display: none; }
-    .svc--m .svc-role { all: unset; flex: none; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; box-sizing: border-box;
+    .svc--m .svc-role { all: unset; flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; box-sizing: border-box;
       border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: var(--fs-s-1); line-height: 1.2; white-space: nowrap; cursor: pointer; scroll-snap-align: start; }
     .svc--m .svc-role svg { width: 22px; height: 22px; flex: none; }
     .svc--m .svc-role:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
@@ -362,10 +362,10 @@ const GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABA
     .svc--m .svc-h { margin: 8px 0 0; font-size: var(--fs-s2); font-weight: 300; line-height: 1.15; letter-spacing: -.016em; color: var(--ink); }
     .svc--m .svc-ft { margin: 14px 0 0; }
     .svc--m .svc-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 18px 0 0; }
-    .svc--m .svc-go { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: var(--ink); font-weight: 600; text-decoration: underline;
+    .svc--m .svc-go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: underline;
       text-underline-offset: 4px; text-decoration-thickness: 1px; }
     .svc--m .svc-go::before { content: '→'; text-decoration: none; display: inline-block; }
-    .svc--m .btnw { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; box-sizing: border-box; background: var(--paper);
+    .svc--m .btnw { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; box-sizing: border-box; background: var(--paper);
       color: var(--ink); border: 1px solid var(--line); font: inherit; font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
 
     .svc--m .svc-doors-s { background: var(--paper-2); padding: 8px 0 24px; }
@@ -393,11 +393,12 @@ const GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABA
 
 <style is:global>
   /* The shared top of the info page (InfoPage.astro) as the design draws it on the services hub:
-     a centred eyebrow and H1, no breadcrumb (it is in the bar above the footer). Desktop only. */
+     a centred breadcrumb, eyebrow and H1. Desktop only. */
   .svc-eb { display: none; }
   @media (min-width: 1024px) {
     main.w1-svc > .info-top { text-align: center; padding-top: 20px; padding-bottom: 0; }
-    main.w1-svc > .info-top .crumb { display: none; }
+    /* the breadcrumb at the top, centred over the eyebrow, as on every page (Sergei 2026-12-03, Q2 in rules-phone §18) */
+    main.w1-svc > .info-top .crumb { justify-content: center; margin-bottom: 14px; }
     main.w1-svc > .info-top .svc-eb { display: block; margin: 0; font-size: var(--fs-s-1); font-weight: 600; line-height: 1.4; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
     main.w1-svc > .info-top .info-h1 { margin: 10px auto 0; max-width: none; font-size: var(--fs-s4); font-weight: 300; line-height: 1.08; letter-spacing: -.022em; }
     /* the intro under the H1: centred on the page like the heading, in even lines (Sergei 2026-11-16: «текст некрасиво

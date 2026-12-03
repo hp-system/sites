@@ -237,6 +237,8 @@ const JS_T = {
   .lp { display: flex; flex-direction: column; color: var(--ink); }
   /* /login opened directly: the window as a white card on the beige band, under the site header */
   .lp--page { background: var(--paper-2); padding: var(--s6) 16px var(--s8); align-items: center; }
+  /* the sign-in page on phones: the card 8 px under the header, the mark 12 px inside it (rules-phone P-03) */
+  @media (max-width: 759px) { .lp--page { padding-top: 8px; } .lp--page .lp__body { padding-top: 12px; } }
   .lp--page > * { width: 100%; max-width: 500px; background: var(--paper); }
   .lp__body { display: flex; justify-content: center; padding: 28px 40px 22px; }
   .lp__in { width: 100%; max-width: 420px; position: relative; }

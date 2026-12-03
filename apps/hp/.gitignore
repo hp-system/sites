@@ -9,3 +9,4 @@ shots/
 .DS_Store
 *.old_*
 *.bak-*
+rules-report.md

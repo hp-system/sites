@@ -368,11 +368,11 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
     <div class="wrap">
       <nav class="crumb crumb--top" aria-label={t(lang, 'a11y.crumb')}>
         <a href={prefix(lang) || '/'}>{brand.name}</a>
-        <span aria-hidden="true">·</span>
+        <span aria-hidden="true">›</span>
         <a href={listUrl(lang)}>{ui(lang, 'all')}</a>
-        <span aria-hidden="true">·</span>
+        <span aria-hidden="true">›</span>
         {/* #103 (SEO): the municipality level, as in the BreadcrumbList JSON-LD. */}
-        {muniFacet && (<><a href={facetUrl(lang, muniFacet.key)}>{muniFacet.name[lang]}</a><span aria-hidden="true">·</span></>)}
+        {muniFacet && (<><a href={facetUrl(lang, muniFacet.key)}>{muniFacet.name[lang]}</a><span aria-hidden="true">›</span></>)}
         <span aria-current="page">#{id}</span>
       </nav>
 
@@ -494,6 +494,11 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
           <i data-on={i === 0 ? '' : undefined}></i>
         ))}
       </span>
+      {/* phones and tablets: every photo at once, in the same grid as desktop's «all photos» (Sergei 2026-12-03, Q4) */}
+      {nPhotos > 1 && <button type="button" class="gal__all" data-gpop-open aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5"/><rect x="13.5" y="3" width="7.5" height="7.5"/><rect x="3" y="13.5" width="7.5" height="7.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5"/></svg>
+        <span>{pui(lang, 'allPhotos')} · {nPhotos}</span>
+      </button>}
     </div>
 
     <div class="wrap">
@@ -1023,11 +1028,11 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
     <div class="wrap pcrumb-foot">
       <nav class="crumb crumb--foot" aria-label={t(lang, 'a11y.crumb')}>
         <a href={prefix(lang) || '/'}>{brand.name}</a>
-        <span aria-hidden="true">·</span>
+        <span aria-hidden="true">›</span>
         <a href={listUrl(lang)}>{ui(lang, 'all')}</a>
-        <span aria-hidden="true">·</span>
+        <span aria-hidden="true">›</span>
         {/* #103 (SEO): the municipality level, as in the BreadcrumbList JSON-LD. */}
-        {muniFacet && (<><a href={facetUrl(lang, muniFacet.key)}>{muniFacet.name[lang]}</a><span aria-hidden="true">·</span></>)}
+        {muniFacet && (<><a href={facetUrl(lang, muniFacet.key)}>{muniFacet.name[lang]}</a><span aria-hidden="true">›</span></>)}
         <span aria-current="page">#{id}</span>
       </nav>
     </div>
@@ -1127,6 +1132,36 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
   .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.55);
             box-shadow: 0 0 0 1px rgba(0,0,0,.2); transition: background .18s ease; }
   .dots i[data-on] { background: #fff; }
+  /* «All photos · N» over the photo, bottom corner; a 44 px tap area around the 32 px pill (rules-phone P-07) */
+  .gal__all { position: absolute; inset-inline-end: 12px; top: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
+              height: 32px; padding: 0 12px; border: 0; background: rgba(14,18,20,.62); color: #fff; cursor: pointer;
+              font: inherit; font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .04em; }
+  .gal__all svg { width: 14px; height: 14px; flex: none; }
+  .gal__all::after { content: ''; position: absolute; inset: -6px; }
+  .gal__all:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (min-width: 1024px) { .gal__all { display: none; } }
+  /* the all-photos window on phones and tablets: full screen, two photos per row (desktop: four, below) */
+  @media (max-width: 1023px) {
+    .gpop[open] { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+                  background: var(--paper); color: var(--ink); display: flex; flex-direction: column; }
+    .gpop::backdrop { background: var(--paper); }
+    .gpop__bar { flex: none; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+                 padding: 0 8px 0 var(--gut); border-bottom: 1px solid var(--line-soft); }
+    .gpop__t { font-size: var(--fs-s0); font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .gpop__t span { font-weight: 400; color: var(--muted); }
+    .gpop__x { appearance: none; flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; }
+    .gpop__x svg { width: 20px; height: 20px; }
+    .gpop__grid { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+                  grid-auto-rows: max-content; align-content: start; gap: 4px; padding: 4px 0 calc(24px + env(safe-area-inset-bottom, 0px)); }
+    .gpop__ph { all: unset; cursor: pointer; position: relative; display: block; width: 100%; height: 0; padding-top: 75%; overflow: hidden; background: var(--paper-2); box-sizing: border-box; }
+    .gpop__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gpop__ph img.gpop__bl { filter: blur(9px) saturate(.92); transform: scale(1.08); }
+    .gpop__lk { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; background: rgba(10,14,16,.28); }
+    .gpop__lk svg { width: 20px; height: 20px; }
+    .gpop__big:not([hidden]) { position: absolute; inset: 56px 0 0; display: flex; align-items: center; justify-content: center; background: var(--paper); padding: 12px; }
+    .gpop__big img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .gpop__bx { position: absolute; top: 8px; inset-inline-end: 8px; }
+  }
 
   @media (min-width: 900px) {
     /* DESKTOP: μία μεγάλη αριστερά, τέσσερα πλακίδια δεξιά. Η ίδια σειρά
@@ -1308,11 +1343,13 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
   .bar__go { flex: 1.5; background: var(--ink); color: var(--paper); }
   .bar svg { width: 17px; height: 17px; }
   .bar__i[href^='https://wa.me'] { color: var(--wa-green); }
-  @media (min-width: 900px) { .bar { display: none; } }
+  /* the action bar (Call) stays up to 1023 px: the price box hides its phone line below 1024, so between 900 and 1023
+     the page had no call link at all (rules-phone P-36, found 2026-12-02) */
+  @media (min-width: 1024px) { .bar { display: none; } }
   /* the fixed bar must not cover the end of the page (Sergei 2026-12-01 «скрол в конце не доходит до конца»): room for it under the footer */
-  @media (max-width: 899px) { :global(body:has(.bar)) { padding-bottom: calc(var(--bar-h, 64px) + env(safe-area-inset-bottom, 0px)); } }
+  @media (max-width: 1023px) { :global(body:has(.bar)) { padding-bottom: calc(var(--bar-h, 64px) + env(safe-area-inset-bottom, 0px)); } }
   /* Χώρος ώστε η μπάρα να μην κρύβει το τέλος της σελίδας. */
-  @media (max-width: 899px) { .prop { padding-bottom: 60px; } }
+  @media (max-width: 1023px) { .prop { padding-bottom: 60px; } }
 
   /* ═══ ΠΑΡΑΘΥΡΟ ΕΠΙΣΚΕΨΗΣ ═══ */
   .modal { border: 1px solid var(--line); padding: var(--s5); max-width: 380px; width: calc(100% - 2 * var(--gut));
@@ -2137,6 +2174,8 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
     gpop.addEventListener('cancel', (e) => { if (!gbig.hidden) { e.preventDefault(); gbig.hidden = true; } });
   }
   if (location.hash === '#photos' && desk.matches) openPop();
+  // phones and tablets: the «All photos · N» button over the gallery opens the same window (Sergei 2026-12-03, Q4)
+  document.querySelector('[data-gpop-open]')?.addEventListener('click', () => { openPop(); });
 
   // ── «All N features»: every feature is already in the HTML; this only shows/hides them.
   document.querySelectorAll<HTMLButtonElement>('.fall').forEach((b) => b.addEventListener('click', () => {

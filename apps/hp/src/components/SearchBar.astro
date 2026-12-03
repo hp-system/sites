@@ -365,6 +365,12 @@ import { ui } from '../lib/listing';
   }
   .search[data-id-mode] .search__f { opacity: .38; }
   .search[data-id-mode] .search__more { opacity: .38; }
+  /* phones: the select's words are 22 px high; a layer around them makes the tap area 46 px without moving anything
+     (rules-phone P-07, Sergei 2026-12-03). From 760 px the whole cell is the tap area (below). */
+  @media (max-width: 759px) {
+    .search__f :global(.sel__btn) { position: relative; }
+    .search__f :global(.sel__btn)::after { content: ''; position: absolute; inset: -12px -13px; }
+  }
 
   @media (min-width: 760px) {
     /* 🪤 ΕΔΩ ΚΡΥΒΟΤΑΝ ΤΟ ΛΑΘΟΣ. Ο βασικός κανόνας πήρε `-50%`, αλλά αυτό το

@@ -169,7 +169,7 @@ const jsonLd: unknown[] = [
       {page.id === 'P21' && <HalkidikiCoast />}   {/* the coast drawn in one line (Sergei 2026-11-30) */}
       <div class="gp__txt">
         <nav class="gp__crumb" aria-label={t(lang, 'a11y.crumb')}>
-          {crumbs.map((c, i, a) => (<>{i > 0 && <span aria-hidden="true"> · </span>}{c.url && i < a.length - 1 ? <a href={c.url}>{c.name}</a> : <span aria-current={i === a.length - 1 ? 'page' : undefined}>{c.name}</span>}</>))}
+          {crumbs.map((c, i, a) => (<>{i > 0 && <span aria-hidden="true"> › </span>}{c.url && i < a.length - 1 ? <a href={c.url}>{c.name}</a> : <span aria-current={i === a.length - 1 ? 'page' : undefined}>{c.name}</span>}</>))}
         </nav>
         {/* Exclusive: «Exclusive» small on top, the rest large on one line (Sergei 2026-11-16); the H1 text stays whole */}
         {luxH1 ? <h1 class="t-display gp__h1 gp__h1--split"><span class="gp__h1k">{luxH1[0]}</span><span class="sr-only">: </span><span class="gp__h1m">{luxH1[1]}</span></h1>
@@ -421,6 +421,8 @@ const jsonLd: unknown[] = [
   @media (max-width: 1023px) {
     .gp__top { padding-top: 16px; }
     .gp--lux .gp__top { min-height: 0; padding-block: 16px 40px; }
+    /* the coast guide: its line is hidden under 1024 px, so the words need not be centred in 560 px (rules-phone P-03) */
+    .gp__top--coast { min-height: 0; align-content: start; }
   }
 </style>
 

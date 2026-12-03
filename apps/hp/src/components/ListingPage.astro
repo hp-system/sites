@@ -182,7 +182,7 @@ const jsonLd: unknown[] = spec ? [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: h1, url: abs(pathFor(lang)) + selfQuery, inLanguage: lang },
   ...(res.items.length ? [itemList] : []),
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-    itemListElement: crumbList.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(c.url ? { item: abs(c.url) } : {}) })) },
+    itemListElement: (crumbList as { name: string; url?: string }[]).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(c.url ? { item: abs(c.url) } : {}) })) },
 ];
 
 // ── Δήμοι για το υποσέλιδο (ίδιο μοτίβο με την αρχική).

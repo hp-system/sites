@@ -29,6 +29,7 @@ import { contentUrl, pageExists } from '../lib/pages';
 import { brand } from '../brand/index';
 import { waHref } from '../lib/contact';
 import { AREA_PAGES, areaUrl, areaPath, type AreaPage } from '../content/areas/en';
+import { specTitle } from '../lib/seo-pages';
 
 interface Props { page: AreaPage }
 const { page } = Astro.props;
@@ -110,7 +111,7 @@ if (cards.length) {
   });
 }
 ---
-<Base lang={lang} title={`${page.title} | ${brand.name}`} description={page.description}
+<Base lang={lang} title={specTitle(page.title, brand.name)} description={page.description}
       pathFor={pathFor} langs={['en']} jsonLd={jsonLd}>
   <Header lang={lang} solid pathFor={pathFor} />
   <MobileMenu lang={lang} pathFor={pathFor} munis={munis.map((m) => ({ name: m.name, n: 0, key: m.key }))} total={0} />

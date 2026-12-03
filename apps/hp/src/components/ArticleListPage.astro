@@ -1,4 +1,5 @@
 ---
+import { specTitle } from '../lib/seo-pages';
 // ═══════════════════════════════════════════════════════════════════════════
 // ARTICLE LIST — /en/articles/{all-news | business-news | buyers | constructors-news}.
 // Approved mockup (George 20/10/2026): one large article on top, then a 3-column grid.
@@ -33,8 +34,8 @@ const url = categoryUrl(category, page);
 const pathFor = (l: Lang) => (l === 'en' ? url : listUrl(l));
 const name = categoryName(category);
 const title = category === 'all-news'
-  ? `Articles about buying property in Halkidiki and Greece${page > 1 ? ` — page ${page}` : ''} | ${brand.name}`
-  : `${name} — articles${page > 1 ? ` — page ${page}` : ''} | ${brand.name}`;
+  ? specTitle(`Articles about buying property in Halkidiki and Greece${page > 1 ? ` — page ${page}` : ''}`, brand.name)
+  : specTitle(`${name} — articles${page > 1 ? ` — page ${page}` : ''}`, brand.name);
 const description = category === 'all-news'
   ? 'Guides, taxes, market trends and practical advice for buying, owning and selling property in Halkidiki and Greece.'
   : `${name}: guides and news about property in Halkidiki and Greece.`;

@@ -86,5 +86,7 @@ const panel = heads.length > 1 || side;
   .rp--plain .rp__in--solo .rp__txt { margin-inline: auto; }
   .rp--plain .rp__txt :global(h2), .rp--plain .rp__txt :global(h3) { font-weight: 300; color: var(--ink); }
   .rp--plain .rp__txt :global(h3) { font-size: var(--fs-s2); margin-top: var(--s6); }
+  /* h2 had no size of its own here (the browser's 1.5 em = 25.5 px, between the tokens): the info pages' prose size (rules-phone P-01, D-01) */
+  .rp__txt :global(h2) { font-size: var(--fs-s2); line-height: 1.25; }
   .rp--plain .rp__side :global(nav) { background: transparent; box-shadow: none; }
 </style>

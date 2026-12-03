@@ -18,6 +18,15 @@ jobs:
       - run: pnpm run check
       - run: pnpm run build
       - run: pnpm run test
+      # Every page, 9 languages, at 390 and 1280 px against the rules in ssot (fe-rules-index): the built site + the
+      # test CRM. Chrome is on the runner (playwright-core, no browser download). The report goes to the run summary.
+      - name: rule check (every page)
+        working-directory: apps/hp
+        run: node scripts/rules/check.mjs --report rules-report.md
+      - name: rule check report
+        if: always()
+        working-directory: apps/hp
+        run: test -f rules-report.md && cat rules-report.md >> "$GITHUB_STEP_SUMMARY" || true
   # The site is deployed from its own folder with its own lockfile (apps/hp/Dockerfile):
   # build that exact image, so a stale apps/hp/pnpm-lock.yaml fails here, not on the server.
   hp-image:

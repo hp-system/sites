@@ -119,9 +119,9 @@ if (cards.length) {
     <section class="wrap a-top">
       <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
         <a href={prefix(lang) || '/'}>{brand.name}</a>
-        <span aria-hidden="true">·</span>
+        <span aria-hidden="true">›</span>
         <a href={listUrl(lang)}>Property for sale</a>
-        <span aria-hidden="true">·</span>
+        <span aria-hidden="true">›</span>
         <span>{page.name}</span>
       </nav>
       <h1 class="t-display a-h1">{page.h1}</h1>
@@ -235,6 +235,7 @@ if (cards.length) {
   .crumb a { color: var(--ink-2); text-decoration: none; }
   .crumb a:hover { text-decoration: underline; }
   .a-top { padding-top: var(--s5); padding-bottom: var(--s6); }
+  @media (max-width: 1023px) { .a-top { padding-top: 12px; } }   /* rules-phone P-03 */
   .a-h1 { margin: var(--s4) 0 var(--s4); max-width: 22ch; }
   .a-lead { font-size: var(--fs-s0); line-height: 1.55; color: var(--ink-2); max-width: 64ch; margin: 0; }
   .a-from { margin-top: var(--s6); }

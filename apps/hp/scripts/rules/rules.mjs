@@ -14,6 +14,12 @@ export const LAYOUT_ONLY = [
     why: 'list filters and sort on phones', agreed: 'as above' },
   { sel: '.search__more--short, .search__more--long, .search__golabel', on: 'both', instead: 'the same button with a shorter or longer label',
     why: 'home search bar: short labels where the row is narrow', agreed: 'D-20261201-SS-1 (labels of one control)' },
+  { sel: '.lres__d', on: 'desktop', instead: 'phone: sort in the tool row (.list .tools); no per-page — the pager is enough',
+    why: 'list results row: sort and per page on desktop', agreed: 'L1 (sort) Sergei 2026-12-01; per page: Sergei 2026-12-03 (Q4)' },
+  { sel: 'main.prop > .bar', on: 'phone', instead: 'desktop: the price box with the request form and the phone number in the header',
+    why: 'property action bar (viewing · WhatsApp · Call) — chrome, not content', agreed: 'L4, D-20261201-SS-1 (2026-12-01)' },
+  { sel: '.gal__all', on: 'phone', instead: 'desktop: a click on a gallery photo opens the same all-photos window',
+    why: 'property page: the button that opens the all-photos grid on touch screens', agreed: 'Sergei 2026-12-03 (Q4 in rules-phone §18)' },
 ];
 export const LAYOUT_SELECTORS = LAYOUT_ONLY.map((l) => l.sel);
 
@@ -27,6 +33,9 @@ const EXEMPT = [
   /@ span\.cx__pw$/,   // Construction: the one word sized to its neighbours (canon-exception in the CSS, desktop)
 ];
 const EXEMPT_SIZE = (sample) => EXEMPT.some((r) => r.test(sample));
+// desktop only: the home line «One signature from you» is fitted to the width (Sergei 2026-12-03, Q6 in rules-phone §18)
+const DESK_EXEMPT = (sample, path) => HOME(path) && /@ p\.t-h2$/.test(sample);
+const LOGIN = (path) => /^\/(?:(?:en|ru|de|tr|he|bg|ro|sr)\/)?login\/?$/.test(path);
 const HOME = (path) => /^\/(en|ru|de|tr|he|bg|ro|sr)?$/.test(path);
 const CONTROL = (sel) => /^(button|input|select|summary|textarea)\b/.test(sel) || /\.(btn|btnw)\b/.test(sel);
 
@@ -71,20 +80,20 @@ export const RULES = [
     },
   },
   {
-    id: 'P-02', title: 'Phone page title (H1): 28 px; property title 22 px', doc: 'fe-rules-phone P-02 (Sergei 2026-12-02)',
+    id: 'P-02', title: 'Phone page title (H1): 28 px; property and sign-in title 22 px', doc: 'fe-rules-phone P-02 (Sergei 2026-12-02; sign-in 22 px: 2026-12-03, Q7)',
     check: (m, pg) => {
-      const want = pg.kind === 'property' ? 22 : 28;
+      const want = pg.kind === 'property' || LOGIN(pg.path) ? 22 : 28;
       return m.phone.h1 && m.phone.h1.px !== want ? `H1 ${m.phone.h1.px}px, want ${want}px («${m.phone.h1.text.slice(0, 40)}»)` : null;
     },
   },
   {
-    id: 'P-03', title: 'Phone: the title starts at most 24 px under the header', doc: 'fe-rules-phone P-03 (Sergei 2026-12-02 «пустое пространство уменьшить в 2 раза»)',
-    // the home (hero photo with the title on it) and the property page (photos first) start differently by design
-    applies: (pg) => pg.kind !== 'property' && !HOME(pg.path),
+    id: 'P-03', title: 'Phone: at most 24 px of empty space under the header', doc: 'fe-rules-phone P-03 (Sergei 2026-12-02 «над заголовками пустое пространство … уменьшить в 2 раза»)',
+    // measured to the first thing the page shows (its label, title, photo); the home's hero photo and the property's
+    // photos start right under the header by design, so they pass by the same measure
     check: (m) => {
-      if (!m.phone.h1) return null;
-      const gap = Math.round(m.phone.h1.top - m.phone.headerBottom);
-      return gap > 24 || gap < 0 ? `${gap} px from the header to «${m.phone.h1.text.slice(0, 40)}»` : null;
+      if (m.phone.firstTop == null) return null;
+      const gap = Math.round(m.phone.firstTop - m.phone.headerBottom);
+      return gap > 24 ? `${gap} px of empty space under the header (title «${(m.phone.h1?.text ?? '').slice(0, 40)}»)` : null;
     },
   },
   {
@@ -92,7 +101,8 @@ export const RULES = [
     check: (m) => {
       const out = [];
       if (m.phone.crumbs.some((c) => !c.inEnd)) out.push('phone: a breadcrumb is not in the end block');
-      if (m.desk.crumbs.some((c) => c.inEnd)) out.push('desktop: a breadcrumb is in the phone end block');
+      // desktop may repeat the breadcrumb above the footer (the «dir» bar of the mockup) — but never only there
+      if (m.desk.crumbs.length && m.desk.crumbs.every((c) => c.inEnd)) out.push('desktop: the breadcrumb is only at the end');
       if (m.phone.crumbs.length && !m.desk.crumbs.length) out.push('phone has a breadcrumb, desktop has none');
       if (m.desk.crumbs.length && !m.phone.crumbs.length) out.push('desktop has a breadcrumb, phone has none');
       return out.length ? out.join(' · ') : null;
@@ -107,8 +117,8 @@ export const RULES = [
     check: (m) => (m.phone.hdr.length ? `header shows ${m.phone.hdr.join(', ')}` : null),
   },
   {
-    id: 'P-07', title: 'Phone tap targets: buttons and fields ≥ 44 px high, list links ≥ 24 px', level: 'open',
-    doc: 'fe-rules-phone P-07 (proposed; waits for Sergei — until then reported, not failing)',
+    id: 'P-07', title: 'Phone tap targets: buttons and fields ≥ 44 px high, list links ≥ 24 px',
+    doc: 'fe-rules-phone P-07 (Sergei 2026-12-03, Q1)',
     check: (m) => {
       const bad = m.phone.taps.filter((t) => (CONTROL(t.sel) ? t.h < 44 : t.h < 24));
       if (!bad.length) return null;
@@ -119,8 +129,8 @@ export const RULES = [
   // ── D: desktop (rules-desktop) — measured at 1280 × 800 ──────────────────────────────────────────────────────
   {
     id: 'D-01', title: 'Desktop type sizes only the 7 tokens', doc: 'fe-rules-index (desktop rulebook to write) D-01 (tokens.css from 760 px)',
-    check: (m) => {
-      const bad = Object.entries(m.desk.sizes).filter(([px]) => !DESK_SIZES.includes(Number(px)) && !EXEMPT_SIZE(m.desk.sizes[px]));
+    check: (m, pg) => {
+      const bad = Object.entries(m.desk.sizes).filter(([px]) => !DESK_SIZES.includes(Number(px)) && !EXEMPT_SIZE(m.desk.sizes[px]) && !DESK_EXEMPT(m.desk.sizes[px], pg.path));
       return bad.length ? bad.map(([px, ex]) => `${px}px «${ex}»`).join(' · ') : null;
     },
   },

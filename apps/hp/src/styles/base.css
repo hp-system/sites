@@ -235,3 +235,16 @@ dialog[data-sheet='side']:not([open]) { translate: 100% 0; }
 /* a heading's «Topic: subject» shows as two lines, the colon hidden (lib/heading-colon.ts, Sergei 2026-12-02) */
 .h-col { display: block; }
 .h-col::first-letter { text-transform: uppercase; }
+
+/* ── Tap areas on touch widths (rules-phone P-07, Sergei 2026-12-03 Q1): controls ≥ 44 px, links in lists ≥ 24 px.
+   The look stays: the extra room is padding that a negative margin (blocks) or the line box (inline links) takes
+   back, so nothing moves — only the area a finger can hit grows. Links inside running text are exempt. ── */
+@media (max-width: 1023px) {
+  .fbrand__addr > a { min-height: 24px; display: flex; align-items: center; }
+  .fcookie { padding-block: 12px !important; margin-block: -12px; }
+  .m-crumbs > nav a, .m-crumbs nav a, nav.crumb a, nav.gp__crumb a { padding-block: 4px; margin-block: -4px; }
+  .card .title a, .muni__l a, .pr__all, .pct { padding-block: 4px; margin-block: -4px; }
+  .sa__links a, .a-links a, ul.links a, .src a, .pw-mx a, .gp__kl a, .ct__row, .side-box a { padding-block: 4px; margin-block: -4px; }
+  .c-chk label { padding-block: 10px; margin-block: -10px; }   /* the calculator's check boxes: the whole label is the target */
+  .faq summary { padding-block: 9px; margin-block: -9px; }
+}

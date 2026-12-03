@@ -684,9 +684,9 @@ if (faqItems.length) {
           <div>
             <nav class="crumb prt-hd__crumb" aria-label={t(lang, 'a11y.crumb')}>
               {crumbs.slice(0, -1).map((c, i) => (
-                <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+                <>{i > 0 && <span aria-hidden="true">›</span>}<a href={c.path}>{c.name}</a></>
               ))}
-              <span aria-hidden="true">·</span><span aria-current="page">{short}</span>
+              <span aria-hidden="true">›</span><span aria-current="page">{short}</span>
             </nav>
             <h1 class="prt-hd__h">{d.h1}</h1>
           </div>
@@ -701,9 +701,9 @@ if (faqItems.length) {
         <div class="ppt__in">
           <nav class="crumb ppt__crumb" aria-label={t(lang, 'a11y.crumb')}>
             {crumbs.slice(0, -1).map((c, i) => (
-              <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+              <>{i > 0 && <span aria-hidden="true">›</span>}<a href={c.path}>{c.name}</a></>
             ))}
-            <span aria-hidden="true">·</span><span aria-current="page">{short}</span>
+            <span aria-hidden="true">›</span><span aria-current="page">{short}</span>
           </nav>
           <h1 id="ppt-h" class="t-display info-h1 ppt__h">{d.h1}</h1>
           {d.lead && <p class="ppt__lead">{d.lead.split(/(?<=[.!?])\s+/).map((x) => <span>{x}</span>)}</p>}
@@ -720,9 +720,9 @@ if (faqItems.length) {
         <div class="ppt__in">
           <nav class="crumb ppt__crumb" aria-label={t(lang, 'a11y.crumb')}>
             {crumbs.slice(0, -1).map((c, i) => (
-              <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+              <>{i > 0 && <span aria-hidden="true">›</span>}<a href={c.path}>{c.name}</a></>
             ))}
-            <span aria-hidden="true">·</span><span aria-current="page">{short}</span>
+            <span aria-hidden="true">›</span><span aria-current="page">{short}</span>
           </nav>
           <h1 id="ppt-h" class="t-display info-h1 ppt__h">{fresh?.h1 ?? d.h1}</h1>
           {/* Sergei 2026-11-27: the lead in lines, one sentence each; a page with its own brief (Sell) shows the brief's intro */}
@@ -772,9 +772,9 @@ if (faqItems.length) {
         <div class="one__in">
           <nav class="crumb one__crumb" aria-label={t(lang, 'a11y.crumb')}>
             {crumbs.slice(0, -1).map((c, i) => (
-              <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+              <>{i > 0 && <span aria-hidden="true">›</span>}<a href={c.path}>{c.name}</a></>
             ))}
-            <span class="w1-d" aria-hidden="true">·</span><span class="w1-d" aria-current="page">{short}</span>
+            <span class="w1-d" aria-hidden="true">›</span><span class="w1-d" aria-current="page">{short}</span>
           </nav>
           <h1 id="one-h" class="t-display info-h1 one__h">{fresh?.h1 ?? d.h1}</h1>
           {d.lead && <p class="one__lead">{d.lead}</p>}
@@ -797,9 +797,9 @@ if (faqItems.length) {
           <div class="ctb__hd">
             <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
               {crumbs.slice(0, -1).map((c, i) => (
-                <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+                <>{i > 0 && <span aria-hidden="true">›</span>}<a href={c.path}>{c.name}</a></>
               ))}
-              <span class="w1-d" aria-hidden="true">·</span><span class="w1-d" aria-current="page">{short}</span>
+              <span class="w1-d" aria-hidden="true">›</span><span class="w1-d" aria-current="page">{short}</span>
             </nav>
             <h1 id="ctb-h" class="t-display info-h1">{fresh?.h1 ?? d.h1}</h1>
             {/* a page with its own brief (Sell, Sergei 2026-11-19 «сделай форму в шапке, как мы уже делали»): its intro */}
@@ -831,9 +831,9 @@ if (faqItems.length) {
           <div class="ftb__l">
             <nav class="crumb ftb__crumb" aria-label={t(lang, 'a11y.crumb')}>
               {crumbs.slice(0, -1).map((c, i) => (
-                <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+                <>{i > 0 && <span aria-hidden="true">›</span>}<a href={c.path}>{c.name}</a></>
               ))}
-              <span aria-hidden="true">·</span><span aria-current="page">{short}</span>
+              <span aria-hidden="true">›</span><span aria-current="page">{short}</span>
             </nav>
             <h1 id="ftb-h" class="ftb__h">{d.h1}</h1>
             {readPre && <div class="ftb__p" set:html={readPre} />}
@@ -861,9 +861,9 @@ if (faqItems.length) {
       <div class="w1-top__txt">
         <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
           {crumbs.slice(0, -1).map((c, i) => (
-            <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+            <>{i > 0 && <span aria-hidden="true">›</span>}<a href={c.path}>{c.name}</a></>
           ))}
-          <span class="w1-d" aria-hidden="true">·</span><span class="w1-d" aria-current="page">{short}</span>
+          <span class="w1-d" aria-hidden="true">›</span><span class="w1-d" aria-current="page">{short}</span>
         </nav>
         <h1 class="t-display info-h1">{h1Pre2(fresh?.h1 ?? d.h1) ? <><span class="info-h1k">{h1Pre2(fresh?.h1 ?? d.h1)}</span> <span class="info-h1m">{brand.name}</span></> : fresh?.h1 ?? d.h1}</h1>
         {fresh ? <SpecText page={fresh} part="intro" lang={lang} /> : d.lead ? <p class="info-lead">{d.lead}</p> : headPre && <div class="info-lead info-lead--pre" set:html={headPre} />}
@@ -903,9 +903,9 @@ if (faqItems.length) {
         <div class="ppt__in">
           <nav class="crumb ppt__crumb" aria-label={t(lang, 'a11y.crumb')}>
             {crumbs.slice(0, -1).map((c, i) => (
-              <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+              <>{i > 0 && <span aria-hidden="true">›</span>}<a href={c.path}>{c.name}</a></>
             ))}
-            <span aria-hidden="true">·</span><span aria-current="page">{short}</span>
+            <span aria-hidden="true">›</span><span aria-current="page">{short}</span>
           </nav>
           <h1 id="ppt-h" class="t-display info-h1 ppt__h">{h1Pre2(fresh?.h1 ?? d.h1) ? <><span class="info-h1k">{h1Pre2(fresh?.h1 ?? d.h1)}</span> <span class="info-h1m">{brand.name}</span></> : fresh?.h1 ?? d.h1}</h1>
           {/* no line under the title: «It goes to our advisers…» belongs to the form, not here (Sergei 2026-12-01) */}
@@ -1083,9 +1083,9 @@ if (faqItems.length) {
       <div class="w1-top__txt">
         <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
           {crumbs.slice(0, -1).map((c, i) => (
-            <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+            <>{i > 0 && <span aria-hidden="true">›</span>}<a href={c.path}>{c.name}</a></>
           ))}
-          <span class="w1-d" aria-hidden="true">·</span><span class="w1-d" aria-current="page">{short}</span>
+          <span class="w1-d" aria-hidden="true">›</span><span class="w1-d" aria-current="page">{short}</span>
         </nav>
         <h1 class="t-display info-h1">{h1Pre2(d.h1) ? <><span class="info-h1k">{h1Pre2(d.h1)}</span> <span class="info-h1m">{brand.name}</span></> : d.h1}</h1>
         {d.lead && <p class="info-lead">{d.lead}</p>}
@@ -1108,8 +1108,10 @@ if (faqItems.length) {
     <header class="wrap info-top">
       <nav class="crumb" aria-label={t(lang, 'a11y.crumb')}>
         {crumbs.slice(0, -1).map((c, i) => (
-          <>{i > 0 && <span aria-hidden="true">·</span>}<a href={c.path}>{c.name}</a></>
+          <>{i > 0 && <span aria-hidden="true">›</span>}<a href={c.path}>{c.name}</a></>
         ))}
+        {/* the services hub names itself in its breadcrumb, on every width (Sergei 2026-12-03, Q2) */}
+        {hub && <><span aria-hidden="true">›</span><span aria-current="page">{short}</span></>}
       </nav>
       {hub && <p class="w1-d svc-eb">{short}</p>}
       <h1 class="t-display info-h1">{h1Pre2(fresh?.h1 ?? d.h1) ? <><span class="info-h1k">{h1Pre2(fresh?.h1 ?? d.h1)}</span> <span class="info-h1m">{brand.name}</span></> : fresh?.h1 ?? d.h1}</h1>
@@ -1233,8 +1235,9 @@ if (faqItems.length) {
     {w1 && (
     <nav class="w1-dir w1-d" aria-label={t(lang, 'a11y.crumb')}>
       <div class="wrap w1-dir__in">
-        <a href={prefix(lang) || '/'} aria-label={brand.name}>{brand.name}</a>
-        {d.parents.map((c) => <><span aria-hidden="true">›</span><a href={c.path}>{c.name}</a></>)}
+        {/* the same names as the breadcrumb at the top (a brief's own names, rule 15) — the bar said «Υπηρεσίες για
+            αγοραστές» where the top said «Υπηρεσίες αγοραστών» (rules-cross-device X-01, 2026-12-03) */}
+        {crumbs.slice(0, -1).map((c, i) => <>{i > 0 && <span aria-hidden="true">›</span>}<a href={c.path} aria-label={i === 0 ? brand.name : undefined}>{c.name}</a></>)}
         <span aria-hidden="true">›</span><span aria-current="page">{short}</span>
       </div>
     </nav>
@@ -1331,7 +1334,13 @@ if (faqItems.length) {
 
   .info-grid { display: grid; gap: var(--s7); padding-top: var(--s5); padding-bottom: var(--s7); }
   @media (min-width: 1000px) { .info-grid { grid-template-columns: minmax(0, 1fr) 300px; } }
-  .info-side { display: none; }
+  /* under 1000 px the side boxes stay on the page (same content on every device, D-20261201-SS-1; rules-cross-device X-01):
+     «On this page» above the text, the other boxes after it */
+  @media (max-width: 999px) {
+    .info-side { display: contents; }
+    .info-side > nav.side-box { order: -1; padding-bottom: 0; }
+    .info-side > .side-box:not(nav) { order: 1; }
+  }
   @media (min-width: 1000px) { .info-side { display: block; position: sticky; top: var(--s5); align-self: start; } }
   .side-box { border-top: 1px solid var(--ink); padding: var(--s3) 0 var(--s5); }
   .side-box ul { list-style: none; margin: var(--s2) 0 0; padding: 0; display: grid; gap: 6px; font-size: var(--fs-s0); }
@@ -1690,7 +1699,7 @@ if (faqItems.length) {
     .ppt.cx { padding-block: 12px 40px; }
     .info-top { padding-top: 12px; }
     .info-h1 { margin-top: 8px; }
-    .prt-hd { padding-top: 16px; }
+    .prt-hd { padding-top: 12px; }   /* rules-phone P-03: ≤ 24 px of empty space under the header */
   }
 </style>
 

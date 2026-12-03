@@ -190,14 +190,62 @@ const partnersL = partnersPg ? linkTo(partnersPg.data.path) || partnersPg.data.h
 </div>
 
 <style>
-  @media (min-width: 1024px) {
-    .co { display: block; }
-    .co-lbl { margin: 0; font-size: var(--fs-s-1); font-weight: 600; line-height: 1.4; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
+  /* ── the look, on every width (phones too: until 2026-12-03 every rule sat inside the 1024 px block and phones got the
+     hub unstyled — words glued together, rules-cross-device X-04). Layout per width follows. ── */
+  .co { display: block; }
+  .co-lbl { margin: 0; font-size: var(--fs-s-1); font-weight: 600; line-height: 1.4; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
     .co-lbl--dk { color: rgba(255,255,255,.55); }
     .co-more { margin: 16px 0 0; font-size: var(--fs-s0); }
     .co-lnkd { color: rgba(255,255,255,.62); text-decoration: none; transition: color .15s ease; }
     .co-lnkd:hover { color: #fff; }
+  .co-fct { margin: 0; }
+  .co-fct b { display: block; font-size: var(--fs-s1); font-weight: 300; letter-spacing: -.012em; line-height: 1.2; color: var(--ink); }
+  .co-fct span { display: block; margin-top: 6px; font-size: var(--fs-s0); line-height: 1.5; color: var(--muted); }
+  .co-vals { background: var(--ink-deep); color: #fff; }
+  .co-zh { margin: 14px 0 0; font-size: var(--fs-s3); font-weight: 300; line-height: 1.16; letter-spacing: -.016em; color: inherit; }
+  .co-ppl .co-zh { color: var(--ink); }
+  .co-sx { margin: 0; }
+  .co-sx b { display: block; font-size: var(--fs-s3); font-weight: 300; line-height: 1.16; letter-spacing: -.016em; }
+  .co-sx span { display: block; margin-top: 14px; font-size: var(--fs-s0); line-height: 1.6; color: rgba(255,255,255,.72); max-width: 56ch; }
+  .co-ppl__p { margin: 18px 0 0; font-size: var(--fs-s0); line-height: 1.65; color: var(--muted); max-width: 48ch; }
+  .co-ppl__q { margin: 0; font-size: var(--fs-s3); font-weight: 300; line-height: 1.2; letter-spacing: -.016em; color: var(--ink); }
+  .co-prt__h { margin: 6px 0 0; font-size: var(--fs-s2); font-weight: 300; letter-spacing: -.016em; line-height: 1.2; color: var(--ink); }
+  .co-prt__p { margin: 6px 0 0; font-size: var(--fs-s0); line-height: 1.6; color: var(--muted); }
+  .co-prt .co-prt__hd { display: block; text-align: center; }
+  .co-prt .co-prt__p { margin-inline: auto; max-width: 70ch; }
+  .co-prt__go { margin: 22px 0 0; text-align: center; }
+  .co-prt__btn { display: inline-flex; width: auto; padding: 0 28px; }
+  .co-doors-s { background: var(--paper-2); }
+  .co-door { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; box-sizing: border-box;
+    background: var(--paper); color: var(--ink); text-decoration: none; overflow: hidden; transition: background-color .25s ease, color .25s ease; }
+  .co-door.on { background: var(--ink-deep); color: #fff; }
+  .co-door b { display: block; font-size: var(--fs-s1); font-weight: 300; line-height: 1.15; letter-spacing: -.016em; }
+  .co-dp { display: block; margin-top: 12px; font-size: var(--fs-s0); line-height: 1.6; color: var(--muted); max-width: 40ch; transition: color .35s ease; }
+  .co-door.on .co-dp { color: rgba(255,255,255,.78); }
+  .co-dl { display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+  .co-ar { font-size: var(--fs-s0); letter-spacing: 0; transition: transform .3s ease; }
+  .co-door:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  :global([dir='rtl']) .co-ar { transform: scaleX(-1); }
 
+  /* ── phones and tablets (< 1024 px): the same blocks, stacked. The values are all shown one under another (no
+     dashes: rails and switches are swiped or stacked on phones, rules-phone P-05); the doors are full-width cards. ── */
+  @media (max-width: 1023px) {
+    .co-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; padding-top: 4px; padding-bottom: 40px; }
+    .co-vals, .co-ppl { padding: 48px 0; }
+    .co-vals__r { margin-top: 28px; }
+    .co-stack { display: grid; gap: 24px; }
+    .co-sx { padding-top: 24px; border-top: 1px solid rgba(255,255,255,.16); }
+    .co-sx span { margin-top: 8px; }
+    .co-bars { display: none; }
+    .co-ppl__q { margin-top: 24px; }
+    .co-prt { padding: 48px 0; }
+    .co-prt__mq { margin-top: 18px; }
+    .co-doors-s { padding: 40px 0 48px; }
+    .co-doors { display: grid; gap: 12px; }
+    .co-door { padding: 24px 22px; }
+  }
+
+  @media (min-width: 1024px) {
     /* ── facts: George's words, one line ── */
     .co-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 4px; padding-bottom: 48px; }
     .co-fct { margin: 0; padding: 0 24px; border-left: 1px solid var(--line); }

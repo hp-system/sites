@@ -6,5 +6,5 @@ interface Props { label: string; crumbs: { name: string; url?: string }[]; cls?:
 const { label, crumbs, cls } = Astro.props;
 ---
 <nav class:list={['crumb', cls]} aria-label={label}>
-  {crumbs.map((c, i) => (<>{i > 0 && <span aria-hidden="true">·</span>}{c.url ? <a href={c.url}>{c.name}</a> : <span>{c.name}</span>}</>))}
+  {crumbs.map((c, i) => (<>{i > 0 && <span aria-hidden="true">›</span>}{c.url ? <a href={c.url}>{c.name}</a> : <span>{c.name}</span>}</>))}
 </nav>

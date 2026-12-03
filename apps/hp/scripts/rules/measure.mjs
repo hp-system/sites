@@ -3,6 +3,8 @@
 
 /* eslint-disable no-undef */
 export function measure(layoutOnly = []) {
+  // entry animations (a title rising 14 px …) are run to their end: the page is measured as it rests
+  for (const an of document.getAnimations()) { try { if (an.effect?.getTiming().iterations !== Infinity) an.finish(); } catch { /* ignore */ } }
   const LAYOUT = layoutOnly.join(', ');
   // «on the page» = displayed, or inside a block that one tap opens on that width: a tab panel (desktop tabs,
   // phone cards), a closed <details>. A popup or the menu is not page content and is left out below.
@@ -72,6 +74,27 @@ export function measure(layoutOnly = []) {
   const header = document.querySelector('header.site-header');
   const hb = header ? header.getBoundingClientRect().bottom + scrollY : 0;
   const h1 = headings.find((h) => h.tag === 'h1');
+  // the first thing the page shows under the header (text, photo or icon) — the empty space above it is P-03's measure
+  let firstTop = null;
+  // the whole page under the header, not only <main>: the home's hero photo stands before <main>
+  const mainEl = document.body;
+  if (mainEl) {
+    const tw = document.createTreeWalker(mainEl, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    let seen = 0;
+    for (let n = tw.nextNode(); n && seen < 600; n = tw.nextNode()) {
+      const el = n.nodeType === 3 ? n.parentElement : n;
+      // text, a picture, or a block painted with a photo (CSS background)
+      const shows = n.nodeType === 3 ? /\S/.test(n.textContent)
+        : /^(IMG|SVG|PICTURE|VIDEO|svg|BUTTON|INPUT|SELECT)$/.test(n.tagName) || n.matches('.btn, .btnw') || (n.childElementCount < 40 && getComputedStyle(n).backgroundImage.startsWith('url('));
+      if (!shows) continue;
+      if (!isVis(el) || el.closest(`.sr-only, .m-crumbs, script, style, noscript, footer, ${CHROME}`)) continue;
+      const r = n.nodeType === 3 ? (() => { const rg = document.createRange(); rg.selectNodeContents(n); return rg.getBoundingClientRect(); })() : n.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) continue;
+      seen++;
+      const top = r.top + scrollY;
+      if (firstTop === null || top < firstTop) firstTop = top;
+    }
+  }
 
   // 4. breadcrumbs: where they stand (in the phone's end block or at the top)
   const crumbs = [...document.querySelectorAll('nav.crumb, nav.gp__crumb, .m-crumbs > nav')].filter(isVis).map((n) => ({
@@ -112,6 +135,8 @@ export function measure(layoutOnly = []) {
   const sizes = {};
   for (const el of visCache.keys()) {
     if (!visCache.get(el) || el.closest('.sr-only')) continue;
+    // only elements that hold text of their own (the cache also holds pictures and fields seen by other checks)
+    if (![...el.childNodes].some((n) => n.nodeType === 3 && /\S/.test(n.textContent))) continue;
     const r = el.getBoundingClientRect(); if (r.width <= 1 && r.height <= 1) continue;
     const px = Math.round(parseFloat(getComputedStyle(el).fontSize) * 10) / 10;
     if (!sizes[px]) sizes[px] = `${norm(el.textContent).slice(0, 40)} @ ${el.tagName.toLowerCase()}${typeof el.className === 'string' && el.className ? '.' + el.className.split(/\s+/).filter((c) => !c.startsWith('astro'))[0] : ''}`;
@@ -121,12 +146,26 @@ export function measure(layoutOnly = []) {
   const taps = [];
   for (const el of document.querySelectorAll('a[href], button, summary, input:not([type=hidden]), select, textarea, [role=button], [role=tab]')) {
     if (!isVis(el) || el.closest(CHROME + ', .sr-only') && !el.closest('header.site-header')) continue;
-    const r = el.getBoundingClientRect();
+    let r = el.getBoundingClientRect();
     if (r.width <= 1 || r.height <= 1 || el.closest('[inert]')) continue;
-    if (el.tagName === 'A' && el.closest('p, li p, td, .prose p, .desc') && getComputedStyle(el).display === 'inline') continue;
+    // the area a finger can hit, not only the element's own box: a field inside its <label> (a tap on the label
+    // focuses it), and a «stretched» link or button whose ::after (absolute, inset 0) covers its positioned block
+    const lab = el.matches('input, select, textarea') ? el.closest('label') : null;
+    const af = getComputedStyle(el, '::after');
+    const stretched = af.content !== 'none' && af.position === 'absolute' && /px$/.test(af.top) && /px$/.test(af.bottom);
+    const own = getComputedStyle(el).position !== 'static';
+    const cb = stretched && !own && af.top === '0px' && af.bottom === '0px' ? el.offsetParent : null;
+    for (const big of [lab, cb]) { if (!big) continue; const br = big.getBoundingClientRect(); if (br.height > r.height) r = br; }
+    // ::after placed around the element itself (inset: -11px …): the hit area is the element plus that margin
+    if (stretched && own) { const h = r.height - parseFloat(af.top) - parseFloat(af.bottom); if (h > r.height) r = { width: r.width, height: h }; }
+    // a link inside running text is exempt (rules-phone P-07): inline, and its parent has words of its own beside it
+    if (el.tagName === 'A' && getComputedStyle(el).display === 'inline'
+      && (el.closest('p, td, .desc') || [...el.parentElement.childNodes].some((n) => n.nodeType === 3 && /[\p{L}\p{N}]/u.test(n.textContent)))) continue;
     const cs = getComputedStyle(el); if (cs.pointerEvents === 'none' || cs.opacity === '0') continue;
     taps.push({ w: Math.round(r.width), h: Math.round(r.height), text: norm(el.textContent || el.getAttribute('aria-label') || el.getAttribute('placeholder') || '').slice(0, 30),
-      sel: el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.split(/\s+/).filter((c) => !c.startsWith('astro'))[0] : '') });
+      sel: el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.split(/\s+/).filter((c) => !c.startsWith('astro'))[0] : ''),
+      // where it sits: the nearest two ancestors that have a class (to find the block in the code)
+      in: (() => { const out = []; for (let a = el.parentElement; a && out.length < 2; a = a.parentElement) { const c = typeof a.className === 'string' ? a.className.split(/\s+/).filter((x) => x && !x.startsWith('astro'))[0] : ''; if (c) out.push(a.tagName.toLowerCase() + '.' + c); } return out.join(' < '); })() });
   }
 
   // 8. carousel controls shown (dashes / arrows) — phones swipe instead
@@ -141,7 +180,7 @@ export function measure(layoutOnly = []) {
     scrollW: document.documentElement.scrollWidth,
     texts: [...texts],
     small: small.slice(0, 20), smallCount: small.length,
-    headings, headerBottom: hb, h1: h1 ?? null, h1Count: document.querySelectorAll('h1').length,
+    headings, headerBottom: hb, firstTop, h1: h1 ?? null, h1Count: document.querySelectorAll('h1').length,
     crumbs, mainBottom,
     lang: document.documentElement.lang, dir: document.documentElement.dir,
   };

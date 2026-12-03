@@ -157,6 +157,11 @@ export function measure(layoutOnly = []) {
     if (!isVis(el) || el.closest(CHROME + ', .sr-only') && !el.closest('header.site-header')) continue;
     let r = el.getBoundingClientRect();
     if (r.width <= 1 || r.height <= 1 || el.closest('[inert]')) continue;
+    // an inline element: its line height plus its own padding — the glyph box (the browser's rect) takes the font's
+    // ascent, which differs between Windows and Linux for the same font file
+    { const ics = getComputedStyle(el);
+      if (ics.display === 'inline') { const fs = parseFloat(ics.fontSize); const lh = ics.lineHeight === 'normal' ? fs * 1.2 : parseFloat(ics.lineHeight);
+        r = { width: r.width, height: lh + parseFloat(ics.paddingTop) + parseFloat(ics.paddingBottom) }; } }
     // the area a finger can hit, not only the element's own box: a field inside its <label> (a tap on the label
     // focuses it), and a «stretched» link or button whose ::after (absolute, inset 0) covers its positioned block
     const lab = el.matches('input, select, textarea') ? el.closest('label') : null;

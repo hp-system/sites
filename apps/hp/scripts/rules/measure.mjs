@@ -187,7 +187,35 @@ export function measure(layoutOnly = []) {
   // 9. header contents shown
   const hdr = header ? [...header.querySelectorAll('.navlinks, .tel, .acct, .hlogin, .langslot')].filter(isVis).map((e) => e.className.split(/\s+/)[0]) : [];
 
+  // 10. SEO: what the head says, the structured data, images, links (rules-seo S-…)
+  const metaC = (sel) => document.head.querySelector(sel)?.getAttribute('content') ?? null;
+  const ld = []; let ldError = 0;
+  for (const sc of document.querySelectorAll('script[type="application/ld+json"]')) {
+    try { const j = JSON.parse(sc.textContent); for (const x of [].concat(j)) ld.push(...(x['@graph'] ?? [x])); } catch { ldError++; }
+  }
+  const ldRaw = [...document.querySelectorAll('script[type="application/ld+json"]')].map((x) => x.textContent).join('\n');
+  const imgs = [...document.querySelectorAll('main img, footer img')];
+  const bodyText = (document.querySelector('main')?.innerText ?? '');
+  const seo = {
+    title: document.title, titles: document.querySelectorAll('head title').length,
+    desc: metaC('meta[name="description"]'), descs: document.head.querySelectorAll('meta[name="description"]').length,
+    robots: metaC('meta[name="robots"]'),
+    canonical: [...document.head.querySelectorAll('link[rel="canonical"]')].map((l) => l.getAttribute('href')),
+    hreflang: Object.fromEntries([...document.head.querySelectorAll('link[rel="alternate"][hreflang]')].map((l) => [l.getAttribute('hreflang'), l.getAttribute('href')])),
+    lang: document.documentElement.getAttribute('lang'), dir: document.documentElement.getAttribute('dir'),
+    og: { title: metaC('meta[property="og:title"]'), description: metaC('meta[property="og:description"]'), image: metaC('meta[property="og:image"]'),
+          url: metaC('meta[property="og:url"]'), locale: metaC('meta[property="og:locale"]'), type: metaC('meta[property="og:type"]') },
+    twitter: metaC('meta[name="twitter:card"]'),
+    ldTypes: [...new Set(ld.flatMap((x) => [].concat(x?.['@type'] ?? [])))], ldError,
+    ldGeo: /"(latitude|longitude|geo)"\s*:/.test(ldRaw),
+    imgNoAlt: imgs.filter((i) => !i.hasAttribute('alt')).map((i) => (i.getAttribute('src') ?? '').slice(-50)).slice(0, 5),
+    jsLinks: [...document.querySelectorAll('a[href^="javascript:" i]')].length,
+    coords: (bodyText.replace(/\b\d{1,2}\.\d{1,2}\.\d{4}\b/g, '').match(/(?<![\d.,])\d{1,3}\.\d{4,}(?![\d.])/g) ?? []).slice(0, 3),
+    h1Text: norm(document.querySelector('h1')?.innerText ?? ''),
+  };
+
   return {
+    seo,
     sizes, taps, railCtl, hdr,
     glued,
     w: innerWidth,

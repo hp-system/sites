@@ -40,7 +40,7 @@ try {
   const pr = await checkPage('/en/halkidiki-property-prices', { types: ['Dataset'] });
   if (pr) {
     const v = visible(pr);
-    check('prices: homes table renders from data', /Homes: median price per m²/.test(v) && /<table[\s>][\s\S]*€[\d,]+/.test(pr), 'table with € values');
+    check('prices: homes table renders from data', /Homes\s*:\s*median price per m²/.test(v) && /<table[\s>][\s\S]*€[\d,]+/.test(pr), 'table with € values');
     check('prices: no "at least N listings"', !/at least \d+ listings?/i.test(v), 'no minimum-sample number');
     check('prices: note "updated continuously"', /updated continuously/.test(v), 'method note');
   }

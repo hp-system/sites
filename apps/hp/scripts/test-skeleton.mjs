@@ -36,7 +36,7 @@ try {
   const bad = [];
   for (const [k, path, h1] of urls) {
     const { status, html } = await get(4351, path);
-    const h = dec(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '');
+    const h = dec((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, ''));   // the hidden colon's spans (lib/heading-colon.ts)
     if (status !== 200 || !html.includes('SKELETON') || h !== h1) bad.push(`${k} ${status} ${path}`);
   }
   check(`on: all ${urls.length} registry URLs show their page`, bad.length === 0, bad.slice(0, 6).join(' · '));

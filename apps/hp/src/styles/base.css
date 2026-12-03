@@ -231,3 +231,7 @@ dialog[data-sheet='side']:not([open]) { translate: 100% 0; }
                   font-size: var(--fs-s-1); color: var(--muted) !important; text-shadow: none; }
 .m-crumbs > nav a { color: var(--ink-2) !important; text-decoration: none; }
 .m-crumbs > nav [aria-current='page'] { color: var(--ink) !important; }
+
+/* a heading's «Topic: subject» shows as two lines, the colon hidden (lib/heading-colon.ts, Sergei 2026-12-02) */
+.h-col { display: block; }
+.h-col::first-letter { text-transform: uppercase; }

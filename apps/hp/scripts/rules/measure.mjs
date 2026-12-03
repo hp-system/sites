@@ -91,7 +91,16 @@ export function measure(layoutOnly = []) {
       const r = n.nodeType === 3 ? (() => { const rg = document.createRange(); rg.selectNodeContents(n); return rg.getBoundingClientRect(); })() : n.getBoundingClientRect();
       if (r.width < 2 || r.height < 2) continue;
       seen++;
-      const top = r.top + scrollY;
+      // a text's top from CSS, not from the glyphs: the line box top + half the leading. The font's own ascent differs
+      // between Windows and Linux for the same file, so a glyph box would give another number in CI.
+      let top = r.top + scrollY;
+      if (n.nodeType === 3) {
+        const cs = getComputedStyle(el); const fs = parseFloat(cs.fontSize);
+        const lh = cs.lineHeight === 'normal' ? fs * 1.2 : parseFloat(cs.lineHeight);
+        const rects = (() => { const rg = document.createRange(); rg.selectNodeContents(n); return [...rg.getClientRects()]; })();
+        const line = rects[0] ?? r;
+        top = line.top + (line.height - lh) / 2 + (lh - fs) / 2 + scrollY;
+      }
       if (firstTop === null || top < firstTop) { firstTop = top; firstWhat = (n.nodeType === 3 ? `«${norm(n.textContent).slice(0, 24)}» in ` : '') + el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.split(/\s+/)[0] : ''); }
     }
   }

@@ -243,8 +243,11 @@ dialog[data-sheet='side']:not([open]) { translate: 100% 0; }
   .fbrand__addr > a { min-height: 24px; display: flex; align-items: center; }
   .fcookie { padding-block: 12px !important; margin-block: -12px; }
   .m-crumbs > nav a, .m-crumbs nav a, nav.crumb a, nav.gp__crumb a { padding-block: 4px; margin-block: -4px; }
-  .card .title a, .muni__l a, .pr__all, .pct { padding-block: 4px; margin-block: -4px; }
-  .sa__links a, .a-links a, ul.links a, .src a, .pw-mx a, .gp__kl a, .ct__row, .side-box a { padding-block: 4px; margin-block: -4px; }
+  .muni__l a, .pr__all, .pct { padding-block: 4px; margin-block: -4px; }
+  /* inline-block: the height comes from line-height, the same on every system (an inline box takes the font's own
+     ascent, which differs between Windows and Linux for the same file) */
+  .sa__links a, .a-links a, ul.links a, .src a, .pw-mx a, .gp__kl a, .side-box a, .card .title a { display: inline-block; padding-block: 4px; margin-block: -4px; }
+  .ct__row { padding-block: 4px; margin-block: -4px; }
   .c-chk label { padding-block: 10px; margin-block: -10px; }   /* the calculator's check boxes: the whole label is the target */
   .faq summary { padding-block: 9px; margin-block: -9px; }
 }

@@ -93,7 +93,7 @@ export const RULES = [
     check: (m) => {
       if (m.phone.firstTop == null) return null;
       const gap = Math.round(m.phone.firstTop - m.phone.headerBottom);
-      return gap > 24 ? `${gap} px of empty space under the header (title «${(m.phone.h1?.text ?? '').slice(0, 40)}»)` : null;
+      return gap > 24 ? `${gap} px of empty space under the header; first shown: ${m.phone.firstWhat}` : null;
     },
   },
   {
@@ -122,7 +122,7 @@ export const RULES = [
     check: (m) => {
       const bad = m.phone.taps.filter((t) => (CONTROL(t.sel) ? t.h < 44 : t.h < 24));
       if (!bad.length) return null;
-      const by = {}; for (const t of bad) { const k = `${t.sel} ${t.h}px`; by[k] = (by[k] ?? 0) + 1; }
+      const by = {}; for (const t of bad) { const k = `${t.sel} ${t.h}px in ${t.in}`; by[k] = (by[k] ?? 0) + 1; }
       return Object.entries(by).slice(0, 6).map(([k, n]) => `${k} ×${n}`).join(' · ');
     },
   },

@@ -75,7 +75,7 @@ export function measure(layoutOnly = []) {
   const hb = header ? header.getBoundingClientRect().bottom + scrollY : 0;
   const h1 = headings.find((h) => h.tag === 'h1');
   // the first thing the page shows under the header (text, photo or icon) — the empty space above it is P-03's measure
-  let firstTop = null;
+  let firstTop = null, firstWhat = '';
   // the whole page under the header, not only <main>: the home's hero photo stands before <main>
   const mainEl = document.body;
   if (mainEl) {
@@ -92,7 +92,7 @@ export function measure(layoutOnly = []) {
       if (r.width < 2 || r.height < 2) continue;
       seen++;
       const top = r.top + scrollY;
-      if (firstTop === null || top < firstTop) firstTop = top;
+      if (firstTop === null || top < firstTop) { firstTop = top; firstWhat = (n.nodeType === 3 ? `«${norm(n.textContent).slice(0, 24)}» in ` : '') + el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.split(/\s+/)[0] : ''); }
     }
   }
 
@@ -180,7 +180,7 @@ export function measure(layoutOnly = []) {
     scrollW: document.documentElement.scrollWidth,
     texts: [...texts],
     small: small.slice(0, 20), smallCount: small.length,
-    headings, headerBottom: hb, firstTop, h1: h1 ?? null, h1Count: document.querySelectorAll('h1').length,
+    headings, headerBottom: hb, firstTop, firstWhat, h1: h1 ?? null, h1Count: document.querySelectorAll('h1').length,
     crumbs, mainBottom,
     lang: document.documentElement.lang, dir: document.documentElement.dir,
   };

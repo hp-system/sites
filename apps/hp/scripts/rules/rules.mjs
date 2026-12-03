@@ -150,12 +150,16 @@ export const RULES = [
   },
 
   {
-    id: 'S-03', title: 'One title, set, at most 60 characters (indexable pages)', doc: 'fe-rules-seo S-03 (George rule 6) — length open until Sergei answers Q1', level: 'open',
+    id: 'S-03', title: 'One title, set, at most 60 characters (indexable pages; property pages: one title only)', doc: 'fe-rules-seo S-03 (George rule 6; Sergei 2026-12-03: the twin note stays even past 60)',
     applies: (pg, m) => selfCanonM(pg, m),
-    check: (m) => {
+    check: (m, pg) => {
       const t = m.desk.seo.title ?? ''; const n = [...t].length;
       if (m.desk.seo.titles !== 1 || !t.trim()) return `${m.desk.seo.titles} title tag(s), «${t}»`;
-      return n > 60 ? `${n} characters: «${t}»` : null;
+      if (n <= 60) return null;
+      // A property title is George's pattern word for word (61–63 in bg/ro/tr with a long municipality), plus
+      // « · <feature>» when another home shares its type, municipality and m² (#254). Sergei 2026-12-03: the note stays.
+      if (pg?.kind === 'property') return null;
+      return `${n} characters: «${t}»`;
     },
   },
   {

@@ -18,6 +18,7 @@ import { crmError } from '../../../lib/crmerror';
 import type { APIRoute } from 'astro';
 import { forwardIp } from '../../../lib/clientip';
 import { originHeader } from '../../../lib/origin';
+import { forgetMember } from '../../../lib/member';
 
 export const prerender = false;
 
@@ -78,6 +79,9 @@ export const POST: APIRoute = async ({ request, url, cookies, clientAddress }) =
     });
     const b = await r.json().catch(() => ({}));
     if (!r.ok) return json({ ok: false, ...crmError(r.status, b, 'save') });
+    // sites#483: the member's answer is cached 30 s (lib/member.ts). A name or a mobile just saved must be seen by the
+    // very next request — the form that waited for the confirmed mobile sends again at once.
+    forgetMember(token);
     return json({
       ok: b?.ok !== false,
       message: typeof b?.message === 'string' ? b.message : undefined,

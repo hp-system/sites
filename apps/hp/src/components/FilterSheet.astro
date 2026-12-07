@@ -78,7 +78,7 @@ const PLOT_STEPS = steps([0, 10000, 500], [15000, 100000, 5000]);
 ---
 <dialog class="fs" id="filter-sheet" data-sheet="bottom" aria-label={t(lang, 'ui.filters')}>
   <form class="fs__form" action={listUrl(lang)} method="get" data-ev={isReq ? 'member:request_filters' : 'search:submit'}
-        data-family={JSON.stringify(FAMILY)} data-mode={mode} data-sent={t(lang, 'req.sent')} data-fail={t(lang, 'sb.e.fail')}
+        data-family={JSON.stringify(FAMILY)} data-mode={mode} data-sent={t(lang, 'req.sent')} data-fail={t(lang, 'sb.e.fail')} data-unsent={t(lang, 'form.vf_unsent')}
         data-from={t(lang, 'list.from')} data-upto={t(lang, 'list.upto')}>
     <div class="fs__bar">
       <p class="fs__title">{isReq ? t(lang, 'pnl.req') : t(lang, 'ui.filters')}</p>
@@ -239,6 +239,7 @@ const PLOT_STEPS = steps([0, 10000, 500], [15000, 100000, 5000]);
 </dialog>
 
 <script>
+  import { postVerified } from '../lib/verify';
   const dlg = document.getElementById('filter-sheet') as HTMLDialogElement | null;
   const opener = document.querySelector<HTMLAnchorElement>('[data-ev="search:filters_open"]');
   // The window also works without the home opener (the list page opens it from «More filters»).
@@ -309,10 +310,11 @@ const PLOT_STEPS = steps([0, 10000, 500], [15000, 100000, 5000]);
       const q = new URLSearchParams();
       new FormData(form).forEach((v, k) => { if (String(v).trim()) q.append(k, String(v)); });
       try {
-        const r = await fetch('/api/panel/request', { method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ type: 'filters', filters: parts.join('; ') || 'any', q: q.toString(), id: dlg.dataset.edit || '', lang: document.documentElement.lang }) });
-        const j = await r.json().catch(() => ({}));
-        if (!j?.ok) { out.textContent = form.dataset.fail ?? ''; setTimeout(() => { btn.disabled = false; out.textContent = showAll; }, 1700); return; }
+        // sites#483: a saved search reaches the adviser only from a confirmed mobile — the window asks for it, then sends again
+        const p = await postVerified('/api/panel/request', { type: 'filters', filters: parts.join('; ') || 'any', q: q.toString(), id: dlg.dataset.edit || '', lang: document.documentElement.lang }, { add: true });
+        if (p.state === 'closed' || p.state === 'change') { out.textContent = form.dataset.unsent ?? ''; setTimeout(() => { btn.disabled = false; out.textContent = showAll; }, 3000); return; }
+        const j = p.json ?? {};
+        if (p.state !== 'sent' || !j?.ok) { out.textContent = form.dataset.fail ?? ''; setTimeout(() => { btn.disabled = false; out.textContent = showAll; }, 1700); return; }
         // saved (Sergei 2026-11-23): the adviser hears of it; the search itself is kept by the CRM (CRM #496, `crm`) —
         // only an older CRM leaves it to this browser; then straight to the list, filtered as chosen
         if (!j.crm) try {

@@ -14,7 +14,7 @@ const p = prefix(lang);
 const isEx = kind === 'exclusive';
 const MUNIS = FACETS.filter((f) => f.q.municipality).map((f) => f.name[lang]);
 const KINDS: [string, string][] = [['home', t(lang, 'req.k_home')], ['apartment', t(lang, 'req.k_apartment')], ['land', t(lang, 'req.k_land')], ['business', t(lang, 'req.k_business')]];
-const JS_T = { sent: t(lang, isEx ? 'ex.sent' : 'req.sent'), need_email: t(lang, 'req.need_email'), fail: t(lang, 'sb.e.fail'), expired: t(lang, 'auth.e.expired') };
+const JS_T = { sent: t(lang, isEx ? 'ex.sent' : 'req.sent'), need_email: t(lang, 'req.need_email'), fail: t(lang, 'sb.e.fail'), expired: t(lang, 'auth.e.expired'), unsent: t(lang, 'form.vf_unsent') };
 const title = t(lang, isEx ? 'ex.h1' : 'req.h1');
 ---
 <PanelShell lang={lang} me={me} current={kind === 'exclusive' ? 'exclusive' : 'request'} title={title} description={t(lang, isEx ? 'ex.sub' : 'req.sub')}>
@@ -68,6 +68,7 @@ const title = t(lang, isEx ? 'ex.h1' : 'req.h1');
 </style>
 
 <script>
+  import { postVerified } from '../lib/verify';
   const f = document.getElementById('rq') as HTMLFormElement | null;
   if (f) {
     const T = JSON.parse(f.dataset.i18n || '{}');
@@ -78,10 +79,11 @@ const title = t(lang, isEx ? 'ex.h1' : 'req.h1');
       const btn = f.querySelector('button[type=submit]') as HTMLButtonElement;
       btn.disabled = true;
       try {
-        const r = await fetch('/api/panel/request', { method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ type: f.dataset.type, lang: f.dataset.lang, kind: d.get('kind'), where: d.get('where'), maxPrice: d.get('maxPrice'), note: d.get('note') }) });
-        const j = await r.json();
-        if (j.ok) { msg.textContent = T.sent; f.querySelectorAll('input,select,textarea,button').forEach((x) => ((x as HTMLInputElement).disabled = true)); return; }
+        // sites#483: an account without a confirmed mobile confirms it in the window over the page, then this sends again
+        const p = await postVerified('/api/panel/request', { type: f.dataset.type, lang: f.dataset.lang, kind: d.get('kind'), where: d.get('where'), maxPrice: d.get('maxPrice'), note: d.get('note') }, { add: true });
+        if (p.state === 'closed' || p.state === 'change') { msg.textContent = T.unsent; btn.disabled = false; return; }
+        const j = p.json ?? {};
+        if (p.state === 'sent' && j.ok) { msg.textContent = T.sent; f.querySelectorAll('input,select,textarea,button').forEach((x) => ((x as HTMLInputElement).disabled = true)); return; }
         msg.textContent = j.code === 'need_email' ? T.need_email : j.code === 'expired' ? T.expired : T.fail;
       } catch { msg.textContent = T.fail; }
       btn.disabled = false;

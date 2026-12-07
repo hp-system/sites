@@ -841,6 +841,8 @@ const U: Record<Lang, Dict> = {
     'form.consent': 'Με την αποστολή αποδέχεσαι τους {terms} και την {privacy}.',
     'form.need': 'Γράψε το όνομά σου και ένα έγκυρο email.',
     'form.when': 'Διάλεξε ημερομηνία και ώρα.',
+    'form.done_h': 'Ευχαριστούμε, {name}.',
+    'form.done_p': 'Λάβαμε το αίτημά σου. Ένας σύμβουλος θα επικοινωνήσει μαζί σου σύντομα.',
     'form.ph_ok': 'Επιβεβαιωμένος αριθμός. Τον αλλάζετε στο προφίλ σας.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'Τι χτίζουμε', 'cx.g2': 'Πώς χτίζουμε', 'cx.g3': 'Τι εγγυόμαστε',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Βεράντα και πισίνα πάνω από τη θάλασσα σε βίλα που χτίσαμε στη Χαλκιδική',   // Villa Natalia, beside the Design & construction text
@@ -1346,6 +1348,8 @@ const U: Record<Lang, Dict> = {
     'form.consent': 'By sending this form you accept the {terms} and the {privacy}.',
     'form.need': 'Please write your name and a valid email.',
     'form.when': 'Please choose a date and time.',
+    'form.done_h': 'Thank you, {name}.',
+    'form.done_p': 'We have your request. An adviser will contact you soon.',
     'form.ph_ok': 'Verified number. You can change it in your profile.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'What we build', 'cx.g2': 'How we build', 'cx.g3': 'What we promise',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Terrace and pool over the sea at a villa we built in Halkidiki',   // Villa Natalia, beside the Design & construction text
@@ -1842,6 +1846,8 @@ const U: Record<Lang, Dict> = {
     'form.consent': 'С изпращането приемате {terms} и {privacy}.',
     'form.need': 'Моля, напишете името си и валиден имейл.',
     'form.when': 'Моля, изберете дата и час.',
+    'form.done_h': 'Благодарим ви, {name}.',
+    'form.done_p': 'Получихме заявката ви. Консултант ще се свърже с вас скоро.',
     'form.ph_ok': 'Потвърден номер. Можете да го смените в профила си.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'Какво строим', 'cx.g2': 'Как строим', 'cx.g3': 'Какво гарантираме',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Тераса и басейн над морето във вила, която построихме в Халкидики',   // Villa Natalia, beside the Design & construction text
@@ -2338,6 +2344,8 @@ const U: Record<Lang, Dict> = {
     'form.consent': 'Slanjem prihvatate {terms} i {privacy}.',
     'form.need': 'Upišite svoje ime i ispravan e-mail.',
     'form.when': 'Izaberite datum i vreme.',
+    'form.done_h': 'Hvala, {name}.',
+    'form.done_p': 'Primili smo vaš zahtev. Savetnik će vas uskoro kontaktirati.',
     'form.ph_ok': 'Potvrđen broj. Možete ga promeniti u svom profilu.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'Šta gradimo', 'cx.g2': 'Kako gradimo', 'cx.g3': 'Šta garantujemo',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Terasa i bazen iznad mora u vili koju smo izgradili na Halkidikiju',   // Villa Natalia, beside the Design & construction text
@@ -2834,6 +2842,8 @@ const U: Record<Lang, Dict> = {
     'form.consent': 'Mit dem Absenden akzeptieren Sie die {terms} und die {privacy}.',
     'form.need': 'Bitte geben Sie Ihren Namen und eine gültige E-Mail-Adresse ein.',
     'form.when': 'Bitte wählen Sie Datum und Uhrzeit.',
+    'form.done_h': 'Vielen Dank, {name}.',
+    'form.done_p': 'Wir haben Ihre Anfrage erhalten. Ein Berater meldet sich in Kürze bei Ihnen.',
     'form.ph_ok': 'Bestätigte Nummer. Sie können sie in Ihrem Profil ändern.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'Was wir bauen', 'cx.g2': 'Wie wir bauen', 'cx.g3': 'Was wir zusagen',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Terrasse und Pool über dem Meer an einer Villa, die wir auf Chalkidiki gebaut haben',   // Villa Natalia, beside the Design & construction text
@@ -3330,6 +3340,8 @@ const U: Record<Lang, Dict> = {
     'form.consent': 'Prin trimitere acceptați {terms} și {privacy}.',
     'form.need': 'Scrieți numele și un e-mail valid.',
     'form.when': 'Alegeți data și ora.',
+    'form.done_h': 'Vă mulțumim, {name}.',
+    'form.done_p': 'Am primit solicitarea dvs. Un consultant vă va contacta în curând.',
     'form.ph_ok': 'Număr confirmat. Îl puteți schimba în profilul dvs.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'Ce construim', 'cx.g2': 'Cum construim', 'cx.g3': 'Ce garantăm',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Terasă și piscină deasupra mării la o vilă construită de noi în Halkidiki',   // Villa Natalia, beside the Design & construction text
@@ -3827,6 +3839,8 @@ const U: Record<Lang, Dict> = {
     'form.consent': 'Formu göndererek {terms} ve {privacy} kabul etmiş olursunuz.',
     'form.need': 'Lütfen adınızı ve geçerli bir e-posta yazın.',
     'form.when': 'Lütfen bir tarih ve saat seçin.',
+    'form.done_h': 'Teşekkürler, {name}.',
+    'form.done_p': 'Talebinizi aldık. Bir danışman kısa süre içinde sizinle iletişime geçecek.',
     'form.ph_ok': 'Doğrulanmış numara. Profilinizden değiştirebilirsiniz.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'Ne inşa ediyoruz', 'cx.g2': 'Nasıl inşa ediyoruz', 'cx.g3': 'Neyi garanti ediyoruz',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Halkidiki’de inşa ettiğimiz bir villada denize bakan teras ve havuz',   // Villa Natalia, beside the Design & construction text
@@ -4324,6 +4338,8 @@ const U: Record<Lang, Dict> = {
     'form.consent': 'בשליחת הטופס אתם מאשרים את {terms} ואת {privacy}.',
     'form.need': 'נא לכתוב שם וכתובת אימייל תקינה.',
     'form.when': 'נא לבחור תאריך ושעה.',
+    'form.done_h': 'תודה, {name}.',
+    'form.done_p': 'קיבלנו את הפנייה שלכם. יועץ יחזור אליכם בקרוב.',
     'form.ph_ok': 'מספר מאומת. אפשר לשנות אותו בפרופיל שלך.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'מה אנחנו בונים', 'cx.g2': 'איך אנחנו בונים', 'cx.g3': 'מה אנחנו מבטיחים',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'מרפסת ובריכה מעל הים בווילה שבנינו בחלקידיקי',   // Villa Natalia, beside the Design & construction text
@@ -4821,6 +4837,8 @@ const U: Record<Lang, Dict> = {
     'form.consent': 'Отправляя форму, вы принимаете {terms} и {privacy}.',
     'form.need': 'Укажите имя и действующий e-mail.',
     'form.when': 'Выберите дату и время.',
+    'form.done_h': 'Спасибо, {name}.',
+    'form.done_p': 'Мы получили вашу заявку. Консультант скоро свяжется с вами.',
     'form.ph_ok': 'Номер подтверждён. Изменить его можно в профиле.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'Что мы строим', 'cx.g2': 'Как мы строим', 'cx.g3': 'Что мы гарантируем',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Терраса и бассейн над морем на вилле, которую мы построили в Халкидики',   // Villa Natalia, beside the Design & construction text

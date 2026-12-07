@@ -91,7 +91,9 @@ try {
   // the Sell tab lands on «send a property» (the owner statistics wait for the CRM: not shown, not invented)
   check('panel sell tab: the submit form, the selling door current', /class="ps__sell"[^>]*aria-current="page"/.test(ps) && ps.includes('class="sb'), 'sell');
   const before = (await (await fetch(stub.base.replace('/api', '') + '/__captured')).json()).length;
-  const rq = (b) => fetch(SITE + '/api/panel/request', { method: 'POST', headers: { ...M, 'content-type': 'application/json', origin: SITE }, body: JSON.stringify(b) }).then((r) => r.json());
+  // sites#483: what reaches an adviser needs a confirmed mobile — `stub-phone` has one, `stub-token` (M) has none
+  const MP = { cookie: 'member_token=stub-phone' };
+  const rq = (b, h = MP) => fetch(SITE + '/api/panel/request', { method: 'POST', headers: { ...h, 'content-type': 'application/json', origin: SITE }, body: JSON.stringify(b) }).then(async (r) => ({ ...(await r.json()), status: r.status }));
   const r1 = await rq({ type: 'request', kind: 'home', where: 'Sithonia', maxPrice: '450,000', lang: 'en' });
   const r2 = await rq({ type: 'exclusive', note: 'Seafront villa', lang: 'en' });
   const r3 = await rq({ type: 'request', kind: 'castle' });
@@ -99,6 +101,13 @@ try {
   check('request → CRM inquiry with member data', r1.ok && cap.some((c) => c.body?.message === '[Request] kind=home; where=Sithonia; max=€450,000' && c.body?.email === 'stub@example.com'), JSON.stringify(cap.map((c) => c.body?.message)));
   check('Exclusive request → CRM inquiry', r2.ok && cap.some((c) => c.body?.message === '[Exclusive request] Seafront villa'), 'sent');
   check('bad kind refused', r3.ok === false && r3.code === 'kind', JSON.stringify(r3));
+  const n0 = (await (await fetch(stub.base.replace('/api', '') + '/__captured')).json()).filter((c) => c.path === '/api/site/inquiry').length;
+  const np1 = await rq({ type: 'request', kind: 'home', where: 'Sithonia', lang: 'en' }, M);
+  const np2 = await rq({ type: 'filters', filters: 'any', q: '', lang: 'en' }, M);
+  const n1 = (await (await fetch(stub.base.replace('/api', '') + '/__captured')).json()).filter((c) => c.path === '/api/site/inquiry').length;
+  check('#483 no phone: request and saved search ask to confirm the mobile, nothing sent', np1.status === 401 && np1.code === 'verify_add' && np2.status === 401 && np2.code === 'verify_add' && n1 === n0, `${JSON.stringify(np1)} ${JSON.stringify(np2)} sent ${n1 - n0}`);
+  const np3 = await rq({ type: 'prefs', often: 'week', lang: 'en' }, M);
+  check('#483 no phone: preferences still saved without a phone', np3.status !== 401, `${np3.status} ${np3.code ?? ''}`);
   const rg = await fetch(SITE + '/api/panel/request', { method: 'POST', headers: { 'content-type': 'application/json', origin: SITE }, body: '{}' }).then((r) => r.json());
   check('guest request refused', rg.code === 'expired', JSON.stringify(rg));
   const rpage = await (await fetch(SITE + '/en/panel/request', { headers: M })).text();

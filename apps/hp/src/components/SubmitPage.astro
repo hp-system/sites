@@ -47,6 +47,8 @@ const JS_T = {
   // B-15: texts for the error codes of /api/panel/submit.
   e_expired: t(lang, 'auth.e.expired'),
   e_name_first: t(lang, 'sb.e.name_first'),
+  // sites#483: the window to confirm the mobile was closed — nothing sent
+  e_unsent: t(lang, 'form.vf_unsent'),
   files_n: t(lang, 'sb.files_n'),
   up: t(lang, 'sb.up'),
   up_skip: t(lang, 'sb.up_skip'),
@@ -188,6 +190,7 @@ const ICO_DET = 'M2 4.5h12M4.5 8h7M6.8 11.5h2.4';
 </PanelShell>
 
 <script>
+  import { postVerified } from '../lib/verify';
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
   const form = document.getElementById('f') as HTMLFormElement | null;
   let busy = false;
@@ -310,17 +313,15 @@ const ICO_DET = 'M2 4.5h12M4.5 8h7M6.8 11.5h2.4';
     btn.textContent = L.sending;
 
     try {
-      const r = await fetch('/api/panel/submit', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
+      // sites#483: an account without a confirmed mobile confirms it in the window over the page, then this sends again
+      const p = await postVerified('/api/panel/submit', {
           kind, area: val('area'), address: val('address'), sqm: val('sqm').replace(/\D/g, ''), price: val('price').replace(/\D/g, ''),
           levels: val('levels'), orient: val('orient'), road: val('road'), desc: val('desc'), photosN: miss.photo, docsN: miss.document,   // only the files that did not go: the adviser asks for those
           uploads,
-        }),
-      });
-      const b = await r.json().catch(() => ({}));
-      if (b?.ok) {
+        }, { add: true });
+      if (p.state === 'closed' || p.state === 'change') { err.textContent = L.e_unsent; err.hidden = false; return; }
+      const b = p.json ?? {};
+      if (p.state === 'sent' && b?.ok) {
         form.hidden = true;
         $('ok').hidden = false;
         if (skipped) { const sk = document.createElement('p'); sk.className = 'skip'; sk.textContent = L.up_skip.replace('{n}', String(skipped)); $('ok').append(sk); }

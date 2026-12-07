@@ -27,8 +27,8 @@ const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://loca
 
 // B-15: the site's own errors go out as a `code`; the page shows its translation (all 9 languages).
 // A `message` is only the CRM's own text, passed through unchanged.
-const json = (d: unknown) => new Response(JSON.stringify(d), {
-  status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+const json = (d: unknown, status = 200) => new Response(JSON.stringify(d), {
+  status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
 });
 
 const clean = (v: unknown, n: number) => String(v ?? '').trim().slice(0, n);
@@ -85,6 +85,8 @@ export const POST: APIRoute = async ({ request, url, cookies, clientAddress }) =
   if (!me.name || !me.email) {
     return json({ ok: false, code: 'name_first' });
   }
+  // sites#483: a property for sale reaches an adviser only from a mobile confirmed by SMS (same window as the forms)
+  if (!me.phone) return json({ ok: false, code: 'verify_add' }, 401);
 
   let b: Record<string, unknown> = {};
   try { b = await request.json(); } catch { /* κενό → πέφτει στον έλεγχο περιοχής */ }

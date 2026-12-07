@@ -3,7 +3,7 @@ path: /εντολη-συνεργασιας
 lang: el
 key: collaboration-order
 title: 'Εντολή συνεργασίας'
-description: 'Έγγραφο συννεργασιας μεσιτών με την Halkidiki Properties'
+description: 'Εντολή συνεργασίας της Halkidiki Properties με συνεργάτες μεσίτες που φέρνουν αγοραστή: οι όροι, ο επιμερισμός της αμοιβής και οι υποχρεώσεις των μερών.'
 h1: 'Εντολή συνεργασίας'
 section: legal
 schema: WebPage

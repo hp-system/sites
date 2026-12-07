@@ -163,7 +163,7 @@ export const RULES = [
     },
   },
   {
-    id: 'S-04', title: 'One meta description, 70–160 characters (indexable pages)', doc: 'fe-rules-seo S-04 (George rule 7: 130–155 on spec pages) — length open until Sergei answers Q2', level: 'open',
+    id: 'S-04', title: 'One meta description, 70–160 characters (indexable pages)', doc: 'fe-rules-seo S-04 (George rule 7: 130–155 on spec pages; Q2 closed by Sergei 2026-12-07: 70–160 everywhere, an error)',
     applies: (pg, m) => selfCanonM(pg, m),
     check: (m) => {
       const d = m.desk.seo.desc ?? ''; const n = [...d].length;

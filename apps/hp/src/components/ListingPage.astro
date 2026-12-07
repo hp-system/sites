@@ -138,7 +138,9 @@ const title = spec
 const desc = spec
   ? spec.meta
   : own ? own.meta
-  : isThemed ? `${heading}. ${ui(lang, 'all')}.` : ui(lang, 'all');
+  // S-04 (Sergei 2026-12-07, Q2): «Heading. Property for sale in Halkidiki, Greece.» was 40–64 characters; a real
+  // sentence with what the visitor gets brings every generated description into 70–160 in all 9 languages
+  : isThemed ? `${heading}. ${ui(lang, 'metaTail')}` : ui(lang, 'all');
 const h1 = spec ? spec.h1 : own ? own.h1 : heading;
 // The free-account tile speaks as the sign-in window (Sergei 2026-11-16: «Unlock большим, три надписи как на попапе регистрации»).
 const escHtml = (x: string) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" } as Record<string, string>)[c]);

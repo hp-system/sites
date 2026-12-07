@@ -651,6 +651,7 @@ export function indexable(facets: string[], sp: URLSearchParams): boolean {
 //    παράλειψη σφάλμα μεταγλώττισης.
 type UI = {
   all: string;            // τίτλος γυμνής λίστας
+  metaTail: string;       // S-04 (Sergei 2026-12-07, Q2): the sentence after the heading in a generated meta description
   found: string;          // «Βρέθηκαν {n}»
   filters: string;
   clear: string;
@@ -671,7 +672,7 @@ type UI = {
 };
 
 export const LIST_UI: Record<Lang, UI> = {
-  el: { all: 'Ακίνητα προς πώληση στη Χαλκιδική', found: 'Βρέθηκαν {n}', filters: 'Φίλτρα',
+  el: { metaTail: 'Προς πώληση στη Χαλκιδική: φωτογραφίες, τιμή και δήμος για κάθε ακίνητο, και σύμβουλος που μιλά τη γλώσσα σου.', all: 'Ακίνητα προς πώληση στη Χαλκιδική', found: 'Βρέθηκαν {n}', filters: 'Φίλτρα',
     clear: 'Καθαρισμός', none: 'Κανένα ακίνητο με αυτά τα κριτήρια',
     noneHint: 'Δοκίμασε να αφαιρέσεις ένα φίλτρο.', sort: 'Ταξινόμηση',
     sortNew: 'Πρόσφατα', sortPriceAsc: 'Τιμή: αύξουσα',
@@ -683,7 +684,7 @@ export const LIST_UI: Record<Lang, UI> = {
     priceFrom: 'Τιμή από', priceTo: 'Τιμή έως', areaFrom: 'Εμβαδόν από', areaTo: 'Εμβαδόν έως',
     apply: 'Εφαρμογή',
     beds: 'Υπνοδωμάτια', type: 'Τύπος', muni: 'Δήμος', seaLabel: 'Θάλασσα', any: 'Όλα', saveSearch: 'Αποθήκευση', joinLock: 'Κλειδωμένο', joinB1: 'Η ακριβής περιοχή κάθε ακινήτου', joinB2: 'Ολόκληρο το άλμπουμ, σε πλήρη ανάλυση', joinB3: 'Ειδοποίηση μόλις μπει κάτι που ταιριάζει' },
-  en: { all: 'Property for sale in Halkidiki, Greece', found: '{n} found', filters: 'Filters',
+  en: { metaTail: 'For sale in Halkidiki, Greece: photos, price and municipality of every listing, and an adviser who speaks your language.', all: 'Property for sale in Halkidiki, Greece', found: '{n} found', filters: 'Filters',
     clear: 'Clear', none: 'No properties match these criteria',
     noneHint: 'Try removing one filter.', sort: 'Sort',
     sortNew: 'Recent', sortPriceAsc: 'Price: low to high',
@@ -695,7 +696,7 @@ export const LIST_UI: Record<Lang, UI> = {
     priceFrom: 'Price from', priceTo: 'Price to', areaFrom: 'Area from', areaTo: 'Area to',
     apply: 'Apply',
     beds: 'Bedrooms', type: 'Type', muni: 'Municipality', seaLabel: 'Sea', any: 'All', saveSearch: 'Save', joinLock: 'Locked', joinB1: 'The exact area of every property', joinB2: 'The full album, at full resolution', joinB3: 'An alert the moment something fits' },
-  de: { all: 'Immobilien in Chalkidiki, Griechenland', found: '{n} gefunden', filters: 'Filter',
+  de: { metaTail: 'Zu verkaufen auf Chalkidiki, Griechenland: Fotos, Preis und Gemeinde jedes Objekts, dazu ein Berater in Ihrer Sprache.', all: 'Immobilien in Chalkidiki, Griechenland', found: '{n} gefunden', filters: 'Filter',
     clear: 'Zurücksetzen', none: 'Keine Immobilien mit diesen Kriterien',
     noneHint: 'Entfernen Sie einen Filter.', sort: 'Sortieren',
     sortNew: 'Neueste', sortPriceAsc: 'Preis: aufsteigend',
@@ -707,7 +708,7 @@ export const LIST_UI: Record<Lang, UI> = {
     priceFrom: 'Preis ab', priceTo: 'Preis bis', areaFrom: 'Fläche ab', areaTo: 'Fläche bis',
     apply: 'Übernehmen',
     beds: 'Schlafzimmer', type: 'Typ', muni: 'Gemeinde', seaLabel: 'Meer', any: 'Alle', saveSearch: 'Speichern', joinLock: 'Gesperrt', joinB1: 'Die genaue Lage jeder Immobilie', joinB2: 'Das komplette Album, in voller Auflösung', joinB3: 'Benachrichtigung, sobald etwas passt' },
-  bg: { all: 'Имоти за продажба в Халкидики, Гърция', found: 'Намерени {n}', filters: 'Филтри',
+  bg: { metaTail: 'За продажба в Халкидики, Гърция: снимки, цена и община на всеки имот и консултант, който говори вашия език.', all: 'Имоти за продажба в Халкидики, Гърция', found: 'Намерени {n}', filters: 'Филтри',
     clear: 'Изчисти', none: 'Няма имоти с тези критерии',
     noneHint: 'Опитайте да премахнете един филтър.', sort: 'Подреждане',
     sortNew: 'Скорошни', sortPriceAsc: 'Цена: възходящо',
@@ -719,7 +720,7 @@ export const LIST_UI: Record<Lang, UI> = {
     priceFrom: 'Цена от', priceTo: 'Цена до', areaFrom: 'Площ от', areaTo: 'Площ до',
     apply: 'Приложи',
     beds: 'Спални', type: 'Тип', muni: 'Община', seaLabel: 'Море', any: 'Всички', saveSearch: 'Запази', joinLock: 'Заключено', joinB1: 'Точният район на всеки имот', joinB2: 'Целият албум, в пълна резолюция', joinB3: 'Известие щом се появи подходящо' },
-  sr: { all: 'Nekretnine na prodaju na Halkidikiju, Grčka', found: 'Pronađeno {n}', filters: 'Filteri',
+  sr: { metaTail: 'Na prodaju na Halkidikiju, Grčka: fotografije, cena i opština svake nekretnine i savetnik koji govori vaš jezik.', all: 'Nekretnine na prodaju na Halkidikiju, Grčka', found: 'Pronađeno {n}', filters: 'Filteri',
     clear: 'Obriši', none: 'Nema nekretnina sa ovim kriterijumima',
     noneHint: 'Pokušajte da uklonite jedan filter.', sort: 'Sortiranje',
     sortNew: 'Nedavno', sortPriceAsc: 'Cena: rastuće',
@@ -731,7 +732,7 @@ export const LIST_UI: Record<Lang, UI> = {
     priceFrom: 'Cena od', priceTo: 'Cena do', areaFrom: 'Površina od', areaTo: 'Površina do',
     apply: 'Primeni',
     beds: 'Spavaće sobe', type: 'Tip', muni: 'Opština', seaLabel: 'More', any: 'Sve', saveSearch: 'Sačuvaj', joinLock: 'Zaključano', joinB1: 'Tačna lokacija svake nekretnine', joinB2: 'Ceo album, u punoj rezoluciji', joinB3: 'Obaveštenje čim se pojavi odgovarajuće' },
-  ro: { all: 'Proprietăți de vânzare în Halkidiki, Grecia', found: '{n} găsite', filters: 'Filtre',
+  ro: { metaTail: 'De vânzare în Halkidiki, Grecia: fotografii, preț și municipiul fiecărei proprietăți și un consultant în limba dvs.', all: 'Proprietăți de vânzare în Halkidiki, Grecia', found: '{n} găsite', filters: 'Filtre',
     clear: 'Șterge', none: 'Nicio proprietate cu aceste criterii',
     noneHint: 'Încercați să eliminați un filtru.', sort: 'Sortare',
     sortNew: 'Recente', sortPriceAsc: 'Preț: crescător',
@@ -743,7 +744,7 @@ export const LIST_UI: Record<Lang, UI> = {
     pageOf: 'Pagina {a} din {b}', priceFrom: 'Preț de la', priceTo: 'Preț până la',
     areaFrom: 'Suprafață de la', areaTo: 'Suprafață până la', apply: 'Aplică',
     beds: 'Dormitoare', type: 'Tip', muni: 'Comună', seaLabel: 'Mare', any: 'Toate', saveSearch: 'Salvează', joinLock: 'Blocat', joinB1: 'Zona exactă a fiecărei proprietăți', joinB2: 'Albumul complet, la rezoluție maximă', joinB3: 'Alertă imediat ce apare ceva potrivit' },
-  tr: { all: 'Halkidiki, Yunanistan’da satılık gayrimenkul', found: '{n} sonuç', filters: 'Filtreler',
+  tr: { metaTail: 'Halkidiki, Yunanistan’da satılık: her ilanın fotoğrafları, fiyatı ve belediyesi; sizin dilinizi konuşan bir danışman.', all: 'Halkidiki, Yunanistan’da satılık gayrimenkul', found: '{n} sonuç', filters: 'Filtreler',
     clear: 'Temizle', none: 'Bu kriterlere uygun gayrimenkul yok',
     noneHint: 'Bir filtreyi kaldırmayı deneyin.', sort: 'Sırala',
     sortNew: 'Yeni', sortPriceAsc: 'Fiyat: artan',
@@ -755,7 +756,7 @@ export const LIST_UI: Record<Lang, UI> = {
     priceFrom: 'Fiyat en az', priceTo: 'Fiyat en fazla', areaFrom: 'Alan en az',
     areaTo: 'Alan en fazla', apply: 'Uygula',
     beds: 'Yatak odası', type: 'Tür', muni: 'Belediye', seaLabel: 'Deniz', any: 'Tümü', saveSearch: 'Kaydet', joinLock: 'Kilitli', joinB1: 'Her gayrimenkulün tam bölgesi', joinB2: 'Albümün tamamı, tam çözünürlükte', joinB3: 'Uygun bir şey çıkar çıkmaz bildirim' },
-  he: { all: 'נדל״ן למכירה בחלקידיקי, יוון', found: 'נמצאו {n}', filters: 'סינון',
+  he: { metaTail: 'למכירה בחלקידיקי, יוון: תמונות, מחיר ועירייה של כל נכס, ויועץ שמדבר את השפה שלכם.', all: 'נדל״ן למכירה בחלקידיקי, יוון', found: 'נמצאו {n}', filters: 'סינון',
     clear: 'ניקוי', none: 'אין נכסים בקריטריונים אלה',
     noneHint: 'נסו להסיר מסנן אחד.', sort: 'מיון',
     sortNew: 'עדכני', sortPriceAsc: 'מחיר: מהנמוך לגבוה',
@@ -767,7 +768,7 @@ export const LIST_UI: Record<Lang, UI> = {
     priceFrom: 'מחיר מ־', priceTo: 'מחיר עד', areaFrom: 'שטח מ־', areaTo: 'שטח עד',
     apply: 'החל',
     beds: 'חדרי שינה', type: 'סוג', muni: 'רשות', seaLabel: 'ים', any: 'הכול', saveSearch: 'שמירה', joinLock: 'נעול', joinB1: 'המיקום המדויק של כל נכס', joinB2: 'האלבום המלא, ברזולוציה מלאה', joinB3: 'התראה ברגע שמתפרסם משהו מתאים' },
-  ru: { all: 'Недвижимость на Халкидики, Греция', found: 'Найдено: {n}', filters: 'Фильтры',
+  ru: { metaTail: 'Продажа на Халкидики, Греция: фото, цена и муниципалитет каждого объекта и консультант, который говорит на вашем языке.', all: 'Недвижимость на Халкидики, Греция', found: 'Найдено: {n}', filters: 'Фильтры',
     clear: 'Сбросить', none: 'Нет объектов по этим критериям',
     noneHint: 'Попробуйте убрать один фильтр.', sort: 'Сортировка',
     sortNew: 'Недавние', sortPriceAsc: 'Цена: по возрастанию',

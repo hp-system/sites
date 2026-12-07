@@ -17,8 +17,8 @@ import { forwardIp } from '../../../lib/clientip';
 import { originHeader } from '../../../lib/origin';
 
 export const prerender = false;
-const json = (d: unknown) => new Response(JSON.stringify(d), {
-  status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+const json = (d: unknown, status = 200) => new Response(JSON.stringify(d), {
+  status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
 });
 
 const KINDS = new Set(['home', 'apartment', 'land', 'business']);
@@ -37,6 +37,10 @@ export const POST: APIRoute = async ({ request, url, cookies, clientAddress }) =
   let b: Record<string, unknown> = {};
   try { b = await request.json(); } catch { /* empty */ }
   const type = b.type === 'exclusive' ? 'exclusive' : b.type === 'filters' ? 'filters' : b.type === 'prefs' ? 'prefs' : b.type === 'delete' ? 'delete' : 'request';
+  // sites#483 (Sergei 2026-12-07, after #480): what reaches an adviser as a lead (a request, Exclusive, a saved search)
+  // needs a mobile confirmed by SMS; the page opens the same window (VerifyPhone) and sends again. Preferences and
+  // account deletion are the member's own business and never wait for a phone.
+  if (type !== 'prefs' && type !== 'delete' && !me.phone) return json({ ok: false, code: 'verify_add' }, 401);
   let message: string;
   let topic: 'request' | 'exclusive' | 'preferences' | 'account_delete' = 'request';
   let saved: ReturnType<typeof panelSearch> | null = null;

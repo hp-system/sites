@@ -26,6 +26,7 @@ export type PageContent = {
   title: string;          // <title> — ό,τι βλέπει η καρτέλα του browser
   h1: string;
   lead?: string;          // η πρώτη παράγραφος, μεγαλύτερη
+  description?: string;   // S-04 (Sergei 2026-12-07, Q2): the meta description when the lead does not fit 70–160
   blocks: Block[];
   /** Κλείσιμο με κάλεσμα: τηλέφωνο, λίστα ακινήτων, ή εγγραφή. */
   cta?: { label: string; to: 'list' | 'phone' | 'login' | 'sell' };

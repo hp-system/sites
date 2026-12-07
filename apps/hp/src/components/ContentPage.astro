@@ -44,7 +44,7 @@ const ctaHref = page.cta
   : null;
 ---
 
-<Base lang={lang} title={page.title} description={page.lead ?? page.h1} pathFor={pathFor} langs={langs} canonicalLang={canonicalLang}>
+<Base lang={lang} title={page.title} description={page.description ?? page.lead ?? page.h1} pathFor={pathFor} langs={langs} canonicalLang={canonicalLang}>
   <Header lang={lang} solid pathFor={pathFor} />
 
   <main id="main" class="cp">

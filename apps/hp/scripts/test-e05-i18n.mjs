@@ -44,7 +44,8 @@ try {
     ['/api/auth/complete', { step: 'send' }, 'member_token=stub-token', 'fill'],
     ['/api/panel/submit', { area: 'x' }, null, 'expired'],
     ['/api/panel/submit', { area: 'x' }, 'member_token=stub-noname', 'name_first'],
-    ['/api/panel/submit', { area: '' }, 'member_token=stub-token', 'area'],
+    ['/api/panel/submit', { area: 'x' }, 'member_token=stub-token', 'verify_add'],   // sites#483: no confirmed mobile
+    ['/api/panel/submit', { area: '' }, 'member_token=stub-phone', 'area'],
   ];
   for (const [path, body, cookie, code] of cases) {
     const r = await post(path, body, cookie);

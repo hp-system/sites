@@ -37,18 +37,17 @@ try {
   const en = await (await fetch(SITE + '/en/property/10005')).text();
   check('English texts', en.includes('we call you') && en.includes('Call me') && en.includes('When suits you?'), 'en');
 
-  const ok = await post({ code: '30', phone: '694 512 3456', when: 'morning', propertyId: '10005', lang: 'el', t });
-  const okj = await ok.json();
-  check('guest: accepted', ok.status === 200 && okj.ok && okj.phone === '+306945123456', `${ok.status} ${JSON.stringify(okj)}`);
+  // sites#480 (Sergei 2026-12-07): a guest's number is checked, then the window asks for the SMS code; nothing is sent
+  const n00 = (await inquiries()).length;
+  const g1 = await post({ code: '30', phone: '694 512 3456', when: 'morning', propertyId: '10005', lang: 'el', t });
+  check('guest: asked to confirm the mobile, nothing sent', g1.status === 401 && (await g1.json()).code === 'verify', `${g1.status}`);
+  const noph = await post({ code: '30', phone: '694 512 3456', propertyId: '10005', t }, { cookie: 'member_token=stub-token' });
+  check('member without a phone: asked to add one', noph.status === 401 && (await noph.json()).code === 'verify_add', `${noph.status}`);
   await sleep(150);
-  let caps = await inquiries();
-  const g = caps.at(-1)?.body ?? {};
-  check('guest: filed under one address per number', g.email === 'p306945123456@lead.local', g.email);
-  check('guest: message has time and number', g.message === '[Call back] when=morning; phone=+306945123456' && g.propertyId === '10005', g.message);
-  // #330: a Greek mobile under a preselected +1 (en-US browser) is Greek; typed with + it is taken as typed
+  check('guest and phoneless member: no lead sent', (await inquiries()).length === n00, 'none');
+  // #330: a Greek mobile under a preselected +1 (en-US browser) is Greek — still accepted by the check before the window
   const us = await post({ code: '1', phone: '6945123457', when: 'morning', propertyId: '10005', lang: 'en', t });
-  const usj = await us.json();
-  check('Greek mobile under +1 goes out as +30', us.status === 200 && usj.phone === '+306945123457', `${us.status} ${JSON.stringify(usj)}`);
+  check('Greek mobile under +1 passes the check (then the window)', us.status === 401, `${us.status}`);
 
   const bad = await post({ code: '30', phone: '694 512', when: 'asap', propertyId: '10005', lang: 'el', t });
   check('short Greek number refused with code gr', bad.status === 400 && (await bad.json()).code === 'gr', `${bad.status}`);
@@ -63,15 +62,16 @@ try {
   await sleep(150);
   check('robots get a quiet ok and nothing is sent', trap.status === 200 && fast.status === 200 && (await inquiries()).length === n0, 'trap+timer');
 
-  const mem = await post({ code: '49', phone: '0151 2345 6789', when: 'asap', propertyId: '10005', lang: 'en', t },
-    { cookie: 'member_token=stub-token' });
+  const mem = await post({ code: '30', phone: '6900000000', when: 'asap', propertyId: '10005', lang: 'en', t },
+    { cookie: 'member_token=stub-phone' });
   await sleep(150);
-  caps = await inquiries();
+  const caps = await inquiries();
   const m = caps.at(-1)?.body ?? {};
-  check('member: filed under their own contact', mem.status === 200 && m.email === 'stub@example.com' && m.name === 'Stub User' && m.phone === '+4915123456789', `${m.email} ${m.phone}`);
+  check('member with a confirmed mobile: filed under their own contact and number', mem.status === 200 && m.email === 'stub@example.com' && m.name === 'Stub User' && m.phone === '+4915123456789', `${m.email} ${m.phone}`);
+  check('member: message has time and the confirmed number', m.message === '[Call back] when=asap; phone=+4915123456789' && m.propertyId === '10005', m.message);
 
   let last = 0;
-  for (let i = 0; i < 5; i++) last = (await post({ code: '44', phone: '7700 900123', propertyId: '10005', t })).status;
+  for (let i = 0; i < 5; i++) last = (await post({ code: '44', phone: '7700 900123', propertyId: '10005', t }, { cookie: 'member_token=stub-phone' })).status;
   check('more than 5 an hour → 429', last === 429, `${last}`);
 } finally {
   site.kill(); stub.server?.close?.(); stub.close?.();

@@ -1,0 +1,221 @@
+---
+// ══════════════════════════════════════════════════════════════════════════════════════════════════
+// CONFIRM THE MOBILE ON SEND (sites#480, Sergei 2026-12-07).
+//
+// The rule (Sergei 2026-11-27): «our goal is only verified clients». A guest who presses Send on any form gets this
+// window over the page: a 6-digit code goes by SMS to the mobile typed in the form, nothing is typed twice. A correct
+// code signs the visitor in (an existing account) or creates the account (phone only; the e-mail is asked later, at a
+// later sign-in), and the form is sent at once. A member whose account has no phone confirms one here the same way.
+//
+// Closing the window sends nothing and stores nothing on our servers: the form keeps a draft in this browser only
+// (lib/verify.ts) and the visitor sees «not sent yet». The CRM's API is the one the sign-in window uses:
+//   guest   POST /api/auth/request {identifier: +E164, name, intent:'buy'} → SMS · POST /api/auth/verify {identifier, code}
+//           then, if the CRM says the name is missing, POST /api/auth/complete {name, surname}
+//   member  POST /api/auth/complete {phone} → SMS · POST /api/auth/complete {step:'verify', code}
+// The forms call it through lib/verify.ts (postVerified) after the server answered 401 {code:'verify'|'verify_add'}.
+// ══════════════════════════════════════════════════════════════════════════════════════════════════
+import { t, type Lang } from '../lib/i18n';
+import { pui } from '../lib/property';
+import { DIAL, flag } from '../lib/callback';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = {
+  sent: t(lang, 'auth.sent'), in_time: t(lang, 'auth.in_time'),
+  e_code_len: t(lang, 'auth.e.code_len'), e_code_bad: t(lang, 'auth.e.code_bad'), e_resend: t(lang, 'auth.e.resend'),
+  e_generic: t(lang, 'auth.e.generic'), e_not_mobile: t(lang, 'auth.e.not_mobile'), e_signup_closed: t(lang, 'auth.e.signup_closed'),
+  e_too_many: t(lang, 'auth.e.too_many'), e_need_email: t(lang, 'auth.e.need_email'), e_phone: t(lang, 'form.vf_e_phone'),
+};
+---
+<dialog id="vph" class="vph" data-sheet="center" aria-labelledby="vph-h" data-l={JSON.stringify(L)}>
+  <button type="button" class="vph__x" data-vph-x aria-label={t(lang, 'ui.close')}>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.4"></path></svg>
+  </button>
+  <h2 class="vph__h" id="vph-h">{t(lang, 'form.vf_h')}</h2>
+  <p class="vph__p">{t(lang, 'form.vf_p')}</p>
+  <div class="vph__stps">
+    {/* 1 — only when the form had no usable mobile (an e-mail in the contact field, a wrong number) */}
+    <form class="vph__stp" data-vph-ph hidden novalidate>
+      <div class="vph__tel">
+        <select name="code" aria-label={pui(lang, 'fPhone')}>
+          {DIAL.map((d) => <option value={d.code} data-cc={d.cc}>{flag(d.cc)} +{d.code}</option>)}
+        </select>
+        <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder={pui(lang, 'fPhone')} aria-label={pui(lang, 'fPhone')} />
+      </div>
+      <p class="vph__err" role="alert" hidden></p>
+      <button class="vph__btn" type="submit">{t(lang, 'form.vf_send')}</button>
+    </form>
+    {/* 2 — the code */}
+    <form class="vph__stp" data-vph-cd hidden novalidate>
+      <p class="vph__say" data-vph-sent></p>
+      <input class="vph__code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7"
+             placeholder="······" aria-label={t(lang, 'auth.code_l')} />
+      <p class="vph__err" role="alert" hidden></p>
+      <button class="vph__btn" type="submit">{t(lang, 'auth.verify')}</button>
+      <p class="vph__fine">
+        {t(lang, 'auth.not_arrived')} <button type="button" class="vph__lnk" data-vph-again>{t(lang, 'auth.resend')}</button><span data-vph-wait></span>
+        · <button type="button" class="vph__lnk" data-vph-change>{t(lang, 'auth.change')}</button>
+      </p>
+    </form>
+  </div>
+</dialog>
+
+<style>
+  .vph { border: 0; padding: 28px 40px 26px; width: min(500px, calc(100vw - 24px)); box-sizing: border-box; background: var(--paper);
+         color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); text-align: center; }
+  .vph::backdrop { background: rgba(11, 14, 16, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  @media (max-width: 560px) { .vph { padding: 24px 20px 22px; } }
+  .vph__x { position: absolute; top: 12px; inset-inline-end: 12px; width: 40px; height: 40px; display: flex; align-items: center;
+            justify-content: center; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+  .vph__x:hover { background: var(--paper-2); }
+  .vph__x:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .vph__h { margin: 8px 0 6px; font-size: var(--fs-s1); font-weight: 300; line-height: 1.2; text-wrap: balance; }
+  .vph__p, .vph__say { margin: 0 0 14px; color: var(--muted); font-size: var(--fs-s-1); line-height: 1.5; }
+  .vph__stps { display: grid; }
+  .vph__stp { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; }
+  .vph__stp[hidden] { display: none; }
+  /* 16 px: below that, iPhone Safari zooms the page in */
+  .vph__code, .vph__tel { width: 100%; min-height: 46px; box-sizing: border-box; border: 1px solid var(--line); background: var(--paper);
+                          color: var(--ink); font: inherit; border-radius: var(--r); }
+  .vph__code { padding: 0 14px; font-size: var(--fs-s2); letter-spacing: .34em; text-align: center; font-variant-numeric: tabular-nums; }
+  .vph__code:focus-visible { outline: none; border-color: var(--ink); }
+  .vph__tel { display: flex; }
+  .vph__tel:focus-within { border-color: var(--ink); }
+  .vph__tel select { flex: none; width: 96px; border: 0; border-inline-end: 1px solid var(--line); background: transparent; font: inherit;
+                     font-size: var(--fs-s-1); color: var(--ink); padding: 0 6px; }
+  .vph__tel input { flex: 1; min-width: 0; border: 0; padding: 0 12px; font: inherit; font-size: var(--fs-s0); color: var(--ink);
+                    background: transparent; outline: none; }
+  .vph .is-bad { border-color: var(--err); box-shadow: inset 0 0 0 1px var(--err); }
+  .vph__err { margin: 10px 0 0; padding: 8px 10px; border: 1px solid var(--err); color: var(--err); font-size: var(--fs-s-1); text-align: start; }
+  .vph__err[hidden] { display: none; }
+  /* the sign-in window's gilded-edge button: confirming the mobile is the registration step */
+  @property --vgild { syntax: '<angle>'; inherits: false; initial-value: 315deg; }
+  @keyframes vgturn { from { --vgild: 315deg; } to { --vgild: 675deg; } }
+  .vph__btn { width: 100%; min-height: 44px; margin-top: 12px; background: transparent; border: 1px solid var(--gold);
+              border-image: conic-gradient(from var(--vgild), var(--gold-hi), var(--gold) 25%, var(--gold-lo) 50%, var(--gold) 75%, var(--gold-hi)) 1;
+              color: var(--gold-lo); font: inherit; font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+              cursor: pointer; transition: background .2s ease, color .2s ease; }
+  .vph__btn:hover { background: var(--paper-2); color: var(--gold); animation: vgturn 1.1s ease-in-out 1; }
+  .vph__btn:focus-visible { outline: 2px solid var(--gold-dk); outline-offset: 3px; }
+  .vph__btn:disabled { opacity: .4; cursor: not-allowed; animation: none; background: transparent; }
+  @media (prefers-reduced-motion: reduce) { .vph__btn:hover { animation: none; } }
+  .vph__fine { font-size: var(--fs-s-1); line-height: 1.5; color: var(--faint); margin: 12px 0 0; }
+  .vph__lnk { all: unset; cursor: pointer; text-decoration: underline; color: var(--ink-2); }
+  .vph__lnk:disabled { cursor: default; opacity: .6; }
+  .vph__lnk:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+</style>
+
+<script>
+  import { checkPhone } from '../lib/callback';
+  import { guessCc } from '../lib/dial';
+  import { DIAL } from '../lib/callback';
+  import type { VerifyOpts, VerifyResult } from '../lib/verify';
+
+  const dlg = document.getElementById('vph') as HTMLDialogElement | null;
+  if (dlg) {
+    const L = JSON.parse(dlg.dataset.l || '{}') as Record<string, string>;
+    const fill = (s: string, v: Record<string, string | number>) => Object.entries(v).reduce((a, [k, x]) => a.split(`{${k}}`).join(String(x)), s);
+    const said = (r: { code?: string; reason?: string; retryAfterSec?: number }, fb: string) => {
+      const c = r?.code || r?.reason || '';
+      return (c && L[`e_${c}`] && fill(L[`e_${c}`], { n: r.retryAfterSec ?? 60 })) || fb;
+    };
+    const post = async (u: string, b: unknown): Promise<any> => {
+      try { return await (await fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) })).json(); }
+      catch { return { ok: false, code: 'offline' }; }
+    };
+    const fPh = dlg.querySelector('[data-vph-ph]') as HTMLFormElement;
+    const fCd = dlg.querySelector('[data-vph-cd]') as HTMLFormElement;
+    const sel = fPh.querySelector('select') as HTMLSelectElement;
+    const inPh = fPh.querySelector('input') as HTMLInputElement;
+    const inCd = fCd.querySelector('input') as HTMLInputElement;
+    const err = (f: HTMLFormElement, m: string) => { const e = f.querySelector('.vph__err') as HTMLElement; e.textContent = m; e.hidden = !m; };
+    const track = (n: string) => (window as unknown as { __track?: (n: string, x?: object) => void }).__track?.(n, { ev_page: location.pathname });
+
+    let opts: VerifyOpts = {};
+    let phone = '';
+    let done: ((r: VerifyResult) => void) | null = null;
+    let timer: number | undefined;
+    const finish = (r: VerifyResult) => {
+      clearInterval(timer);
+      const d = done; done = null;
+      if (dlg.open) dlg.close();
+      d?.(r);
+    };
+    dlg.addEventListener('close', () => { if (done) { track('lead:verify_closed'); finish('closed'); } });
+    dlg.querySelector('[data-vph-x]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+    const step = (which: 'ph' | 'cd') => {
+      fPh.hidden = which !== 'ph'; fCd.hidden = which !== 'cd';
+      err(fPh, ''); err(fCd, '');
+      requestAnimationFrame(() => (which === 'ph' ? inPh : inCd).focus());
+    };
+    function countdown(sec = 45) {
+      const again = dlg!.querySelector('[data-vph-again]') as HTMLButtonElement, wait = dlg!.querySelector('[data-vph-wait]') as HTMLElement;
+      again.disabled = true;
+      const tick = () => {
+        wait.textContent = sec > 0 ? fill(L.in_time, { s: String(sec).padStart(2, '0') }) : '';
+        if (sec-- <= 0) { clearInterval(timer); again.disabled = false; }
+      };
+      tick(); clearInterval(timer); timer = window.setInterval(tick, 1000);
+    }
+    // Send the code to `phone`. A guest: by the phone as the sign-in name; a member: as the account's new phone.
+    async function send(): Promise<boolean> {
+      const r = opts.add
+        ? await post('/api/auth/complete', { phone })
+        : await post('/api/auth/request', { identifier: phone, name: opts.name || `${opts.first ?? ''} ${opts.last ?? ''}`.trim() || undefined, intent: 'buy' });
+      if (!r?.ok) {
+        step('ph'); inPh.value = phone; inPh.classList.add('is-bad');
+        err(fPh, said(r, L.e_resend));
+        return false;
+      }
+      (dlg!.querySelector('[data-vph-sent]') as HTMLElement).textContent = fill(L.sent, { where: '⁦' + (r.hint || phone) + '⁩' });
+      inCd.value = '';
+      step('cd'); countdown();
+      return true;
+    }
+
+    fPh.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const c = checkPhone(sel.value, inPh.value);
+      inPh.classList.toggle('is-bad', !c.ok);
+      if (!c.ok) { err(fPh, L.e_phone); inPh.focus(); return; }
+      phone = c.e164;
+      const b = fPh.querySelector('button[type=submit]') as HTMLButtonElement;
+      b.disabled = true; await send(); b.disabled = false;
+    });
+    inPh.addEventListener('input', () => { inPh.classList.remove('is-bad'); err(fPh, ''); });
+    inCd.addEventListener('input', () => { inCd.classList.remove('is-bad'); err(fCd, ''); });
+
+    fCd.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = inCd.value.replace(/\D/g, '');
+      if (code.length !== 6) { inCd.classList.add('is-bad'); err(fCd, L.e_code_len); return; }
+      const b = fCd.querySelector('button[type=submit]') as HTMLButtonElement;
+      b.disabled = true;
+      const r = opts.add
+        ? await post('/api/auth/complete', { step: 'verify', code })
+        : await post('/api/auth/verify', { identifier: phone, code, intent: 'buy' });
+      b.disabled = false;
+      if (!r?.ok) { inCd.classList.add('is-bad'); err(fCd, said(r, r?.needEmail ? L.e_need_email : L.e_code_bad)); return; }
+      // a new account: the name typed in the form is saved now (never for an account that already has one — `needs`)
+      if (!opts.add && Array.isArray(r.needs) && r.needs.includes('name') && opts.first && opts.last) {
+        await post('/api/auth/complete', { name: opts.first, surname: opts.last });
+      }
+      track('lead:verify_ok');
+      finish('ok');
+    });
+    dlg.querySelector('[data-vph-again]')!.addEventListener('click', async () => { err(fCd, ''); if (!(await send())) return; });
+    dlg.querySelector('[data-vph-change]')!.addEventListener('click', () => { clearInterval(timer); step('ph'); inPh.value = phone; });
+
+    (window as unknown as { __hpVerify: (o: VerifyOpts) => Promise<VerifyResult> }).__hpVerify = (o) => new Promise((resolve) => {
+      opts = o; done = resolve;
+      const cc = guessCc(document.documentElement.lang || 'en');
+      const d = DIAL.find((x) => x.cc === cc);
+      if (d) sel.value = d.code;
+      const c = o.phone ? checkPhone(d?.code ?? '30', o.phone) : null;
+      track('lead:verify_open');
+      dlg.showModal();
+      if (c && c.ok) { phone = c.e164; void send(); } else { step('ph'); inPh.value = o.phone ?? ''; if (o.phone) { inPh.classList.add('is-bad'); err(fPh, L.e_phone); } }
+    });
+  }
+</script>

@@ -839,10 +839,15 @@ const U: Record<Lang, Dict> = {
     'auth.done_s': 'Ξεκλείδωσαν οι περιοχές, όλες οι φωτογραφίες και τα κρυφά ακίνητα.',
     'form.title': 'Στείλε μας ένα μήνυμα',
     'form.consent': 'Με την αποστολή αποδέχεσαι τους {terms} και την {privacy}.',
-    'form.need': 'Γράψε το όνομά σου και ένα έγκυρο email.',
+    'form.need': 'Συμπλήρωσε τα πεδία με κόκκινο.',
     'form.when': 'Διάλεξε ημερομηνία και ώρα.',
     'form.done_h': 'Ευχαριστούμε, {name}.',
     'form.done_p': 'Λάβαμε το αίτημά σου. Ένας σύμβουλος θα επικοινωνήσει μαζί σου σύντομα.',
+    'form.vf_h': 'Επιβεβαίωσε το κινητό σου',
+    'form.vf_p': 'Σου στέλνουμε κωδικό 6 ψηφίων με SMS. Μόλις τον βάλεις, το αίτημά σου φεύγει αμέσως. Το κάνεις μόνο μία φορά.',
+    'form.vf_send': 'Στείλε τον κωδικό',
+    'form.vf_e_phone': 'Γράψε ένα σωστό κινητό.',
+    'form.vf_unsent': 'Το αίτημά σου δεν στάλθηκε ακόμη. Επιβεβαίωσε το κινητό σου για να φύγει.',
     'form.ph_ok': 'Επιβεβαιωμένος αριθμός. Τον αλλάζετε στο προφίλ σας.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'Τι χτίζουμε', 'cx.g2': 'Πώς χτίζουμε', 'cx.g3': 'Τι εγγυόμαστε',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Βεράντα και πισίνα πάνω από τη θάλασσα σε βίλα που χτίσαμε στη Χαλκιδική',   // Villa Natalia, beside the Design & construction text
@@ -1346,10 +1351,15 @@ const U: Record<Lang, Dict> = {
     'auth.done_s': 'Areas, all photographs and the unpublished properties are now open to you.',
     'form.title': 'Send us a message',
     'form.consent': 'By sending this form you accept the {terms} and the {privacy}.',
-    'form.need': 'Please write your name and a valid email.',
+    'form.need': 'Please fill in the fields marked in red.',
     'form.when': 'Please choose a date and time.',
     'form.done_h': 'Thank you, {name}.',
     'form.done_p': 'We have your request. An adviser will contact you soon.',
+    'form.vf_h': 'Confirm your mobile',
+    'form.vf_p': 'We send a 6-digit code by SMS. As soon as you enter it, your request is sent. You do this only once.',
+    'form.vf_send': 'Send the code',
+    'form.vf_e_phone': 'Please enter a valid mobile number.',
+    'form.vf_unsent': 'Your request has not been sent yet. Confirm your mobile to send it.',
     'form.ph_ok': 'Verified number. You can change it in your profile.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'What we build', 'cx.g2': 'How we build', 'cx.g3': 'What we promise',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Terrace and pool over the sea at a villa we built in Halkidiki',   // Villa Natalia, beside the Design & construction text
@@ -1844,10 +1854,15 @@ const U: Record<Lang, Dict> = {
     'auth.done_s': 'Отключени са районите, всички снимки и непубликуваните имоти.',
     'form.title': 'Изпратете ни съобщение',
     'form.consent': 'С изпращането приемате {terms} и {privacy}.',
-    'form.need': 'Моля, напишете името си и валиден имейл.',
+    'form.need': 'Моля, попълнете полетата, отбелязани в червено.',
     'form.when': 'Моля, изберете дата и час.',
     'form.done_h': 'Благодарим ви, {name}.',
     'form.done_p': 'Получихме заявката ви. Консултант ще се свърже с вас скоро.',
+    'form.vf_h': 'Потвърдете мобилния си номер',
+    'form.vf_p': 'Изпращаме ви 6-цифрен код по SMS. Щом го въведете, заявката ви се изпраща. Правите това само веднъж.',
+    'form.vf_send': 'Изпратете кода',
+    'form.vf_e_phone': 'Въведете валиден мобилен номер.',
+    'form.vf_unsent': 'Заявката ви още не е изпратена. Потвърдете мобилния си номер, за да я изпратите.',
     'form.ph_ok': 'Потвърден номер. Можете да го смените в профила си.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'Какво строим', 'cx.g2': 'Как строим', 'cx.g3': 'Какво гарантираме',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Тераса и басейн над морето във вила, която построихме в Халкидики',   // Villa Natalia, beside the Design & construction text
@@ -2342,10 +2357,15 @@ const U: Record<Lang, Dict> = {
     'auth.done_s': 'Otključane su lokacije, sve fotografije i nekretnine koje se ne objavljuju.',
     'form.title': 'Pošaljite nam poruku',
     'form.consent': 'Slanjem prihvatate {terms} i {privacy}.',
-    'form.need': 'Upišite svoje ime i ispravan e-mail.',
+    'form.need': 'Popunite polja označena crvenom bojom.',
     'form.when': 'Izaberite datum i vreme.',
     'form.done_h': 'Hvala, {name}.',
     'form.done_p': 'Primili smo vaš zahtev. Savetnik će vas uskoro kontaktirati.',
+    'form.vf_h': 'Potvrdite svoj mobilni broj',
+    'form.vf_p': 'Šaljemo vam šestocifreni kod putem SMS-a. Čim ga unesete, vaš zahtev se šalje. To radite samo jednom.',
+    'form.vf_send': 'Pošaljite kod',
+    'form.vf_e_phone': 'Unesite ispravan mobilni broj.',
+    'form.vf_unsent': 'Vaš zahtev još nije poslat. Potvrdite mobilni broj da biste ga poslali.',
     'form.ph_ok': 'Potvrđen broj. Možete ga promeniti u svom profilu.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'Šta gradimo', 'cx.g2': 'Kako gradimo', 'cx.g3': 'Šta garantujemo',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Terasa i bazen iznad mora u vili koju smo izgradili na Halkidikiju',   // Villa Natalia, beside the Design & construction text
@@ -2840,10 +2860,15 @@ const U: Record<Lang, Dict> = {
     'auth.done_s': 'Die Lagen, alle Fotos und die nicht veröffentlichten Immobilien sind jetzt freigeschaltet.',
     'form.title': 'Schreiben Sie uns',
     'form.consent': 'Mit dem Absenden akzeptieren Sie die {terms} und die {privacy}.',
-    'form.need': 'Bitte geben Sie Ihren Namen und eine gültige E-Mail-Adresse ein.',
+    'form.need': 'Bitte füllen Sie die rot markierten Felder aus.',
     'form.when': 'Bitte wählen Sie Datum und Uhrzeit.',
     'form.done_h': 'Vielen Dank, {name}.',
     'form.done_p': 'Wir haben Ihre Anfrage erhalten. Ein Berater meldet sich in Kürze bei Ihnen.',
+    'form.vf_h': 'Bestätigen Sie Ihre Mobilnummer',
+    'form.vf_p': 'Wir senden Ihnen einen 6-stelligen Code per SMS. Sobald Sie ihn eingeben, wird Ihre Anfrage gesendet. Das ist nur einmal nötig.',
+    'form.vf_send': 'Code senden',
+    'form.vf_e_phone': 'Bitte geben Sie eine gültige Mobilnummer ein.',
+    'form.vf_unsent': 'Ihre Anfrage wurde noch nicht gesendet. Bestätigen Sie Ihre Mobilnummer, um sie zu senden.',
     'form.ph_ok': 'Bestätigte Nummer. Sie können sie in Ihrem Profil ändern.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'Was wir bauen', 'cx.g2': 'Wie wir bauen', 'cx.g3': 'Was wir zusagen',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Terrasse und Pool über dem Meer an einer Villa, die wir auf Chalkidiki gebaut haben',   // Villa Natalia, beside the Design & construction text
@@ -3338,10 +3363,15 @@ const U: Record<Lang, Dict> = {
     'auth.done_s': 'S-au deblocat zonele, toate fotografiile și proprietățile nepublicate.',
     'form.title': 'Trimiteți-ne un mesaj',
     'form.consent': 'Prin trimitere acceptați {terms} și {privacy}.',
-    'form.need': 'Scrieți numele și un e-mail valid.',
+    'form.need': 'Completați câmpurile marcate cu roșu.',
     'form.when': 'Alegeți data și ora.',
     'form.done_h': 'Vă mulțumim, {name}.',
     'form.done_p': 'Am primit solicitarea dvs. Un consultant vă va contacta în curând.',
+    'form.vf_h': 'Confirmați numărul de mobil',
+    'form.vf_p': 'Vă trimitem un cod de 6 cifre prin SMS. Imediat ce îl introduceți, solicitarea dvs. este trimisă. Faceți acest lucru o singură dată.',
+    'form.vf_send': 'Trimiteți codul',
+    'form.vf_e_phone': 'Introduceți un număr de mobil valid.',
+    'form.vf_unsent': 'Solicitarea dvs. nu a fost trimisă încă. Confirmați numărul de mobil pentru a o trimite.',
     'form.ph_ok': 'Număr confirmat. Îl puteți schimba în profilul dvs.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'Ce construim', 'cx.g2': 'Cum construim', 'cx.g3': 'Ce garantăm',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Terasă și piscină deasupra mării la o vilă construită de noi în Halkidiki',   // Villa Natalia, beside the Design & construction text
@@ -3837,10 +3867,15 @@ const U: Record<Lang, Dict> = {
     'auth.done_s': 'Bölgeler, tüm fotoğraflar ve yayımlanmayan mülkler açıldı.',
     'form.title': 'Bize mesaj gönderin',
     'form.consent': 'Formu göndererek {terms} ve {privacy} kabul etmiş olursunuz.',
-    'form.need': 'Lütfen adınızı ve geçerli bir e-posta yazın.',
+    'form.need': 'Lütfen kırmızıyla işaretli alanları doldurun.',
     'form.when': 'Lütfen bir tarih ve saat seçin.',
     'form.done_h': 'Teşekkürler, {name}.',
     'form.done_p': 'Talebinizi aldık. Bir danışman kısa süre içinde sizinle iletişime geçecek.',
+    'form.vf_h': 'Cep telefonunuzu doğrulayın',
+    'form.vf_p': 'SMS ile 6 haneli bir kod gönderiyoruz. Kodu girdiğiniz anda talebiniz gönderilir. Bunu yalnızca bir kez yaparsınız.',
+    'form.vf_send': 'Kodu gönder',
+    'form.vf_e_phone': 'Lütfen geçerli bir cep telefonu numarası girin.',
+    'form.vf_unsent': 'Talebiniz henüz gönderilmedi. Göndermek için cep telefonunuzu doğrulayın.',
     'form.ph_ok': 'Doğrulanmış numara. Profilinizden değiştirebilirsiniz.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'Ne inşa ediyoruz', 'cx.g2': 'Nasıl inşa ediyoruz', 'cx.g3': 'Neyi garanti ediyoruz',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Halkidiki’de inşa ettiğimiz bir villada denize bakan teras ve havuz',   // Villa Natalia, beside the Design & construction text
@@ -4336,10 +4371,15 @@ const U: Record<Lang, Dict> = {
     'auth.done_s': 'האזורים, כל התמונות והנכסים שאינם מתפרסמים נפתחו עבורכם.',
     'form.title': 'שלחו לנו הודעה',
     'form.consent': 'בשליחת הטופס אתם מאשרים את {terms} ואת {privacy}.',
-    'form.need': 'נא לכתוב שם וכתובת אימייל תקינה.',
+    'form.need': 'נא למלא את השדות המסומנים באדום.',
     'form.when': 'נא לבחור תאריך ושעה.',
     'form.done_h': 'תודה, {name}.',
     'form.done_p': 'קיבלנו את הפנייה שלכם. יועץ יחזור אליכם בקרוב.',
+    'form.vf_h': 'אשרו את מספר הנייד',
+    'form.vf_p': 'נשלח אליכם קוד בן 6 ספרות ב-SMS. ברגע שתזינו אותו, הפנייה שלכם תישלח. עושים זאת פעם אחת בלבד.',
+    'form.vf_send': 'שליחת הקוד',
+    'form.vf_e_phone': 'יש להזין מספר נייד תקין.',
+    'form.vf_unsent': 'הפנייה שלכם עדיין לא נשלחה. אשרו את מספר הנייד כדי לשלוח אותה.',
     'form.ph_ok': 'מספר מאומת. אפשר לשנות אותו בפרופיל שלך.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'מה אנחנו בונים', 'cx.g2': 'איך אנחנו בונים', 'cx.g3': 'מה אנחנו מבטיחים',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'מרפסת ובריכה מעל הים בווילה שבנינו בחלקידיקי',   // Villa Natalia, beside the Design & construction text
@@ -4835,10 +4875,15 @@ const U: Record<Lang, Dict> = {
     'auth.done_s': 'Открыты районы, все фотографии и объекты, которые не публикуются.',
     'form.title': 'Напишите нам',
     'form.consent': 'Отправляя форму, вы принимаете {terms} и {privacy}.',
-    'form.need': 'Укажите имя и действующий e-mail.',
+    'form.need': 'Заполните поля, отмеченные красным.',
     'form.when': 'Выберите дату и время.',
     'form.done_h': 'Спасибо, {name}.',
     'form.done_p': 'Мы получили вашу заявку. Консультант скоро свяжется с вами.',
+    'form.vf_h': 'Подтвердите мобильный номер',
+    'form.vf_p': 'Мы отправим вам 6-значный код по SMS. Как только вы его введёте, заявка будет отправлена. Это нужно сделать только один раз.',
+    'form.vf_send': 'Отправить код',
+    'form.vf_e_phone': 'Введите правильный номер мобильного.',
+    'form.vf_unsent': 'Заявка ещё не отправлена. Подтвердите мобильный номер, чтобы её отправить.',
     'form.ph_ok': 'Номер подтверждён. Изменить его можно в профиле.',   // a member's phone is their verified one (Sergei 2026-11-27)
     'cx.g1': 'Что мы строим', 'cx.g2': 'Как мы строим', 'cx.g3': 'Что мы гарантируем',   // Design & construction groups (Sergei 2026-11-27)
     'cx.fig_alt': 'Терраса и бассейн над морем на вилле, которую мы построили в Халкидики',   // Villa Natalia, beside the Design & construction text

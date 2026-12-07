@@ -16,7 +16,7 @@ const hurry = pui(lang, 'cbHurry').split('{t}');        // the number isolated, 
 const privacyHref = privacyPath(lang);            // the policy in the page language (#94)
 ---
 <form class="cb" id={f} data-cb data-ev="lead:callback_submit" data-ev-defer novalidate hidden={hidden}
-      data-e-short={pui(lang, 'cbErrShort')} data-e-gr={pui(lang, 'cbErrGr')} data-e-err={pui(lang, 'cbErr')}
+      data-e-short={pui(lang, 'cbErrShort')} data-e-gr={pui(lang, 'cbErrGr')} data-e-err={pui(lang, 'cbErr')} data-unsent={t(lang, 'form.vf_unsent')}
       data-to={pui(lang, 'cbDoneTo', { id })}>
   <div class="cb__h">
     <b>{pui(lang, 'cbTitle', { id })}</b>

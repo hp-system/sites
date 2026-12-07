@@ -881,7 +881,7 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
             <CallBack lang={lang} id={id} k="d" phone={meFav?.phone} tel={co.phone} telHref={co.phoneHref} hidden />
 
             {/* Η ΑΠΛΗ ΦΟΡΜΑ — τέσσερα πεδία, χωρίς βήματα, πάντα ορατή. */}
-            <form class="qf" id="qf" method="post" action="/api/inquiry" data-ev="lead:form_submit" data-ev-defer>
+            <form class="qf" id="qf" method="post" action="/api/inquiry" data-ev="lead:form_submit" data-ev-defer data-e-err={pui(lang, 'cbErr')} data-unsent={t(lang, 'form.vf_unsent')}>
               <span class="qf__h lab">{pui(lang, 'reqInfo')}</span>
               <label class="sr-only" for="qf-n">{pui(lang, 'fName')}</label>
               <input id="qf-n" name="name" required maxlength="120" autocomplete="name" placeholder={pui(lang, 'fName')} value={meFav?.name || undefined} />
@@ -953,7 +953,7 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
       <form method="dialog" class="modal__x"><button aria-label="×">×</button></form>
       <b class="modal__h t-h3">{pui(lang, 'reqTour')} — #{id}</b>
       <p class="modal__s">{pui(lang, 'whenSuits')}</p>
-      <form class="tf" id="tf" data-ev="lead:tour_submit" data-ev-defer>
+      <form class="tf" id="tf" data-ev="lead:tour_submit" data-ev-defer data-e-err={pui(lang, 'cbErr')} data-unsent={t(lang, 'form.vf_unsent')}>
         <div class="when" role="group">
           <label><input type="radio" name="when" value="sat" checked /><span data-day="0"></span></label>
           <label><input type="radio" name="when" value="sun" /><span data-day="1"></span></label>
@@ -1434,6 +1434,8 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
                color: var(--ink); font: inherit; font-size: var(--fs-s0); line-height: 1.5; resize: vertical; }
     .qf__ph { position: relative; display: flex; min-height: 44px; border: 1px solid var(--line); background: var(--paper); box-sizing: border-box; }
     .qf__ph #qf-p { flex: 1; min-width: 0; border: 0; background: transparent; }
+    /* sites#480: an empty mobile lights up as in the sign-in window */
+    .qf__ph.is-bad, .qf input.is-bad { border-color: var(--err); box-shadow: inset 0 0 0 1px var(--err); }
     .qf .dial { display: flex; flex: none; width: 88px; align-items: center; justify-content: space-between; gap: 4px; padding: 0 8px;
                 background: transparent; border: 0; border-inline-end: 1px solid var(--line); font: inherit; font-size: var(--fs-s-1); color: var(--ink); }
     .qf .dial[hidden] { display: none; }
@@ -1902,6 +1904,7 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
     });
   });
   import { initDial } from '../lib/dial';
+  import { postVerified, restoreDraft } from '../lib/verify';
   // ── ΑΓΑΠΗΜΕΝΟ (#59): εναλλαγή χωρίς επαναφόρτωση· σε αποτυχία η κατάσταση μένει ως ήταν.
   const fav = document.getElementById('fav') as HTMLButtonElement | null;
   fav?.addEventListener('click', async () => {
@@ -2024,6 +2027,7 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
 
   const wire = (form: HTMLFormElement | null, okSel: string, extra: () => string) => {
     if (!form) return;
+    restoreDraft(form);   // sites#480: typed before closing the confirm window, in this browser only
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector('button[type=submit]') as HTMLButtonElement | null;
@@ -2043,7 +2047,7 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
       if (form.id === 'qf') {   // name + surname and the dialling code on every width (2026-12-01)
         body.name = `${String(fd.get('first') ?? '').trim()} ${String(fd.get('last') ?? '').trim()}`.trim();
         const ph = body.phone.trim();
-        if (ph) body.phone = /^(\+|00)/.test(ph) ? ph : `+${dialW?.code() ?? '30'} ${ph}`;
+        if (ph) { const c = checkPhone(dialW?.code() ?? '30', ph); body.phone = /^(\+|00)/.test(ph) ? ph : c.ok ? c.e164 : `+${dialW?.code() ?? '30'} ${ph}`; }
         body.message = String(fd.get('message') ?? '').trim();
       }
       if (!/.+@.+\..+/.test(body.email)) {
@@ -2052,14 +2056,32 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
         body.email = digits.length >= 6 ? phoneLeadEmail('+' + digits) : `${propertyId}@lead.local`;
         body.message = `${body.message}; phone=${body.phone}`;
       }
-      if (btn) btn.disabled = true;
       const err = form.querySelector('.qf__err') as HTMLElement | null;
-      if (err) err.hidden = true;
+      if (err) { err.hidden = true; err.textContent = form.dataset.eErr ?? err.textContent; }
+      // sites#480: the mobile is required on the quick form (the tour window takes it in the confirm window if an e-mail was given)
+      const phI = form.querySelector<HTMLInputElement>('input[name=phone]');
+      if (phI && !phI.readOnly && !phI.value.trim()) {
+        const box = phI.closest<HTMLElement>('.qf__ph') ?? phI;
+        box.classList.add('is-bad'); phI.setAttribute('aria-invalid', 'true'); phI.focus();
+        phI.addEventListener('input', () => { box.classList.remove('is-bad'); phI.removeAttribute('aria-invalid'); }, { once: true });
+        return;
+      }
+      if (btn) btn.disabled = true;
       try {
-        const r = await fetch('/api/inquiry', {
-          method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+        // sites#480: a guest confirms the mobile by SMS in the window over the page, then the request goes by itself
+        const nm = body.name.trim();
+        const r = await postVerified('/api/inquiry', body, {
+          phone: /\d{6}/.test(body.phone.replace(/\D/g, '')) ? body.phone : '',
+          first: String(new FormData(form).get('first') ?? '').trim() || nm.split(' ')[0],
+          last: String(new FormData(form).get('last') ?? '').trim() || nm.split(' ').slice(1).join(' '),
+          name: nm, form,
         });
-        if (!r.ok) throw new Error('bad');
+        if (r.state === 'closed' || r.state === 'change') {
+          if (btn) btn.disabled = false;
+          if (err && r.state === 'closed') { err.textContent = form.dataset.unsent ?? ''; err.hidden = false; }
+          return;
+        }
+        if (r.state !== 'sent') throw new Error('bad');
         form.querySelectorAll('input, button, textarea, .qf__ph').forEach((x) => ((x as HTMLInputElement).hidden = true));
         const ok = form.querySelector(okSel) as HTMLElement | null;
         if (ok) ok.hidden = false;
@@ -2112,12 +2134,17 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
       btn.disabled = true;
       const fd = new FormData(form);
       try {
-        const r = await fetch('/api/callback', {
-          method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ code: sel.value, phone: inp.value, when: fd.get('when'), website: fd.get('website'), propertyId, lang, t: opened }),
-        });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || !j.ok) throw new Error(j.code || 'bad');
+        // sites#480: a guest confirms this number by SMS in the window over the page; then we call it
+        const r = await postVerified('/api/callback',
+          { code: sel.value, phone: inp.value, when: fd.get('when'), website: fd.get('website'), propertyId, lang, t: opened },
+          { phone: c.e164, form });
+        if (r.state === 'closed' || r.state === 'change') {
+          btn.disabled = false;
+          if (r.state === 'closed') say(form.dataset.unsent ?? '');
+          else inp.focus();
+          return;
+        }
+        if (r.state !== 'sent') throw new Error(r.json?.code || 'bad');
         [...form.children].forEach((x) => { if (!x.classList.contains('cb__done')) (x as HTMLElement).hidden = true; });
         const done = form.querySelector('.cb__done') as HTMLElement;
         (done.querySelector('[data-cb-to]') as HTMLElement).textContent = (form.dataset.to ?? '').replace('{p}', '\u2066' + (/^(\+|00)/.test(inp.value.trim()) ? c.e164 : `+${sel.value} ${inp.value.trim()}`) + '\u2069');

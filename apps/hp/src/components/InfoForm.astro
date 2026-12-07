@@ -207,6 +207,11 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
     </div>
     <p class="wide iform__msg" role="status" aria-live="polite"></p>
   </form>
+  <div class="iform__done" hidden role="status" tabindex="-1" data-done-h={t(lang, 'form.done_h')}>
+    <svg class="iform__tick" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M19 33l9 9 17-19"/></svg>
+    <p class="iform__done-h" data-done-t></p>
+    <p class="iform__done-p">{t(lang, 'form.done_p')}</p>
+  </div>
 </section>
 ) : (
 <section class="iform" aria-labelledby={`${id}-h`} data-lang={lang}>
@@ -226,6 +231,11 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
     <p class="wide"><button class="btn" type="submit" data-ev="lead:form_submit">{t(lang, 'svc.send')}</button></p>
     <p class="wide iform__msg" role="status" aria-live="polite"></p>
   </form>
+  <div class="iform__done" hidden role="status" tabindex="-1" data-done-h={t(lang, 'form.done_h')}>
+    <svg class="iform__tick" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M19 33l9 9 17-19"/></svg>
+    <p class="iform__done-h" data-done-t></p>
+    <p class="iform__done-p">{t(lang, 'form.done_p')}</p>
+  </div>
 </section>
 )}
 
@@ -351,6 +361,25 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
       const ph = f.querySelector<HTMLElement>('.iform__ph');
       dialW = initDial(ph, guessCc(lang), () => ph?.querySelector<HTMLInputElement>('input[name=phone]')?.focus());
     }
+    // a missing field stays red until the visitor fills it (same look as the sign-in window)
+    const unmark = (el: Element | null) => { el?.classList.remove('is-bad'); el?.removeAttribute('aria-invalid'); };
+    const mark = (els: HTMLElement[]) => {
+      els.forEach((el) => { el.classList.add('is-bad'); el.setAttribute('aria-invalid', 'true'); });
+      els[0]?.focus();
+    };
+    // the message follows what is still missing: nothing → none; only the meeting time → «choose a date and time»
+    const remsg = () => {
+      const left = [...f.querySelectorAll<HTMLElement>('.is-bad')];
+      msg.textContent = !left.length ? '' : left.every((x) => x.matches('[data-wd], [data-wt], input[name=when]')) ? M.when : M.need;
+    };
+    f.addEventListener('input', (e) => { unmark(e.target as Element); remsg(); });
+    // the meeting picker fills a hidden field: after each pick, take the red off what is now chosen
+    // capture: the picker's own buttons may stop the click from bubbling
+    f.querySelector('[data-when]')?.addEventListener('click', () => requestAnimationFrame(() => {
+      if (f.querySelector('[data-wd-v]')?.textContent?.trim() !== '—') unmark(f.querySelector('[data-wd]'));
+      if ((f.querySelector('input[name=when]') as HTMLInputElement | null)?.value) unmark(f.querySelector('[data-wt]'));
+      remsg();
+    }), true);
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const d = new FormData(f);
@@ -361,11 +390,26 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
       const email = String(d.get('email') ?? '').trim();
       let phone = String(d.get('phone') ?? '').trim();
       if (w1 && phone && !/^(\+|00)/.test(phone)) phone = `+${dialW?.code() ?? '30'} ${phone}`;
-      if (!name || !/.+@.+\..+/.test(email)) { msg.textContent = M.need; return; }
-      // Sergei 2026-12-07: an empty meeting time said «write your name and a valid email» — it has its own message,
-      // and the date button takes the focus
-      if (f.querySelector('input[name=when]') && !d.get('when')) {
-        msg.textContent = M.when; f.querySelector<HTMLButtonElement>('[data-wd]')?.focus(); return;
+      // Sergei 2026-12-07: every missing field lights up red, as in the sign-in window (LoginPop `.is-bad`); an empty
+      // meeting time has its own message. The first missing field takes the focus.
+      const q = (s: string) => f.querySelector<HTMLElement>(s);
+      const miss: HTMLElement[] = [];
+      if (w1) {
+        if (!String(d.get('first') ?? '').trim()) miss.push(q('input[name=first]')!);
+        if (!String(d.get('last') ?? '').trim()) miss.push(q('input[name=last]')!);
+      } else if (!name) miss.push(q('input[name=name]')!);
+      if (!/.+@.+\..+/.test(email)) miss.push(q('input[name=email]')!);
+      const whenI = q('input[name=when]') as HTMLInputElement | null;
+      const noWhen = !!whenI && !d.get('when');
+      if (noWhen) {
+        const wd = q('[data-wd]'), wt = q('[data-wt]');
+        if (wd && wt) miss.push(q('[data-wd-v]')?.textContent?.trim() === '—' ? wd : wt);
+        else miss.push(whenI!);
+      }
+      if (miss.length) {
+        mark(miss.filter(Boolean));
+        msg.textContent = noWhen && miss.length === 1 ? M.when : M.need;
+        return;
       }
       const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
       btn.disabled = true;
@@ -383,8 +427,20 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
           }),
         });
         if (!r.ok) throw new Error(String(r.status));
-        f.reset();
-        msg.textContent = M.thanks;
+        // Sergei 2026-12-07: the form gives way to one big tick and «Thank you, <first name>» in the same place
+        // (the box keeps the form's height, so nothing below moves). The window form (Services) keeps its own view.
+        const done = f.parentElement?.querySelector<HTMLElement>('.iform__done');
+        if (!popF && done) {
+          const who = (w1 ? String(d.get('first') ?? '') : name.split(' ')[0]).trim();
+          done.querySelector('[data-done-t]')!.textContent = (done.dataset.doneH ?? '').replace('{name}', who);
+          done.style.minHeight = `${f.offsetHeight}px`;
+          f.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
+          // the tick in view (phones: the form was taller than the screen)
+          done.querySelector('.iform__tick')?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        } else {
+          f.reset();
+          msg.textContent = M.thanks;
+        }
         if (popF) f.dispatchEvent(new CustomEvent('iform:sent', { bubbles: true }));
       } catch {
         msg.textContent = M.fail;
@@ -411,6 +467,18 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
      Global on purpose: it targets only honeypot inputs (hotfix 2026-11-02). */
   :global(input.hp) { position: absolute !important; width: 1px !important; height: 1px !important; min-width: 0 !important; max-width: 1px !important; padding: 0 !important; border: 0 !important; margin: 0 !important; overflow: hidden; clip-path: inset(50%); top: 0; left: 0; }
   .iform__msg { font-size: var(--fs-s0); color: var(--ink); min-height: 1.4em; }
+  /* a missing field (Sergei 2026-12-07): the sign-in window's red edge, on every look of the form */
+  .iform .is-bad, .iform .is-bad:hover, .iform .is-bad:focus { border-color: var(--err) !important; box-shadow: inset 0 0 0 1px var(--err); }
+  /* sent: one big tick and the thank-you, centred where the form was */
+  .iform__done { display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: var(--s4) 0; outline: none; }
+  .iform__done[hidden] { display: none; }
+  .iform .iform__f[hidden] { display: none !important; }
+  .iform__tick { width: 64px; height: 64px; color: currentColor; }
+  .iform__tick path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: iform-tick .5s .15s ease forwards; }
+  @keyframes iform-tick { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .iform__tick path { animation: none; stroke-dashoffset: 0; } }
+  .iform__done-h { margin: 0; font-size: var(--fs-s2); font-weight: 400; color: inherit; }
+  .iform__done-p { margin: 0; font-size: var(--fs-s0); opacity: .8; max-width: 40ch; }
   /* ── look: wave1 (#105). Below 1024px it draws exactly George's form above. ── */
   .iform__fld { display: grid; gap: 4px; font-size: var(--fs-s-1); color: var(--muted); min-width: 0; }
   .iform__d, .iform--w1 .dial, .iform__eb, .iform__note, .iform__ct { display: none; }
@@ -450,7 +518,9 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
   @media (max-width: 1023px) {
     .iform--w1.iform--w1 { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .iform--w1 .iform__intro { position: static; }
-    .iform--w1 .iform__intro.iform__intro { margin-bottom: 24px; }
+    /* one column: the words stay above the form (the sticky rule of «@media all» below won by order and let them
+       ride over the fields while scrolling — 2026-12-07) */
+    .iform--w1 .iform__intro.iform__intro { margin-bottom: 24px; position: static; }
   }
   @media (max-width: 639px) {
     .iform--w1 .iform__f.iform__f { grid-template-columns: minmax(0, 1fr); }

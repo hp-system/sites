@@ -91,6 +91,8 @@ export const CONTENT: Partial<Record<PageKey, Partial<Record<Lang, PageContent>>
     de: {
       title: `Über Halkidiki Properties`,
       h1: `Über uns`,
+      // S-04 (Sergei 2026-12-07, Q2): our meta description; the lead below stays the source's text
+      description: `Halkidiki Properties: die größte Immobiliendatenbank auf Chalkidiki und die langjährige Erfahrung unseres Teams für jeden Wunsch beim Kauf oder Verkauf.`,
       lead: `With the largest property database of Halkidiki in our hands, combined with the multiannual experience and knowledge of our personnel, Halkidiki Properties manages to respond to any client's desires.`,
       blocks: [
         {
@@ -117,6 +119,8 @@ export const CONTENT: Partial<Record<PageKey, Partial<Record<Lang, PageContent>>
     sr: {
       title: `Halkdiki Properties nama`,
       h1: `O nama`,
+      // S-04 (Sergei 2026-12-07, Q2): our meta description; the lead below stays the source's text
+      description: `Halkidiki Properties: najveća baza nekretnina na Halkidikiju i višegodišnje iskustvo našeg tima, da odgovorimo na svaku želju klijenta.`,
       lead: `Sa najvećom bazom podataka na Halkidikiju u našim rukama, kombinovano sa višegodišnjim iskustvom i znanjem našeg tima, Halkidiki Properties uspeva da odgovori na svaku želju klijenta.`,
       blocks: [
         {
@@ -141,6 +145,8 @@ export const CONTENT: Partial<Record<PageKey, Partial<Record<Lang, PageContent>>
     bg: {
       title: `За Halkidiki Properties`,
       h1: `За нас`,
+      // S-04 (Sergei 2026-12-07, Q2): our meta description; the lead below stays the source's text
+      description: `Halkidiki Properties: най-голямата база данни за имоти в Халкидики и дългогодишният опит на екипа ни, за да отговорим на всяко желание на клиента.`,
       lead: `С най-голямата база данни за имоти на Халкидики в нашите ръце, съчетана с многогодишния опит и знания на нашия персонал, Халкидики Пропъртис успява да отговори на желанията на всеки клиент.`,
       blocks: [
         {

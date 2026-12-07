@@ -328,7 +328,7 @@ export const AREA_PAGES: AreaPage[] = [
   {
     slug: 'hotels', kind: 'category', name: 'Hotels',
     title: 'Hotels for sale in Halkidiki',
-    description: 'Hotels and tourist businesses for sale in Halkidiki.',
+    description: 'Hotels and tourist businesses for sale in Halkidiki, Greece: the municipality and price of each one, and an adviser with the full file.',
     h1: 'Hotels for sale in Halkidiki',
     intro: 'Hotels and tourist businesses for sale in Halkidiki. Ask an adviser for the full file of each one.',
     q: { subcategory: 'hotel' },

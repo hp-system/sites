@@ -168,7 +168,11 @@ const h1Text = muniOwn ? seo.h1 : heading;
 const coverAlt = muniOwn ? seo.alt : altOf(cover, lang, heading);
 // 🪤 ΤΟ ΙΔΙΟ STRING ΠΑΕΙ ΚΑΙ ΣΤΟ JSON-LD παρακάτω — άρα το κόψιμο πρέπει να είναι
 //    σωστό ΜΙΑ φορά, εδώ. Το σκέτο `.slice()` έκοβε στη μέση λέξης («…newly built co»).
-const metaDesc = muniOwn ? clamp(seo.meta, 160) : clamp(desc || heading, 155);
+// S-04 (Sergei 2026-12-07, Q2): a CRM text under 70 characters («Plot», a raw type) is not a description — the page
+// type and ID plus the listing sentence of lib/listing (metaTail) stand in, in the page's language
+const ownMeta = clamp(desc || heading, 155);
+const metaDesc = muniOwn ? clamp(seo.meta, 160)
+  : [...ownMeta].length >= 70 ? ownMeta : clamp(`${sub} #${id}. ${ui(lang, 'metaTail')}`, 155);
 const share = shareImage(cover, { mark: true });   // #326: a property's own share image keeps the logo
 const here = pathFor(lang);
 

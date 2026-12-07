@@ -12,6 +12,7 @@
 import { t, hreflangs, hreflangsBy, prefix, isRTL, type Lang } from '../lib/i18n';
 import { typeface } from '../lib/typeface';
 import { isProd } from '../lib/seo';
+import { visitorCountry } from '../lib/api';
 import { TRACK_SNIPPET } from '../lib/track';
 import { analyticsOn, consentHeadScript } from '../lib/consent';
 import CookieConsent from '../components/CookieConsent.astro';
@@ -129,7 +130,7 @@ const headScript = consentHeadScript(analyticsOn(Astro.request, Astro.url) ? bra
 const tf = typeface();   // 'mont' | 'fallback' — μία ρύθμιση, δες lib/typeface.ts
 ---
 <!doctype html>
-<html lang={lang} dir={isRTL(lang) ? 'rtl' : 'ltr'} data-typeface={tf}>
+<html lang={lang} dir={isRTL(lang) ? 'rtl' : 'ltr'} data-typeface={tf} data-cc={visitorCountry(Astro.request)}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />

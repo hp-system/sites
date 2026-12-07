@@ -357,7 +357,8 @@ const imageAlt = d.image_alt || (d.image ? d.h1 : HERO_SHOTS[0]?.alt.en ?? d.h1)
 // Our watermarked media come in _800w and _1920w (3:2): a hero from there gets a srcset.
 const heroSrcset = /_1920w\.jpg$/.test(d.image)
   ? `${d.image.replace(/_1920w\.jpg$/, '_800w.jpg')} 800w, ${d.image} 1920w` : '';
-const title = fresh ? specTitle(fresh.title, brand.name) : `${d.title} | ${brand.name}`;
+// the brand only when the whole title stays within 60 characters (George's rule 6; rules-seo S-03)
+const title = fresh ? specTitle(fresh.title, brand.name) : specTitle(d.title, brand.name);
 const contact = pageExists('contact') && pageLangs('contact').includes(lang) ? contentUrl('contact', lang) : '/en/contact';
 const terms = '/en/terms-of-services';
 const privacy = privacyPath(lang);

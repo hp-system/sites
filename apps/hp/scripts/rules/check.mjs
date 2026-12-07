@@ -12,7 +12,7 @@ import { writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { collectPages, LANGS } from './pages.mjs';
 import { measure } from './measure.mjs';
-import { RULES, LAYOUT_SELECTORS } from './rules.mjs';
+import { RULES, SITE_RULES, LAYOUT_SELECTORS } from './rules.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const ONLY = arg('only', '').split(',').filter(Boolean);
@@ -46,7 +46,11 @@ try {
   const fetchHtml = async (u) => { const r = await fetch(u, { redirect: 'manual' }); return { status: r.status, html: r.status === 200 ? await r.text() : '' }; };
   const { pages: all, coverage, missing } = await collectPages(BASE, fetchHtml);
   const pages = LANG.length ? all.filter((p) => LANG.includes(p.lang)) : all;
-  const rules = RULES.filter((r) => !ONLY.length || ONLY.includes(r.id));
+  const rules = RULES.filter((r) => !ONLY.length || ONLY.some((o) => r.id.startsWith(o)));   // --only S = every S rule
+  const siteRules = SITE_RULES.filter((r) => !ONLY.length || ONLY.some((o) => r.id.startsWith(o)));
+  const seoPages = [];
+  // the site under test runs as the preview (noindex) unless its pages say otherwise; S-08 checks the preview guard
+  const PREVIEW = !BASE.includes('halkidikiproperties.com');
 
   const browser = await chromium.launch({ channel: process.env.RULES_CHROME_CHANNEL ?? 'chrome' });
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
@@ -72,6 +76,8 @@ try {
       let m;
       try { m = { phone: await load(phone, pg.path), desk: await load(desk, pg.path) }; }
       catch (e) { for (const r of results.values()) r.fails.push({ path: pg.path, detail: `page did not load: ${e.message.split('\n')[0]}` }); continue; }
+      m.preview = PREVIEW;
+      seoPages.push({ pg, seo: m.desk.seo });
       if (DUMP) dump.push({ path: pg.path, lang: pg.lang, kind: pg.kind, phone: { ...m.phone, texts: undefined }, desk: { ...m.desk, texts: undefined } });
       for (const r of results.values()) {
         if (r.rule.applies && !r.rule.applies(pg, m)) continue;
@@ -84,6 +90,7 @@ try {
   };
   await Promise.all(Array.from({ length: CONC }, work));
   await browser.close();
+  for (const r of siteRules) results.set(r.id, { rule: r, checked: seoPages.length, fails: r.check(seoPages) });
 
   // ── report ──────────────────────────────────────────────────────────────
   const lines = [];

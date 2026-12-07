@@ -133,7 +133,8 @@ const own = spec ? undefined : ownSeo(facets.map((f) => f.key), lang);
 const title = spec
   ? specTitle(spec.title, brand.name) + pageNote
   : own ? specTitle(own.title, brand.name) + pageNote
-  : (isThemed ? `${heading} — ${ui(lang, 'all')}` : ui(lang, 'all')) + pageNote;
+  // the generated title keeps its tail («— Property for sale in Halkidiki, Greece») only within 60 characters (rule 6)
+  : (isThemed ? ([...`${heading} — ${ui(lang, 'all')}`].length <= 60 ? `${heading} — ${ui(lang, 'all')}` : heading) : ui(lang, 'all')) + pageNote;
 const desc = spec
   ? spec.meta
   : own ? own.meta
@@ -176,7 +177,13 @@ const jsonLd: unknown[] = spec ? [
     itemListElement: crumbs!.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(c.url ? { item: abs(c.url) } : {}) })) },
   ...(firstPage && spec.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: spec.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
-] : (res.items.length ? [itemList] : []);
+] : [
+  // pages without a spec row (luxury, hotels, under €50,000 …): the same three blocks (rule 11; rules-seo S-10)
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: h1, url: abs(pathFor(lang)) + selfQuery, inLanguage: lang },
+  ...(res.items.length ? [itemList] : []),
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: (crumbList as { name: string; url?: string }[]).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(c.url ? { item: abs(c.url) } : {}) })) },
+];
 
 // ── Δήμοι για το υποσέλιδο (ίδιο μοτίβο με την αρχική).
 const munis = [...new Set(items.map((p) => muniKey(p.attributes ?? {})).filter(Boolean))]

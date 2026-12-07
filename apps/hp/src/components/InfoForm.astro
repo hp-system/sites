@@ -367,13 +367,19 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
       els.forEach((el) => { el.classList.add('is-bad'); el.setAttribute('aria-invalid', 'true'); });
       els[0]?.focus();
     };
-    f.addEventListener('input', (e) => { unmark(e.target as Element); if (!f.querySelector('.is-bad')) msg.textContent = ''; });
+    // the message follows what is still missing: nothing → none; only the meeting time → «choose a date and time»
+    const remsg = () => {
+      const left = [...f.querySelectorAll<HTMLElement>('.is-bad')];
+      msg.textContent = !left.length ? '' : left.every((x) => x.matches('[data-wd], [data-wt], input[name=when]')) ? M.when : M.need;
+    };
+    f.addEventListener('input', (e) => { unmark(e.target as Element); remsg(); });
     // the meeting picker fills a hidden field: after each pick, take the red off what is now chosen
+    // capture: the picker's own buttons may stop the click from bubbling
     f.querySelector('[data-when]')?.addEventListener('click', () => requestAnimationFrame(() => {
       if (f.querySelector('[data-wd-v]')?.textContent?.trim() !== '—') unmark(f.querySelector('[data-wd]'));
       if ((f.querySelector('input[name=when]') as HTMLInputElement | null)?.value) unmark(f.querySelector('[data-wt]'));
-      if (!f.querySelector('.is-bad')) msg.textContent = '';
-    }));
+      remsg();
+    }), true);
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const d = new FormData(f);
@@ -429,6 +435,8 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
           done.querySelector('[data-done-t]')!.textContent = (done.dataset.doneH ?? '').replace('{name}', who);
           done.style.minHeight = `${f.offsetHeight}px`;
           f.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
+          // the tick in view (phones: the form was taller than the screen)
+          done.querySelector('.iform__tick')?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         } else {
           f.reset();
           msg.textContent = M.thanks;
@@ -510,7 +518,9 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
   @media (max-width: 1023px) {
     .iform--w1.iform--w1 { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .iform--w1 .iform__intro { position: static; }
-    .iform--w1 .iform__intro.iform__intro { margin-bottom: 24px; }
+    /* one column: the words stay above the form (the sticky rule of «@media all» below won by order and let them
+       ride over the fields while scrolling — 2026-12-07) */
+    .iform--w1 .iform__intro.iform__intro { margin-bottom: 24px; position: static; }
   }
   @media (max-width: 639px) {
     .iform--w1 .iform__f.iform__f { grid-template-columns: minmax(0, 1fr); }

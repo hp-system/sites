@@ -57,7 +57,7 @@ const consent = t(lang, 'form.consent', {
 // without JavaScript the form posts here (never a GET with the details in the address); the server returns
 // the visitor to the page. The timer starts when the page is made, the source rides in a hidden field.
 const openedAt = Date.now();
-const MSG = { need: t(lang, 'form.need'), thanks: t(lang, 'svc.thanks'), fail: t(lang, 'form.fail') };
+const MSG = { need: t(lang, 'form.need'), when: t(lang, 'form.when'), thanks: t(lang, 'svc.thanks'), fail: t(lang, 'form.fail') };
 // own pages (Sell): the form title is a design heading, not part of the H2 outline (SEO audit 2026-11-10)
 const HT = headTag;
 const w1 = look === 'wave1';
@@ -362,7 +362,11 @@ const last = full && cut > 0 ? full.slice(cut + 1) : undefined;
       let phone = String(d.get('phone') ?? '').trim();
       if (w1 && phone && !/^(\+|00)/.test(phone)) phone = `+${dialW?.code() ?? '30'} ${phone}`;
       if (!name || !/.+@.+\..+/.test(email)) { msg.textContent = M.need; return; }
-      if (f.querySelector('input[name=when]') && !d.get('when')) { msg.textContent = M.need; return; }
+      // Sergei 2026-12-07: an empty meeting time said «write your name and a valid email» — it has its own message,
+      // and the date button takes the focus
+      if (f.querySelector('input[name=when]') && !d.get('when')) {
+        msg.textContent = M.when; f.querySelector<HTMLButtonElement>('[data-wd]')?.focus(); return;
+      }
       const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
       btn.disabled = true;
       try {

@@ -5,12 +5,16 @@
 // `[data-q]` = the words it is found by), plus `.dial__none`, all inside `root`.
 import { DIAL, LANG_CC } from './callback';
 
-/** First guess of the country: the browser's region (de-AT → Austria), else the page language. */
+/** First guess of the country: where the visitor is (Cloudflare's CF-IPCountry, put on <html data-cc> by Base.astro),
+ *  else the browser's region (de-AT → Austria), else the page language. Sergei 2026-12-07: an English page in Greece
+ *  offered GB +44 — the country he is in comes first. */
 // «en-US» is the default of most English browsers wherever the person lives, so a US region says nothing: it is skipped
 // (Sergei 2026-11-23: a Greek mobile was sent as +1 69…, the SMS failed). Other regions (de-AT, ro-RO …) still count.
 export function guessCc(lang: string): string {
   const region = (navigator.languages ?? [navigator.language])
     .map((l) => l.split('-')[1]?.toUpperCase()).find((r) => r && r !== 'US' && DIAL.some((d) => d.cc === r));
+  const here = (document.documentElement.dataset.cc ?? '').toUpperCase();
+  if (DIAL.some((d) => d.cc === here)) return here;
   return region || LANG_CC[lang] || 'GR';
 }
 

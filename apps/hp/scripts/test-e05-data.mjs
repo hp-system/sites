@@ -38,8 +38,14 @@ try {
 
   // B-03 — letter id kept, visitor IP and origin forwarded; junk id dropped.
   const post = (body, headers = {}) => fetch(SITE + '/api/inquiry', {
-    method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body),
+    // sites#480: the site sends a lead only for an account with a confirmed mobile (stub-phone); a guest gets «verify»
+    method: 'POST', headers: { 'content-type': 'application/json', cookie: 'member_token=stub-phone', ...headers }, body: JSON.stringify(body),
   });
+  const g0 = stub.captured.filter((c) => c.path === '/api/site/inquiry').length;
+  const rg = await fetch(SITE + '/api/inquiry', { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ name: 'Guest', email: 'g@example.com', message: 'm', lang: 'en', t: Date.now() - 10_000 }) });
+  check('#480 guest: asked to confirm the mobile, nothing sent', rg.status === 401 && (await rg.json()).code === 'verify'
+    && stub.captured.filter((c) => c.path === '/api/site/inquiry').length === g0, `status ${rg.status}`);
   const base = { name: 'Stub Test', email: 'stub@example.com', message: 'm', lang: 'en', t: Date.now() - 10_000 };
   const r1 = await post({ ...base, propertyId: 'HP-8564' }, { 'x-forwarded-for': '203.0.113.7' });
   const c1 = stub.captured.at(-1);

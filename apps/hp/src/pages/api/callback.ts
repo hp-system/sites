@@ -30,12 +30,18 @@ export const POST: APIRoute = async ({ request, url, cookies, clientAddress }) =
   const opened = Number(b.t ?? 0);
   if (clean(b.website, 10) || !Number.isFinite(opened) || Date.now() - opened < 3000) return json({ ok: true });
 
-  // A member is filed under their own contact; a guest under one address per phone number.
+  // sites#480 (Sergei 2026-12-07, rule of 2026-11-27 «only verified clients»): we call back only a mobile confirmed by
+  // SMS — the account's. A guest confirms the number typed here in the window over the page (VerifyPhone) and the form
+  // sends again; a member without a phone adds one the same way. Nothing of a guest is sent or kept before.
   const me = await memberOf(cookies.get('member_token')?.value).catch(() => null);
-  const member = me && !me.blocked && me.email ? me : null;
-  // Sergei 2026-11-27: a member is called on the account's verified phone, whatever the field says
-  const chk = member?.phone ? { ok: true as const, e164: member.phone } : checkPhone(clean(b.code, 4), clean(b.phone, 40));
-  if (!chk.ok) return json({ ok: false, code: chk.code }, 400);
+  if (me?.blocked) return json({ ok: false, code: 'blocked' }, 403);
+  if (!me || !me.phone) {
+    const typed = checkPhone(clean(b.code, 4), clean(b.phone, 40));
+    if (!typed.ok) return json({ ok: false, code: typed.code }, 400);
+    return json({ ok: false, code: me ? 'verify_add' : 'verify' }, 401);
+  }
+  const member = me;
+  const chk = { ok: true as const, e164: member.phone };
   const rawId = clean(b.propertyId, 12);
   const propertyId = REF_RE.test(rawId) ? rawId : '';
   const when = WHEN.has(String(b.when)) ? String(b.when) : 'asap';

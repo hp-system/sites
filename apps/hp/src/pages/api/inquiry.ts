@@ -41,7 +41,7 @@ export const POST: APIRoute = async ({ request, url, cookies, clientAddress }) =
   try { b = isForm ? Object.fromEntries((await request.formData()).entries()) : await request.json(); } catch { /* κενό σώμα → κόβεται παρακάτω */ }
 
   // a plain form (no JavaScript) goes back to the page it came from, on our own site only
-  const back = (ok: boolean) => {
+  const backTo = () => {
     let to = '/';
     try {
       const r = new URL(request.headers.get('referer') ?? '', url);
@@ -49,7 +49,16 @@ export const POST: APIRoute = async ({ request, url, cookies, clientAddress }) =
       const ours = new Set([url.host, request.headers.get('host') ?? '', ...(pub ? [new URL(pub).host] : [])]);
       if (ours.has(r.host)) to = r.pathname + r.search;
     } catch { /* home */ }
-    return new Response(null, { status: 303, headers: { location: `${to}#${ok ? 'sent' : 'not-sent'}`, 'cache-control': 'no-store' } });
+    return to;
+  };
+  const back = (ok: boolean) =>
+    new Response(null, { status: 303, headers: { location: `${backTo()}#${ok ? 'sent' : 'not-sent'}`, 'cache-control': 'no-store' } });
+  // sites#480: without JavaScript a guest goes to sign in (SMS) and comes back to the same page
+  const signIn = () => {
+    const to = backTo();
+    const seg = to.split('/')[1] ?? '';
+    const pre = /^[a-z]{2}$/.test(seg) ? `/${seg}` : '';
+    return new Response(null, { status: 303, headers: { location: `${pre}/login?next=${encodeURIComponent(to)}`, 'cache-control': 'no-store' } });
   };
   const answer = (ok: boolean, body: unknown, status = 200) => (isForm ? back(ok) : json(body, status));
 
@@ -80,6 +89,11 @@ export const POST: APIRoute = async ({ request, url, cookies, clientAddress }) =
   // παγίδα-μέλι + χρονο-φρένο — ψεύτικο «ok», δες την κεφαλίδα του αρχείου
   const opened = Number(b.t ?? 0);
   if (clean(b.website, 10) || !Number.isFinite(opened) || Date.now() - opened < 3000) return answer(true, { ok: true });
+  // sites#480 (Sergei 2026-12-07, rule of 2026-11-27 «only verified clients»): a request goes to the CRM only with a
+  // mobile confirmed by SMS — the account's. A guest confirms it in the window over the form (VerifyPhone) and the form
+  // sends again; a member whose account has no phone adds one the same way. Nothing of a guest is sent or kept before.
+  if (me?.blocked) return answer(false, { error: 'blocked' }, 403);
+  if (!me || !me.phone) return isForm ? signIn() : json({ ok: false, code: me ? 'verify_add' : 'verify' }, 401);
   if (!name || !email || !/.+@.+\..+/.test(email)) return answer(false, { error: 'name+email' }, 400);
   if (limited('inquiry', clientIpOf(request, clientAddress) || email, 10)) return answer(false, { error: 'too_many' }, 429);
 

@@ -114,8 +114,9 @@ export async function startStub({ port = 4339, n = 1200, content = { t: {}, medi
     if (url.pathname === '/api/site/member/me') {
       const tok = req.headers['x-member-token'];
       // `stub-exclusive` (#53): the level George grants by hand in the CRM.
-      if (tok !== 'stub-token' && tok !== 'stub-noname' && tok !== 'stub-exclusive') return send(401, { message: 'no session' });
-      return send(200, { email: 'stub@example.com', name: tok === 'stub-token' ? 'Stub User' : '', phone: '', favorites: [...favs], level: tok === 'stub-exclusive' ? 'exclusive' : 'member', blocked: false });
+      // `stub-phone` (#480): a member whose mobile is confirmed — forms send only for such an account
+      if (tok !== 'stub-token' && tok !== 'stub-noname' && tok !== 'stub-exclusive' && tok !== 'stub-phone') return send(401, { message: 'no session' });
+      return send(200, { email: 'stub@example.com', name: tok === 'stub-token' || tok === 'stub-phone' ? 'Stub User' : '', phone: tok === 'stub-phone' ? '+4915123456789' : '', favorites: [...favs], level: tok === 'stub-exclusive' ? 'exclusive' : 'member', blocked: false });
     }
     if (url.pathname === '/api/site/properties') {
       const limit = Math.min(60, Number(url.searchParams.get('limit') ?? 60));

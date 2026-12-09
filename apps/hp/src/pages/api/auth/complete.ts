@@ -22,7 +22,7 @@ import { forgetMember } from '../../../lib/member';
 
 export const prerender = false;
 
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from '../../../lib/crm';
 
 // B-15: the site's own errors go out as a `code`; the page shows its translation (all 9 languages).
 // A `message` is only the CRM's own text, passed through unchanged.

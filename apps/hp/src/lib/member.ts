@@ -25,7 +25,7 @@
 // ═══════════════════════════════════════════════════════════════════════════
 import type { Level } from './gate';
 
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from './crm';
 
 export type Member = {
   email: string;

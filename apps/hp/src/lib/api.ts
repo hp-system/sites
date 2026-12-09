@@ -2,7 +2,7 @@
 // Η γέφυρα δεδομένων: EALIDA API → site. Μόνο server-side.
 // Το site ΔΕΝ αποθηκεύει τίποτα — ούτε εικόνες, ούτε αντίγραφα. Μόνο διαβάζει.
 // ───────────────────────────────────────────────────────────────────────────
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from './crm';
 import { publicDbOn, publicSets, publicChangedAt } from './publicdb';
 
 export type Attrs = Record<string, any>;

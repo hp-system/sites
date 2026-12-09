@@ -23,7 +23,7 @@ import { originHeader } from '../../../lib/origin';
 
 export const prerender = false;
 
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from '../../../lib/crm';
 
 /**
  * 🔴 Η ΠΡΟΕΛΕΥΣΗ ΠΟΥ ΣΤΕΛΝΟΥΜΕ ΣΤΟ EALIDA — ΔΥΟ ΛΑΘΗ ΣΕ ΜΙΑ ΩΡΑ, 6/8.

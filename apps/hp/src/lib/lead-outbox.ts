@@ -12,7 +12,7 @@
 import { appendFile, mkdir, readdir, readFile, rename, writeFile, chmod } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from './crm';
 const DIR = (process.env.LEAD_OUTBOX_DIR ?? '').trim();
 const EVERY_MS = 5 * 60_000;
 

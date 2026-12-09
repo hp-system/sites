@@ -16,7 +16,7 @@ import { isHttps } from '../../../lib/origin';
 
 export const prerender = false;
 
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from '../../../lib/crm';
 
 export const POST: APIRoute = async ({ request, url, cookies, redirect, clientAddress }) => {
   const token = cookies.get('member_token')?.value;

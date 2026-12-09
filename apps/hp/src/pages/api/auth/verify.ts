@@ -52,7 +52,7 @@ import { isHttps, originHeader } from '../../../lib/origin';
 
 export const prerender = false;
 
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from '../../../lib/crm';
 
 /** 30 ημέρες — όσο και το εισιτήριο. Η ανάκληση δεν εξαρτάται από αυτό: το
  *  επίπεδο διαβάζεται από τη βάση σε κάθε κλήση, οπότε ισχύει αμέσως. */

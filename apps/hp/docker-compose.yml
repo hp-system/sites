@@ -48,6 +48,11 @@ services:
       TYPEFACE: ""
       # Leads the CRM could not take wait here and are resent every 5 minutes (src/lib/lead-outbox.ts, 2026-11-11).
       LEAD_OUTBOX_DIR: /data/lead-outbox
+    # 🔑 SITE_KEY (x-site-key on every CRM call, sites#491) comes from site.env next to this file, mode 600, written
+    #    on the server only (REQ-010). No file = no key = today's behaviour. Never in git (R-015).
+    env_file:
+      - path: ./site.env
+        required: false
     # Anonymous cookie-choice counts survive restarts and releases (#52). Never holds personal data.
     volumes:
       - consent-stats:/data/consent-stats

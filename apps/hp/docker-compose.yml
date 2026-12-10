@@ -48,6 +48,11 @@ services:
       TYPEFACE: ""
       # Leads the CRM could not take wait here and are resent every 5 minutes (src/lib/lead-outbox.ts, 2026-11-11).
       LEAD_OUTBOX_DIR: /data/lead-outbox
+    # 🔑 SITE_KEY (x-site-key on every CRM call, sites#491) comes from site.env next to this file, mode 600, written
+    #    on the server only (REQ-010). No file = no key = today's behaviour. Never in git (R-015).
+    env_file:
+      - path: ./site.env
+        required: false
     # Anonymous cookie-choice counts survive restarts and releases (#52). Never holds personal data.
     volumes:
       - consent-stats:/data/consent-stats
@@ -65,9 +70,12 @@ services:
 #    ο tunnel και το api.
 #    ⚠️ Το `ealida_default` το φτιάχνει το EALIDA compose. Αν κάποιος κάνει
 #       `docker compose down` εκεί, το δίκτυο φεύγει και ΑΥΤΟ εδώ δεν ξεκινά.
+# 2026-12-10 (S5, REQ-008 D3, sites#495): the network is a setting. Unset = `ealida_default` as above.
+#    HP_EDGE_NETWORK=edge_hp in this folder's .env moves the site onto its own network, shared only with the
+#    tunnel (created first by packages/front-edge/bin/site-net.sh, which also connects the tunnel).
 networks:
   default:
-    name: ealida_default
+    name: ${HP_EDGE_NETWORK:-ealida_default}
     external: true
 
 volumes:

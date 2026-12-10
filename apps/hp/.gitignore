@@ -10,3 +10,6 @@ shots/
 *.old_*
 *.bak-*
 rules-report.md
+
+# Site key (REQ-010): written on the server only, never committed (R-015)
+site.env

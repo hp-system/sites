@@ -65,9 +65,12 @@ services:
 #    ο tunnel και το api.
 #    ⚠️ Το `ealida_default` το φτιάχνει το EALIDA compose. Αν κάποιος κάνει
 #       `docker compose down` εκεί, το δίκτυο φεύγει και ΑΥΤΟ εδώ δεν ξεκινά.
+# 2026-12-10 (S5, REQ-008 D3, sites#495): the network is a setting. Unset = `ealida_default` as above.
+#    HP_EDGE_NETWORK=edge_hp in this folder's .env moves the site onto its own network, shared only with the
+#    tunnel (created first by packages/front-edge/bin/site-net.sh, which also connects the tunnel).
 networks:
   default:
-    name: ealida_default
+    name: ${HP_EDGE_NETWORK:-ealida_default}
     external: true
 
 volumes:

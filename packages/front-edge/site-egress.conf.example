@@ -1,0 +1,10 @@
+# /etc/site-egress.conf on rw-front-web (REQ-008 D4). Start with `mode log` for a week, read
+# `site-egress.sh report`, add what the sites really need, then `mode enforce`.
+mode log
+# HP: its edge network and its mirror network (it has an address in both)
+site hp 172.31.10.0/24
+site hp 172.30.0.0/24
+# Docker's resolver for the containers
+allow dns
+# the CRM over WireGuard (rw-core)
+allow 10.90.0.1/32 tcp 3020

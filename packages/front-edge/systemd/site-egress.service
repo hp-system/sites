@@ -1,0 +1,16 @@
+# Outbound filter for the site containers (REQ-008 D4). Install on rw-front-web:
+#   cp site-egress.service /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now site-egress
+# PartOf + WantedBy docker.service: it runs again after every Docker (re)start, so the filter is always there.
+[Unit]
+Description=Outbound filter for site containers (site-egress)
+After=docker.service
+Requires=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/site-egress.sh apply
+
+[Install]
+WantedBy=docker.service

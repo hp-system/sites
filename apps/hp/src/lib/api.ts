@@ -2,8 +2,11 @@
 // Η γέφυρα δεδομένων: EALIDA API → site. Μόνο server-side.
 // Το site ΔΕΝ αποθηκεύει τίποτα — ούτε εικόνες, ούτε αντίγραφα. Μόνο διαβάζει.
 // ───────────────────────────────────────────────────────────────────────────
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from './crm';
 import { publicDbOn, publicSets, publicChangedAt } from './publicdb';
+import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 
 export type Attrs = Record<string, any>;
 
@@ -287,6 +290,24 @@ export async function allProperties(memberToken?: string, country?: string): Pro
  *  the whole set, against ~48 s through the CRM API). On any DB error the CRM API path takes over,
  *  so the site never depends on the public DB alone. */
 let publicAt: string | null = null;
+// D-20261207-SS-2 point 3 (sites#488): when the public DB is down the site keeps showing the last guest sets it read.
+// 1) what is in memory, as is (no 48 s CRM pull while it is there); 2) after a restart, the copy on disk, written after
+// every changed read; 3) only with neither, the CRM API. The copy holds guest fields only (the public DB has nothing
+// else), mode 600. LAST_DATA_FILE moves it to a volume; the default lives as long as the container.
+const LAST_FILE = process.env.LAST_DATA_FILE || join(tmpdir(), 'hp-public-sets.json');
+type LastSets = { at: number; changedAt: string | null; all: SiteProperty[]; gr: SiteProperty[] };
+async function keepLast(d: LastSets): Promise<void> {
+  try {
+    await mkdir(dirname(LAST_FILE), { recursive: true });
+    const tmp = `${LAST_FILE}.${process.pid}.tmp`;
+    await writeFile(tmp, JSON.stringify(d), { mode: 0o600 });
+    await rename(tmp, LAST_FILE);
+  } catch (e) { console.error(`[hp-site] last data not kept: ${(e as Error).message}`); }
+}
+async function lastFromDisk(): Promise<LastSets | null> {
+  try { const d = JSON.parse(await readFile(LAST_FILE, 'utf8')) as LastSets; return d?.all?.length ? d : null; }
+  catch { return null; }
+}
 async function fromPublicDb(country?: string): Promise<SiteProperty[]> {
   try {
     const keep = (xs: SiteProperty[]) => xs.filter((p) => isRealProperty(p) && REF_RE.test(refOf(p))).map(normalizeProperty);
@@ -296,10 +317,25 @@ async function fromPublicDb(country?: string): Promise<SiteProperty[]> {
     const a = keep(all), g = keep(gr);
     caches.set(viewerKey(undefined, undefined), { at: now, items: a });
     caches.set(viewerKey(undefined, 'GR'), { at: now, items: g });
+    if (changedAt !== publicAt || !publicAt) void keepLast({ at: now, changedAt, all: a, gr: g });
     publicAt = changedAt;
     return country === 'GR' ? g : a;
   } catch (e) {
-    console.error(`[hp-site] public DB read failed, using the CRM API: ${(e as Error).message}`);
+    const msg = (e as Error).message;
+    const mem = caches.get(viewerKey(undefined, country));
+    if (mem) {
+      console.error(`[hp-site] public DB read failed, serving the last sets in memory: ${msg}`);
+      return mem.items;
+    }
+    const disk = await lastFromDisk();
+    if (disk) {
+      console.error(`[hp-site] public DB read failed, serving the last sets from disk (${new Date(disk.at).toISOString()}): ${msg}`);
+      // stamped old, so the next check tries the database again at once
+      caches.set(viewerKey(undefined, undefined), { at: 0, items: disk.all });
+      caches.set(viewerKey(undefined, 'GR'), { at: 0, items: disk.gr });
+      return country === 'GR' ? disk.gr : disk.all;
+    }
+    console.error(`[hp-site] public DB read failed and no last sets, using the CRM API: ${msg}`);
     return fetchAll(undefined, country);
   }
 }

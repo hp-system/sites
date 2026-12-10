@@ -20,7 +20,7 @@ import { PHONE_TEXT, PHONE_HREF, PHONE_E164, EMAIL, WHATSAPP_E164 } from './cont
 import { brand } from '../brand/index';
 import { formatCompanyPhone } from './phone';
 
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from './crm';
 
 export type Company = {
   phone: string; phoneHref: string; phoneE164: string;

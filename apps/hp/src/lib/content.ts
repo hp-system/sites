@@ -19,7 +19,7 @@
 import type { Lang } from './i18n';
 import { brand } from '../brand/index';
 
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from './crm';
 
 type Payload = {
   t?: Partial<Record<Lang, Record<string, string>>>;

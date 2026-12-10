@@ -6,7 +6,7 @@
 // Read once every 5 minutes, 2 s at most; the CRM down or the CMS empty (as on 2026-11-16) → our own values.
 import { brand } from '../brand/index';
 
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from './crm';
 const TTL = 300_000;
 
 export type CmsSeo = {

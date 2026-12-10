@@ -9,7 +9,7 @@ import { forwardIp } from '../../lib/clientip';
 import { visitorCountry } from '../../lib/api';
 
 export const prerender = false;
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from '../../lib/crm';
 const done = (status = 204) => new Response(null, { status, headers: { 'cache-control': 'no-store' } });
 
 export const POST: APIRoute = async ({ request, cookies, clientAddress }) => {

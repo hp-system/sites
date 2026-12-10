@@ -7,7 +7,7 @@ import { REF_RE } from '../../../lib/api';
 
 export const prerender = false;
 
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from '../../../lib/crm';
 const json = (d: unknown) => new Response(JSON.stringify(d), {
   status: 200, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
 });

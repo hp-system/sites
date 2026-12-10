@@ -25,7 +25,9 @@ function db(): pg.Pool {
   pool = new pg.Pool({
     host: HOST, port: Number(env('PUBLIC_DB_PORT') ?? 5432), database: env('PUBLIC_DB_NAME') ?? 'pubdb',
     user: env('PUBLIC_DB_USER') ?? 'site_hp_guest', password: PASSWORD,
-    max: 2, connectionTimeoutMillis: 3_000, query_timeout: 15_000, idleTimeoutMillis: 60_000,
+    // D-20261207-SS-2 point 2: a site never holds more than its share — 2 connections here (the role's limit on the
+    // server is the hard stop) and a server-side statement_timeout, so a stuck query is cut on the database too
+    max: 2, connectionTimeoutMillis: 3_000, query_timeout: 15_000, statement_timeout: 10_000, idleTimeoutMillis: 60_000,
     // TLS with the server certificate checked against our own CA (verify-full).
     ssl: ca ? { ca: readFileSync(ca, 'utf8'), servername: HOST, rejectUnauthorized: true } : { rejectUnauthorized: true },
   });

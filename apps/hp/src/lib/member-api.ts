@@ -3,7 +3,7 @@
 //
 // `status` 0 = the CRM could not be reached. A 404 means this CRM has no such endpoint yet (an older API): the callers
 // then keep the old way (the browser copy and a tagged inquiry line), so the site never depends on the CRM release.
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from './crm';
 
 export type CrmAnswer = { status: number; body: any };
 

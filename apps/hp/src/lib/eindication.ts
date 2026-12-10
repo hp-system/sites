@@ -5,7 +5,7 @@
 // writes them next to every step as proof and its per-address brake counts them).
 import { forwardIp } from './clientip';
 
-const API = import.meta.env.EALIDA_API || process.env.EALIDA_API || 'http://localhost:3020/api';
+import { API } from './crm';
 
 /** 43 url-safe characters, 256 random bits (contract «The token»). Anything else never reaches the CRM. */
 export const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;

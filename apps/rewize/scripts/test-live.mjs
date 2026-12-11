@@ -110,9 +110,11 @@ try {
   check('property request → inquiry with property, lang, member ticket', r.body.ok && inq.body.propertyId === '20005' && inq.body.lang === 'en' && /Financing/.test(inq.body.message) && inq.token === 'tok-nikos@x.gr');
   r = await api('send', { kind: 'contact', payload: { role: 'owner', name: 'Α', surname: 'Β', phone: '', email: 'a@b.gr', message: 'Γεια' } });
   check('contact → inquiry, role in message', r.body.ok && calls.filter((c) => c.path === 'inquiry').at(-1).body.message === '[owner] Γεια');
-  r = await api('send', { kind: 'list_property', payload: { mode: 'sale', cat: 'res', type: 'Διαμέρισμα', sqm: '80', place: 'Καλαμαριά', name: 'Α', phone: '690', email: '' } });
+  check('phone-only contact → the CRM phone-lead address', (await api('send', { kind: 'contact', payload: { name: 'Α', surname: '', phone: '6901112222', email: '', message: 'x' } })).body.ok && calls.filter((c) => c.path === 'inquiry').at(-1).body.email === 'p306901112222@lead.local');
+  r = await api('send', { kind: 'list_property', payload: { mode: 'sale', cat: 'res', type: 'Διαμέρισμα', sqm: '80', place: 'Καλαμαριά', address: 'Οδός 1', name: 'Α', phone: '690', email: '' } });
   const sub = calls.filter((c) => c.path === 'property-submission').at(-1);
   check('list property (signed in, no e-mail typed) → submission with the member e-mail', r.body.ok && sub.body.email === 'nikos@x.gr' && sub.body.category === 'residency' && sub.body.sqm === 80 && /type: Διαμέρισμα/.test(sub.body.description));
+  check('list property: address in its own private field, never in the public description', sub.body.address === 'Οδός 1' && !sub.body.description.includes('Οδός'));
   check('message to agent → inquiry as the member', (await api('send', { kind: 'message', payload: { to: 'agent', text: 'Καλημέρα' } })).body.ok && calls.filter((c) => c.path === 'inquiry').at(-1).body.message === 'Καλημέρα');
   check('stub kinds answer unavailable (never «sent»)', (await api('send', { kind: 'password_change', payload: {} })).body.error === 'unavailable');
   check('account_delete → member/delete-request', (await api('send', { kind: 'account_delete', payload: {} })).body.ok && calls.some((c) => c.path === 'member/delete-request'));

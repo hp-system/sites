@@ -9,9 +9,9 @@
 //   req011 — REQ-011 asks for it: a new allowlist name, or an allowlisted name the W8 import does not fill yet
 //
 // English area names come from Theo's own dictionary (theo/i18n/places.js), so `area_i18n` is not needed.
-// Values: Theo's pages show rewize.com's own Greek labels (taken from Control) and make English from them. The label fields
-// use the names already on the allowlist (`condition`, `heating_*`, `energy_class`, `sewage_type`); their value for a
-// ReWize listing is Control's pair `{ el, en }` (a plain Greek string is read too).
+// Values: the CRM keeps its select fields as option codes (`condition` '4', `energy_class` '13'), which are Control's own ids;
+// the site turns them into the CRM's Greek labels (crm-options.ts, from ealida's property-fields seed), which are
+// rewize.com's labels, and Theo's dictionary makes English. Features: the CRM's `extras` ids, the same ids as Theo's map.
 
 export type Need = 'have' | 'req011';
 export interface Field { name: string; need: Need; theo: string; note?: string }
@@ -49,16 +49,15 @@ export const CONTRACT: readonly Field[] = [
   // ── facts of the building: Control labels as `{ el, en }` (or the Greek label alone) in the allowlisted names ─────
   { name: 'elevator', need: 'req011', theo: 'lift filter and fact', note: 'allowlisted; W8 does not copy it' },
   { name: 'parking', need: 'req011', theo: 'park filter and fact', note: 'allowlisted; W8 does not copy it' },
-  { name: 'garage_parking', need: 'req011', theo: 'fact «Γκαράζ / στάθμευση»', note: 'not on the allowlist' },
+  { name: 'garage', need: 'req011', theo: 'fact «Γκαράζ / στάθμευση»', note: 'the CRM\'s count field; W8 does not copy it; not on the allowlist' },
   { name: 'storage', need: 'req011', theo: 'store filter', note: 'allowlisted; W8 does not copy it' },
-  { name: 'current_furnished', need: 'req011', theo: 'furn filter and fact', note: 'allowlisted; W8 does not copy it' },
-  { name: 'energy_class', need: 'req011', theo: 'en filter (Α+…Η) and fact', note: 'allowlisted; W8 copies Control\'s numeric code, the label is needed' },
-  { name: 'condition', need: 'req011', theo: 'cond filter and fact', note: 'allowlisted; W8 does not copy it' },
-  { name: 'heating_facility', need: 'req011', theo: 'heat filter and fact', note: 'allowlisted; W8 does not copy it' },
-  { name: 'heating_source', need: 'req011', theo: 'fuel filter and fact', note: 'allowlisted; W8 does not copy it' },
-  { name: 'sewage_type', need: 'req011', theo: 'fact «Αποχέτευση»', note: 'allowlisted; W8 does not copy it' },
-  { name: 'features_el', need: 'req011', theo: 'ft feature filter, property features', note: 'allowlisted family features_*; W8 does not copy Control\'s features' },
-  { name: 'features_en', need: 'req011', theo: 'features in English', note: 'as features_el, same order' },
+  { name: 'current_furnished', need: 'req011', theo: 'furn filter and fact', note: 'allowlisted; the CRM option code; W8 does not copy it' },
+  { name: 'energy_class', need: 'have', theo: 'en filter (Α+…Η) and fact', note: 'W8 copies Control\'s code = the CRM option code (crm-options.ts)' },
+  { name: 'condition', need: 'req011', theo: 'cond filter and fact', note: 'allowlisted; the CRM option code; W8 does not copy it' },
+  { name: 'heating_facility', need: 'req011', theo: 'heat filter and fact', note: 'allowlisted; the CRM option code; W8 does not copy it' },
+  { name: 'heating_source', need: 'req011', theo: 'fuel filter and fact', note: 'allowlisted; the CRM option code; W8 does not copy it' },
+  { name: 'sewage_type', need: 'req011', theo: 'fact «Αποχέτευση»', note: 'allowlisted; the CRM option code; W8 does not copy it' },
+  { name: 'extras', need: 'req011', theo: 'ft feature filter, property features', note: 'the CRM multiselect of Control feature ids (= Theo\'s ids); W8 does not copy it; not on the allowlist' },
   // ── texts, media, agent ───────────────────────────────────────────────────────────────────────────────────────────
   { name: 'description_el', need: 'have', theo: 'desc_el' },
   { name: 'description_en', need: 'have', theo: 'desc_en' },
@@ -66,7 +65,6 @@ export const CONTRACT: readonly Field[] = [
   { name: 'short_description_en', need: 'have', theo: 'short_desc_en' },
   { name: 'photos', need: 'have', theo: 'img, property_images (full URLs on media.rewize.com)' },
   { name: 'agent', need: 'req011', theo: 'agent card on cards and the property page', note: 'W10 adds it when the site row has public_agent = true; the rewize row must turn it on, also for the list and the mirror' },
-  { name: 'secret_portfolio', need: 'have', theo: 'never listed for guests (the CRM drops them)' },
 ];
 
 export const READ = new Set(CONTRACT.map((f) => f.name));

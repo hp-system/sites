@@ -7,6 +7,10 @@ import type { APIRoute } from 'astro';
 import { LIVE, COOKIE, MAX_AGE, ORIGIN, crm, meOf, forget, sessionOf, searchesOf, type CrmAnswer } from '../../lib/live';
 import { clientIpOf } from '../../lib/clientip';
 
+/** A phone-only lead: the CRM's own «no e-mail» address, as HP sends it (apps/hp/src/lib/callback.ts phoneLeadEmail;
+ *  the CRM treats `@lead.local` as no e-mail in its office mail). */
+const phoneLeadEmail = (e164: string) => `p${e164.replace(/\D/g, '')}@lead.local`;
+
 export const prerender = false;
 
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), {
@@ -134,7 +138,8 @@ export const POST: APIRoute = async ({ params, request, cookies, clientAddress }
       const me = token ? await meOf(token) : null;
       const lang = s(b.lang, 2) === 'en' ? 'en' : 'el';
       const inquiry = async (f: { name: string; email: string; phone: string; message: string; propertyId?: string; topic?: string }) => {
-        if (!f.name || !f.email) return json({ ok: false, error: 'email_required' });   // CRM needs both (REQ-011 B2)
+        if (!f.email && f.phone) f = { ...f, email: phoneLeadEmail(e164(f.phone)) };
+        if (!f.name || !f.email) return json({ ok: false, error: 'email_required' });
         const r = await crm('POST', 'inquiry', { ...ctx, token, body: { ...f, lang } });
         return json(r.status === 200 || r.status === 201 ? { ok: true } : err(r));
       };
@@ -156,12 +161,16 @@ export const POST: APIRoute = async ({ params, request, cookies, clientAddress }
           return inquiry({ name: me.name, email: me.email, phone: me.mobile, message: text, propertyId: kind === 'price_proposal' ? s(p.property_id, 40) : undefined });
         }
         case 'list_property': {
-          const email = s(p.email, 200) || me?.email || '';
-          if (!email) return json({ ok: false, error: 'email_required' });   // REQ-011 B2: Theo asks name + mobile only
-          const desc = ['mode', 'type', 'bed', 'floor', 'lift', 'energy', 'address', 'link', 'when']
+          const phone = s(p.phone, 40) || me?.mobile || '';
+          // Theo asks name + mobile; no e-mail → the CRM's own phone-lead address (as HP)
+          const email = s(p.email, 200) || me?.email || (phone ? phoneLeadEmail(e164(phone)) : '');
+          if (!email) return json({ ok: false, error: 'email_required' });
+          // The address goes in its own field, which the CRM keeps private (submissionExtras → `address`, full access only).
+          // Never in the description: that one is public once the listing is published.
+          const desc = ['mode', 'type', 'bed', 'floor', 'lift', 'energy', 'link', 'when']
             .map((k) => (p[k] ? `${k}: ${s(p[k], 300)}` : '')).filter(Boolean).join('\n');
           const r = await crm('POST', 'property-submission', { ...ctx, token, body: {
-            name: s(p.name, 120) || me?.name || '', email, phone: s(p.phone, 40) || me?.mobile || '',
+            name: s(p.name, 120) || me?.name || '', email, phone, address: s(p.address, 160) || undefined,
             category: p.cat === 'land' ? 'land' : p.cat === 'pro' ? 'professional' : 'residency',
             area: s(p.place, 120), sqm: Number(p.sqm) || undefined, price: p.noprice ? undefined : Number(p.price) || undefined,
             description: desc, lang,

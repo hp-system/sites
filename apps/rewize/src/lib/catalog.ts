@@ -6,14 +6,14 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { publicDbOn, publicChangedAt, publicSets } from './publicdb';
 import { idOf, toListItem, toPropertyPage, type CrmDoc } from './crm-listing';
+import { CRM_OPTIONS } from './crm-options';
 
 const THEO = resolve(process.env.THEO_DIR || 'theo');
 const LAST_FILE = process.env.LAST_DATA_FILE || '/tmp/rewize-public-sets.json';
 
-// Theo's feature names → his ids, and the area points measured from his snapshot of rewize.com (2026-10-29):
+// The area points measured from his snapshot of rewize.com (2026-10-29):
 // a listing without coordinates is shown at its area's point with a wide circle, as rewize.com does.
 const demo = JSON.parse(readFileSync(join(THEO, 'data/listings.json'), 'utf8')) as { features: Record<string, string>; listings: any[] };
-const FEATURES = new Map(Object.entries(demo.features || {}).map(([id, n]) => [n, Number(id)]));
 const norm = (s: unknown) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const AREA_PT = new Map<string, [number, number]>();
 {
@@ -85,11 +85,10 @@ export async function docs(country?: string | null): Promise<CrmDoc[] | null> {
 
 /** `data/listings.json` in Theo's shape, plus `data/est.json` (his map estimates: [lat, lng, radius m, kind]). */
 export function listingsJson(ds: CrmDoc[]) {
-  const extra = new Map<string, number>();
   const listings: any[] = [];
   const est: Record<string, [number, number, number, string]> = {};
   for (const d of ds) {
-    const l = toListItem(d, { features: FEATURES, extra });
+    const l = toListItem(d);
     if (!l) continue;
     if (l.lat == null) {
       const p = AREA_PT.get(`${norm(l.muni)}|${norm(l.area)}`) ?? AREA_PT.get(`${norm(l.muni)}|`);
@@ -99,8 +98,8 @@ export function listingsJson(ds: CrmDoc[]) {
     }
     listings.push(l);
   }
-  const features: Record<string, string> = { ...demo.features };
-  for (const [n, id] of extra) features[String(id)] = n;
+  // Theo's feature names, plus the CRM's label for an id he does not have (crm-options.ts `extras`)
+  const features: Record<string, string> = { ...CRM_OPTIONS.extras, ...demo.features };
   return { listings: { snapshot: new Date().toISOString().slice(0, 10), count: listings.length, listings, features }, est };
 }
 
@@ -113,5 +112,5 @@ export function propertyJson(ds: CrmDoc[], id: number) {
   const similar = ds.filter((x) => x !== d && x.attributes?.sale_or_rent === a.sale_or_rent && x.attributes?.subcategory === a.subcategory)
     .sort((x, y) => Math.abs((Number(x.attributes?.public_price) || 0) - price) - Math.abs((Number(y.attributes?.public_price) || 0) - price))
     .slice(0, 6);
-  return toPropertyPage({ ...d, similar });
+  return toPropertyPage({ ...d, similar }, demo.features);
 }

@@ -1,0 +1,10 @@
+[Unit]
+Description=Run site-net-guard every 30 s (front-edge, sites#503)
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=30s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

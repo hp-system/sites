@@ -1,5 +1,5 @@
 #!/bin/sh
-# front-edge.test.sh — tests site-net.sh and site-egress.sh in a throw-away Docker-in-Docker (no server touched).
+# front-edge.test.sh — tests site-net.sh, site-net-guard.sh and site-egress.sh in a throw-away Docker-in-Docker (no server touched).
 #   sh packages/front-edge/test/front-edge.test.sh        (needs Docker; KEEP=1 keeps the container)
 # Inside: a fake tunnel and a fake kaek on the old shared network, a fake CRM listening on 10.90.0.1:3020
 # (dummy interface), the HP stand-in moved to edge_hp. Checks D3 (isolation) and D4 (log, enforce, off).
@@ -47,6 +47,15 @@ reach site kaek 8080 && fail "after: site still reaches kaek" || pass "after: si
 reach site 172.30.0.10 5432 && pass "after: site reaches its mirror" || fail "after: site -> mirror"
 reach site 10.90.0.1 3020 && pass "after: site reaches the CRM" || fail "after: site -> CRM"
 reach site 1.1.1.1 443 && pass "before D4: site reaches the internet" || fail "before D4: internet (no egress in the test box?)"
+
+# --- site-net-guard.sh: compose re-creates the tunnel → it loses edge_hp; the guard puts it back
+x 'TUNNEL_CONTAINER=tunnel site-net-guard.sh' | grep -q . && fail "guard: talks when nothing is missing" || pass "guard: quiet when nothing is missing"
+x 'docker network disconnect edge_hp tunnel'
+reach tunnel hp-site 4331 && fail "guard: tunnel still reaches the site after losing edge_hp" || pass "guard: re-created tunnel lost the site"
+x 'TUNNEL_CONTAINER=tunnel site-net-guard.sh' | grep -q "reconnected" && pass "guard: reconnects" || fail "guard: no reconnect"
+reach tunnel hp-site 4331 && pass "guard: tunnel reaches the site again" || fail "guard: tunnel -> site"
+x 'docker exec tunnel ip route' | grep -q "^default via 172.31.10" && fail "guard: default route moved to edge_hp" || pass "guard: tunnel keeps its own default route"
+x 'TUNNEL_CONTAINER=nope site-net-guard.sh' && pass "guard: no tunnel = no error" || fail "guard: fails without a tunnel"
 
 # --- site-egress.sh
 x 'printf "mode log\nsite hp 172.31.10.0/24\nsite hp 172.30.0.0/24\nallow dns\nallow 10.90.0.1/32 tcp 3020\n" > /etc/site-egress.conf'

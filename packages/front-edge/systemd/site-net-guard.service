@@ -1,0 +1,8 @@
+[Unit]
+Description=Keep the tunnel on every site network (front-edge, sites#503)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/site-net-guard.sh

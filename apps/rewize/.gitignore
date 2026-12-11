@@ -12,3 +12,4 @@ public/
 # Site key (REQ-010 S3c): written on the server only, never committed (R-015)
 site.env
 public-db.env
+fixtures/

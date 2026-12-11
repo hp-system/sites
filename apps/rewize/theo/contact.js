@@ -1,5 +1,5 @@
 // "Επικοινωνία" (contact.html): opening hours with today's state, the contact form (validated
-// here, not sent: the concept has no backend, and the page says so) and the office map.
+// here, sent through RWData.send('contact', …): the demo sends nothing, and the page says so) and the office map.
 
 (function contact() {
   const $ = (id) => document.getElementById(id);
@@ -77,16 +77,30 @@
   const ownerNote = $('ct-owner');
   const setRole = () => { ownerNote.hidden = form.elements.role.value !== 'owner'; };
   form.querySelectorAll('input[name="role"]').forEach((r) => r.addEventListener('change', setRole));
-  if (new URLSearchParams(location.search).get('role') === 'owner') form.elements.role.value = 'owner';
+  if (RWRoute.param('role') === 'owner') form.elements.role.value = 'owner';
+  // The note that the message was not sent: the demo only.
+  if (RWData.live) $('ct-done').querySelector('p')?.remove();
   setRole();
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const bad = inputs.filter((input) => !check(input));
     if (bad.length) { bad[0].focus(); return; }
-    $('ct-done-name').textContent = form.elements.name.value.trim();
-    $('ct-done').hidden = false;
-    $('ct-again').focus();
+    const send = form.querySelector('.ct-send');
+    const v = (name) => form.elements[name].value.trim();
+    const failed = () => {
+      send.disabled = false;
+      if (!form.querySelector('.ct-fail')) send.insertAdjacentHTML('afterend', '<p class="ct-fine ct-fail" role="alert">Δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.</p>');
+    };
+    send.disabled = true;
+    RWData.send('contact', { role: form.elements.role.value, name: v('name'), surname: v('surname'), phone: v('phone'), email: v('email'), message: v('message') }).then((r) => {
+      if (!r.ok) { failed(); return; }
+      send.disabled = false;
+      form.querySelector('.ct-fail')?.remove();
+      $('ct-done-name').textContent = v('name');
+      $('ct-done').hidden = false;
+      $('ct-again').focus();
+    }, failed);
   });
   $('ct-again').addEventListener('click', () => {
     form.reset();

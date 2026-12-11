@@ -4,18 +4,18 @@
 // Signing in ends there. Registering adds a name and a mobile, and the mobile is confirmed
 // with a code by SMS (the second step, for new accounts only). Afterwards the user goes where
 // they were heading. login.html shows the same steps on a page, for links from emails.
-// Demo: no email or SMS is sent and any 6-digit code works (000000 shows the error); the session is
-// kept in this browser (rw-session). nikos.athanasiou@example.com has an account, any other
-// email is new; "Google" signs in that account, "Apple" starts a new one.
+// The codes, the accounts and the providers are asked of RWData.auth (rw-data.js); the session it gives
+// is kept in this browser (rw-session). Demo (rw-data.js): no email or SMS is sent and any 6-digit code
+// works (000000 shows the error); nikos.athanasiou@example.com has an account, any other email is new;
+// "Google" signs in that account, "Apple" starts a new one.
 
 (() => {
   if (window.RWAuth) return;  // loaded twice (login.html has it, the header adds it): run once
   const KEY = 'rw-session';
-  const KNOWN = { email: 'nikos.athanasiou@example.com', name: 'Νίκος Αθανασίου', mobile: '+30 690 000 1234' };
-  const NEWBIE = { name: 'Μαρία Παπαδοπούλου', email: 'maria.p@privaterelay.example' };
+  const auth = RWData.auth;
   // A panel page, as a link (me.html?as=owner) or an address without .html (Cloudflare Pages: /site/me).
   const PANEL = /^(me|favorites|searches|properties|stats|profile)(\.html|$|[?#])/;
-  const page = location.pathname.split('/').pop() || 'mix.html';
+  const page = RWRoute.file();
   // The homepage, as the logo links to it (mix.html here, ./ in the shared artifact).
   const home = () => document.querySelector('#main-header-nav a[alt="Logo Rewize"]')?.getAttribute('href') || 'mix.html';
   // Why the dialog opened, by where the user was going.
@@ -34,9 +34,18 @@
   // Greek vocative of a first name: Νίκος → Νίκο, Γιάννης → Γιάννη, Θανάσης → Θανάση, Λουκάς → Λουκά.
   const vocative = (n) => n.replace(/ος$/, 'ο').replace(/ός$/, 'ό').replace(/ης$/, 'η').replace(/ής$/, 'ή').replace(/ας$/, 'α').replace(/άς$/, 'ά');
 
-  // The panel is the signed-in part of the site: its demo pages count as signed in.
+  // Signing out: the local session goes, and RWData hears it (a backend ends its own session).
+  const signOut = () => { write(null); RWData.changed('rw-session', null); return auth.signOut().catch(() => {}); };
+  const FAILED = 'Δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.';
+  // A code that isn't right, by what RWData said (sms: the code came by SMS).
+  const codeError = (r, sms) => (r.error === 'expired' ? 'Ο κωδικός έληξε. Ζήτα νέο.'
+    : r.error === 'too_many' ? 'Πολλές λάθος προσπάθειες. Ζήτα νέο κωδικό.'
+      : r.error !== 'wrong_code' ? FAILED
+        : sms ? 'Ο κωδικός δεν είναι σωστός. Δες ξανά το SMS ή ζήτα νέο.' : 'Ο κωδικός δεν είναι σωστός. Δες ξανά το email ή ζήτα νέο.');
+
+  // The panel is the signed-in part of the site: its demo pages count as signed in (the demo only).
   // Not inside the iOS app: there the session comes only from the app.
-  if (PANEL.test(page) && !read() && !window.RWApp?.on) write({ ...KNOWN, via: 'demo', at: new Date().toISOString() });
+  if (!RWData.live && RWData.demo && PANEL.test(page) && !read() && !window.RWApp?.on) write({ ...RWData.demo.account, via: 'demo', at: new Date().toISOString() });
 
   const G = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h6a5.1 5.1 0 0 1-2.2 3.4v2.8h3.6c2.1-2 3.2-4.8 3.2-8.2z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 14c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7H2a11 11 0 0 0 0 9.9L5.7 14z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2 7l3.7 2.9C6.6 7.3 9.1 5.4 12 5.4z"/></svg>';
   const A = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.7zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg>';
@@ -62,7 +71,7 @@
   function head(icon, title, lead) {
     return `<div class="au-head"><span class="au-icon">${icon}</span><h2 id="au-title">${title}</h2>${lead ? `<p>${lead}</p>` : ''}</div>`;
   }
-  const demo = (t) => `<p class="au-demo">${t}</p>`;
+  const demo = (t) => (RWData.live ? '' : `<p class="au-demo">${t}</p>`);
   const back = (to, label) => `<button class="au-back" type="button" data-go="${to}">← ${label}</button>`;
 
   function startHtml() {
@@ -182,7 +191,12 @@
       if (go) { st.step = go.dataset.go; render(); return; }
       const prov = e.target.closest('[data-provider]');
       if (prov) { provider(prov); return; }
-      if (e.target.closest('[data-resend]')) { countdown(30); toast(st.step === 'sms' ? `Στείλαμε νέο SMS στο ${st.pending.mobile}.` : `Στείλαμε νέο κωδικό στο ${st.email}.`); return; }
+      if (e.target.closest('[data-resend]')) {
+        if (st.step === 'sms') auth.completeStart(startOf(st.pending)); else auth.requestCode({ identifier: st.email, intent: 'resend', name: st.name || '' });
+        countdown(30);
+        toast(st.step === 'sms' ? `Στείλαμε νέο SMS στο ${st.pending.mobile}.` : `Στείλαμε νέο κωδικό στο ${st.email}.`);
+        return;
+      }
       const show = e.target.closest('[data-show]');
       if (show) {
         const i = host.querySelector('#au-pass');
@@ -204,22 +218,32 @@
       if (kind === 'email') {
         const email = f.email.value.trim().toLowerCase();
         if (!error('au-email-err', !email ? 'Γράψε το email σου.' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? 'Έλεγξε το email: λείπει κάτι (π.χ. το @ ή η κατάληξη).' : '')) return;
-        st = { ...st, email, provider: 'email', step: 'code' };
-        render();
+        auth.requestCode({ identifier: email, intent: 'signin', name: '' }).then((r) => {
+          if (!r.ok) { error('au-email-err', FAILED); return; }
+          st = { ...st, email, provider: 'email', step: 'code' };
+          render();
+        }, () => error('au-email-err', FAILED));
       } else if (kind === 'code') {
         const code = f.code.value;
-        if (!error('au-code-err', code.length < 6 ? 'Ο κωδικός έχει 6 ψηφία.' : code === '000000' ? 'Ο κωδικός δεν είναι σωστός. Δες ξανά το email ή ζήτα νέο.' : '')) return;
-        verified();
+        if (!error('au-code-err', code.length < 6 ? 'Ο κωδικός έχει 6 ψηφία.' : '')) return;
+        auth.verifyCode({ identifier: st.email, code, intent: 'signin' }).then((r) => {
+          if (!r.ok) { error('au-code-err', codeError(r)); return; }
+          verified(r);
+        }, () => error('au-code-err', FAILED));
       } else if (kind === 'password') {
         const pass = f.password.value;
         if (!error('au-pass-err', pass ? '' : 'Γράψε το password σου.')) return;
-        if (st.email !== KNOWN.email) {  // no password on this email: the code is the way in
-          st.step = 'code';
-          render();
-          toast('Αυτό το email δεν έχει password. Σου στείλαμε κωδικό.');
-          return;
-        }
-        verified();
+        auth.password({ email: st.email, password: pass }).then((r) => {
+          if (r.ok) { verified(r); return; }
+          if (r.error === 'no_password') {  // no password on this email: the code is the way in
+            auth.requestCode({ identifier: st.email, intent: 'password_fallback', name: '' });
+            st.step = 'code';
+            render();
+            toast('Αυτό το email δεν έχει password. Σου στείλαμε κωδικό.');
+            return;
+          }
+          error('au-pass-err', r.error === 'wrong_password' ? 'Το password δεν είναι σωστό.' : FAILED);
+        }, () => error('au-pass-err', FAILED));
       } else if (kind === 'details') {
         const name = f.name.value.trim().replace(/\s+/g, ' ');
         const okName = error('au-name-err', name.length < 2 ? 'Γράψε το όνομά σου.' : '');
@@ -228,32 +252,43 @@
         if (!okName) f.name.focus();
         if (!okName || !okMobile) return;
         const d = f.mobile.value.replace(/\D/g, '');
-        st.pending = { name, email: st.email, mobile: `${f.cc.value} ${f.cc.value === '+30' ? groupGr(d) : d}`, digits: f.mobile.value, cc: f.cc.value, news: f.news.checked };
-        st.step = 'sms';
-        render();
+        const pending = { name, email: st.email, mobile: `${f.cc.value} ${f.cc.value === '+30' ? groupGr(d) : d}`, digits: f.mobile.value, cc: f.cc.value, news: f.news.checked };
+        auth.completeStart(startOf(pending)).then((r) => {
+          if (!r.ok) { error('au-mobile-err', FAILED); return; }
+          st.pending = pending;
+          st.step = 'sms';
+          render();
+        }, () => error('au-mobile-err', FAILED));
       } else if (kind === 'sms') {
         const code = f.code.value;
-        if (!error('au-sms-err', code.length < 6 ? 'Ο κωδικός έχει 6 ψηφία.' : code === '000000' ? 'Ο κωδικός δεν είναι σωστός. Δες ξανά το SMS ή ζήτα νέο.' : '')) return;
-        const { name, email, mobile, news } = st.pending;
-        done({ name, email, mobile, news, mobileVerified: true, fresh: true });
+        if (!error('au-sms-err', code.length < 6 ? 'Ο κωδικός έχει 6 ψηφία.' : '')) return;
+        auth.completeVerify({ code }).then((r) => {
+          if (!r.ok) { error('au-sms-err', codeError(r, true)); return; }
+          done(r.session);
+        }, () => error('au-sms-err', FAILED));
       }
     });
   }
+  // What RWData.auth.completeStart is given: the new account's name and mobile (and the email it was proven with).
+  const startOf = (p) => ({ name: p.name, mobile: p.mobile, news: p.news, email: p.email, provider: st.provider || 'email' });
 
   function provider(btn) {
     const which = btn.dataset.provider;
     btn.disabled = true;
     btn.classList.add('is-busy');
-    setTimeout(() => {  // the provider's own window would open here
-      if (which === 'google') { st.email = KNOWN.email; st.provider = 'google'; verified(); return; }
-      st = { ...st, provider: 'apple', email: NEWBIE.email, name: RWI18n.t(NEWBIE.name), step: 'details' };
+    const failed = () => { btn.disabled = false; btn.classList.remove('is-busy'); toast(FAILED); };
+    auth.provider(which).then((r) => {
+      if (!r.ok) { failed(); return; }
+      st.provider = which;
+      if (r.session) { st.email = r.session.email; verified(r); return; }
+      st = { ...st, email: r.profile?.email || '', name: RWI18n.t(r.profile?.name || ''), step: 'details' };
       render();
-    }, 700);
+    }, failed);
   }
 
-  // The email is proven: an existing account is in; a new one gives its name and mobile.
-  function verified() {
-    if (st.email === KNOWN.email) { done({ ...KNOWN, fresh: false }); return; }
+  // The email is proven: an existing account is in (RWData gave its session); a new one gives its name and mobile.
+  function verified(r) {
+    if (r.session) { done(r.session); return; }
     st.step = 'details';
     render();
   }
@@ -314,13 +349,13 @@
   function mountPage() {
     const el = document.getElementById('auth-page');
     if (!el) return;
-    const next = new URLSearchParams(location.search).get('next') || '';
+    const next = RWRoute.param('next') || '';
     const s = read();
     if (s) {
       el.innerHTML = `${head(USER, `Έχεις ήδη μπει, ${esc(vocative(firstName(s.name)))}`, esc(s.email))}
         <a class="au-btn" href="${esc(next || 'me.html')}">${next ? 'Συνέχεια' : 'Ο λογαριασμός μου'}</a>
         <div class="au-links"><button type="button" data-signout>Δεν είμαι εγώ: αποσύνδεση</button></div>`;
-      el.querySelector('[data-signout]').addEventListener('click', () => { write(null); location.reload(); });
+      el.querySelector('[data-signout]').addEventListener('click', () => { signOut().then(() => location.reload()); });
       return;
     }
     host = el;
@@ -350,7 +385,7 @@
     const a = e.target.closest('#rw-user-menu a, a[data-needs-account]');
     if (!a || e.metaKey || e.ctrlKey) return;
     const href = a.getAttribute('href') || '';
-    if (a.dataset.auth === 'out') { e.preventDefault(); write(null); location.href = home(); return; }
+    if (a.dataset.auth === 'out') { e.preventDefault(); signOut().then(() => { location.href = home(); }); return; }
     if (a.dataset.auth === 'in') { e.preventDefault(); document.getElementById('rw-user-menu').hidden = true; open(); return; }
     // A panel page while signed out: sign in first, then go there.
     if (PANEL.test(href) && !read()) { e.preventDefault(); document.getElementById('rw-user-menu').hidden = true; open({ next: href }); }
@@ -369,5 +404,5 @@
     onDone?.(s);
   }
 
-  window.RWAuth = { open, session: read, signOut: () => { write(null); header(); }, appSignedIn };
+  window.RWAuth = { open, session: read, signOut: () => { signOut(); header(); }, appSignedIn };
 })();

@@ -26,7 +26,7 @@
   const bridge = () => window.webkit?.messageHandlers?.rewize;
   let on = !!bridge();
   try {
-    if (new URLSearchParams(location.search).get('app') === 'ios') sessionStorage.setItem('rw-app', 'ios');
+    if (RWRoute.param('app') === 'ios') sessionStorage.setItem('rw-app', 'ios');
     on = on || sessionStorage.getItem('rw-app') === 'ios';
   } catch { /* storage blocked */ }
   if (on) document.documentElement.classList.add('rw-app');
@@ -62,7 +62,7 @@
 
 (() => {
   const KEY = 'rw-lang';
-  const asked = new URLSearchParams(location.search).get('lang');
+  const asked = RWRoute.param('lang');
   const stored = (() => { try { return localStorage.getItem(KEY); } catch { return null; } })();
   if (asked === 'en' || asked === 'el') { try { localStorage.setItem(KEY, asked); } catch { /* private window */ } }
   const DEFAULT = 'el';  // the English artifact's build (tools/build_share.py) sets 'en'
@@ -77,7 +77,7 @@
   const text = new Map(), blocks = new Map(), patterns = [];
   const misses = new Map();  // key → { kind, key, parts?, page, where }
   const done = new WeakSet();
-  const page = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
+  const page = RWRoute.page('index');
 
   const norm = (s) => s.replace(/\s+/g, ' ').trim();
   // "170.000 € σε 2 δόσεις" → key "{0} € σε {1} δόσεις", nums ["170.000", "2"]

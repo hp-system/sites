@@ -3,7 +3,6 @@
 // marker per prefecture, municipality or area depending on zoom, never a pin per listing.
 
 const $ = (id) => document.getElementById(id);
-const MEDIA = 'https://media.rewize.com/properties/ums_';
 const PAGE = 24;
 
 // Opens rewize.com in a new tab through a real link (also works inside a sandboxed frame).
@@ -117,7 +116,7 @@ function card(l) {
   const place = l.area && l.area !== l.pref ? `${l.area} · ${l.pref}` : l.pref;
   // The heart sits beside the card's link, not inside it (a button can't be inside a link).
   return `<article class="card" data-id="${l.id}"><a class="card__link" ${RWSearch.listingLink(l.id)}>
-    <div class="card__media"><img src="${MEDIA}${l.id}/${encodeURIComponent(l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
+    <div class="card__media"><img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
     <div class="card__price">${esc(price)}${per}</div>
     <div class="card__title">${esc(l.type)} ${esc(l.sqm)} τ.μ.</div>
     <div class="card__area">${esc(place)}</div>
@@ -214,6 +213,7 @@ function setFav(l, on) {
   if (on) fav.added.unshift({ id: l.id, saved: new Date().toISOString().slice(0, 10), savedPrice: l.ask ? null : l.price });
   else fav.removed.push(l.id);
   keep('rw-favourites', fav);
+  RWData.changed('rw-favourites', fav);
   paintSaved();
   toast(on ? 'Αποθηκεύτηκε στα αγαπημένα σου.' : 'Αφαιρέθηκε από τα αγαπημένα σου.', on ? ['favorites.html', 'Αγαπημένα'] : null);
 }
@@ -245,11 +245,13 @@ function toggleSearch() {
   if (searchSaved()) {
     store.added = ownSearches().filter((s) => s.query !== q);
     keep('rw-searches', store);
+    RWData.changed('rw-searches', store);
     toast('Η αναζήτηση αφαιρέθηκε από τις αναζητήσεις σου.');
   } else {
     const newest = listings.reduce((m, l) => Math.max(m, l.id), 0);
     store.added = [{ key: `u${Date.now()}`, name: searchName(), query: q, created: new Date().toISOString().slice(0, 10), lastSeenId: newest, freq: 'daily' }, ...ownSearches()];
     keep('rw-searches', store);
+    RWData.changed('rw-searches', store);
     toast('Αποθηκεύτηκε. Θα σου στέλνουμε email για νέα ακίνητα μία φορά τη μέρα.', ['searches.html', 'Οι αναζητήσεις μου']);
     window.RWApp?.post({ type: 'alertsOn' });  // the iOS app may now ask to send notifications
   }
@@ -963,7 +965,7 @@ function homeItem(l) {
   const per = l.mode === 'sale' && ppsqm(l) ? `<span class="card__ppsqm">${euro(Math.round(ppsqm(l)))}/τ.μ.</span>` : '';
   const place = l.area && l.area !== l.pref ? `${l.area} · ${l.pref}` : l.pref;
   return `<div class="hc__one"><a class="hc__link" ${RWSearch.listingLink(l.id)}>
-    <img src="${MEDIA}${l.id}/${encodeURIComponent(l.img)}" alt="">
+    <img src="${RWData.photo(l.id, l.img)}" alt="">
     <span class="hc__body">
       <span class="card__price">${esc(price)}${per}</span>
       <span class="card__title">${esc(l.type)} ${esc(l.sqm)} τ.μ.</span>
@@ -1171,7 +1173,7 @@ $('follow').addEventListener('change', (e) => { state.follow = e.target.checked;
 // ---------- URL state ----------
 
 function readUrl() {
-  const p = new URLSearchParams(location.search);
+  const p = RWRoute.params();
   Object.assign(state, RWSearch.fromParams(p, placeFromKey));
   if (['asc', 'desc', 'sqm', 'ppsqm'].includes(p.get('sort'))) state.sort = p.get('sort');
   if (p.get('view') === 'split') state.view = 'split';
@@ -1182,7 +1184,7 @@ function writeUrl() {
   if (aiText) p.set('ai', aiText);
   if (state.sort !== 'new') p.set('sort', state.sort);
   if (state.view === 'split') p.set('view', 'split');
-  try { history.replaceState(null, '', `?${p}`); } catch (e) { /* not available in every viewer */ }
+  try { RWRoute.setParams(p, { hash: false }); } catch (e) { /* not available in every viewer */ }
 }
 
 // ---------- Update cycle ----------

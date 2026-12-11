@@ -5,7 +5,6 @@
 // ?id= the property; ?as= (panel.js) shows the page as another kind of user: a buyer or a new account has no listing.
 
 const $ = (id) => document.getElementById(id);
-const MEDIA = 'https://media.rewize.com/properties/ums_';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const num = (n) => Number(n).toLocaleString('el-GR');
@@ -16,7 +15,7 @@ const fmt = (t, opts) => new Date(t).toLocaleDateString('el-GR', { timeZone: 'UT
 const thumbs = () => {};
 
 function photo(l) {
-  return `<img src="${MEDIA}${l.id}/${encodeURIComponent(l.img)}" alt="" loading="lazy">`;
+  return `<img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">`;
 }
 
 // The periods, as rewize.com offers them (week, month, half year, year), plus the whole life of the listing.
@@ -48,7 +47,7 @@ const TIPS = [
   [(q) => (q.photos || 0) < 15, 'Τουλάχιστον 15 φωτογραφίες', 'ώστε να φαίνεται κάθε χώρος του σπιτιού.'],
 ];
 
-const params = new URLSearchParams(location.search);
+const params = RWRoute.params();
 let demo, today, props = [], prop, period = PERIODS[params.get('period')] ? params.get('period') : '30';
 let series = [], focus = -1;
 
@@ -322,14 +321,14 @@ function wire() {
   $('st-period').addEventListener('change', (e) => {
     period = e.target.value;
     params.set('period', period);
-    history.replaceState(null, '', `?${params}`);
+    RWRoute.setParams(params, { hash: false });
     render();
   });
   $('st-prop').addEventListener('change', (e) => {
     if (e.target.id !== 'st-pick') return;
     prop = props.find((p) => String(p.id) === e.target.value);
     params.set('id', prop.id);
-    history.replaceState(null, '', `?${params}`);
+    RWRoute.setParams(params, { hash: false });
     propHtml(demo.properties.filter((p) => p.status === 'review'));
     render();
   });

@@ -4,7 +4,6 @@
 // title, description, canonical URL and structured data (Article, BreadcrumbList), which rewize.com
 // renders on the server.
 
-const MEDIA = 'https://media.rewize.com/properties/ums_';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const num = (n) => Number(n).toLocaleString('el-GR');
@@ -72,7 +71,7 @@ function listingCard(l) {
   if (l.bed > 0) chips.push(`${l.bed} ${l.bed === 1 ? 'υπνοδωμάτιο' : 'υπνοδωμάτια'}`);
   if (l.bath > 0) chips.push(`${l.bath} ${l.bath === 1 ? 'μπάνιο' : 'μπάνια'}`);
   return `<a class="card" href="https://rewize.com/akinito/${l.id}" target="_blank" rel="noopener">
-    <div class="card__media"><img src="${MEDIA}${l.id}/${encodeURIComponent(l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
+    <div class="card__media"><img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
     <div class="card__price">${esc(price)}</div>
     <div class="card__title">${esc(l.type)} ${esc(l.sqm)} m<sup>2</sup></div>
     <div class="card__area">${esc(l.area && l.area !== l.muni ? `${l.area}, ${l.muni}` : l.muni)}</div>
@@ -187,7 +186,7 @@ function video(id, title) {
     <span class="sr-only">Αναπαραγωγή βίντεο: ${esc(title)}</span></button></figure>`;
 }
 
-const slug = new URLSearchParams(location.search).get('a');
+const slug = RWRoute.param('a');
 const load = (p) => fetch(p).then((r) => r.json());
 let greekOnly = false;  // in English, an article rewize.com has only in Greek
 let pair = {};  // the article's Greek and English paths on rewize.com (the same id in both)

@@ -3,7 +3,6 @@
 // Items come sorted by the drop in %. Identical listings carry the same `group` and show as one card ("8 διαμερίσματα…"),
 // but count one by one in the numbers. Spec: docs/superpowers/specs/2026-11-13-black-friday-design.md.
 (() => {
-  const MEDIA = 'https://media.rewize.com/properties/ums_';
   const SHORT = ['Ιαν', 'Φεβ', 'Μαρ', 'Απρ', 'Μαΐ', 'Ιουν', 'Ιουλ', 'Αυγ', 'Σεπ', 'Οκτ', 'Νοε', 'Δεκ'];
   const SHORT_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   // A group's title: "8 διαμερίσματα 40 τ.μ."
@@ -16,7 +15,7 @@
   const euro = (n) => `${n.toLocaleString('el-GR')} €`;
   const price = (n, o) => (o.mode === 'rent' ? `${euro(n)}/μήνα` : euro(n));
   const pct = (o) => Math.round(((o.was - o.now) / o.was) * 100);
-  const img = (o) => (o.img.startsWith('assets/') ? o.img : `${MEDIA}${o.id}/${encodeURIComponent(o.img)}`);  // the artifact copy has local photos
+  const img = (o) => RWData.photo(o.id, o.img);  // rw-data.js; the artifact copy's local photos (assets/…) stay as they are
   const ymd = (iso) => iso.split('-').map(Number);
   const day = (iso) => { const [, m, d] = ymd(iso); return `${d} ${SHORT[m - 1]}`; };
   // As the h1 mockup: the place as "area, municipality", the size in m² on the cards and the tag (τ.μ. in the tile).
@@ -55,6 +54,7 @@
     if (on) fav.added.unshift({ id: o.id, saved: new Date().toISOString().slice(0, 10), savedPrice: o.now });
     else fav.removed.push(o.id);
     keep('rw-favourites', fav);
+    RWData.changed('rw-favourites', fav);
   }
   function onFav(e) {
     const b = e.target.closest('[data-fav]'); if (!b) return;
@@ -162,18 +162,17 @@
     price: (a, b) => a.now - b.now,
   };
   const state = (() => {
-    const q = new URLSearchParams(location.search);
+    const q = RWRoute.params();
     const mode = ['sale', 'rent'].includes(q.get('mode')) ? q.get('mode') : '';
     return { mode, pref: q.get('pref') || '', sort: q.get('sort') in SORTS ? q.get('sort') : 'pct' };
   })();
 
   function writeUrl() {
-    const q = new URLSearchParams(location.search);
+    const q = RWRoute.params();
     for (const [k, v, d] of [['mode', state.mode, ''], ['pref', state.pref, ''], ['sort', state.sort, 'pct']]) {
       if (v && v !== d) q.set(k, v); else q.delete(k);
     }
-    const s = q.toString();
-    history.replaceState(history.state, '', location.pathname + (s ? `?${s}` : '') + location.hash);
+    RWRoute.setParams(q, { state: history.state });
   }
 
   function pills() {

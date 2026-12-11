@@ -8,7 +8,6 @@
 // with ?as=buyer|owner|both|new would have.
 
 const $ = (id) => document.getElementById(id);
-const MEDIA = 'https://media.rewize.com/properties/ums_';
 const thumbs = () => {};
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -30,7 +29,7 @@ const what = (l) => `${l.type} ${num(l.sqm)} τ.μ.`;
 const read = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
 
 function photo(l) {
-  return `<img src="${MEDIA}${l.id}/${encodeURIComponent(l.img)}" alt="" loading="lazy">`;
+  return `<img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">`;
 }
 
 // A place filter from its key, as list.html writes it (the same as searches.html).
@@ -357,7 +356,8 @@ function now(me) {
     me.chat.push({ from: 'me', at: `${today}T${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`, text, typed: true });
     $('chat-input').value = '';
     chat(me);
-    $('chat-sent').hidden = false;
+    RWData.send('message', { to: 'agent', text });  // shown at once; the demo sends nothing
+    $('chat-sent').hidden = RWData.live;  // "in the demo the message stays on this page": the demo only
   });
 }
 

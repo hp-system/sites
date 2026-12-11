@@ -1,7 +1,7 @@
 // "Καταχώρηση ακινήτου" (list-property.html): an owner hands us a property in four short steps.
 // Required: sale or rent, type, size, area, name and mobile. Everything else helps but never blocks.
 // The price step shows what similar homes ask nearby (from the catalogue). Progress is kept in this
-// browser so a closed tab can carry on. Nothing is sent: the concept has no backend, and says so.
+// browser so a closed tab can carry on. Sent through RWData.send('list_property', …): the demo sends nothing, and says so.
 
 (function listProperty() {
   const $ = (id) => document.getElementById(id);
@@ -320,9 +320,30 @@
   $('lp-restart').addEventListener('click', reset);
   $('lp-another').addEventListener('click', reset);
 
-  // ---------- Sending (a demo) ----------
+  // ---------- Sending (RWData.send; the demo sends nothing) ----------
 
   function send() {
+    const next = $('lp-next');
+    const failed = () => {
+      next.disabled = false;
+      if (!$('lp-fail')) $('lp-nav').insertAdjacentHTML('beforebegin', '<em class="lp-err" id="lp-fail" role="alert">Δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.</em>');
+    };
+    next.disabled = true;
+    const payload = {
+      ...Object.fromEntries(FIELDS.map((f) => [f, val(f)])),
+      noprice: F.noprice.checked, ai: F.ai.checked,
+      placeChoice: place,  // the suggestion chosen for the typed place: {label, pref, muni, area}, or null
+      photos: photos.map((p) => p.file),  // File objects, the cover first
+    };
+    RWData.send('list_property', payload).then((r) => {
+      next.disabled = false;
+      if (!r.ok) { failed(); return; }
+      $('lp-fail')?.remove();
+      sent();
+    }, failed);
+  }
+
+  function sent() {
     const rent = val('mode') === 'rent';
     $('lp-done-name').textContent = val('name').trim().split(/\s+/)[0];
     // No article before the type: η μεζονέτα, το διαμέρισμα, το κατάστημα… would each need their own.
@@ -376,7 +397,9 @@
   F.place.addEventListener('blur', () => setTimeout(() => { $('lp-place-list').hidden = true; F.place.setAttribute('aria-expanded', 'false'); }, 120));
 
   // ?mode=rent (or sale) from a link that already knows
-  const want = new URLSearchParams(location.search).get('mode');
+  const want = RWRoute.param('mode');
+  // The note that the listing was not sent: the demo only.
+  if (RWData.live) document.querySelector('.lp-demo')?.remove();
 
   renderTypes();
   if (!restore()) {

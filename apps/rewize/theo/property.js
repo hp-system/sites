@@ -8,8 +8,6 @@
 // Data: data/property/<id>.json is rewize.com's own page data (tools/fetch_property.py), a sample.
 
 const $ = (id) => document.getElementById(id);
-const MEDIA = 'https://media.rewize.com/properties/ums_';
-const AGENT_IMG = 'https://api.rewize.com/public/images/';
 const PHONE = '+302311241560';
 const PHONE_TEXT = '+30 2311 24.15.60';
 const SAMPLES = [
@@ -36,13 +34,9 @@ const num = (n) => Number(n).toLocaleString('el-GR');
 const euro = (n) => `${num(n)} €`;
 const el = (o) => (o && typeof o === 'object' ? Object.entries(o).find(([k]) => k.endsWith('_el'))?.[1] : o) || '';
 const minutes = (hhmm) => { const m = /^(\d+):(\d+)$/.exec(hhmm || ''); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
-const img = (id, file, size) => {
-  if (!size) return `${MEDIA}${id}/${encodeURIComponent(file)}`;
-  const dot = file.lastIndexOf('.');
-  return `${MEDIA}${id}/${encodeURIComponent(`${file.slice(0, dot)}_${size}${file.slice(dot)}`)}`;
-};
+const img = (id, file, size) => RWData.photo(id, file, size);  // a photo's address (rw-data.js), size: '800w' etc.
 const load = (k, empty) => { try { return JSON.parse(localStorage.getItem(k)) || empty; } catch { return empty; } };
-const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } RWData.changed(k, v); };
 const session = () => window.RWAuth?.session() || load('rw-session', null);
 
 const ICON = {
@@ -261,6 +255,7 @@ async function share() {
 // ---------- Sections ----------
 
 function paintDemo() {
+  if (!$('pp-demo')) return;  // with a backend (RWData.live) there is no demo note
   const nav = document.createElement('nav');
   nav.className = 'pp-switch';
   nav.setAttribute('aria-label', 'Δες άλλο ακίνητο');
@@ -487,8 +482,8 @@ function agent() {
   const name = [a.surname, a.name].filter(Boolean).join(' ') || 'ReWize';
   return {
     name, count: P.agentPropertiesCount, office: !!a.group_id,
-    // An office's logo is under groups/<group_id>, a single agent's photo under users/<id>.
-    photo: a.image ? `${AGENT_IMG}${a.group_id ? `groups/${a.group_id}` : `users/${a.id}`}/${a.image}` : '',
+    // An office's logo is under groups/<group_id>, a single agent's photo under users/<id> (rw-data.js).
+    photo: RWData.agentPhoto(a),
     initials: name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase(),
   };
 }
@@ -579,17 +574,26 @@ function openContact(intent) {
     check('email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
     if (!ok) return;
     const btn = form.querySelector('.pp-send');
+    const label = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'Αποστολή…';
-    setTimeout(() => {
+    const v = (name) => form.elements[name]?.value.trim();
+    const payload = { property_id: pd.id, intent, name: s ? s.name : v('name'), mobile: s ? s.mobile || '' : v('mobile'), email: s ? s.email : v('email'), message: fin ? '' : v('message'), signedIn: !!s };
+    const failed = () => {
+      btn.disabled = false;
+      btn.textContent = label;
+      if (!form.querySelector('.pp-form__fail')) btn.insertAdjacentHTML('beforebegin', '<p class="pp-form__fine pp-form__fail" role="alert">Δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.</p>');
+    };
+    RWData.send('property_request', payload).then((r) => {
+      if (!r.ok) { failed(); return; }
       form.innerHTML = `<button type="button" class="pp-x" data-close aria-label="Κλείσιμο">${icon('close')}</button>
         <div class="pp-done">${fin ? `<span class="pp-fin__icon">${icon('check')}</span>` : avatar(a, 'pp-avatar pp-avatar--big')}
         <h2 id="pp-contact-title">${fin ? 'Το αίτημά σου στάλθηκε' : 'Το μήνυμά σου στάλθηκε'}</h2>
         <p>${fin ? 'Θα σε καλέσουν για τις δυνατότητες χρηματοδότησης.' : `${esc(a.name)}: συνήθως απαντά μέσα σε 24 ώρες.`} Στο θέμα γράφει <b>[#${pd.id}]</b>, για να ξέρουμε για ποιο ακίνητο μιλάμε.</p>
         ${s ? '<a class="btn btn--ghost" href="me.html">Δες το στην επισκόπησή σου</a>' : '<button type="button" class="btn btn--ghost" data-close>Εντάξει</button>'}
-        <small>Δείγμα: δεν στάλθηκε τίποτα.</small></div>`;
+        ${RWData.live ? '' : '<small>Δείγμα: δεν στάλθηκε τίποτα.</small>'}</div>`;
       form.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => dlg.close(); });
-    }, 700);
+    }, failed);
   });
   dlg.showModal();
   (form.querySelector('input:not([type=hidden]), textarea') || form.querySelector('.pp-send')).focus();
@@ -735,7 +739,9 @@ function render() {
   addEventListener('storage', (e) => { if (e.key === 'rw-session' || e.key === 'rw-favourites') signedIn(); });
 }
 
-const id = Number(new URLSearchParams(location.search).get('id')) || SAMPLES[0][0];
+const id = Number(RWRoute.param('id')) || SAMPLES[0][0];
+// The demo note ("Δείγμα: … the buttons send nothing") and its sample switch: the demo only.
+if (RWData.live) $('pp-demo')?.remove();
 Promise.all([
   fetch(`data/property/${id}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   fetch('data/demo-user.json').then((r) => r.json()).catch(() => ({})),

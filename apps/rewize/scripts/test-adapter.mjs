@@ -14,7 +14,7 @@ const today = {
   id: 'a1', reference: '10041', title: 'apartment · Καλαμαριά', createdAt: '2026-12-10T10:00:00Z',
   attributes: {
     category: 'residency', subcategory: 'apartment', area: 'Καλαμαριά', municipality: 'Καλαμαριάς', municipality_en: 'Kalamaria',
-    public_price: 185000, sqm: 80, res_sq_meters: 80, bedrooms: 2, bathrooms: 1, floor: 3, construction_year: 1998, lux_prop: false,
+    public_price: 185000, sqm: 80, res_sq_meters: 80, energy_class: '5', bedrooms: 2, bathrooms: 1, floor: 3, construction_year: 1998, lux_prop: false,
     description_el: 'Διαμέρισμα', description_en: 'Apartment', location_precision: 'area',
     photos: [{ url: 'https://media.rewize.com/properties/ums_4181/b.jpg', sort: 2 }, { url: 'https://media.rewize.com/properties/ums_4181/a.jpg', sort: 1, cover: true }],
   },
@@ -23,10 +23,10 @@ const today = {
 const asked = structuredClone(today);
 Object.assign(asked.attributes, {
   sale_or_rent: 'rent', public_price: 900, subcategory_i18n: { el: 'Διαμέρισμα', en: 'Apartment' },
-  prefecture_i18n: { el: 'Θεσσαλονίκη', en: 'Thessaloniki' }, area_i18n: { el: 'Καλαμαριά', en: 'Kalamaria' },
+  prefecture: 'Θεσσαλονίκη', prefecture_en: 'Thessaloniki',
   lat: 40.58123, lng: 22.95456, location_precision: 'approx', elevator: 1, parking: '1', storage: 0, current_furnished: 1,
-  energy_class_i18n: { el: 'B+ Κλάση', en: 'B+ Class' }, condition_i18n: { el: 'Καλή κατάσταση', en: 'Good Condition' },
-  heating_facility_i18n: { el: 'Αυτόνομη θέρμανση', en: 'Independent heating' }, heating_source_i18n: { el: 'Φυσικό Αέριο', en: 'Natural Gas' },
+  energy_class: { el: 'B+ Κλάση', en: 'B+ Class' }, condition: { el: 'Καλή κατάσταση', en: 'Good Condition' },
+  heating_facility: { el: 'Αυτόνομη θέρμανση', en: 'Independent heating' }, heating_source: 'Φυσικό Αέριο',
   features_el: ['Γωνιακό', 'Τέντες', 'Κάτι νέο'], features_en: ['Corner', 'Awnings', 'Something new'],
   availability: 'Available', agent: { name: 'ReWize', office_phone: '+30 2310 000000', photo: 'https://api.rewize.com/public/images/users/1/x.png' },
   public_price_history: [{ date: '2026-11-01', price: 950 }, { date: '2026-12-01', price: 900 }],
@@ -48,7 +48,7 @@ check('today: id = CRM reference as a number', t.id === 10041 && idOf(today) ===
 check('today: cover photo first, full URL', t.img === 'https://media.rewize.com/properties/ums_4181/a.jpg');
 check('today: Greek type from the English subcategory', t.type === 'Διαμέρισμα');
 check('today: no sale_or_rent yet → shown as sale (REQ-011 item)', t.mode === 'sale');
-check('today: no coordinates, no facts invented', t.lat === undefined && t.lift === undefined && t.en === undefined && t.pref === null);
+check('today: no coordinates, no facts invented (numeric energy code → nothing)', t.lat === undefined && t.lift === undefined && t.en === undefined && t.pref === null && toPropertyPage(today).data.property_more_data.energy_class === null);
 
 // 3. With REQ-011 fields, Theo's own filters work.
 const a = toListItem(asked, ctx());
@@ -66,6 +66,7 @@ const f = (o) => Object.assign(S.empty(o.mode || 'sale'), o);
 check('Theo filter: rent residency matches', S.matches(a, f({ mode: 'rent' })));
 check('Theo filter: sale does not match a rent listing', !S.matches(a, f({ mode: 'sale' })));
 check('Theo filter: lift + energy Β or better', S.matches(a, f({ mode: 'rent', lift: true, en: 'Β' })) && !S.matches(a, f({ mode: 'rent', en: 'Α' })));
+check('plain Greek label read (heating_source)', a.fuel === 'Φυσικό Αέριο');
 check('Theo filter: heating label', S.matches(a, f({ mode: 'rent', heat: 'Αυτόνομη θέρμανση' })));
 check('Theo filter: feature id', S.matches(a, f({ mode: 'rent', ft: [3] })) && !S.matches(a, f({ mode: 'rent', ft: [1] })));
 check('Theo filter: price range', S.matches(a, f({ mode: 'rent', min: 500, max: 1000 })) && !S.matches(a, f({ mode: 'rent', max: 800 })));

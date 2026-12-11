@@ -35,6 +35,11 @@ const num = (v: unknown): number | null => { const n = Number(v); return v !== n
 const yes = (v: unknown): 0 | 1 => (v === true || v === 1 || v === '1' || v === 'yes' ? 1 : 0);
 const el = (v: I18n) => str(v?.el);
 const en = (v: I18n) => str(v?.en);
+/** A Control label as the CRM keeps it: the pair `{ el, en }`, or the Greek label alone (a plain string). */
+const lbl = (v: unknown): I18n => (v && typeof v === 'object' ? (v as I18n) : typeof v === 'string' && v.trim() ? { el: v.trim(), en: null } : null);
+/** W8 today copies Control's energy class as its numeric code ("5"): not a label, so shown as nothing. */
+const energyLbl = (v: unknown): I18n => (typeof v === 'number' || (typeof v === 'string' && /^\s*\d+\s*$/.test(v)) ? null : lbl(v));
+const prefOf = (a: Record<string, any>): I18n => (str(a.prefecture) || str(a.prefecture_en) ? { el: str(a.prefecture), en: str(a.prefecture_en) } : null);
 
 /** The listing's public number: the CRM reference (shared counter), as a number like Theo's ids. */
 export const idOf = (d: CrmDoc): number | null => num(str(d.reference)?.replace(/^\D+/, ''));
@@ -76,7 +81,7 @@ export function toListItem(d: CrmDoc, ctx: { features: Map<string, number>; extr
     price: ask(a) ? null : num(a.public_price),
     ask: ask(a),
     type: typeEl(a),
-    pref: el(a.prefecture_i18n),
+    pref: el(prefOf(a)),
     muni: str(a.municipality),
     area: str(a.area),
     sqm: num(a.sqm),
@@ -88,8 +93,8 @@ export function toListItem(d: CrmDoc, ctx: { features: Map<string, number>; extr
   };
   if (lat != null && lng != null) { item.lat = Math.round(lat * 1000) / 1000; item.lng = Math.round(lng * 1000) / 1000; }
   const opt: Record<string, any> = {
-    fl: num(a.floor), yr: num(a.construction_year), en: energyLetter(el(a.energy_class_i18n)),
-    heat: el(a.heating_facility_i18n), fuel: el(a.heating_source_i18n), cond: el(a.condition_i18n),
+    fl: num(a.floor), yr: num(a.construction_year), en: energyLetter(el(energyLbl(a.energy_class))),
+    heat: el(lbl(a.heating_facility)), fuel: el(lbl(a.heating_source)), cond: el(lbl(a.condition)),
   };
   for (const [k, v] of Object.entries(opt)) if (v != null) item[k] = v;
   for (const [k, f] of [['lift', 'elevator'], ['park', 'parking'], ['store', 'storage'], ['furn', 'current_furnished']] as const) {
@@ -122,7 +127,7 @@ export function toPropertyPage(d: CrmDoc) {
         lux_prop: a.lux_prop === true || yes(a.lux_prop) === 1 ? 1 : 0,
         desc_el: str(a.description_el), desc_en: str(a.description_en),
         short_desc_el: str(a.short_description_el), short_desc_en: str(a.short_description_en),
-        prefecture: pair(a.prefecture_i18n, 'prefecture'),
+        prefecture: pair(prefOf(a), 'prefecture'),
         municipality: { municipality_el: str(a.municipality), municipality_en: str(a.municipality_en) },
         property_category: cat ? { property_category_el: cat[0], property_category_en: cat[1] } : null,
         property_subcategory: sub ? { property_subcategory_el: sub, property_subcategory_en: en(a.subcategory_i18n) ?? str(a.subcategory) } : null,
@@ -136,12 +141,11 @@ export function toPropertyPage(d: CrmDoc) {
         garage_parking: a.garage_parking == null ? null : yes(a.garage_parking), storage: a.storage == null ? null : yes(a.storage),
         current_furnished: a.current_furnished == null ? null : yes(a.current_furnished),
         construction_year: num(a.construction_year) == null ? null : String(num(a.construction_year)),
-        energy_class: pair(a.energy_class_i18n, 'energy_class'),
-        condition_type: pair(a.condition_i18n, 'condition'),
-        delivery_status: pair(a.delivery_status_i18n, 'condition'),
-        heating_facility: pair(a.heating_facility_i18n, 'heating_facility'),
-        heating_source: pair(a.heating_source_i18n, 'heating_source'),
-        sewage: pair(a.sewage_i18n, 'drainage'),
+        energy_class: pair(energyLbl(a.energy_class), 'energy_class'),
+        condition_type: pair(lbl(a.condition), 'condition'),
+        heating_facility: pair(lbl(a.heating_facility), 'heating_facility'),
+        heating_source: pair(lbl(a.heating_source), 'heating_source'),
+        sewage: pair(lbl(a.sewage_type), 'drainage'),
       },
       property_images: photos(a).map((p) => ({ file: p.url, alt_el: p.alt?.el ?? '', alt_en: p.alt?.en ?? '', category: p.category ?? null })),
       levels_data: [],
@@ -160,7 +164,7 @@ export function toPropertyPage(d: CrmDoc) {
           id: idOf(s), sale_or_rent: isRent(sa) ? 2 : 1, public_price: ask(sa) ? 0 : num(sa.public_price) ?? 0, old_price: num(sa.old_price) ?? 0,
           images: photos(sa).map((p) => ({ property_id: idOf(s), file: p.url })),
           lux_prop: yes(sa.lux_prop), subcategory_el: typeEl(sa), subcategory_en: en(sa.subcategory_i18n),
-          prefecture_el: el(sa.prefecture_i18n), prefecture_en: en(sa.prefecture_i18n),
+          prefecture_el: el(prefOf(sa)), prefecture_en: en(prefOf(sa)),
           municipality_el: str(sa.municipality), municipality_en: str(sa.municipality_en),
           sq_meters: num(sa.sqm), bedrooms: num(sa.bedrooms), bathrooms: num(sa.bathrooms),
         };

@@ -14,11 +14,11 @@ const pair = (v) => (v ? { el: v, en: null } : undefined);
 const docs = d.listings.map((l, i) => {
   const a = {
     category: CAT(l.type), subcategory: SUB_EN[l.type] || null, subcategory_i18n: { el: l.type, en: null }, sale_or_rent: l.mode,
-    prefecture_i18n: pair(l.pref), municipality: l.muni, area: l.area, public_price: l.ask ? null : l.price, upon_request: l.ask ? '1' : '0',
+    prefecture: l.pref, municipality: l.muni, area: l.area, public_price: l.ask ? null : l.price, upon_request: l.ask ? '1' : '0',
     sqm: l.sqm, bedrooms: l.bed, bathrooms: l.bath, floor: l.fl, construction_year: l.yr, lux_prop: !!l.lux,
     elevator: l.lift, parking: l.park, storage: l.store, current_furnished: l.furn,
-    energy_class_i18n: l.en ? { el: `${LAT[l.en[0]] || l.en[0]}${l.en.slice(1)} Κλάση`, en: null } : undefined,
-    condition_i18n: pair(l.cond), heating_facility_i18n: pair(l.heat), heating_source_i18n: pair(l.fuel),
+    energy_class: l.en ? { el: `${LAT[l.en[0]] || l.en[0]}${l.en.slice(1)} Κλάση`, en: null } : undefined,
+    condition: pair(l.cond), heating_facility: pair(l.heat), heating_source: l.fuel,
     features_el: (l.ft || []).map((id) => d.features[id]).filter(Boolean),
     lat: l.lat, lng: l.lng, location_precision: 'approx', availability: 'Available',
     photos: l.img ? [{ url: `https://media.rewize.com/properties/ums_${l.id}/${encodeURIComponent(l.img)}`, sort: 1, cover: true }] : [],

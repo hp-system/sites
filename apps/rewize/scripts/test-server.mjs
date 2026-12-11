@@ -1,6 +1,6 @@
 // test-server.mjs — starts the built server (dist/) and checks what stage 1 promises. Run after `pnpm build`.
-import { spawn } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { spawn, execFileSync } from 'node:child_process';
+import { readFileSync, existsSync } from 'node:fs';
 
 const PORT = 4391;
 const base = `http://127.0.0.1:${PORT}`;
@@ -37,10 +37,37 @@ try {
   check('no directory escape', (await get('/..%2Fpackage.json')).status === 404);
   const hz = await (await get('/healthz')).json();
   check('healthz names Theo commit', hz.ok && hz.theo === readFileSync('THEO_COMMIT', 'utf8').trim());
+  // Data routes with no public DB: Theo's own demo files.
+  const demoList = await (await get('/data/listings.json')).json();
+  check('demo: data/listings.json = Theo file', demoList.count === JSON.parse(readFileSync('theo/data/listings.json', 'utf8')).count);
+  check('demo: data/property/7903.json', (await get('/data/property/7903.json')).status === 200);
+  check('demo: data/est.json', Object.keys(await (await get('/data/est.json')).json()).length > 100);
+  check('demo: unknown property 404', (await get('/data/property/99999999.json')).status === 404);
+  check('demo: bad property id 404', (await get('/data/property/..%2F..%2Fpackage.json')).status === 404);
 } catch (e) {
   bad++; console.log('FAIL', e.message);
 } finally {
   srv.kill();
 }
+// Second run: CRM-shaped data (scripts/make-fixture.mjs), as the public DB will serve it.
+if (!existsSync('fixtures/crm-docs.json')) execFileSync(process.execPath, ['scripts/make-fixture.mjs'], { stdio: 'inherit' });
+const srv2 = spawn(process.execPath, ['dist/server/entry.mjs'], {
+  env: { ...process.env, HOST: '127.0.0.1', PORT: String(PORT + 1), SITE_ENV: 'preview', FIXTURE_DOCS: 'fixtures/crm-docs.json' },
+  stdio: ['ignore', 'pipe', 'inherit'],
+});
+const get2 = (p) => fetch(`http://127.0.0.1:${PORT + 1}` + p);
+try {
+  for (let i = 0; ; i++) { try { await get2('/healthz'); break; } catch { if (i > 50) throw new Error('server 2 did not start'); await new Promise((r) => setTimeout(r, 200)); } }
+  const L = await (await get2('/data/listings.json')).json();
+  check('crm: listings in Theo shape', L.count === 1096 && L.listings[0].id >= 20001 && typeof L.listings[0].mode === 'string' && L.features);
+  check('crm: photos as full URLs', L.listings.filter((l) => l.img).every((l) => l.img.startsWith('https://media.rewize.com/')));
+  const E = await (await get2('/data/est.json')).json();
+  check('crm: map estimates for listings with a point', Object.keys(E).length > 900);
+  const P = await (await get2('/data/property/20001.json')).json();
+  check('crm: property page in rewize.com shape', P.data.property_data.id === 20001 && Array.isArray(P.data.property_images) && Array.isArray(P.data.similar_properties));
+  check('crm: similar listings found', P.data.similar_properties.length > 0);
+  check('crm: unknown property 404', (await get2('/data/property/19999.json')).status === 404);
+} catch (e) { bad++; console.log('FAIL', e.message); } finally { srv2.kill(); }
+
 console.log(`== ${ok} ok, ${bad} failed`);
 process.exit(bad ? 1 : 0);

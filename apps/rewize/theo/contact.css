@@ -1,0 +1,138 @@
+/* "Επικοινωνία" (contact.html). Built on styles.css (Version A tokens) and mix.css; the header
+   is rewize.com's (rewize-old.css). Same copy and details as the live page, concept layout. */
+
+.mix .ct-top h1, .mix .ct-map h2 { text-wrap: balance; }
+
+.btn svg { width: 16px; height: 16px; }
+.btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn--ghost:hover { background: var(--tile); filter: none; }
+
+/* ---------- Intro, ways to reach us, form ---------- */
+
+.ct-top {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px 64px; align-items: start;
+  padding-block: 56px 96px;
+}
+.ct-intro { display: flex; flex-direction: column; gap: 20px; }
+.ct-top h1 { margin: 0; font-size: clamp(34px, 4vw, 56px); line-height: 1.02; font-weight: 600; letter-spacing: -0.03em; }
+.ct-top h1 .soft { display: block; }
+.ct-lead { margin: 0 0 8px; font-size: 17px; line-height: 1.65; font-weight: 300; color: var(--ink-soft); max-width: 44ch; }
+
+.ct-ways { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ct-ways a {
+  display: flex; align-items: center; gap: 16px; padding: 14px 18px 14px 14px; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-size: 16px; font-weight: 500;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.ct-ways a:hover { border-color: var(--accent); transform: translateY(-1px); }
+.ct-ways small { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.ct-ways__icon, .ct-done__icon {
+  flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+  background: var(--chip); color: var(--accent-ink);
+}
+.ct-ways__icon svg, .ct-done__icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.ct-hours { margin-top: 8px; padding: 22px 22px 10px; border-radius: 22px; background: var(--tile); }
+.ct-hours__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 8px; }
+.ct-hours h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.ct-open {
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
+  background: var(--surface); font-size: 13px; font-weight: 500; color: var(--muted);
+}
+.ct-open::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+.ct-open.is-open { color: var(--chip-ink); }
+.ct-open.is-open::before { background: var(--accent); box-shadow: 0 0 0 4px rgba(37, 118, 124, 0.18); }
+.ct-hours dl { margin: 0; }
+.ct-hours dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.ct-hours dl > div:first-child { border-top: 0; }
+.ct-hours dt { color: var(--ink-soft); font-weight: 300; }
+.ct-hours dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ct-hours .is-today dt, .ct-hours .is-today dd { color: var(--accent-ink); font-weight: 600; }
+
+/* The form */
+.ct-form {
+  position: relative; padding: 32px; border-radius: 28px; background: var(--surface);
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.ct-form h2 { margin: 0 0 20px; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.ct-role { margin: 0 0 8px; padding: 0; border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 16px; background: var(--tile); }
+.ct-role legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ct-role label {
+  position: relative; display: grid; place-items: center; min-height: 46px; padding: 6px 10px; border-radius: 12px;
+  font-size: 15px; font-weight: 500; color: var(--muted); text-align: center; cursor: pointer; transition: background 0.2s ease, color 0.2s ease;
+}
+.ct-role input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ct-role label:has(input:checked) { background: var(--surface); color: var(--ink); box-shadow: 0 4px 12px -8px rgba(14, 41, 43, 0.5); }
+.ct-role label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ct-owner { margin: 4px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--chip); font-size: 14px; color: var(--chip-ink); }
+.ct-owner a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.ct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 24px; }
+.ct-field { display: flex; flex-direction: column; gap: 6px; }
+.ct-field--wide { grid-column: 1 / -1; }
+.ct-field > span { font-size: 13px; font-weight: 500; color: var(--ink-soft); }
+.ct-field input, .ct-field textarea {
+  width: 100%; min-height: 52px; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--page); color: var(--ink); font: inherit; font-size: 16px; font-weight: 400;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.ct-field textarea { resize: vertical; min-height: 132px; line-height: 1.55; }
+.ct-field input:focus, .ct-field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(37, 118, 124, 0.16); background: var(--surface); }
+.ct-field.is-bad input, .ct-field.is-bad textarea { border-color: #C2410C; }
+.ct-field em { font-style: normal; font-size: 13px; color: #C2410C; }
+
+.ct-send { width: 100%; height: 56px; justify-content: center; font-size: 16px; }
+.ct-fine { margin: 14px 0 0; font-size: 13px; line-height: 1.5; text-align: center; color: var(--muted); }
+.ct-fine a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.ct-done {
+  position: absolute; inset: 0; z-index: 2; padding: 40px 32px; border-radius: inherit; background: var(--surface);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px;
+}
+.ct-done[hidden] { display: none; }
+.ct-form .btn:focus-visible, .ct-ways a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ct-done h3 { margin: 6px 0 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+.ct-done p { margin: 0 0 8px; max-width: 42ch; font-size: 15px; line-height: 1.6; font-weight: 300; color: var(--ink-soft); }
+
+/* ---------- Map ---------- */
+
+.ct-map { padding-bottom: 96px; }
+.ct-map__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; margin-bottom: 24px; }
+.ct-map h2 { margin: 0; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; }
+.ct-map__frame { position: relative; height: 460px; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: #DCEAEC; }
+#ct-map { position: absolute; inset: 0; background: #DCEAEC; }
+.ct-map .leaflet-container { font-family: "Geologica", system-ui, sans-serif; background: #DCEAEC; }
+.ct-map .leaflet-control-zoom a { color: var(--ink) !important; }
+.ct-map .leaflet-bar { border: 1px solid var(--line) !important; border-radius: 12px !important; overflow: hidden; box-shadow: 0 10px 24px -14px rgba(14, 41, 43, 0.5) !important; }
+
+.ct-pin { background: none; border: 0; }
+.ct-pin__b {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); display: flex; align-items: center; gap: 10px;
+  padding: 8px 14px 8px 8px; border-radius: 999px; background: var(--panel); color: #FFFFFF; white-space: nowrap;
+  font-size: 14px; font-weight: 600; box-shadow: 0 10px 24px -10px rgba(14, 41, 43, 0.8);
+}
+.ct-pin__b::after {
+  content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: var(--panel);
+  transform: translateX(-50%) rotate(45deg); border-radius: 2px;
+}
+.ct-pin__mark {
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: #FFFFFF; color: var(--panel); font-size: 12px; font-weight: 700; letter-spacing: -0.02em;
+}
+.ct-pin__b small { display: block; font-size: 12px; font-weight: 300; opacity: 0.8; }
+.ct-label { background: none; border: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: var(--muted); white-space: nowrap; transform: translate(-50%, -50%); }
+.ct-label--muni { color: var(--accent-ink); font-weight: 600; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1080px) {
+  .ct-top { grid-template-columns: 1fr; padding-block: 32px 72px; }
+  .ct-intro { max-width: 640px; }
+}
+
+@media (max-width: 760px) {
+  .ct-form { padding: 22px; border-radius: 22px; }
+  .ct-grid { grid-template-columns: 1fr; }
+  .ct-map { padding-bottom: 64px; }
+  .ct-map__frame { height: 380px; border-radius: 22px; }
+}

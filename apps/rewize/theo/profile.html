@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <script src="i18n.js"></script>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#FCFCFC">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ReWize">
+  <link rel="apple-touch-icon" href="assets/img/app-icon-180.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Το προφίλ μου — ReWize</title>
+  <meta name="description" content="Τα στοιχεία σου στη ReWize: επικοινωνία, ειδοποιήσεις, κωδικός και τα δεδομένα σου.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F7F76'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='17' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mix.css">
+  <link rel="stylesheet" href="rewize-old.css">
+  <link rel="stylesheet" href="panel.css">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<!-- "Το προφίλ μου" (rewize.com/panel/my-profile, "Ρυθμίσεις" in the user menu), a page of the account panel.
+     Header: rewize.com 1:1. The person is a demo; nothing is sent, passwords are never kept. -->
+<body class="theme-day mix">
+
+<div class="rwold">
+<nav id="main-header-nav" class="bg-white duration-600 transition ease-in   z-[10000] dark:bg-black"><div class="px-2 xl:px-6 lg:px-10"><div class="relative flex h-24 items-center justify-between"><div class="absolute inset-y-0 left-0 flex items-center xl:hidden"><button class="relative inline-flex items-center justify-center rounded-md p-1 lg:p-2 text-gray-400 hover:bg-gray-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-gray-700" id="rw-menu-btn" type="button" aria-expanded="false" aria-controls="rw-menu-panel"><span class="absolute -inset-1.5"></span><span class="sr-only">Open main menu</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="block h-6 w-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" data-open="M6 18 18 6M6 6l12 12" data-closed="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path></svg></button></div><div class="flex flex-1 items-center justify-center xl:items-stretch xl:justify-start"><div class="flex flex-shrink-0 items-center pr-10"><a alt="Logo Rewize" href="mix.html"><img alt="Logo Rewize" width="574" height="114" decoding="async" class="h-8 w-auto" style="color:transparent" src="assets/img/logo-rewize.svg"></a></div><div class="hidden xl:ml-6 xl:block"><div class="flex space-x-1.5 min-[1440px]:space-x-4"><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="list.html">Ακίνητα</a><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="https://agents.rewize.com/become-an-agent/">Έλα στην ReWize</a><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="sell.html">Πώληση μαζί μας</a><a target="_blank" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="https://agents.rewize.com/our-solutions/">Γιατί ReWize?</a><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="contact.html">Επικοινωνία</a><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="blog.html">Το Blog μας</a></div></div></div><div class="absolute inset-y-0 right-0 flex items-center pr-0 lg:pr-2 xl:static xl:inset-auto xl:ml-6 xl:pr-0"><a class="px-2 py-1 lg:px-4 lg:py-2 text-sm border-2 border-primary text-primary hover:bg-[#272828] hover:border-[#272828] hover:text-white rounded-3xl transition duration-500 ease select-none focus:outline-none focus:shadow-outline hidden lg:block" href="list-property.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-5 w-5 block lg:hidden"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg> <span class="hidden lg:block">Καταχώρηση Ακινήτου</span></a><div style="z-index:100000" class="relative ml-3"><div><button class="relative flex rounded-full text-md hover:text-[#25767C] focus:text-[#25767C]" id="rw-lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="rw-lang-menu"><span class="absolute -inset-1.5"></span><span class="sr-only">Open lang menu</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-8 w-8 relative top-[-1px]"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"></path></svg><span class=" relative top-1">GR</span></button></div><div class="absolute right-0 z-10 mt-2 w-18 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" id="rw-lang-menu" role="menu" hidden><a class="block px-4 py-2 text-sm" href="https://rewize.com/en" role="none">EN</a></div></div><div class="relative ml-2 lg:ml-4"><div><button class="relative flex rounded-full text-sm hover:text-[#25767C] focus:text-[#25767C] focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#25767C]" id="rw-user-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="rw-user-menu"><span class="absolute -inset-1.5"></span><span class="sr-only">Open user menu</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="block h-8 w-8"><path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path></svg></button></div><div class="absolute right-0 mt-2 w-48 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" id="rw-user-menu" role="menu" style="z-index: 100000;" hidden><a class="block px-4 py-2 text-sm text-gray-700" role="menuitem" href="favorites.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"></path></svg> Αγαπημένα</a><a class="block px-4 py-2 text-sm text-gray-700 border-t-[1px]" role="menuitem" href="properties.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg> Ακίνητα</a><a class="block px-4 py-2 text-sm text-gray-700 border-t-[1px]" role="menuitem" href="searches.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v16.5c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Zm3.75 11.625a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"></path></svg> Αναζητήσεις</a><a class="block px-4 py-2 text-sm text-gray-700 border-t-[1px]" role="menuitem" href="stats.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6"></path></svg> Στατιστικά</a><a class="block px-4 py-2 text-sm text-gray-700 border-t-[1px] border-b-[1px]" role="menuitem" href="profile.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"></path></svg> Ρυθμίσεις</a><a class="flex justify-center m-4 items-center py-2 text-sm border border-primary bg-primary text-white hover:bg-[#272828] hover:border-[#272828] rounded-md transition duration-500 ease select-none focus:outline-none focus:shadow-outline text-center" href="me.html">Σύνδεση</a></div></div></div></div></div><div class="xl:hidden" id="rw-menu-panel" hidden><div class="space-y-1 px-2 pb-3 pt-2"><a href="list.html" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Ακίνητα</a><a href="https://agents.rewize.com/become-an-agent/" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Έλα στην ReWize</a><a href="sell.html" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Πώληση μαζί μας</a><a href="https://agents.rewize.com/our-solutions/" target="_blank" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Γιατί ReWize?</a><a href="contact.html" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Επικοινωνία</a><a href="blog.html" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Το Blog μας</a><a href="list-property.html" class="px-2 py-1 w-[50%] flex justify-center lg:px-4 lg:py-2 text-sm border-2 border-primary text-primary hover:bg-[#272828] hover:border-[#272828] hover:text-white rounded-3xl transition duration-500 ease select-none focus:outline-none focus:shadow-outline lg:hidden"><span class="">Καταχώρηση Ακινήτου</span></a></div></div></nav>
+</div>
+
+<main class="pn">
+  <div class="pn-wrap">
+    <!-- The account's menu, shared by every panel page -->
+    <aside class="pn-side" aria-label="Ο λογαριασμός μου">
+      <nav class="pn-nav" aria-label="Μενού λογαριασμού">
+        <div class="pn-nav__label">Βασικό μενού</div>
+        <a href="me.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>Επισκόπηση</a>
+        <a href="favorites.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>Αγαπημένα<span class="pn-nav__n" id="pn-n-favs"></span></a>
+        <a href="searches.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Οι αναζητήσεις μου<span class="pn-nav__n" id="pn-n-searches"></span></a>
+        <a href="properties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7.5 9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>Τα ακίνητά μου<span class="pn-nav__n" id="pn-n-props"></span></a>
+        <a href="stats.html" id="pn-l-stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Στατιστικά</a>
+        <div class="pn-nav__label">Λογαριασμός</div>
+        <a href="profile.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Το προφίλ μου</a>
+      </nav>
+      <div class="pn-agent">
+        <div class="pn-agent__label" id="pn-agent-label">Η σύμβουλός σου</div>
+        <div class="pn-agent__who">
+          <span class="pn-agent__avatar" id="pn-agent-initials">ΕΜ</span>
+          <span><b id="pn-agent-name">Ελένη Μαυρίδου</b><small id="pn-agent-role">Σύμβουλος ακινήτων · Θεσσαλονίκη</small></span>
+        </div>
+        <div class="pn-agent__actions">
+          <a class="btn" href="me.html#chat" id="pn-agent-msg">Μήνυμα</a>
+          <a class="btn btn--ghost" href="tel:+302311241560" aria-label="Κλήση">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4z"/></svg></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pn-main">
+      <div class="pn-demo" role="note"><p>Παράδειγμα λογαριασμού: ο Νίκος και τα στοιχεία του είναι επινοημένα. Ό,τι αλλάξεις κρατιέται μόνο σε αυτόν τον browser· τίποτα δεν στέλνεται, και οι κωδικοί δεν αποθηκεύονται πουθενά.</p></div>
+
+      <!-- Who you are: photo and name -->
+      <section class="pf-who" aria-labelledby="pf-name">
+        <div class="pf-avatar" id="pf-avatar">
+          <span class="pf-avatar__img" id="pf-avatar-img"><span id="pf-initials"></span></span>
+          <span class="pf-avatar__drop" aria-hidden="true">Άφησέ τη εδώ</span>
+        </div>
+        <div class="pf-who__text">
+          <div class="pf-eyebrow">Το προφίλ μου</div>
+          <h1 id="pf-name">Το προφίλ μου</h1>
+          <p class="fv-sum" id="pf-sum"></p>
+          <div class="pf-who__actions">
+            <label class="btn btn--ghost pf-file"><input type="file" id="pf-photo" accept="image/jpeg,image/png" aria-describedby="pf-photo-hint">Αλλαγή φωτογραφίας</label>
+            <button class="btn btn--ghost" type="button" id="pf-photo-rm" hidden>Αφαίρεση</button>
+          </div>
+          <p class="pf-hint" id="pf-photo-hint">JPG ή PNG, τουλάχιστον 500 × 500. Φαίνεται στη σύμβουλό σου, στα μηνύματά σας.</p>
+        </div>
+      </section>
+
+      <nav class="pf-jump" aria-label="Ενότητες">
+        <a href="#pf-contact">Στοιχεία επικοινωνίας</a>
+        <a href="#pf-deal">Για συμβόλαια</a>
+        <a href="#pf-notify">Ειδοποιήσεις</a>
+        <a href="#pf-password">Κωδικός</a>
+        <a href="#pf-data">Τα δεδομένα σου</a>
+      </nav>
+
+      <!-- Contact details -->
+      <form class="pf-card" id="pf-contact" data-sec="contact" novalidate aria-labelledby="pf-contact-title">
+        <div class="pf-card__head">
+          <h2 id="pf-contact-title">Στοιχεία επικοινωνίας</h2>
+          <p>Με αυτά σε βρίσκει η σύμβουλός σου για υποδείξεις και προσφορές.</p>
+        </div>
+        <div class="pf-fields">
+          <div class="pf-field"><label for="f-first">Όνομα</label><input id="f-first" name="first" autocomplete="given-name" required><p class="pf-err" id="f-first-err"></p></div>
+          <div class="pf-field"><label for="f-last">Επώνυμο</label><input id="f-last" name="last" autocomplete="family-name" required><p class="pf-err" id="f-last-err"></p></div>
+          <div class="pf-field">
+            <label for="f-mobile">Κινητό</label>
+            <div class="pf-tel"><select id="f-mobile-cc" name="mobileCc" aria-label="Κωδικός χώρας κινητού"></select><input id="f-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel-national" required></div>
+            <p class="pf-err" id="f-mobile-err"></p>
+          </div>
+          <div class="pf-field">
+            <label for="f-phone">Σταθερό <span class="pf-opt">προαιρετικό</span></label>
+            <div class="pf-tel"><select id="f-phone-cc" name="phoneCc" aria-label="Κωδικός χώρας σταθερού"></select><input id="f-phone" name="phone" type="tel" inputmode="tel"></div>
+            <p class="pf-err" id="f-phone-err"></p>
+          </div>
+          <div class="pf-field pf-field--wide"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><p class="pf-err" id="f-email-err"></p></div>
+          <fieldset class="pf-field pf-field--wide">
+            <legend>Πώς προτιμάς να σε βρίσκουμε</legend>
+            <div class="pf-chips" id="f-by"></div>
+          </fieldset>
+          <fieldset class="pf-field pf-field--wide">
+            <legend>Ποιες ώρες σε βολεύουν <span class="pf-opt">όσες θέλεις</span></legend>
+            <div class="pf-chips" id="f-hours"></div>
+          </fieldset>
+        </div>
+        <div class="pf-card__foot"><button class="btn" type="submit" disabled>Αποθήκευση</button><button class="pf-undo" type="button" data-undo hidden>Αναίρεση αλλαγών</button><span class="pf-status" role="status"></span></div>
+      </form>
+
+      <!-- What a pre-contract or an assignment needs -->
+      <form class="pf-card" id="pf-deal" data-sec="deal" novalidate aria-labelledby="pf-deal-title">
+        <div class="pf-card__head">
+          <h2 id="pf-deal-title">Για προσύμφωνο και ανάθεση <span class="pf-opt">προαιρετικά</span></h2>
+          <p>Χρειάζονται μόνο όταν φτάσεις σε προσύμφωνο, μίσθωση ή ανάθεση ακινήτου. Αν τα γράψεις τώρα, δεν θα σου τα ζητήσουμε ξανά. Τα βλέπει μόνο η σύμβουλός σου.</p>
+        </div>
+        <div class="pf-fields">
+          <div class="pf-field pf-field--wide"><label for="f-address">Διεύθυνση κατοικίας</label><input id="f-address" name="address" autocomplete="street-address" placeholder="Οδός και αριθμός, περιοχή, ΤΚ"><p class="pf-err" id="f-address-err"></p></div>
+          <div class="pf-field"><label for="f-vat">ΑΦΜ</label><input id="f-vat" name="vat" inputmode="numeric" maxlength="9" autocomplete="off" aria-describedby="f-vat-hint"><p class="pf-hint" id="f-vat-hint">9 ψηφία.</p><p class="pf-err" id="f-vat-err"></p></div>
+          <div class="pf-field"><label for="f-birth">Ημερομηνία γέννησης</label><input id="f-birth" name="birth" type="date" autocomplete="bday" max="2008-12-31"><p class="pf-err" id="f-birth-err"></p></div>
+        </div>
+        <div class="pf-card__foot"><button class="btn" type="submit" disabled>Αποθήκευση</button><button class="pf-undo" type="button" data-undo hidden>Αναίρεση αλλαγών</button><span class="pf-status" role="status"></span></div>
+      </form>
+
+      <!-- Notifications -->
+      <form class="pf-card" id="pf-notify" data-sec="notify" novalidate aria-labelledby="pf-notify-title">
+        <div class="pf-card__head">
+          <h2 id="pf-notify-title">Ειδοποιήσεις</h2>
+          <p>Διάλεξε για τι θέλεις να σου γράφουμε και πού.</p>
+        </div>
+        <fieldset class="pf-field pf-field--wide pf-channels">
+          <legend>Πού</legend>
+          <div class="pf-chips">
+            <label class="pf-chip"><input type="checkbox" name="ch" value="email"><span>Email</span></label>
+            <label class="pf-chip"><input type="checkbox" name="ch" value="sms"><span>SMS στο κινητό</span></label>
+          </div>
+          <p class="pf-err" id="f-ch-err"></p>
+        </fieldset>
+        <ul class="pf-rows">
+          <li>
+            <div><b>Νέα ακίνητα για τις αναζητήσεις σου</b><small id="pf-searches-sum"></small></div>
+            <label class="pf-select"><span>Για κάθε νέα αναζήτηση</span><select name="newSearches" id="f-new-searches"></select></label>
+          </li>
+          <li>
+            <div><b>Αλλαγές στα αγαπημένα σου</b><small>Όταν πέφτει η τιμή ή όταν ένα ακίνητο κλείνει.</small></div>
+            <label class="pn-switch"><input type="checkbox" name="favourites"><span class="sr-only">Αλλαγές στα αγαπημένα σου</span></label>
+          </li>
+          <li id="pf-owner-row">
+            <div><b>Εβδομαδιαία σύνοψη για τα ακίνητά σου</b><small>Προβολές, αποθηκεύσεις και ζητήσεις κάθε Δευτέρα, όπως στα <a href="stats.html">Στατιστικά</a>.</small></div>
+            <label class="pn-switch"><input type="checkbox" name="ownerReport"><span class="sr-only">Εβδομαδιαία σύνοψη για τα ακίνητά σου</span></label>
+          </li>
+          <li>
+            <div><b>Νέα, οδηγοί και άρθρα της ReWize</b><small>Το πολύ δύο φορές τον μήνα.</small></div>
+            <label class="pn-switch"><input type="checkbox" name="news"><span class="sr-only">Νέα, οδηγοί και άρθρα της ReWize</span></label>
+          </li>
+          <li class="is-fixed">
+            <div><b>Μηνύματα από τη σύμβουλό σου, υποδείξεις και ραντεβού</b><small>Πάντα ενεργά: αφορούν κάτι που ζήτησες.</small></div>
+            <label class="pn-switch"><input type="checkbox" checked disabled><span class="sr-only">Μηνύματα από τη σύμβουλό σου (πάντα ενεργά)</span></label>
+          </li>
+        </ul>
+        <div class="pf-card__foot"><button class="btn" type="submit" disabled>Αποθήκευση</button><button class="pf-undo" type="button" data-undo hidden>Αναίρεση αλλαγών</button><button class="pf-undo" type="button" id="pf-quiet">Κλείσε όλα τα προαιρετικά</button><span class="pf-status" role="status"></span></div>
+      </form>
+
+      <!-- Password -->
+      <form class="pf-card" id="pf-password" data-sec="password" novalidate aria-labelledby="pf-password-title">
+        <div class="pf-card__head pf-card__head--row">
+          <div><h2 id="pf-password-title">Κωδικός πρόσβασης</h2><p id="pf-pw-changed"></p></div>
+          <button class="btn btn--ghost" type="button" id="pf-pw-open" aria-expanded="false" aria-controls="pf-pw-fields">Αλλαγή κωδικού</button>
+        </div>
+        <div class="pf-pw" id="pf-pw-fields" hidden>
+          <div class="pf-fields">
+            <div class="pf-field pf-field--wide"><label for="f-pw-old">Τρέχων κωδικός</label><div class="pf-eye"><input id="f-pw-old" type="password" autocomplete="current-password"><button type="button" data-eye="f-pw-old" aria-label="Εμφάνιση κωδικού" aria-pressed="false"></button></div><p class="pf-err" id="f-pw-old-err"></p></div>
+            <div class="pf-field"><label for="f-pw-new">Νέος κωδικός</label><div class="pf-eye"><input id="f-pw-new" type="password" autocomplete="new-password" aria-describedby="pf-pw-rules"><button type="button" data-eye="f-pw-new" aria-label="Εμφάνιση κωδικού" aria-pressed="false"></button></div><p class="pf-err" id="f-pw-new-err"></p></div>
+            <div class="pf-field"><label for="f-pw-again">Ξανά ο νέος κωδικός</label><div class="pf-eye"><input id="f-pw-again" type="password" autocomplete="new-password"><button type="button" data-eye="f-pw-again" aria-label="Εμφάνιση κωδικού" aria-pressed="false"></button></div><p class="pf-err" id="f-pw-again-err"></p></div>
+          </div>
+          <ul class="pf-rules" id="pf-pw-rules" aria-live="polite">
+            <li data-rule="len">Τουλάχιστον 8 χαρακτήρες</li>
+            <li data-rule="mix">Γράμματα και τουλάχιστον έναν αριθμό</li>
+            <li data-rule="diff">Διαφορετικός από τον τρέχοντα</li>
+            <li data-rule="same">Ίδιος και στα δύο πεδία</li>
+          </ul>
+          <div class="pf-card__foot"><button class="btn" type="submit" disabled>Αλλαγή κωδικού</button><button class="pf-undo" type="button" id="pf-pw-cancel">Άκυρο</button><span class="pf-status" role="status"></span></div>
+        </div>
+      </form>
+
+      <!-- Your data: a copy, or delete the account -->
+      <section class="pf-card" id="pf-data" aria-labelledby="pf-data-title">
+        <div class="pf-card__head">
+          <h2 id="pf-data-title">Τα δεδομένα σου</h2>
+          <p>Μπορείς να πάρεις αντίγραφο όσων κρατάμε για σένα ή να κλείσεις τον λογαριασμό σου.</p>
+        </div>
+        <div class="pf-data">
+          <div><b>Αντίγραφο των στοιχείων σου</b><small>Προφίλ, αγαπημένα, αναζητήσεις και ακίνητα, σε ένα αρχείο JSON.</small></div>
+          <button class="btn btn--ghost" type="button" id="pf-export">Λήψη αρχείου</button>
+        </div>
+        <div class="pf-data pf-data--danger">
+          <div><b>Διαγραφή λογαριασμού</b><small>Πριν διαγράψεις οτιδήποτε, θα σου δείξουμε τι χάνεται.</small></div>
+          <button class="btn btn--ghost pf-danger" type="button" id="pf-delete">Διαγραφή λογαριασμού</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog class="pf-dialog" id="pf-del-dialog" aria-labelledby="pf-del-title">
+    <form method="dialog" id="pf-del-form">
+      <h2 id="pf-del-title">Διαγραφή λογαριασμού</h2>
+      <p>Αν διαγράψεις τον λογαριασμό σου:</p>
+      <ul id="pf-del-list"></ul>
+      <label for="pf-del-word">Για να συνεχίσεις, γράψε <b>ΔΙΑΓΡΑΦΗ</b></label>
+      <input id="pf-del-word" autocomplete="off" spellcheck="false">
+      <div class="pf-dialog__actions">
+        <button class="btn btn--ghost" value="cancel" type="submit" formnovalidate>Άκυρο</button>
+        <button class="btn pf-danger-solid" value="delete" type="submit" id="pf-del-go" disabled>Διαγραφή για πάντα</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="fv-toast" id="pf-toast" role="status" hidden><span id="pf-toast-text"></span></div>
+</main>
+
+<script src="rw-header.js"></script>
+<script src="panel.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>

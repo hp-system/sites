@@ -8,3 +8,5 @@
 *.zip  binary
 # Frozen handover data stored with CRLF — keep byte-identical.
 seo/*.csv -text
+# Theo's copied site: byte-identical to his commit (apps/rewize/theo.sha256), never normalised.
+apps/rewize/theo/** -text

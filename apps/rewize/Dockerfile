@@ -1,0 +1,26 @@
+# rewize-site — Theo's site (theo/, unchanged) served by a small Astro SSR server (D-20261211-SS-1).
+# Built from this folder alone with its own lockfile, like apps/hp.
+FROM node:22-bookworm-slim AS build
+RUN corepack enable
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# --ignore-scripts: pnpm blocks esbuild/sharp postinstall in non-interactive builds (same trap as apps/hp).
+RUN pnpm install --frozen-lockfile --ignore-scripts
+COPY . .
+RUN pnpm build
+
+FROM node:22-bookworm-slim
+WORKDIR /app
+COPY --from=build /app/dist ./dist
+COPY --from=build /app/node_modules ./node_modules
+# Theo's HTML pages and robots.txt are read at run time by the server (src/lib/theo.ts).
+COPY --from=build /app/theo ./theo
+COPY --from=build /app/THEO_COMMIT ./THEO_COMMIT
+ENV HOST=0.0.0.0
+# Port 80: the tunnel route is http://rewize-site:80 (REQ-010 S4). The compose file lets the `node` user
+# bind it (sysctl net.ipv4.ip_unprivileged_port_start=0); no root in the container.
+ENV PORT=80
+ENV THEO_DIR=/app/theo
+EXPOSE 80
+USER node
+CMD ["node", "./dist/server/entry.mjs"]

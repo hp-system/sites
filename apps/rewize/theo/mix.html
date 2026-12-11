@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <script src="i18n.js"></script>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#FCFCFC">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ReWize">
+  <link rel="apple-touch-icon" href="assets/img/app-icon-180.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ReWize — Το πρώτο ψηφιακό δίκτυο μεσιτών στην Ελλάδα</title>
+  <meta name="description" content="Αναζήτησε ακίνητα για αγορά ή ενοικίαση σε όλη την Ελλάδα μέσα από το οικοσύστημα επαγγελματικών λύσεων της ReWize.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F7F76'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='17' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/Geologica-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mix.css">
+  <link rel="stylesheet" href="rewize-old.css">
+  <script src="rw-seo.js"></script>
+</head>
+<!-- Version C, "Mix": header, hero search and area guide from the current rewize.com;
+     featured listings, owners panel, about, strip and footer from the concept's Version A (index.html, kept in ~/rewize-homepage). -->
+<body class="theme-day mix">
+
+<!-- Header: copied 1:1 from rewize.com (2026-10-23), same Tailwind classes and markup.
+     Its CSS is rewize-old.css (rewize.com's own rules, scoped to .rwold). The language and user
+     menus are the live site's open-state markup, kept hidden until mix.js opens them. -->
+<div class="rwold">
+<nav id="main-header-nav" class="bg-white duration-600 transition ease-in   z-[10000] dark:bg-black"><div class="px-2 xl:px-6 lg:px-10"><div class="relative flex h-24 items-center justify-between"><div class="absolute inset-y-0 left-0 flex items-center xl:hidden"><button class="relative inline-flex items-center justify-center rounded-md p-1 lg:p-2 text-gray-400 hover:bg-gray-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-gray-700" id="rw-menu-btn" type="button" aria-expanded="false" aria-controls="rw-menu-panel"><span class="absolute -inset-1.5"></span><span class="sr-only">Open main menu</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="block h-6 w-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" data-open="M6 18 18 6M6 6l12 12" data-closed="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path></svg></button></div><div class="flex flex-1 items-center justify-center xl:items-stretch xl:justify-start"><div class="flex flex-shrink-0 items-center pr-10"><a alt="Logo Rewize" href="mix.html"><img alt="Logo Rewize" width="574" height="114" decoding="async" class="h-8 w-auto" style="color:transparent" src="assets/img/logo-rewize.svg"></a></div><div class="hidden xl:ml-6 xl:block"><div class="flex space-x-1.5 min-[1440px]:space-x-4"><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="list.html">Ακίνητα</a><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="https://agents.rewize.com/become-an-agent/">Έλα στην ReWize</a><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="sell.html">Πώληση μαζί μας</a><a target="_blank" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="https://agents.rewize.com/our-solutions/">Γιατί ReWize?</a><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="contact.html">Επικοινωνία</a><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="blog.html">Το Blog μας</a></div></div></div><div class="absolute inset-y-0 right-0 flex items-center pr-0 lg:pr-2 xl:static xl:inset-auto xl:ml-6 xl:pr-0"><a class="px-2 py-1 lg:px-4 lg:py-2 text-sm border-2 border-primary text-primary hover:bg-[#272828] hover:border-[#272828] hover:text-white rounded-3xl transition duration-500 ease select-none focus:outline-none focus:shadow-outline hidden lg:block" href="list-property.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-5 w-5 block lg:hidden"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg> <span class="hidden lg:block">Καταχώρηση Ακινήτου</span></a><div style="z-index:100000" class="relative ml-3"><div><button class="relative flex rounded-full text-md hover:text-[#25767C] focus:text-[#25767C]" id="rw-lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="rw-lang-menu"><span class="absolute -inset-1.5"></span><span class="sr-only">Open lang menu</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-8 w-8 relative top-[-1px]"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"></path></svg><span class=" relative top-1">GR</span></button></div><div class="absolute right-0 z-10 mt-2 w-18 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" id="rw-lang-menu" role="menu" hidden><a class="block px-4 py-2 text-sm" href="https://rewize.com/en" role="none">EN</a></div></div><div class="relative ml-2 lg:ml-4"><div><button class="relative flex rounded-full text-sm hover:text-[#25767C] focus:text-[#25767C] focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#25767C]" id="rw-user-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="rw-user-menu"><span class="absolute -inset-1.5"></span><span class="sr-only">Open user menu</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="block h-8 w-8"><path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path></svg></button></div><div class="absolute right-0 mt-2 w-48 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" id="rw-user-menu" role="menu" style="z-index: 100000;" hidden><a class="block px-4 py-2 text-sm text-gray-700" role="menuitem" href="favorites.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"></path></svg> Αγαπημένα</a><a class="block px-4 py-2 text-sm text-gray-700 border-t-[1px]" role="menuitem" href="properties.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg> Ακίνητα</a><a class="block px-4 py-2 text-sm text-gray-700 border-t-[1px]" role="menuitem" href="searches.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v16.5c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Zm3.75 11.625a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"></path></svg> Αναζητήσεις</a><a class="block px-4 py-2 text-sm text-gray-700 border-t-[1px]" role="menuitem" href="stats.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6"></path></svg> Στατιστικά</a><a class="block px-4 py-2 text-sm text-gray-700 border-t-[1px] border-b-[1px]" role="menuitem" href="profile.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"></path></svg> Ρυθμίσεις</a><a class="flex justify-center m-4 items-center py-2 text-sm border border-primary bg-primary text-white hover:bg-[#272828] hover:border-[#272828] rounded-md transition duration-500 ease select-none focus:outline-none focus:shadow-outline text-center" href="me.html">Σύνδεση</a></div></div></div></div></div><div class="xl:hidden" id="rw-menu-panel" hidden><div class="space-y-1 px-2 pb-3 pt-2"><a href="list.html" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Ακίνητα</a><a href="https://agents.rewize.com/become-an-agent/" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Έλα στην ReWize</a><a href="sell.html" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Πώληση μαζί μας</a><a href="https://agents.rewize.com/our-solutions/" target="_blank" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Γιατί ReWize?</a><a href="contact.html" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Επικοινωνία</a><a href="blog.html" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Το Blog μας</a><a href="list-property.html" class="px-2 py-1 w-[50%] flex justify-center lg:px-4 lg:py-2 text-sm border-2 border-primary text-primary hover:bg-[#272828] hover:border-[#272828] hover:text-white rounded-3xl transition duration-500 ease select-none focus:outline-none focus:shadow-outline lg:hidden"><span class="">Καταχώρηση Ακινήτου</span></a></div></div></nav>
+
+</div>
+
+<!-- Hero and search: the concept's design (Version A), with rewize.com's copy. Three ways to search:
+     filters for sale or rent, or a sentence (AI αναζήτηση, a demo here). Results open in list.html. -->
+<section class="hero" id="hero" aria-label="Αναζήτηση ακινήτων">
+  <img class="hero__img" src="assets/img/hero.jpg" alt="">
+  <div class="hero__center">
+    <h1>Το πρώτο <span class="smart">ψηφιακό</span><span class="line2"><span class="smart">δίκτυο μεσιτών</span> στην Ελλάδα!</span></h1>
+    <p class="hero__lead">Αναζήτησε ακίνητα για αγορά ή ενοικίαση μέσα από το οικοσύστημα επαγγελματικών λύσεων της ReWize.</p>
+
+    <form class="search" id="search" role="search" aria-label="Αναζήτηση ακινήτων" novalidate>
+      <div class="modes" role="radiogroup" aria-label="Τρόπος αναζήτησης">
+        <label><input type="radio" name="mode" value="sale" checked><span>Πώληση</span></label>
+        <label><input type="radio" name="mode" value="rent"><span>Ενοικίαση</span></label>
+        <label><input type="radio" name="mode" value="ai"><span>AI αναζήτηση</span></label>
+      </div>
+
+      <div class="search__bar" id="rw-filters">
+        <div class="field field--wide">
+          <span class="field__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <div><label for="f-place">Περιοχή ή κωδικός</label>
+            <input id="f-place" autocomplete="off" placeholder="π.χ. Καλαμαριά ή kalamaria" aria-controls="place-panel" aria-expanded="false"></div>
+        </div>
+        <div class="field">
+          <span class="field__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9.5 20v-6h5v6"/></svg></span>
+          <div><label for="f-cat">Κατηγορία</label>
+            <select id="f-cat"><option value="res">Κατοικία</option><option value="pro">Επαγγελματικό</option><option value="land">Γη</option></select></div>
+        </div>
+        <div class="field">
+          <span class="field__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>
+          <div><label for="f-bed">Υπνοδωμάτια</label>
+            <select id="f-bed"><option value="">Όλα</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+        </div>
+        <div class="field">
+          <span class="field__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17 6.5A7 7 0 1 0 17 17.5"/><path d="M5 10.5h9M5 13.5h9"/></svg></span>
+          <div><label for="f-price">Τιμή έως</label>
+            <select id="f-price"><option value="">Χωρίς όριο</option></select></div>
+        </div>
+        <button class="btn btn--search" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg> Αναζήτηση</button>
+        <!-- The area field's suggestions, in the AI panel's look (mix.js renderPlacePanel); floats under the field. -->
+        <div class="ai-panel place-panel" id="place-panel" hidden></div>
+      </div>
+
+      <div class="search__bar search__bar--ai" id="rw-ai" hidden>
+        <div class="field field--wide">
+          <span class="field__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.5l-1.9-5.7L4.5 10.9 10.1 9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+          <div><label for="rw-ai-input">Περίγραψε τι ψάχνεις</label>
+            <input id="rw-ai-input" autocomplete="off" placeholder="π.χ. τριάρι στην Καλαμαριά έως 300.000"></div>
+        </div>
+        <button class="btn btn--search" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg> Αναζήτηση</button>
+      </div>
+
+      <p class="search__hint" id="rw-hint" role="status" hidden></p>
+
+      <div class="ai-panel" id="rw-ai-panel" hidden>
+        <p class="ai-panel__read" id="rw-ai-read" aria-live="polite"></p>
+        <div class="ai-panel__examples"><span>Δοκίμασε:</span><button type="button" data-example="Τριάρι στην Καλαμαριά έως 300.000">Τριάρι στην Καλαμαριά έως 300.000</button><button type="button" data-example="Μεζονέτα στην Πυλαία από 250.000">Μεζονέτα στην Πυλαία από 250.000</button><button type="button" data-example="Ενοικίαση στη Θεσσαλονίκη έως 800 ευρώ">Ενοικίαση στη Θεσσαλονίκη έως 800 ευρώ</button></div>
+        <p class="ai-panel__note"><b>AI</b>Demo: σε αυτή την πρόταση το κείμενο γίνεται φίλτρα με απλούς κανόνες (συναλλαγή, κατηγορία, περιοχή, τιμή, υπνοδωμάτια, εμβαδόν). Στην κανονική έκδοση θα το ερμηνεύει μοντέλο AI. Έλεγξε τα φίλτρα στα αποτελέσματα.</p>
+      </div>
+    </form>
+
+    <a class="hero__browse" href="list.html">ή δες όλα τα ακίνητα</a>
+  </div>
+
+  <a class="hero__scroll" href="#best" aria-label="Δες περισσότερα">
+    Δες περισσότερα
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+  </a>
+</section>
+
+<div class="frame">
+
+  <!-- Featured listings (concept) -->
+  <section class="best wrap" id="best">
+    <div class="best__head reveal">
+      <h2>Επιλεγμένα <span class="soft">ακίνητα</span></h2>
+      <div class="best__nav">
+        <button class="round" type="button" data-rail="-1" aria-label="Προηγούμενα"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="round" type="button" data-rail="1" aria-label="Επόμενα"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="rail reveal" id="rail">
+      <a class="card" href="https://rewize.com/akinito/7830">
+        <div class="card__media"><img src="https://media.rewize.com/properties/ums_7830/rw-7830-living-room-7.jpg" alt="" loading="lazy"><span class="badge">Luxury</span></div>
+        <div class="card__price">670.000&nbsp;€</div>
+        <div class="card__title">Διαμέρισμα 129 τ.μ.</div>
+        <div class="card__area">Κέντρο Θεσσαλονίκης</div>
+        <div class="chips"><span>3 υπνοδωμάτια</span><span>1 μπάνιο</span></div>
+      </a>
+      <a class="card" href="https://rewize.com/akinito/7835">
+        <div class="card__media"><img src="https://media.rewize.com/properties/ums_7835/rw-7835-open-plan-0.jpg" alt="" loading="lazy"><span class="badge">Luxury</span></div>
+        <div class="card__price">420.000&nbsp;€</div>
+        <div class="card__title">Διαμέρισμα 101 τ.μ.</div>
+        <div class="card__area">Νέα Παραλία, Θεσσαλονίκη</div>
+        <div class="chips"><span>3 υπνοδωμάτια</span><span>1 μπάνιο</span></div>
+      </a>
+      <a class="card" href="https://rewize.com/akinito/7859">
+        <div class="card__media"><img src="https://media.rewize.com/properties/ums_7859/maisonette-facade-1.jpg" alt="" loading="lazy"></div>
+        <div class="card__price">420.000&nbsp;€</div>
+        <div class="card__title">Μεζονέτα 101 τ.μ.</div>
+        <div class="card__area">Κέντρο Καλαμαριάς</div>
+        <div class="chips"><span>2 υπνοδωμάτια</span><span>2 μπάνια</span></div>
+      </a>
+      <a class="card" href="https://rewize.com/akinito/7853">
+        <div class="card__media"><img src="https://media.rewize.com/properties/ums_7853/rw-7853-sea-view-16.jpg" alt="" loading="lazy"><span class="badge">Luxury</span></div>
+        <div class="card__price">400.000&nbsp;€</div>
+        <div class="card__title">Διαμέρισμα 80 τ.μ.</div>
+        <div class="card__area">Κέντρο Θεσσαλονίκης</div>
+        <div class="chips"><span>2 υπνοδωμάτια</span><span>1 μπάνιο</span></div>
+      </a>
+      <a class="card" href="https://rewize.com/akinito/7682">
+        <div class="card__media"><img src="https://media.rewize.com/properties/ums_7682/rw-7682-facade-0.jpg" alt="" loading="lazy"><span class="badge">Luxury</span></div>
+        <div class="card__price">350.000&nbsp;€</div>
+        <div class="card__title">Διαμέρισμα 126 τ.μ.</div>
+        <div class="card__area">Θέρμη</div>
+        <div class="chips"><span>3 υπνοδωμάτια</span><span>1 μπάνιο</span></div>
+      </a>
+      <a class="card" href="https://rewize.com/akinito/7870">
+        <div class="card__media"><img src="https://media.rewize.com/properties/ums_7870/rw-7870-terrace-8.jpg" alt="" loading="lazy"></div>
+        <div class="card__price">290.000&nbsp;€</div>
+        <div class="card__title">Διαμέρισμα 104 τ.μ.</div>
+        <div class="card__area">Περαία</div>
+        <div class="chips"><span>3 υπνοδωμάτια</span><span>1 μπάνιο</span></div>
+      </a>
+      <a class="card" href="https://rewize.com/akinito/7679">
+        <div class="card__media"><img src="https://media.rewize.com/properties/ums_7679/rw-7679-kitchen-4.jpg" alt="" loading="lazy"><span class="badge">Luxury</span></div>
+        <div class="card__price">380.000&nbsp;€</div>
+        <div class="card__title">Διαμέρισμα 137 τ.μ.</div>
+        <div class="card__area">Νέα Παραλία, Θεσσαλονίκη</div>
+        <div class="chips"><span>3 υπνοδωμάτια</span><span>1 μπάνιο</span></div>
+      </a>
+      <a class="card" href="https://rewize.com/akinito/7730">
+        <div class="card__media"><img src="https://media.rewize.com/properties/ums_7730/rw-7730-facade-4.jpg" alt="" loading="lazy"></div>
+        <div class="card__price">300.000&nbsp;€</div>
+        <div class="card__title">Μεζονέτα 124 τ.μ.</div>
+        <div class="card__area">Τριάδι, Θέρμη</div>
+        <div class="chips"><span>3 υπνοδωμάτια</span><span>2 μπάνια</span></div>
+      </a>
+      <a class="card" href="https://rewize.com/akinito/7822">
+        <div class="card__media"><img src="https://media.rewize.com/properties/ums_7822/rw-7822-facade-0.jpg" alt="" loading="lazy"></div>
+        <div class="card__price">293.000&nbsp;€</div>
+        <div class="card__title">Διαμέρισμα 117 τ.μ.</div>
+        <div class="card__area">Θέρμη</div>
+        <div class="chips"><span>3 υπνοδωμάτια</span><span>1 μπάνιο</span></div>
+      </a>
+    </div>
+
+    <a class="more reveal" href="list.html" id="more">Περισσότερα ακίνητα</a>
+  </section>
+
+  <!-- Who ReWize is for: buyers, Golden Visa, agents (Theo, 2026-11-09). Each card is one link: a photo under the
+       brand's dark green, who it is for, a line and its button. -->
+  <section class="paths wrap" id="paths" aria-labelledby="paths-title">
+    <div class="paths__head reveal">
+      <h2 id="paths-title">Η ReWize <span class="soft">για σένα</span></h2>
+      <p>Είτε ψάχνεις σπίτι, είτε επενδύεις από το εξωτερικό, είτε είσαι μεσίτης, η ReWize φέρνει την αγορά, τα δεδομένα και τους ανθρώπους που χρειάζεσαι σε μία πλατφόρμα.</p>
+    </div>
+    <div class="paths__grid">
+      <a class="path reveal" href="list.html">
+        <img src="https://media.rewize.com/properties/ums_7870/rw-7870-terrace-8.jpg" alt="" loading="lazy">
+        <span class="path__eyebrow">Αγοραστές</span>
+        <h3>Ψάχνεις σπίτι;</h3>
+        <p>Πάνω από 1.000 ακίνητα σε όλη την Ελλάδα, με φίλτρα, χάρτη και σύμβουλο που σε συνοδεύει από την πρώτη επίσκεψη ως την υπογραφή.</p>
+        <span class="path__btn">Βρες το σπίτι σου</span>
+      </a>
+      <a class="path reveal" href="article.html?a=golden-visa-greece-odigos-2026">
+        <img src="assets/img/golden-visa.jpg" alt="" loading="lazy">
+        <span class="path__eyebrow">Επενδυτές εκτός Ε.Ε.</span>
+        <h3>Golden Visa</h3>
+        <p>Άδεια διαμονής στην Ελλάδα μέσω αγοράς ακινήτου: επιλέξιμα ακίνητα, τα όρια επένδυσης ανά περιοχή και καθοδήγηση σε κάθε βήμα.</p>
+        <span class="path__btn">Δες τον οδηγό</span>
+      </a>
+      <a class="path reveal" href="https://agents.rewize.com/become-an-agent/">
+        <img src="assets/img/sell-support.jpg" alt="" loading="lazy">
+        <span class="path__eyebrow">Μεσίτες και σύμβουλοι</span>
+        <h3>Έλα στην ReWize</h3>
+        <p>Γίνε μέρος του πρώτου ψηφιακού δικτύου μεσιτών στην Ελλάδα: εργαλεία, ακίνητα και πελάτες σε μία πλατφόρμα.</p>
+        <span class="path__btn">Μάθε περισσότερα</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- What an account gives (Theo, 2026-11-12): the main reasons to sign up, each one something the account really does
+       (saved searches, favourites and compare, price alerts, the exact area on the map). Signed in: a link to the account.
+       mix.js wires the buttons to the sign-up dialog (auth.js). -->
+  <section class="joinb wrap" id="join" aria-labelledby="join-title">
+    <div class="joinb__box reveal">
+      <div class="joinb__copy">
+        <p class="joinb__eyebrow">Δωρεάν λογαριασμός</p>
+        <h2 id="join-title">Με λογαριασμό, <span class="soft">βρίσκεις σπίτι πιο γρήγορα</span></h2>
+        <p class="joinb__lead">Η εγγραφή παίρνει ένα λεπτό: email, κινητό και ένας κωδικός με SMS. Ό,τι κρατάς σε περιμένει σε κάθε συσκευή.</p>
+        <div class="joinb__acts" data-join-out>
+          <button type="button" class="btn" data-join="up">Δημιούργησε λογαριασμό</button>
+          <button type="button" class="joinb__in" data-join="in">Έχω ήδη λογαριασμό</button>
+        </div>
+        <div class="joinb__acts" data-join-in hidden><a class="btn" href="me.html">Ο λογαριασμός μου</a></div>
+      </div>
+      <ul class="joinb__list">
+        <li><span class="joinb__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><b>Ειδοποιήσεις για νέα ακίνητα</b><span>Αποθήκευσε μια αναζήτηση και μάθε μόλις μπει ακίνητο που σου ταιριάζει.</span></li>
+        <li><span class="joinb__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></span><b>Αγαπημένα και σύγκριση</b><span>Κράτα τα ακίνητα που σου άρεσαν και σύγκρινέ τα δίπλα-δίπλα.</span></li>
+        <li><span class="joinb__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg></span><b>Ειδοποίηση για αλλαγή τιμής</b><span>Μάθε αμέσως όταν αλλάζει η τιμή σε ακίνητο που αποθήκευσες.</span></li>
+        <li><span class="joinb__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>Η ακριβής περιοχή</b><span>Δες στον χάρτη πού βρίσκεται το ακίνητο, όχι μόνο κατά προσέγγιση.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Owners panel (concept) -->
+  <section class="service reveal wrap-panel" id="owners">
+    <div class="service__copy">
+      <h2>Πουλάς ή<span>νοικιάζεις;</span></h2>
+      <div>
+        <p>Αναλαμβάνουμε την προβολή του ακινήτου σου από την πρώτη φωτογραφία έως την υπογραφή: επαγγελματική παρουσίαση, προώθηση σε social και newsletter, και επικοινωνία με ενδιαφερόμενους.</p>
+        <ul><li>Παρουσίαση ακινήτου</li><li>Social &amp; email</li><li>Επικοινωνία με αγοραστές</li></ul>
+        <a class="btn btn--light" href="sell.html">Μάθε περισσότερα</a>
+      </div>
+    </div>
+    <div class="service__img">
+      <img src="https://media.rewize.com/properties/ums_7859/maisonette-facade-1.jpg" alt="Μεζονέτα στην Καλαμαριά" loading="lazy">
+    </div>
+  </section>
+
+  <!-- About (concept) -->
+  <section class="about" id="about">
+    <div class="wrap about__grid">
+      <div class="eyebrow reveal">Η ReWize</div>
+      <div>
+        <p class="about__lead reveal">Φέρνουμε <span class="soft">κάθε τύπο</span> ακινήτου σε όλη την Ελλάδα σε μία πλατφόρμα — με <span class="soft">καθαρή</span> πληροφόρηση και <span class="soft">προσωπική</span> εξυπηρέτηση.</p>
+        <div class="stats reveal">
+          <div><div class="stat__num">1.000<small>+</small></div><div class="stat__label">Ακίνητα στον κατάλογο</div></div>
+          <div><div class="stat__num" data-stat="prefs">38</div><div class="stat__label">Νομοί με διαθέσιμα ακίνητα</div></div>
+          <div><div class="stat__num" data-stat="areas">274</div><div class="stat__label">Περιοχές σε όλη την Ελλάδα</div></div>
+          <div><div class="stat__num">24/7</div><div class="stat__label">Online αναζήτηση και αποθήκευση αγαπημένων</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular searches (Theo, 2026-11-12): the staggered strip's look, with rewize.com's "#ExploreWithRewize" logic:
+       a row that scrolls sideways (arrows, swipe) through searches people make often, rewize.com's categories among
+       them (luxury, new-build, renovated, student; their photos are rewize.com's own). Each tile has its count from
+       the catalogue (mix.js fills [data-q]); the dark tile opens the newest listings. -->
+  <section class="wrap searches reveal" id="searches" aria-labelledby="searches-title">
+    <div class="searches__pin">
+    <div class="searches__head">
+      <div>
+        <h2 id="searches-title">Δημοφιλείς <span class="soft">αναζητήσεις</span></h2>
+        <p>Βρες το ιδανικό ακίνητο με βάση τις ανάγκες σου.</p>
+      </div>
+      <div class="best__nav">
+        <button class="round" type="button" data-srail="-1" aria-label="Προηγούμενες"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="round" type="button" data-srail="1" aria-label="Επόμενες"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="strip strip--search" id="srail">
+      <a class="tile tile--search" href="list.html?mode=sale&amp;cat=res&amp;lux=1" data-q="mode=sale&amp;cat=res&amp;lux=1">
+        <img src="assets/img/cat-luxury.jpg" alt="" loading="lazy">
+        <span class="tile__search"><b>Πολυτελείς κατοικίες</b><small data-count></small></span>
+      </a>
+      <a class="tile tile--search" href="seo.html?k=neodmita&amp;p=ellada" data-q="mode=sale&amp;cat=res&amp;yr=new">
+        <img src="assets/img/cat-new.jpg" alt="" loading="lazy">
+        <span class="tile__search"><b>Νεόχτιστα ακίνητα</b><small data-count></small></span>
+      </a>
+      <a class="tile tile--feature" href="list.html">
+        <h3>Νέες<span>καταχωρήσεις</span></h3>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        <p>Τα πιο πρόσφατα ακίνητα, κάθε μέρα στον κατάλογο.</p>
+      </a>
+      <a class="tile tile--search" href="seo.html?k=diamerismata&amp;p=thessaloniki" data-q="mode=sale&amp;cat=&amp;types=Διαμέρισμα&amp;p=pref|Θεσσαλονίκη">
+        <img src="https://media.rewize.com/properties/ums_7830/rw-7830-living-room-7.jpg" alt="" loading="lazy">
+        <span class="tile__search"><b>Διαμερίσματα στη Θεσσαλονίκη</b><small data-count></small></span>
+      </a>
+      <a class="tile tile--search" href="list.html?mode=sale&amp;cat=res&amp;p=pref%7C%CE%A7%CE%B1%CE%BB%CE%BA%CE%B9%CE%B4%CE%B9%CE%BA%CE%AE" data-q="mode=sale&amp;cat=res&amp;p=pref|Χαλκιδική">
+        <img src="assets/img/search-chalkidiki.jpg" alt="" loading="lazy">
+        <span class="tile__search"><b>Κοντά στη θάλασσα, στη Χαλκιδική</b><small data-count></small></span>
+      </a>
+      <a class="tile tile--search" href="list.html?mode=sale&amp;cat=res&amp;cond=%CE%91%CE%BD%CE%B1%CE%BA%CE%B1%CE%B9%CE%BD%CE%B9%CF%83%CE%BC%CE%AD%CE%BD%CE%BF" data-q="mode=sale&amp;cat=res&amp;cond=Ανακαινισμένο">
+        <img src="assets/img/cat-renovated.jpg" alt="" loading="lazy">
+        <span class="tile__search"><b>Ανακαινισμένα ακίνητα</b><small data-count></small></span>
+      </a>
+      <a class="tile tile--search" href="list.html?mode=sale&amp;cat=res&amp;ft=1" data-q="mode=sale&amp;cat=res&amp;ft=1">
+        <img src="https://media.rewize.com/properties/ums_7853/rw-7853-sea-view-16.jpg" alt="" loading="lazy">
+        <span class="tile__search"><b>Σπίτια με ανεμπόδιστη θέα</b><small data-count></small></span>
+      </a>
+      <a class="tile tile--search" href="seo.html?k=foititika&amp;p=thessaloniki" data-q="mode=rent&amp;cat=res&amp;ft=86&amp;p=pref|Θεσσαλονίκη">
+        <img src="assets/img/cat-student.jpg" alt="" loading="lazy">
+        <span class="tile__search"><b>Φοιτητικά σπίτια</b><small data-count></small></span>
+      </a>
+    </div>
+    </div>
+  </section>
+</div>
+
+<!-- Area guide (current rewize.com). A card opens its area page (area.html); "Δες Όλες τις Περιοχές" the list of them. -->
+<section class="areas" id="areas">
+  <div class="areas__head reveal">
+    <h2>Βρες την ιδανική <span class="hl">περιοχή</span></h2>
+    <p>Η τοποθεσία ενός ακινήτου είναι εξίσου σημαντική με το ίδιο το ακίνητο. Διάβασε τον οδηγό μας και ανακάλυψε την κατάλληλη περιοχή για εσένα, πριν αναζητήσεις το ιδανικό ακίνητο.</p>
+  </div>
+  <div class="areas__grid reveal">
+    <a class="area" href="area.html?a=thessaloniki" data-slug="thessaloniki" data-area="Θεσσαλονίκη" data-pref="Θεσσαλονίκη"><img src="https://media.rewize.com/images/areas/2/GkChmUmBfH.jpg" alt="Παραλία Θεσσαλονίκης" loading="lazy"><span class="area__name">Θεσσαλονίκης</span><span class="area__count"></span></a>
+    <a class="area" href="area.html?a=kalamaria" data-slug="kalamaria" data-area="Καλαμαριά" data-pref="Θεσσαλονίκη"><img src="https://media.rewize.com/images/areas/3/lsvjAFM0Uq.jpg" alt="Καλαμαριά" loading="lazy"><span class="area__name">Καλαμαριάς</span><span class="area__count"></span></a>
+    <a class="area" href="area.html?a=mpotsari-thessaloniki" data-slug="mpotsari-thessaloniki" data-area="Μπότσαρη" data-pref="Θεσσαλονίκη"><img src="https://media.rewize.com/images/areas/4/vEAyXeHOAc.jpg" alt="Μπότσαρη" loading="lazy"><span class="area__name">Μπότσαρη</span><span class="area__count"></span></a>
+    <a class="area" href="area.html?a=martiou" data-slug="martiou" data-area="Μαρτίου" data-pref="Θεσσαλονίκη"><img src="https://media.rewize.com/images/areas/5/hXV6TNEs2H.jpg" alt="Μαρτίου" loading="lazy"><span class="area__name">Μαρτίου</span><span class="area__count"></span></a>
+    <a class="area" href="area.html?a=faliro" data-slug="faliro" data-area="Φάληρο" data-pref="Θεσσαλονίκη"><img src="https://media.rewize.com/images/areas/6/g3sk0xrx34.jpg" alt="Φάληρο" loading="lazy"><span class="area__name">Φάληρο</span><span class="area__count"></span></a>
+    <a class="area" href="area.html?a=ippokrateio" data-slug="ippokrateio" data-area="Ιπποκράτειο" data-pref="Θεσσαλονίκη"><img src="https://media.rewize.com/images/areas/7/jqG0r86TVm.jpg" alt="Ιπποκράτειο" loading="lazy"><span class="area__name">Ιπποκράτειο</span><span class="area__count"></span></a>
+    <a class="area" href="area.html?a=ano-toumpa" data-slug="ano-toumpa" data-area="Άνω Τούμπα" data-pref="Θεσσαλονίκη"><img src="https://media.rewize.com/images/areas/8/anOznOSqOq.jpg" alt="Άνω Τούμπα" loading="lazy"><span class="area__name">Άνω Τούμπα</span><span class="area__count"></span></a>
+    <a class="area" href="area.html?a=charilaou" data-slug="charilaou" data-area="Χαριλάου" data-pref="Θεσσαλονίκη"><img src="https://media.rewize.com/images/areas/9/iF3dF7zvq3.jpg" alt="Χαριλάου" loading="lazy"><span class="area__name">Χαριλάου</span><span class="area__count"></span></a>
+  </div>
+  <a class="areas__all" href="areas.html">Δες Όλες τις Περιοχές</a>
+</section>
+
+<div class="frame frame--footer">
+  <!-- Footer (concept) -->
+  <footer class="footer">
+    <div>
+      <img src="assets/img/logo-white.png" alt="ReWize">
+      <p>Ακίνητα προς πώληση και ενοικίαση σε όλη την Ελλάδα.</p>
+    </div>
+    <div>
+      <h4>Ακίνητα</h4>
+      <a href="list.html">Όλα τα ακίνητα</a>
+      <a href="#best">Νέες καταχωρήσεις</a>
+      <a href="prices.html">Τιμές ακινήτων</a>
+      <a href="sell.html">Για ιδιοκτήτες</a>
+    </div>
+    <div>
+      <h4>ReWize</h4>
+      <a href="company.html">Η εταιρεία</a>
+      <a href="contact.html">Επικοινωνία</a>
+      <a href="blog.html">Blog</a>
+      <a href="https://agents.rewize.com">Για μεσίτες</a>
+      <a href="https://rewize.com/politiki-aporritou">Πολιτική απορρήτου</a>
+      <a href="https://rewize.com/oroi-kai-proupotheseis">Όροι παροχής υπηρεσιών</a>
+    </div>
+    <div>
+      <h4>Γλώσσα</h4>
+      <a href="https://rewize.com">Ελληνικά</a>
+      <a href="https://rewize.com/en">English</a>
+    </div>
+    <div class="footer__base"><span>© 2026 ReWize</span><span>REWIZE.COM</span></div>
+  </footer>
+</div>
+
+<a class="toTop" href="#" aria-label="Επιστροφή στην κορυφή"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></a>
+
+<script src="search-core.js"></script>
+<script src="mix.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <script src="i18n.js"></script>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#FCFCFC">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ReWize">
+  <link rel="apple-touch-icon" href="assets/img/app-icon-180.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ακίνητα προς πώληση και ενοικίαση στην Ελλάδα | ReWize</title>
+  <meta name="description" content="Ακίνητα προς πώληση και ενοικίαση σε Θεσσαλονίκη, Αθήνα και όλη την Ελλάδα, με φίλτρα, χάρτη και τιμές από το δίκτυο μεσιτών ReWize.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F7F76'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='17' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mix.css">
+  <link rel="stylesheet" href="rewize-old.css">
+  <link rel="stylesheet" href="list.css">
+  <script src="rw-seo.js"></script>
+</head>
+<!-- Property list. Header: rewize.com 1:1 (same block as mix.html). Everything below it is in the
+     concept's design (Version A tokens), with two views: cards, and cards beside a map. -->
+<body class="theme-day mix">
+
+<div class="rwold">
+<nav id="main-header-nav" class="bg-white duration-600 transition ease-in   z-[10000] dark:bg-black"><div class="px-2 xl:px-6 lg:px-10"><div class="relative flex h-24 items-center justify-between"><div class="absolute inset-y-0 left-0 flex items-center xl:hidden"><button class="relative inline-flex items-center justify-center rounded-md p-1 lg:p-2 text-gray-400 hover:bg-gray-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-gray-700" id="rw-menu-btn" type="button" aria-expanded="false" aria-controls="rw-menu-panel"><span class="absolute -inset-1.5"></span><span class="sr-only">Open main menu</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="block h-6 w-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" data-open="M6 18 18 6M6 6l12 12" data-closed="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path></svg></button></div><div class="flex flex-1 items-center justify-center xl:items-stretch xl:justify-start"><div class="flex flex-shrink-0 items-center pr-10"><a alt="Logo Rewize" href="mix.html"><img alt="Logo Rewize" width="574" height="114" decoding="async" class="h-8 w-auto" style="color:transparent" src="assets/img/logo-rewize.svg"></a></div><div class="hidden xl:ml-6 xl:block"><div class="flex space-x-1.5 min-[1440px]:space-x-4"><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="list.html">Ακίνητα</a><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="https://agents.rewize.com/become-an-agent/">Έλα στην ReWize</a><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="sell.html">Πώληση μαζί μας</a><a target="_blank" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="https://agents.rewize.com/our-solutions/">Γιατί ReWize?</a><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="contact.html">Επικοινωνία</a><a target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] rounded-md px-1.5 min-[1440px]:px-3 py-2 text-[15px] min-[1440px]:text-[16px] whitespace-nowrap" href="blog.html">Το Blog μας</a></div></div></div><div class="absolute inset-y-0 right-0 flex items-center pr-0 lg:pr-2 xl:static xl:inset-auto xl:ml-6 xl:pr-0"><a class="px-2 py-1 lg:px-4 lg:py-2 text-sm border-2 border-primary text-primary hover:bg-[#272828] hover:border-[#272828] hover:text-white rounded-3xl transition duration-500 ease select-none focus:outline-none focus:shadow-outline hidden lg:block" href="list-property.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-5 w-5 block lg:hidden"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg> <span class="hidden lg:block">Καταχώρηση Ακινήτου</span></a><div style="z-index:100000" class="relative ml-3"><div><button class="relative flex rounded-full text-md hover:text-[#25767C] focus:text-[#25767C]" id="rw-lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="rw-lang-menu"><span class="absolute -inset-1.5"></span><span class="sr-only">Open lang menu</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="h-8 w-8 relative top-[-1px]"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"></path></svg><span class=" relative top-1">GR</span></button></div><div class="absolute right-0 z-10 mt-2 w-18 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" id="rw-lang-menu" role="menu" hidden><a class="block px-4 py-2 text-sm" href="https://rewize.com/en" role="none">EN</a></div></div><div class="relative ml-2 lg:ml-4"><div><button class="relative flex rounded-full text-sm hover:text-[#25767C] focus:text-[#25767C] focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#25767C]" id="rw-user-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="rw-user-menu"><span class="absolute -inset-1.5"></span><span class="sr-only">Open user menu</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="block h-8 w-8"><path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path></svg></button></div><div class="absolute right-0 mt-2 w-48 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" id="rw-user-menu" role="menu" style="z-index: 100000;" hidden><a class="block px-4 py-2 text-sm text-gray-700" role="menuitem" href="favorites.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"></path></svg> Αγαπημένα</a><a class="block px-4 py-2 text-sm text-gray-700 border-t-[1px]" role="menuitem" href="properties.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg> Ακίνητα</a><a class="block px-4 py-2 text-sm text-gray-700 border-t-[1px]" role="menuitem" href="searches.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v16.5c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Zm3.75 11.625a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"></path></svg> Αναζητήσεις</a><a class="block px-4 py-2 text-sm text-gray-700 border-t-[1px]" role="menuitem" href="stats.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6"></path></svg> Στατιστικά</a><a class="block px-4 py-2 text-sm text-gray-700 border-t-[1px] border-b-[1px]" role="menuitem" href="profile.html"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="inline h-6 w-6 relative bottom-[0.8px]"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"></path></svg> Ρυθμίσεις</a><a class="flex justify-center m-4 items-center py-2 text-sm border border-primary bg-primary text-white hover:bg-[#272828] hover:border-[#272828] rounded-md transition duration-500 ease select-none focus:outline-none focus:shadow-outline text-center" href="me.html">Σύνδεση</a></div></div></div></div></div><div class="xl:hidden" id="rw-menu-panel" hidden><div class="space-y-1 px-2 pb-3 pt-2"><a href="list.html" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Ακίνητα</a><a href="https://agents.rewize.com/become-an-agent/" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Έλα στην ReWize</a><a href="sell.html" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Πώληση μαζί μας</a><a href="https://agents.rewize.com/our-solutions/" target="_blank" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Γιατί ReWize?</a><a href="contact.html" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Επικοινωνία</a><a href="blog.html" target="_self" class="text-[#8F8F8F] font-normal hover:text-[#25767C] block rounded-md px-3 py-2 text-base font-medium">Το Blog μας</a><a href="list-property.html" class="px-2 py-1 w-[50%] flex justify-center lg:px-4 lg:py-2 text-sm border-2 border-primary text-primary hover:bg-[#272828] hover:border-[#272828] hover:text-white rounded-3xl transition duration-500 ease select-none focus:outline-none focus:shadow-outline lg:hidden"><span class="">Καταχώρηση Ακινήτου</span></a></div></div></nav>
+</div>
+
+<!-- Toolbar: search filters, sort and view -->
+<div class="lt-toolbar" id="toolbar">
+  <form class="lt-ai" id="ai-form" role="search" autocomplete="off">
+    <span class="lt-ai__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.5l-1.9-5.7L4.5 10.9 10.1 9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <label class="sr-only" for="ai-input">AI αναζήτηση</label>
+    <input id="ai-input" placeholder="AI αναζήτηση: π.χ. τριάρι με πάρκινγκ στην Καλαμαριά έως 300.000">
+    <button type="submit" class="lt-ai__go">Αναζήτηση</button>
+    <div class="lt-ai__pop" id="ai-pop" hidden>
+      <p class="lt-ai__read" id="ai-read" aria-live="polite"></p>
+      <div class="lt-ai__examples"><span>Δοκίμασε:</span><button type="button" data-example="Τριάρι με πάρκινγκ στην Καλαμαριά έως 300.000">Τριάρι με πάρκινγκ στην Καλαμαριά έως 300.000</button><button type="button" data-example="Νεόδμητο με ασανσέρ στη Θεσσαλονίκη">Νεόδμητο με ασανσέρ στη Θεσσαλονίκη</button><button type="button" data-example="Μονοκατοικία με τζάκι κοντά σε σχολείο">Μονοκατοικία με τζάκι κοντά σε σχολείο</button></div>
+      <p class="lt-ai__note"><b>AI</b>Demo: σε αυτή την πρόταση το κείμενο γίνεται φίλτρα με απλούς κανόνες. Στην κανονική έκδοση θα το ερμηνεύει μοντέλο AI.</p>
+    </div>
+  </form>
+  <div class="lt-bar">
+    <div class="seg" role="radiogroup" aria-label="Συναλλαγή">
+      <button type="button" role="radio" data-mode="sale" aria-checked="true">Αγορά</button>
+      <button type="button" role="radio" data-mode="rent" aria-checked="false">Ενοικίαση</button>
+    </div>
+    <!-- Phone: one row of filters; buy or rent is a menu like the others (list.css). -->
+    <div class="flt flt--mode">
+      <button type="button" class="flt__btn" data-pop="mode" aria-haspopup="true" aria-expanded="false"><span id="mode-label">Αγορά</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="pop" id="pop-mode" hidden>
+        <div class="pop__title">Συναλλαγή</div>
+        <div class="opts" role="radiogroup" aria-label="Συναλλαγή">
+          <button type="button" role="radio" data-mode="sale" aria-checked="true"><span>Αγορά</span></button>
+          <button type="button" role="radio" data-mode="rent" aria-checked="false"><span>Ενοικίαση</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flt flt--cat">
+      <button type="button" class="flt__btn" data-pop="cat" aria-haspopup="true" aria-expanded="false"><span id="cat-label">Κατοικία</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="pop" id="pop-cat" hidden>
+        <div class="pop__title">Κατηγορία</div>
+        <div class="opts" id="cat-opts"></div>
+      </div>
+    </div>
+
+    <div class="flt flt--place">
+      <button type="button" class="flt__btn" data-pop="place" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span id="place-label">Περιοχή</span></button>
+      <div class="pop pop--wide" id="pop-place" hidden>
+        <label class="pop__title" for="place-input">Περιοχή</label>
+        <input id="place-input" class="pop__input" autocomplete="off" placeholder="π.χ. Καλαμαριά ή kalamaria">
+        <div class="pop__picked" id="place-picked"></div>
+        <p class="pop__k" id="place-sugg-k" hidden></p>
+        <ul class="sugg sugg--pills" id="place-sugg" role="listbox" aria-label="Προτάσεις περιοχών"></ul>
+      </div>
+    </div>
+
+    <div class="flt">
+      <button type="button" class="flt__btn" data-pop="price" aria-haspopup="true" aria-expanded="false"><span id="price-label">Τιμή</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="pop" id="pop-price" hidden>
+        <div class="pop__title">Τιμή</div>
+        <div class="range2">
+          <label><span>Από</span><select id="price-min"></select></label>
+          <label><span>Έως</span><select id="price-max"></select></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="flt">
+      <button type="button" class="flt__btn" data-pop="bed" aria-haspopup="true" aria-expanded="false"><span id="bed-label">Υπνοδωμάτια</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="pop" id="pop-bed" hidden>
+        <div class="pop__title">Υπνοδωμάτια</div>
+        <div class="steps" id="bed-opts"></div>
+      </div>
+    </div>
+
+    <button type="button" class="flt__btn" id="filters-btn" aria-haspopup="dialog" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Φίλτρα</span><b class="flt__count" id="more-count" hidden></b></button>
+
+    <div class="lt-bar__end">
+      <label class="sortsel"><span>Ταξινόμηση</span>
+        <select id="sort"><option value="new">Νεότερα</option><option value="asc">Τιμή ↑</option><option value="desc">Τιμή ↓</option><option value="sqm">Εμβαδόν ↓</option><option value="ppsqm">€/m² ↑</option></select>
+      </label>
+      <div class="views" role="radiogroup" aria-label="Προβολή">
+        <button type="button" role="radio" data-view="grid" aria-checked="true" title="Κάρτες"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>Κάρτες</span></button>
+        <button type="button" role="radio" data-view="split" aria-checked="false" title="Κάρτες και χάρτης"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="7" rx="1.6"/><rect x="3.5" y="13" width="7" height="7" rx="1.6"/><path d="M13.5 6.5 17 5l3.5 1.5v13L17 18l-3.5 1.5z"/><path d="M17 5v13"/></svg><span>Κάρτες + χάρτης</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lt-quick" id="quick" role="group" aria-label="Γρήγορα φίλτρα"></div>
+  <div class="lt-sub">
+    <h1 class="lt-count" id="count" aria-live="polite">Ακίνητα</h1>
+    <!-- Phone: sorting is a round button beside the count; the phone's own picker opens. -->
+    <label class="lt-sortbtn" title="Ταξινόμηση"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M4.5 7.5 8 4l3.5 3.5M16 20V4M12.5 16.5 16 20l3.5-3.5"/></svg>
+      <select id="sort-m" aria-label="Ταξινόμηση"><option value="new">Νεότερα</option><option value="asc">Τιμή ↑</option><option value="desc">Τιμή ↓</option><option value="sqm">Εμβαδόν ↓</option><option value="ppsqm">€/m² ↑</option></select>
+    </label>
+    <div class="lt-chips" id="chips"></div>
+    <button type="button" class="lt-savesearch" id="save-search" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Αποθήκευση αναζήτησης</span></button>
+    <p class="lt-ainote" id="ai-note" hidden><b>AI</b><span>Από την αναζήτηση <span id="ai-note-text" translate="no"></span>. Demo: τα φίλτρα βγήκαν με απλούς κανόνες, διόρθωσέ τα αν χρειάζεται.</span><button type="button" id="ai-note-x" aria-label="Απόκρυψη">×</button></p>
+  </div>
+</div>
+
+<main class="lt-main view-grid" id="main">
+  <section class="lt-results" aria-label="Αποτελέσματα">
+    <div class="lt-cards" id="cards"></div>
+    <div class="lt-empty" id="empty" hidden>
+      <h2>Δεν βρέθηκαν ακίνητα</h2>
+      <p>Δοκίμασε μεγαλύτερο εύρος τιμής, άλλη κατηγορία ή άλλη περιοχή.</p>
+      <button type="button" class="btn" id="empty-clear">Καθαρισμός φίλτρων</button>
+    </div>
+    <button class="more" type="button" id="more" hidden>Περισσότερα ακίνητα</button>
+  </section>
+
+  <aside class="lt-map" id="map-panel" aria-label="Χάρτης">
+    <div id="map"></div>
+    <!-- Phone: the map opens over the whole screen; this bar takes the place of the app bar (list.js). -->
+    <div class="lt-maptop">
+      <button type="button" class="lt-maptop__back" id="map-back" aria-label="Πίσω στη λίστα"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="lt-maptop__count" id="map-count" aria-live="polite"></span>
+      <button type="button" class="lt-maptop__flt" id="map-filters" aria-haspopup="dialog" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Φίλτρα</span><b class="flt__count" id="map-fcount" hidden></b></button>
+    </div>
+    <label class="lt-map__follow"><input type="checkbox" id="follow"><span>Αναζήτηση όσο μετακινώ τον χάρτη</span></label>
+    <div class="lt-homecard" id="home-card" hidden></div>
+    <small class="lt-attr" id="map-attr" hidden>© Esri, Maxar, Earthstar Geographics</small>
+    <div class="lt-drawhint" id="draw-hint" hidden><span></span><button type="button">Άκυρο</button></div>
+  </aside>
+</main>
+
+<aside class="lt-nudge" id="nudge" aria-labelledby="nudge-title" aria-live="polite" hidden>
+  <button type="button" class="lt-nudge__x" id="nudge-x" aria-label="Κλείσιμο">×</button>
+  <span class="lt-nudge__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span>
+  <h2 class="lt-nudge__title" id="nudge-title">Να σε ειδοποιούμε για νέα ακίνητα;</h2>
+  <p class="lt-nudge__text">Αποθήκευσε αυτή την αναζήτηση και θα σου στέλνουμε email μόλις μπει κάτι που ταιριάζει.</p>
+  <p class="lt-nudge__what" id="nudge-what"></p>
+  <div class="lt-nudge__actions">
+    <button type="button" class="btn" id="nudge-save">Αποθήκευση αναζήτησης</button>
+    <button type="button" class="lt-nudge__later" id="nudge-later">Όχι τώρα</button>
+  </div>
+</aside>
+<button type="button" class="lt-mapswitch" id="mapswitch" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5 9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg>
+  <span>Χάρτης</span>
+</button>
+
+<div class="frame frame--footer">
+  <!-- The same footer as the homepage (mix.html), on every page. -->
+  <footer class="footer">
+    <div>
+      <img src="assets/img/logo-white.png" alt="ReWize">
+      <p>Ακίνητα προς πώληση και ενοικίαση σε όλη την Ελλάδα.</p>
+    </div>
+    <div>
+      <h4>Ακίνητα</h4>
+      <a href="list.html">Όλα τα ακίνητα</a>
+      <a href="list.html">Νέες καταχωρήσεις</a>
+      <a href="prices.html">Τιμές ακινήτων</a>
+      <a href="sell.html">Για ιδιοκτήτες</a>
+    </div>
+    <div>
+      <h4>ReWize</h4>
+      <a href="company.html">Η εταιρεία</a>
+      <a href="contact.html">Επικοινωνία</a>
+      <a href="blog.html">Blog</a>
+      <a href="https://agents.rewize.com">Για μεσίτες</a>
+      <a href="https://rewize.com/politiki-aporritou">Πολιτική απορρήτου</a>
+      <a href="https://rewize.com/oroi-kai-proupotheseis">Όροι παροχής υπηρεσιών</a>
+    </div>
+    <div>
+      <h4>Γλώσσα</h4>
+      <a href="https://rewize.com">Ελληνικά</a>
+      <a href="https://rewize.com/en">English</a>
+    </div>
+    <div class="footer__base"><span>© 2026 ReWize</span><span>REWIZE.COM</span></div>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<!-- Filters drawer: every filter of the list, each option with the number of listings it leaves. -->
+<div class="lt-drawer" id="drawer" hidden>
+  <div class="lt-drawer__scrim" data-close-drawer></div>
+  <aside class="lt-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <header class="lt-drawer__head"><h2 id="drawer-title">Φίλτρα</h2><button type="button" class="lt-drawer__x" data-close-drawer aria-label="Κλείσιμο">×</button></header>
+    <div class="lt-drawer__body">
+      <section class="dr-sec">
+        <h3>Κωδικός ακινήτου</h3>
+        <form class="idform" id="id-form"><input id="id-input" inputmode="numeric" placeholder="π.χ. 7830" aria-label="Κωδικός ακινήτου"><button type="submit">Άνοιγμα</button></form>
+        <p class="pop__hint" id="id-hint" hidden></p>
+      </section>
+      <div id="drawer-sections"></div>
+    </div>
+    <footer class="lt-drawer__foot"><button type="button" class="chip chip--clear" id="drawer-clear">Καθαρισμός φίλτρων</button><button type="button" class="btn" id="drawer-done">Δες τα ακίνητα</button></footer>
+  </aside>
+</div>
+
+<script src="rw-header.js"></script>
+<script src="search-core.js"></script>
+<script src="list.js"></script>
+</body>
+</html>

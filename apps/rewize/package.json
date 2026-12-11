@@ -1,0 +1,20 @@
+{
+  "name": "@sites/rewize",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.11.2",
+  "description": "rewize.com — Theo's site (theo/, copied unchanged) served and connected to the CRM by a small Astro server (D-20261211-SS-1).",
+  "type": "module",
+  "scripts": {
+    "prepare-public": "node scripts/prepare.mjs",
+    "dev": "node scripts/prepare.mjs && astro dev --port 4340 --host",
+    "build": "node scripts/check-theo.mjs && node scripts/prepare.mjs && astro build",
+    "preview": "node ./dist/server/entry.mjs",
+    "check:theo": "node scripts/check-theo.mjs",
+    "test": "node scripts/check-theo.mjs && node scripts/test-server.mjs"
+  },
+  "dependencies": {
+    "@astrojs/node": "9.5.5",
+    "astro": "5.18.2"
+  }
+}

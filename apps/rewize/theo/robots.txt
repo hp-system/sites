@@ -1,0 +1,45 @@
+# rewize.com robots.txt (proposal, docs/SEO-ARCHITECTURE.md)
+# Same disallows as today's rewize.com, plus: AI search crawlers named and allowed (so ChatGPT, Perplexity,
+# Claude, Gemini and Copilot can read and cite the site), and the sitemaps listed per type.
+
+User-agent: *
+Allow: /
+Disallow: /panel/
+Disallow: /en/panel/
+Disallow: /el/panel/
+Disallow: /assignment/
+Disallow: /en/assignment/
+Disallow: /el/assignment/
+Disallow: /indication/
+Disallow: /en/indication/
+Disallow: /el/indication/
+Disallow: /reset-password/
+Disallow: /en/reset-password/
+Disallow: /el/reset-password/
+Disallow: /send-email-verification/
+Disallow: /en/send-email-verification/
+Disallow: /el/send-email-verification/
+Disallow: /verify-email/
+Disallow: /en/verify-email/
+Disallow: /el/verify-email/
+Disallow: /api/
+
+# AI search and assistants: allowed to read and cite.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /panel/
+Disallow: /en/panel/
+Disallow: /api/
+
+Sitemap: https://rewize.com/sitemap.xml
+Sitemap: https://rewize.com/sitemap-categories.xml

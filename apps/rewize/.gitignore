@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+*.log
+.env
+.env.*
+!.env.example
+*.old_*
+theo.new/
+# Built from theo/ and bridge/ by scripts/prepare.mjs: never edited, never committed
+public/
+# Site key (REQ-010 S3c): written on the server only, never committed (R-015)
+site.env
+public-db.env

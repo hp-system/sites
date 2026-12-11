@@ -36,6 +36,10 @@ const crm = http.createServer((req, res) => {
     if (path === 'member/searches' && req.method === 'GET') return send(200, { items: m.searches });
     if (path === 'member/searches' && req.method === 'POST') { const s = { id: `s${m.searches.length + 2}`, q: b.q, label: b.label, createdAt: '2026-12-11T00:00:00Z' }; m.searches.push(s); return send(201, s); }
     if (path.startsWith('member/searches/') && req.method === 'DELETE') { m.searches = m.searches.filter((s) => s.id !== decodeURIComponent(path.split('/')[2])); return send(200, { ok: true }); }
+    if (path === 'member/properties') return m ? send(200, { items: [
+      { id: '20003', title: 'apartment · Καλαμαριά', status: 'published', published: true, createdAt: '2026-11-02T10:00:00Z', views: { members: 4, visitors: 30, last30: 12 }, attributes: { photos: [{ url: 'https://media.rewize.com/x.jpg' }], description_el: 'Κείμενο' } },
+      { id: 'b6f1c2d4-0000-4000-8000-000000000001', title: 'Διαμέρισμα 80 τ.μ.', status: 'draft', published: false, createdAt: '2026-12-10T09:00:00Z', views: { members: 0, visitors: 0, last30: 0 }, attributes: {} },
+    ] }) : send(401, {});
     if (path === 'member/logout') return send(201, { ok: true });
     if (path === 'member/delete-request') return send(200, { ok: true });
     if (path === 'member-login') return b.password === 'right' ? (members.set('tok-pw', { email: b.email, name: 'Π', phone: '', favorites: [], searches: [] }), send(201, { token: 'tok-pw' })) : send(401, { message: 'Λάθος' });
@@ -88,6 +92,10 @@ try {
   check('member page: no ticket in the page', !h.includes('tok-nikos'));
   const du = await (await fetch(base + '/data/demo-user.json', { headers: { cookie } })).json();
   check('panel user = the member, no demo agent/chat', du.user.email === 'nikos@x.gr' && du.chat.length === 0 && du.favourites.length === 0 && du.searches.length === 0);
+  check('my properties: published → active with CRM views, not published → in review, nothing invented',
+    du.properties.length === 2 && du.properties[0].id === 20003 && du.properties[0].status === 'active' && du.properties[0].views.total === 34
+    && du.properties[0].saves === null && du.properties[0].assignmentEnds === null && du.properties[0].stats.views.length === 0
+    && du.properties[1].status === 'review' && du.properties[1].id === 'draft-1' && du.properties[1].submitted === '2026-12-10');
 
   r = await api('favourites', { ids: ['20001', '20005', '20007'] });
   check('favourites: only differences toggled', r.body.ok && JSON.stringify(r.body.favourites) === JSON.stringify(['20001', '20005', '20007']) && calls.filter((c) => c.path === 'member/favorite').length === 2);

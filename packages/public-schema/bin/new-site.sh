@@ -13,12 +13,16 @@
 #     passwords generated here and written only to <env file> (mode 600, R-015), never printed;
 #  3. the `pub` tables and `public_v1` views of sql/001_public_v1.sql, granted to this site's roles only;
 #  4. pg_hba: the site's roles only to their own database, only with TLS, only from <subnet>; everything else for
-#     them rejected; the CRM writer (WRITER_ADDR, default 10.90.0.1/32) to the new database; then a reload.
+#     them rejected; the subnet's gateway rejected (as HP's 172.30.0.1); the CRM writer (WRITER_ADDR, default
+#     10.90.0.1/32) to the new database; then a reload.
+# On rw-front-web the hba file lives on the host (HBA_FILE, default /opt/hp-public-db/conf/pg_hba.conf, mounted
+# read-only into the container as hba_file) and local connections use peer auth, so psql runs as user postgres.
 # HP keeps `pubdb` and its `site_hp_*` roles; this script never touches them (it refuses key `hp`).
 # Undo: `alter role site_<key>_* nologin` and remove the pg_hba line (R-001: the database stays).
 set -eu
 KEY=${1:-}; NET=${2:-}; ENVF=${3:-}; GO=${4:-}
 C=${PUBLIC_DB_CONTAINER:-public-db}
+HBA=${HBA_FILE:-/opt/hp-public-db/conf/pg_hba.conf}   # on the host, not in the container
 WRITER=${WRITER_ADDR:-10.90.0.1/32}   # the CRM publisher (rw-core over WireGuard)
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 die() { echo "new-site: $*" >&2; exit 1; }
@@ -27,7 +31,10 @@ echo "$KEY" | grep -Eq '^[a-z][a-z0-9]{1,19}$' || die "key: lower-case letters a
 echo "$NET" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/[0-9]+$' || die "subnet like 172.31.0.0/24"
 [ -n "$ENVF" ] || die "env file path missing"
 DB="pubdb_$KEY"; R="site_${KEY}"
-psqlc() { docker exec -i "$C" psql -q -v ON_ERROR_STOP=1 -U postgres "$@"; }
+GW=${SITE_GATEWAY:-$(echo "$NET" | sed -n 's#^\([0-9]*\.[0-9]*\.[0-9]*\)\.0/24$#\1.1#p')}
+[ -n "$GW" ] || die "gateway unknown for $NET: set SITE_GATEWAY (the Docker network's gateway)"
+[ -f "$HBA" ] || die "hba file $HBA not found (set HBA_FILE)"
+psqlc() { docker exec -i -u postgres "$C" psql -q -v ON_ERROR_STOP=1 -U postgres "$@"; }
 
 echo "Plan for site '$KEY':"
 echo "  database $DB (connect only for ${R}_guest, ${R}_member, ${R}_exclusive, sync_writer)"
@@ -35,6 +42,8 @@ echo "  roles ${R}_guest|member|exclusive: connection limit 5, statement_timeout
 echo "  pg_hba: hostssl $DB ${R}_guest,${R}_member,${R}_exclusive $NET scram-sha-256"
 echo "  pg_hba: hostssl $DB sync_writer $WRITER scram-sha-256"
 echo "  pg_hba: host all ${R}_* all reject (anything else for these roles)"
+echo "  pg_hba: host all all $GW/32 reject (the subnet's gateway)"
+echo "  pg_hba file: $HBA (copy .old_<time> before the change)"
 echo "  passwords -> $ENVF (mode 600)"
 [ "$GO" = "--yes" ] || { echo "Nothing changed. Add --yes to do it."; exit 0; }
 
@@ -70,13 +79,19 @@ SQL
 sed "s/site_hp_/${R}_/g" "$HERE/sql/001_public_v1.sql" | psqlc -d "$DB"
 
 hba() {
-  docker exec "$C" sh -c "grep -qxF '$1' \"\$PGDATA/pg_hba.conf\" || { cp \"\$PGDATA/pg_hba.conf\" \"\$PGDATA/pg_hba.conf.old_\$(date +%Y%m%d%H%M%S)\"; sed -i '1i $1' \"\$PGDATA/pg_hba.conf\"; }"
+  # written in place (same inode): the server bind-mounts the single file, and `sed -i` would replace it with a new
+  # file the container never sees
+  grep -qxF "$1" "$HBA" && return 0
+  t=$(mktemp); { echo "$1"; cat "$HBA"; } > "$t"
+  cp -p "$HBA" "$HBA.old_$(date +%Y%m%d%H%M%S%N)"
+  cat "$t" > "$HBA"; rm -f "$t"
 }
 # each line goes to the top, so the reject is written first and ends up under the allow line: the site's
 # roles get in only to their own database, only with TLS, only from their subnet; anything else is refused
 hba "host all ${R}_guest,${R}_member,${R}_exclusive all reject"
 hba "hostssl $DB ${R}_guest,${R}_member,${R}_exclusive $NET scram-sha-256"
 hba "hostssl $DB sync_writer $WRITER scram-sha-256"
+hba "host all all $GW/32 reject"
 psqlc -d postgres -tAc "select pg_reload_conf()" >/dev/null
 echo "Done: $DB, roles ${R}_*, pg_hba line, passwords in $ENVF."
 echo "Next: the CRM publishes into $DB (REQ-008 C4b, websites.attributes.mirror_db = '$DB')."

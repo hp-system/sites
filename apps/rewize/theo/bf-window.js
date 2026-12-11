@@ -11,7 +11,7 @@
   const forced = (() => {
     try {
       const first = performance.getEntriesByType('navigation')[0]?.name;
-      return new URL(first || location.href).searchParams.get('bf') ?? new URLSearchParams(location.search).get('bf');
+      return new URL(first || location.href).searchParams.get('bf') ?? RWRoute.param('bf');
     } catch { return null; }
   })();
 
@@ -47,7 +47,7 @@
       b.target = '_self';
       b.dataset.bf = '';
       b.textContent = 'Black Friday';
-      if (/black-friday(\.html)?$/.test(location.pathname)) b.setAttribute('aria-current', 'page');
+      if (RWRoute.page() === 'black-friday') b.setAttribute('aria-current', 'page');
       a.after(b);
     }
   }

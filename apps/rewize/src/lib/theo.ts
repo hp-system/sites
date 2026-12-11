@@ -19,13 +19,15 @@ export function pageFor(path: string): string | null {
   return PAGES.has(p) ? p : null;
 }
 
-export function render(page: string, opts: { indexable: boolean }): string {
+/** `live`: what the bridge needs before Theo's scripts run (live mode only, lib/live.ts): JSON, `<` escaped. */
+export function render(page: string, opts: { indexable: boolean; live?: unknown }): string {
   let html = cache.get(page);
   if (html === undefined) {
     html = readFileSync(join(DIR, page), 'utf8');
     cache.set(page, html);
   }
   const tags = (opts.indexable ? '' : '\n  <meta name="robots" content="noindex, nofollow">') +
+    (opts.live !== undefined ? `\n  <script>window.RWLive=${JSON.stringify(opts.live).replace(/</g, '\\u003c')}</script>` : '') +
     '\n  <script src="/_rw/bridge.js"></script>';
   const i = html.search(/<head[^>]*>/i);
   if (i < 0) return html;

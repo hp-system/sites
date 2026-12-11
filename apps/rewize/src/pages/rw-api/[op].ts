@@ -1,0 +1,191 @@
+// The live side of Theo's RWData seam (bridge/bridge.js calls these; plan stage 3, D-20261211-SS-2).
+// Every call goes to the CRM's /site/* with the ReWize site key (lib/crm.ts); the member's ticket stays in an
+// HttpOnly cookie. Answers use Theo's own words (rw-data.js header): { ok, session?, needs?, error? }.
+// What the CRM cannot take yet answers { ok: false, error: 'unavailable' }: the page says «not sent», never «sent»
+// (D-20261211-SS-1; the list is REQ-011 draft §D).
+import type { APIRoute } from 'astro';
+import { LIVE, COOKIE, MAX_AGE, ORIGIN, crm, meOf, forget, sessionOf, searchesOf, type CrmAnswer } from '../../lib/live';
+import { clientIpOf } from '../../lib/clientip';
+
+/** A phone-only lead: the CRM's own «no e-mail» address, as HP sends it (apps/hp/src/lib/callback.ts phoneLeadEmail;
+ *  the CRM treats `@lead.local` as no e-mail in its office mail). */
+const phoneLeadEmail = (e164: string) => `p${e164.replace(/\D/g, '')}@lead.local`;
+
+export const prerender = false;
+
+const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), {
+  status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store' },
+});
+const s = (v: unknown, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : v == null ? '' : String(v).trim().slice(0, max));
+
+/** E.164 like HP (apps/hp/src/pages/api/auth/request.ts): `00` → `+`, a bare Greek mobile gets +30. */
+function e164(raw: string): string {
+  const d = raw.replace(/[^\d+]/g, '');
+  if (d.startsWith('+')) return '+' + d.slice(1).replace(/\D/g, '');
+  if (d.startsWith('00')) return '+' + d.slice(2);
+  const bare = d.replace(/\D/g, '');
+  if (/^0?69\d{8}$/.test(bare)) return '+30' + bare.replace(/^0+/, '');
+  return bare ? '+' + bare : '';
+}
+const ident = (v: unknown) => { const x = s(v, 120); return x.includes('@') ? x.toLowerCase() : e164(x); };
+
+/** A CRM refusal in Theo's words. */
+function err(r: CrmAnswer): { ok: false; error: string } {
+  if (r.status === 0) return { ok: false, error: 'offline' };
+  if (r.status === 429) return { ok: false, error: 'too_many' };
+  const m = String(r.body?.message ?? '');
+  if (/δεν ισχύει πια|ληγμένος|έληξε/i.test(m)) return { ok: false, error: 'expired' };
+  return { ok: false, error: 'wrong_code' };
+}
+
+const sameSite = (request: Request) => {
+  const o = request.headers.get('origin');
+  if (!o) return true;
+  try {
+    const h = new URL(o).host;
+    return h === request.headers.get('host') || h === request.headers.get('x-forwarded-host') || (!!ORIGIN && h === new URL(ORIGIN).host);
+  } catch { return false; }
+};
+
+export const POST: APIRoute = async ({ params, request, cookies, clientAddress }) => {
+  if (!LIVE) return json({ ok: false, error: 'not_live' }, 404);
+  if (!sameSite(request)) return json({ ok: false, error: 'origin' }, 403);
+  let b: any = {};
+  try { b = await request.json(); } catch { /* empty */ }
+  const token = cookies.get(COOKIE)?.value;
+  const ip = clientIpOf(request, clientAddress);
+  const ctx = { request, ip, origin: ORIGIN || undefined };
+  const https = (ORIGIN || request.headers.get('x-forwarded-proto') || new URL(request.url).protocol).startsWith('https');
+  const keep = (t: string) => cookies.set(COOKIE, t, { path: '/', httpOnly: true, sameSite: 'lax', secure: https, maxAge: MAX_AGE });
+  const signedIn = async (t: string, fresh: boolean) => {
+    const me = await meOf(t, true);
+    return me ? json({ ok: true, session: sessionOf(me, fresh), favourites: me.favorites, searches: await searchesOf(t) }) : json({ ok: false, error: 'offline' });
+  };
+
+  switch (params.op) {
+    // ── sign-in (Theo: auth.requestCode → verifyCode → [completeStart → completeVerify]) ──
+    case 'request-code': {
+      const identifier = ident(b.identifier);
+      if (!identifier) return json({ ok: false, error: 'bad_identifier' });
+      const r = await crm('POST', 'member/request-code', { ...ctx, body: { identifier, name: s(b.name, 80) || undefined } });
+      if (r.status === 200 && r.body?.ok === false) return json({ ok: false, reason: String(r.body.reason ?? '') });
+      if (r.status !== 200 && r.status !== 201) return json(err(r));
+      return json({ ok: true, channel: r.body?.channel ?? 'email', hint: r.body?.hint ?? identifier });
+    }
+    case 'verify-code': {
+      const r = await crm('POST', 'member/verify-code', { ...ctx, body: { identifier: ident(b.identifier), code: s(b.code, 6) } });
+      if (Array.isArray(r.body?.choose) && r.body.choose.length) return json({ ok: false, error: 'choose_account' });
+      if (!r.body?.token) return json(err(r));
+      keep(String(r.body.token));
+      const needs = (Array.isArray(r.body.needs) ? r.body.needs : []).map((n: string) => (n === 'phone' ? 'mobile' : n));
+      if (needs.includes('name') || needs.includes('mobile')) return json({ ok: true, needs });
+      return signedIn(String(r.body.token), false);
+    }
+    case 'complete-start': {
+      if (!token) return json({ ok: false, error: 'expired' });
+      const [first, ...rest] = s(b.name, 120).split(/\s+/);
+      const r = await crm('POST', 'member/complete', { ...ctx, token, body: { name: first, surname: rest.join(' '), phone: e164(s(b.mobile, 40)) } });
+      if (r.status !== 200 && r.status !== 201) return json(err(r));
+      return json({ ok: true, channel: 'sms', hint: r.body?.hint ?? s(b.mobile, 40) });
+    }
+    case 'complete-verify': {
+      if (!token) return json({ ok: false, error: 'expired' });
+      const r = await crm('POST', 'member/complete-verify', { ...ctx, token, body: { code: s(b.code, 6) } });
+      if (r.status !== 200 && r.status !== 201) return json(err(r));
+      if (r.body?.token) keep(String(r.body.token));
+      return signedIn(String(r.body?.token || token), true);
+    }
+    case 'password': {
+      const r = await crm('POST', 'member-login', { ...ctx, body: { email: s(b.email, 200).toLowerCase(), password: typeof b.password === 'string' ? b.password.slice(0, 200) : '' } });
+      if (!r.body?.token) return json({ ok: false, error: r.status === 429 ? 'too_many' : 'wrong_password' });
+      keep(String(r.body.token));
+      return signedIn(String(r.body.token), false);
+    }
+    case 'sign-out': {
+      if (token) { await crm('POST', 'member/logout', { token }); forget(token); }
+      cookies.delete(COOKIE, { path: '/' });
+      return json({ ok: true });
+    }
+
+    // ── the member's lists (Theo: changed('rw-favourites' | 'rw-searches', value)) ──
+    case 'favourites': {
+      if (!token) return json({ ok: false, error: 'signed_out' }, 401);
+      const want = new Set<string>((Array.isArray(b.ids) ? b.ids : []).map((x: unknown) => s(x, 40)).filter(Boolean));
+      const me = await meOf(token, true);
+      if (!me) return json({ ok: false, error: 'signed_out' }, 401);
+      const have = new Set(me.favorites);
+      // the CRM toggles one listing per call; ask only for the differences
+      for (const id of [...want].filter((x) => !have.has(x)).concat([...have].filter((x) => !want.has(x))).slice(0, 50)) {
+        await crm('POST', 'member/favorite', { token, body: { ref: id } });
+      }
+      forget(token);
+      return json({ ok: true, favourites: (await meOf(token, true))?.favorites ?? [] });
+    }
+    case 'searches': {
+      if (!token) return json({ ok: false, error: 'signed_out' }, 401);
+      const want: Array<{ name: string; query: string }> = (Array.isArray(b.searches) ? b.searches : []).slice(0, 50)
+        .map((x: any) => ({ name: s(x?.name, 120), query: s(x?.query, 1000) })).filter((x: any) => x.query);
+      const have = await searchesOf(token);
+      for (const h of have) if (!want.some((w) => w.query === h.query)) await crm('DELETE', `member/searches/${encodeURIComponent(h.key)}`, { token });
+      for (const w of want) if (!have.some((h) => h.query === w.query)) await crm('POST', 'member/searches', { token, body: { q: w.query, label: w.name } });
+      return json({ ok: true, searches: await searchesOf(token) });
+    }
+
+    // ── forms (Theo: send(kind, payload)) ──
+    case 'send': {
+      const kind = s(b.kind, 40);
+      const p = b.payload && typeof b.payload === 'object' ? b.payload : {};
+      const me = token ? await meOf(token) : null;
+      const lang = s(b.lang, 2) === 'en' ? 'en' : 'el';
+      const inquiry = async (f: { name: string; email: string; phone: string; message: string; propertyId?: string; topic?: string }) => {
+        if (!f.email && f.phone) f = { ...f, email: phoneLeadEmail(e164(f.phone)) };
+        if (!f.name || !f.email) return json({ ok: false, error: 'email_required' });
+        const r = await crm('POST', 'inquiry', { ...ctx, token, body: { ...f, lang } });
+        return json(r.status === 200 || r.status === 201 ? { ok: true } : err(r));
+      };
+      switch (kind) {
+        case 'property_request':
+          return inquiry({
+            name: s(p.name, 120) || me?.name || '', email: s(p.email, 200) || me?.email || '', phone: s(p.mobile, 40) || me?.mobile || '',
+            message: [p.intent === 'financing' ? 'Financing request.' : '', s(p.message, 2000)].filter(Boolean).join('\n'), propertyId: s(p.property_id, 40),
+          });
+        case 'contact':
+          return inquiry({
+            name: [s(p.name, 60), s(p.surname, 60)].filter(Boolean).join(' '), email: s(p.email, 200), phone: s(p.phone, 40),
+            message: [p.role ? `[${s(p.role, 20)}]` : '', s(p.message, 2000)].filter(Boolean).join(' '),
+          });
+        case 'message':          // to the member's agent: an inquiry the office sees, until the CRM has a chat (REQ-011 §D)
+        case 'price_proposal': { // on own listing: the same, as text
+          if (!me) return json({ ok: false, error: 'signed_out' }, 401);
+          const text = kind === 'message' ? s(p.text, 2000) : `Price proposal for #${s(p.property_id, 40)}: ${s(p.price, 20)}`;
+          return inquiry({ name: me.name, email: me.email, phone: me.mobile, message: text, propertyId: kind === 'price_proposal' ? s(p.property_id, 40) : undefined });
+        }
+        case 'list_property': {
+          const phone = s(p.phone, 40) || me?.mobile || '';
+          // Theo asks name + mobile; no e-mail → the CRM's own phone-lead address (as HP)
+          const email = s(p.email, 200) || me?.email || (phone ? phoneLeadEmail(e164(phone)) : '');
+          if (!email) return json({ ok: false, error: 'email_required' });
+          // The address goes in its own field, which the CRM keeps private (submissionExtras → `address`, full access only).
+          // Never in the description: that one is public once the listing is published.
+          const desc = ['mode', 'type', 'bed', 'floor', 'lift', 'energy', 'link', 'when']
+            .map((k) => (p[k] ? `${k}: ${s(p[k], 300)}` : '')).filter(Boolean).join('\n');
+          const r = await crm('POST', 'property-submission', { ...ctx, token, body: {
+            name: s(p.name, 120) || me?.name || '', email, phone, address: s(p.address, 160) || undefined,
+            category: p.cat === 'land' ? 'land' : p.cat === 'pro' ? 'professional' : 'residency',
+            area: s(p.place, 120), sqm: Number(p.sqm) || undefined, price: p.noprice ? undefined : Number(p.price) || undefined,
+            description: desc, lang,
+          } });
+          return json(r.status === 200 || r.status === 201 ? { ok: true } : err(r));
+        }
+        case 'account_delete': {
+          if (!token) return json({ ok: false, error: 'signed_out' }, 401);
+          const r = await crm('POST', 'member/delete-request', { ...ctx, token });
+          return json(r.status === 200 || r.status === 201 ? { ok: true } : err(r));
+        }
+        default:   // profile, profile_photo, password_change, document: not in the CRM's site API yet
+          return json({ ok: false, error: 'unavailable' });
+      }
+    }
+  }
+  return json({ ok: false, error: 'unknown' }, 404);
+};

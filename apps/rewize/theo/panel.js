@@ -4,17 +4,20 @@
 // few are both; a new account has nothing yet. The choice follows the user from page to page.
 // Shared parts: the menu's counts, the Στατιστικά link (only with a listing), the agent card
 // (ReWize's contact for a new account) and the switch between users in the demo note.
+// With a backend (RWData.live) the account is the real one: no ?as=, no demo note, nothing filtered out
+// (the backend's data/demo-user.json has only what this user has).
 
 const RWPanel = (() => {
   const ROLES = [['buyer', 'Αγοραστής'], ['owner', 'Ιδιοκτήτης'], ['both', 'Και τα δύο'], ['new', 'Νέος, χωρίς δεδομένα']];
   const PAGES = /^(me|favorites|searches|properties|stats|profile)\.html/;
-  const page = (location.pathname.split('/').pop() || 'me.html').replace(/\.html$/, '');
+  const page = RWRoute.page('me');
   // Without ?as, a page opens as the user who most likely arrives there.
   const DEFAULT = { properties: 'owner', stats: 'owner' };
-  const asked = new URLSearchParams(location.search).get('as');
+  const live = RWData.live;
+  const asked = live ? null : RWRoute.param('as');
   // Who is signed in (auth.js). An account made a moment ago has nothing yet: it sees the panel as new.
   const session = (() => { try { return JSON.parse(localStorage.getItem('rw-session')); } catch { return null; } })();
-  const as = ROLES.some(([k]) => k === asked) ? asked : session?.fresh ? 'new' : DEFAULT[page] || 'buyer';
+  const as = live ? 'both' : ROLES.some(([k]) => k === asked) ? asked : session?.fresh ? 'new' : DEFAULT[page] || 'buyer';
   const buyer = as === 'buyer' || as === 'both';
   const owner = as === 'owner' || as === 'both';
   const read = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
@@ -54,7 +57,7 @@ const RWPanel = (() => {
 
   // A link to a panel page keeps the user being shown.
   function link(href) {
-    if (!PAGES.test(href) || /[?&]as=/.test(href)) return href;
+    if (live || !PAGES.test(href) || /[?&]as=/.test(href)) return href;
     const [path, hash = ''] = href.split('#');
     return `${path}${path.includes('?') ? '&' : '?'}as=${as}${hash ? `#${hash}` : ''}`;
   }
@@ -92,12 +95,13 @@ const RWPanel = (() => {
 
   // The switch, in the demo note at the top of the page.
   const note = document.querySelector('.pn-demo');
-  if (note) {
+  if (note && live) note.remove();
+  else if (note) {
     const nav = document.createElement('nav');
     nav.className = 'pn-as';
     nav.setAttribute('aria-label', 'Δες τη σελίδα ως');
     nav.innerHTML = '<span>Δες τη σελίδα ως</span>' + ROLES.map(([k, label]) => {
-      const p = new URLSearchParams(location.search);
+      const p = RWRoute.params();
       p.set('as', k);
       return `<a href="?${p}"${k === as ? ' aria-current="true"' : ''}>${label}</a>`;
     }).join('');

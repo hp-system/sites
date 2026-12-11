@@ -1,6 +1,7 @@
 // "Το προφίλ μου" (profile.html), a page of the account panel: who you are, how we reach you, what we
 // write to you about, your password and your data. The person is a demo (data/demo-user.json, user).
-// Each part saves on its own; changes are kept in this browser only (rw-profile), passwords never.
+// Each part saves on its own, through RWData.send (rw-data.js: the demo sends nothing); changes are kept
+// in this browser (rw-profile, reported with RWData.changed), passwords never.
 // The searches' alerts are read from searches.html's own choices (rw-searches), so the two agree.
 
 const $ = (id) => document.getElementById(id);
@@ -23,7 +24,9 @@ const FREQ_N = { instant: 'αμέσως', daily: 'μία φορά τη μέρα'
 const read = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
 const saved = read(STORE);
 saved.user ||= {};
-const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch { /* private window */ } };
+const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch { /* private window */ } RWData.changed(STORE, saved); };
+const FAILED = 'Δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.';
+const live = RWData.live;
 
 let demo, user;
 const dirty = new Set();
@@ -207,6 +210,12 @@ function save(form) {
   const first = Object.keys(e)[0];
   if (first) { ($(first) || form.querySelector(`[name=ch]`)).focus(); return; }
   const v = values(form);
+  RWData.send('profile', { section: form.dataset.sec, ...v }).then((r) => {
+    if (r.ok) applySaved(form, v); else form.querySelector('.pf-status').textContent = FAILED;
+  }, () => { form.querySelector('.pf-status').textContent = FAILED; });
+}
+
+function applySaved(form, v) {
   const emailWas = user.email;
   Object.assign(user, v);
   Object.assign(saved.user, v);
@@ -214,7 +223,10 @@ function save(form) {
   fill(form);
   who();
   let msg = 'Αποθηκεύτηκε.';
-  if (form.dataset.sec === 'contact' && v.email !== emailWas) msg = `Αποθηκεύτηκε. Θα σου στέλναμε σύνδεσμο επιβεβαίωσης στο ${v.email}· μέχρι να τον πατήσεις, γράφουμε στο ${emailWas}. Στο παράδειγμα δεν στάλθηκε τίποτα.`;
+  if (form.dataset.sec === 'contact' && v.email !== emailWas) {
+    msg = live ? `Αποθηκεύτηκε. Σου στείλαμε σύνδεσμο επιβεβαίωσης στο ${v.email}· μέχρι να τον πατήσεις, γράφουμε στο ${emailWas}.`
+      : `Αποθηκεύτηκε. Θα σου στέλναμε σύνδεσμο επιβεβαίωσης στο ${v.email}· μέχρι να τον πατήσεις, γράφουμε στο ${emailWas}. Στο παράδειγμα δεν στάλθηκε τίποτα.`;
+  }
   if (form.dataset.sec === 'notify' && !v.notify.channels.length) msg = 'Αποθηκεύτηκε. Θα σου γράφουμε μόνο για μηνύματα από τη σύμβουλό σου και για ραντεβού.';
   form.querySelector('.pf-status').textContent = msg;
 }
@@ -261,11 +273,15 @@ function photo(file) {
     const side = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement('canvas');
     c.width = c.height = 240;
     c.getContext('2d').drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 240, 240);
-    saved.photo = c.toDataURL('image/jpeg', 0.85);
-    persist();
-    who();
-    hint.textContent = 'JPG ή PNG, τουλάχιστον 500 × 500. Φαίνεται στη σύμβουλό σου, στα μηνύματά σας.';
-    toast('Η φωτογραφία άλλαξε. Στο παράδειγμα μένει μόνο σε αυτόν τον browser.');
+    const photo = c.toDataURL('image/jpeg', 0.85);
+    RWData.send('profile_photo', { file, photo }).then((r) => {
+      if (!r.ok) { toast(FAILED); return; }
+      saved.photo = photo;
+      persist();
+      who();
+      hint.textContent = 'JPG ή PNG, τουλάχιστον 500 × 500. Φαίνεται στη σύμβουλό σου, στα μηνύματά σας.';
+      toast(live ? 'Η φωτογραφία άλλαξε.' : 'Η φωτογραφία άλλαξε. Στο παράδειγμα μένει μόνο σε αυτόν τον browser.');
+    }, () => toast(FAILED));
   };
   img.onerror = () => { URL.revokeObjectURL(url); hint.textContent = 'Δεν μπορέσαμε να ανοίξουμε αυτή τη φωτογραφία. Δοκίμασε μια άλλη.'; hint.classList.add('is-err'); };
   img.src = url;
@@ -351,13 +367,16 @@ function wire() {
   $('pf-password').addEventListener('submit', (ev) => {
     ev.preventDefault();
     if (!pwRules()) return;
-    user.passwordChanged = saved.user.passwordChanged = todayIso();
-    persist();
-    pwOpen(false);
-    who();
-    $('pf-password').querySelector('.pf-status').textContent = '';
-    toast('Ο κωδικός άλλαξε. Στο παράδειγμα δεν ελέγχθηκε ούτε αποθηκεύτηκε πουθενά.');
-    $('pf-pw-open').focus();
+    RWData.send('password_change', { current: $('f-pw-old').value, password: $('f-pw-new').value }).then((r) => {
+      if (!r.ok) { $('pf-password').querySelector('.pf-status').textContent = FAILED; return; }
+      user.passwordChanged = saved.user.passwordChanged = todayIso();
+      persist();
+      pwOpen(false);
+      who();
+      $('pf-password').querySelector('.pf-status').textContent = '';
+      toast(live ? 'Ο κωδικός άλλαξε.' : 'Ο κωδικός άλλαξε. Στο παράδειγμα δεν ελέγχθηκε ούτε αποθηκεύτηκε πουθενά.');
+      $('pf-pw-open').focus();
+    }, () => { $('pf-password').querySelector('.pf-status').textContent = FAILED; });
   });
   document.querySelectorAll('[data-eye]').forEach((b) => b.addEventListener('click', () => {
     const i = $(b.dataset.eye), show = i.type === 'password';
@@ -367,7 +386,12 @@ function wire() {
   }));
 
   $('pf-photo').addEventListener('change', (e) => { photo(e.target.files[0]); e.target.value = ''; });
-  $('pf-photo-rm').addEventListener('click', () => { delete saved.photo; persist(); who(); toast('Η φωτογραφία αφαιρέθηκε.'); });
+  $('pf-photo-rm').addEventListener('click', () => {
+    RWData.send('profile_photo', { file: null, photo: null }).then((r) => {
+      if (!r.ok) { toast(FAILED); return; }
+      delete saved.photo; persist(); who(); toast('Η φωτογραφία αφαιρέθηκε.');
+    }, () => toast(FAILED));
+  });
   const av = $('pf-avatar');
   av.addEventListener('dragover', (e) => { e.preventDefault(); av.classList.add('is-drop'); });
   av.addEventListener('dragleave', () => av.classList.remove('is-drop'));
@@ -378,7 +402,12 @@ function wire() {
   $('pf-del-word').addEventListener('input', (e) => { $('pf-del-go').disabled = !['ΔΙΑΓΡΑΦΗ', 'DELETE'].includes(e.target.value.trim().toLocaleUpperCase('el')); });  // the word as the label shows it
   $('pf-del-list').addEventListener('click', (e) => { if (e.target.closest('[data-export]')) { e.preventDefault(); exportData(); } });
   $('pf-del-dialog').addEventListener('close', () => {
-    if ($('pf-del-dialog').returnValue === 'delete') toast('Στο παράδειγμα δεν διαγράφεται τίποτα. Κανονικά θα σου στέλναμε email επιβεβαίωσης.');
+    if ($('pf-del-dialog').returnValue === 'delete') {
+      RWData.send('account_delete', {}).then((r) => {
+        if (!r.ok) toast(FAILED);
+        else toast(live ? 'Σου στείλαμε email για να επιβεβαιώσεις τη διαγραφή.' : 'Στο παράδειγμα δεν διαγράφεται τίποτα. Κανονικά θα σου στέλναμε email επιβεβαίωσης.');
+      }, () => toast(FAILED));
+    }
     $('pf-delete').focus();
   });
 

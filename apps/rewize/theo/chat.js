@@ -19,7 +19,7 @@
   const KEY = 'rw-chat';
   const PREVIEW = 'https://rewize-preview.pages.dev/site/mix.html';   // production: https://rewize.com/chat?c=<id>
   const QR_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
-  const page = (location.pathname.split('/').pop() || 'mix.html').replace(/\.html$/, '') || 'mix';
+  const page = RWRoute.page();
   const wide = matchMedia('(min-width: 761px)');
   const t = (s) => window.RWI18n?.t(s) ?? s;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -44,7 +44,7 @@
   // The listing on a property page: the assistant knows what you are looking at.
   const listing = () => {
     if (page !== 'property') return null;
-    const id = new URLSearchParams(location.search).get('id') || document.querySelector('.pp-id')?.textContent.match(/\d+/)?.[0];
+    const id = RWRoute.param('id') || document.querySelector('.pp-id')?.textContent.match(/\d+/)?.[0];
     return id ? { id, title: document.querySelector('#pp-head h1')?.textContent.trim() || '' } : null;
   };
 
@@ -180,6 +180,7 @@
       const mine = load('rw-chat-agent', []);
       mine.push({ from: 'me', text, at: now() });
       keep('rw-chat-agent', mine);
+      RWData.send('message', { to: 'agent', text });  // shown at once; the demo sends nothing
       render();
       return;
     }
@@ -273,7 +274,7 @@
     fetch('data/demo-user.json').then((r) => r.json()).then((d) => { agentData = { agent: d.agent, chat: [...(d.chat || []), ...(d.ownerChat || [])].sort((a, b) => a.at.localeCompare(b.at)) }; if (opened) render(); }).catch(() => {});
     wide.addEventListener?.('change', () => { if (opened) render(); });
     // ?chat=<id> (the QR): open with the conversation.
-    if (new URLSearchParams(location.search).has('chat')) open();
+    if (RWRoute.params().has('chat')) open();
   }
   window.RWChat = { open, close };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();

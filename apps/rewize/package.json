@@ -11,7 +11,7 @@
     "build": "node scripts/check-theo.mjs && node scripts/prepare.mjs && astro build",
     "preview": "node ./dist/server/entry.mjs",
     "check:theo": "node scripts/check-theo.mjs",
-    "test": "node scripts/check-theo.mjs && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-adapter.mjs && node scripts/test-server.mjs"
+    "test": "node scripts/check-theo.mjs && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-adapter.mjs && node scripts/test-server.mjs && node scripts/test-live.mjs"
   },
   "dependencies": {
     "@astrojs/node": "9.5.5",

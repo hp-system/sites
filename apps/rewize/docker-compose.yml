@@ -10,8 +10,11 @@ services:
       # Never `production` until rewize.com go-live (stage 6); even then only production hosts index (src/lib/site.ts).
       SITE_ENV: preview
       PUBLIC_ORIGIN: https://rewize-new.rewize.app
-      # The CRM over WireGuard (rw-core). Stage 2+; nothing calls it in stage 1.
+      # The CRM over WireGuard (rw-core): sign-in, favourites, searches, forms (stage 3).
       EALIDA_API: http://10.90.0.1:3020/api
+      # Live sign-in and forms: 1 only after the CRM issued the ReWize site key into site.env (REQ-011 C3).
+      # Without SITE_KEY live mode stays off by itself (src/lib/live.ts): the CRM would answer as HP.
+      RW_LIVE: ${RW_LIVE:-0}
     # SITE_KEY (REQ-010 S3c) from site.env next to this file, mode 600, written on the server only. Never in git.
     env_file:
       - path: ./site.env

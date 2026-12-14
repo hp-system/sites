@@ -26,6 +26,11 @@ const same = (a, b) => a.slice(0, -1) === b.slice(0, -1);  // Θάσος and Δ�
 const place = (l) => (l.area && !same(l.area, l.muni) ? `${AREA[l.area] || l.area}, ${l.muni}` : l.area || l.muni || l.pref);
 const listingUrl = (id) => `https://rewize.com/akinito/${id}`;
 const what = (l) => `${l.type} ${num(l.sqm)} τ.μ.`;
+// A value the backend gave us. null/undefined/'' (and an empty list) mean "unknown", never zero: show nothing or «—».
+const known = (v) => v != null && v !== '' && !(Array.isArray(v) && !v.length);
+const numOr = (n) => (known(n) ? num(n) : '—');
+// Daily statistics: a backend may send the arrays empty, which means none yet (not zero every day).
+const daily = (p) => known(p.stats?.views);
 const read = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
 
 function photo(l) {
@@ -163,7 +168,7 @@ function pulse(me) {
       tiles.push({ href: '#favs', n: drops, label: drops === 1 ? 'μείωση τιμής στα αγαπημένα σου' : 'μειώσεις τιμής στα αγαπημένα σου' });
     }
   }
-  const live = me.props.filter((p) => p.stats);
+  const live = me.props.filter(daily);
   if (live.length) {
     const w = live.map((p) => window_(p, 7));
     const views = sum(w.map((x) => x.views));
@@ -178,9 +183,10 @@ function pulse(me) {
   const unread = me.chat.filter((m) => m.unread).length;
   if (me.agent) tiles.push({ href: '#chat', n: unread, label: unread === 1 ? `νέο μήνυμα από την ${esc(me.agent.first)}` : `νέα μηνύματα από την ${esc(me.agent.first)}` });
   const next = appointments(me)[0];
+  const noAppt = me.buyer || me.props.some((p) => known(p.viewings));  // "none booked" only when we would know
   $('ov-pulse').innerHTML = tiles.map((t) => `<a class="ov-tile${t.n ? ' is-on' : ''}" href="${t.href}"><strong>${num(t.n)}</strong><span>${t.label}</span></a>`).join('')
     + (next ? (() => { const w = when(next.at); return `<a class="ov-tile ov-tile--date" href="#next"><strong>${esc(w.day)}${w.time ? ` ${w.time}` : ''}</strong><span>${next.mine ? 'υπόδειξη του ακινήτου σου' : 'υπόδειξη'}, ${esc(next.l.area || next.l.muni)}</span></a>`; })()
-      : `<a class="ov-tile" href="#next"><strong>–</strong><span>κανένα κλεισμένο ραντεβού</span></a>`);
+      : noAppt ? `<a class="ov-tile" href="#next"><strong>–</strong><span>κανένα κλεισμένο ραντεβού</span></a>` : '');
   $('ov-pulse').hidden = false;
 }
 
@@ -223,10 +229,12 @@ function docsMissing(p) {
 
 function activeHtml(p, agent) {
   const l = p.l;
-  const m = window_(p, 30);
-  const trend = m.before ? m.views / m.before - 1 : null;
-  const saves = since(p.stats.saves, addDays(today, -30));
-  const asks = since(p.stats.requests, addDays(today, -30));
+  const has = daily(p);
+  const m = has ? window_(p, 30) : null;
+  const trend = m?.before ? m.views / m.before - 1 : null;
+  const saves = has ? since(p.stats.saves || [], addDays(today, -30)) : null;
+  const asks = has ? since(p.stats.requests || [], addDays(today, -30)) : null;
+  const last30 = p.views?.last30;
   const next = (p.events || []).find((e) => e.kind === 'viewing' && e.at && e.at > today);
   const q = quality(p);
   return `<article class="ov-prop">
@@ -240,11 +248,11 @@ function activeHtml(p, agent) {
         <div class="ov-prop__price"><b>${euro(l.price)}</b><span>${euro(Math.round(l.price / l.sqm))}/τ.μ.</span></div>
       </div>
       <dl class="ov-figs">
-        <div class="ov-fig ov-fig--views"><dt>Προβολές, 30 ημέρες</dt><dd>${num(m.views)}</dd>
-          <small${trend == null ? '' : ` class="${trend >= 0 ? 'is-up' : 'is-down'}"`}>${trend == null ? 'πρώτος μήνας' : `${pct(trend)} από τον προηγούμενο μήνα`}</small>${spark(m.daily)}</div>
-        <div class="ov-fig"><dt>Στα αγαπημένα</dt><dd>${num(p.saves)}</dd><small>${saves ? `${num(saves)} τον τελευταίο μήνα` : 'κανένα νέο τον μήνα'}</small></div>
-        <div class="ov-fig"><dt>Ζητήσεις</dt><dd>${num(p.inquiries)}</dd><small>${asks ? `${num(asks)} τον τελευταίο μήνα` : 'καμία νέα τον μήνα'}</small></div>
-        <div class="ov-fig"><dt>Υποδείξεις</dt><dd>${num(p.viewings)}</dd><small>${next ? `η επόμενη: ${esc(when(next.at).day)}${when(next.at).time ? `, ${when(next.at).time}` : ''}` : 'καμία κλεισμένη'}</small></div>
+        <div class="ov-fig ov-fig--views"><dt>Προβολές, 30 ημέρες</dt>${m ? `<dd>${num(m.views)}</dd>
+          <small${trend == null ? '' : ` class="${trend >= 0 ? 'is-up' : 'is-down'}"`}>${trend == null ? 'πρώτος μήνας' : `${pct(trend)} από τον προηγούμενο μήνα`}</small>${spark(m.daily)}` : `<dd>${numOr(last30)}</dd>`}</div>
+        <div class="ov-fig"><dt>Στα αγαπημένα</dt><dd>${numOr(p.saves)}</dd>${saves == null ? '' : `<small>${saves ? `${num(saves)} τον τελευταίο μήνα` : 'κανένα νέο τον μήνα'}</small>`}</div>
+        <div class="ov-fig"><dt>Ζητήσεις</dt><dd>${numOr(p.inquiries)}</dd>${asks == null ? '' : `<small>${asks ? `${num(asks)} τον τελευταίο μήνα` : 'καμία νέα τον μήνα'}</small>`}</div>
+        <div class="ov-fig"><dt>Υποδείξεις</dt><dd>${numOr(p.viewings)}</dd>${next || known(p.viewings) ? `<small>${next ? `η επόμενη: ${esc(when(next.at).day)}${when(next.at).time ? `, ${when(next.at).time}` : ''}` : 'καμία κλεισμένη'}</small>` : ''}</div>
       </dl>
       <div class="ov-prop__foot">
         <div class="ov-meter" title="Πόσο πλήρης είναι η αγγελία: φωτογραφίες, περιγραφή, χάρτης, χαρακτηριστικά, ενεργειακή κλάση, κάτοψη, βίντεο">
@@ -255,7 +263,7 @@ function activeHtml(p, agent) {
           <a class="btn" href="properties.html">Διαχείριση</a>
         </div>
       </div>
-      <p class="ov-prop__agent">Ανάθεση με την ${esc(agent.name)} έως ${esc(day(p.assignmentEnds, { day: 'numeric', month: 'short', year: 'numeric' }))}.</p>
+      ${known(p.assignmentEnds) ? `<p class="ov-prop__agent">Ανάθεση με την ${esc(agent.name)} έως ${esc(day(p.assignmentEnds, { day: 'numeric', month: 'short', year: 'numeric' }))}.</p>` : ''}
     </div>
   </article>`;
 }
@@ -274,11 +282,11 @@ function reviewHtml(p, agent) {
       <div class="ov-prop__top">
         <div>
           <div class="ov-prop__kind"><span class="ov-status ov-status--review"><i></i>Σε έλεγχο</span>${rent ? 'Ενοικίαση' : 'Πώληση'}</div>
-          <h3>${esc(d.type)} ${num(d.sqm)} τ.μ. <span class="soft">${esc(d.area)}</span></h3>
+          <h3>${esc(d.type)}${known(d.sqm) ? ` ${num(d.sqm)} τ.μ.` : ''} <span class="soft">${esc(d.area)}</span></h3>
         </div>
-        <div class="ov-prop__price"><b>${euro(d.price)}</b>${rent ? '<span>τον μήνα</span>' : ''}</div>
+        ${known(d.price) ? `<div class="ov-prop__price"><b>${euro(d.price)}</b>${rent ? '<span>τον μήνα</span>' : ''}</div>` : ''}
       </div>
-      <p class="ov-prop__next">Το έστειλες ${esc(day(p.submitted, { day: 'numeric', month: 'long' }))}. <b>Επόμενο βήμα:</b> ${agent ? `σε καλεί η ${esc(agent.first)}` : 'σε καλεί σύμβουλος της περιοχής'} μέσα σε μία εργάσιμη, για επίσκεψη, εκτίμηση τιμής και φωτογράφιση.</p>
+      <p class="ov-prop__next">${known(p.submitted) ? `Το έστειλες ${esc(day(p.submitted, { day: 'numeric', month: 'long' }))}. ` : ''}<b>Επόμενο βήμα:</b> ${agent ? `σε καλεί η ${esc(agent.first)}` : 'σε καλεί σύμβουλος της περιοχής'} μέσα σε μία εργάσιμη, για επίσκεψη, εκτίμηση τιμής και φωτογράφιση.</p>
       <a class="ov-link" href="properties.html">Όλα τα βήματα</a>
     </div>
   </article>`;
@@ -338,6 +346,8 @@ function now(me) {
   thumbs($('ov-agenda'));
   $('ov-agenda').hidden = !list.length;
   $('ov-agenda-none').hidden = !!list.length;
+  // An owner whose viewings we don't know (no count from the backend) gets no "none booked" box.
+  if (!list.length && !me.buyer && !me.props.some((p) => known(p.viewings))) $('next').style.display = 'none';
   $('ov-agenda-none').innerHTML = me.buyer
     ? `Δεν έχεις κλείσει υπόδειξη. Από τα <a href="favorites.html">αγαπημένα σου</a> μπορείς να ζητήσεις επίσκεψη σε όποιο ακίνητο θέλεις.`
     : `Δεν υπάρχει κλεισμένη υπόδειξη για το ακίνητό σου. Μόλις κλειστεί μία, θα τη δεις εδώ με ημέρα και ώρα.`;

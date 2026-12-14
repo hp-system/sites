@@ -16,6 +16,9 @@ const day = (iso, opts = { day: 'numeric', month: 'short', year: 'numeric' }) =>
 const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 const listingUrl = (id) => `https://rewize.com/akinito/${id}`;
 const thumbs = () => {};
+// A value the backend gave us. null/undefined/'' (and an empty list) mean "unknown", never zero: show nothing or «—».
+const known = (v) => v != null && v !== '' && !(Array.isArray(v) && !v.length);
+const numOr = (n) => (known(n) ? num(n) : '—');
 
 function photo(l) {
   return `<img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">`;
@@ -106,8 +109,9 @@ function activeHtml(p) {
   const l = p.l;
   const per = l.price / l.sqm;
   const first = p.priceHistory?.[0]?.price;
-  const days = daysBetween(today, p.assignmentEnds);
-  const w = p.views.weeks;
+  const days = known(p.assignmentEnds) ? daysBetween(today, p.assignmentEnds) : null;
+  const views = p.views || {};
+  const w = views.weeks || [];
   const last4 = w.slice(-4).reduce((a, b) => a + b, 0), prev4 = w.slice(-8, -4).reduce((a, b) => a + b, 0);
   const trend = prev4 ? Math.round((last4 / prev4 - 1) * 100) : 0;
   const maxW = Math.max(...w);
@@ -125,7 +129,7 @@ function activeHtml(p) {
         <div class="op-kind">${l.mode === 'rent' ? 'Ενοικίαση' : 'Πώληση'} · #${l.id}</div>
         <h2>${esc(l.type)} ${num(l.sqm)} τ.μ. <span class="soft">${esc(l.area || l.muni)}</span></h2>
         <div class="op-price"><b>${euro(l.price)}</b>${first && first !== l.price ? `<s>${euro(first)}</s>` : ''}<span>${euro(Math.round(per))}/τ.μ.</span></div>
-        <div class="op-meta">Στον αέρα από ${esc(day(p.listed))} · ${num(l.bed)} υπνοδωμάτια · ${num(l.bath)} μπάνια</div>
+        <div class="op-meta">${[known(p.listed) && `Στον αέρα από ${esc(day(p.listed))}`, known(l.bed) && `${num(l.bed)} υπνοδωμάτια`, known(l.bath) && `${num(l.bath)} μπάνια`].filter(Boolean).join(' · ')}</div>
         <div class="op-actions">
           <a class="btn btn--ghost" href="${listingUrl(l.id)}" target="_blank" rel="noopener">Η αγγελία ↗</a>
           <button class="btn btn--ghost" type="button" data-price="${p.id}">Πρότεινε νέα τιμή</button>
@@ -138,23 +142,24 @@ function activeHtml(p) {
           <p class="op-propose__hint" id="np-hint-${p.id}"></p>
         </form>
       </div>
-      <div class="op-assign">
+      ${days == null ? '' : `<div class="op-assign">
         <div class="op-label">Ανάθεση</div>
         <b>${days > 0 ? `Σε ${num(days)} ημέρες` : 'Έληξε'}</b>
         <span>Λήγει ${esc(day(p.assignmentEnds))}</span>
-      </div>
+      </div>`}
     </div>
 
     <div class="op-kpis">
       <div class="op-kpi op-kpi--views">
         <div class="op-label">Προβολές αγγελίας</div>
-        <b>${num(p.views.total)}</b>
-        <span class="${trend >= 0 ? 'is-up' : 'is-down'}">${trend >= 0 ? '+' : '−'}${Math.abs(trend)}% τον τελευταίο μήνα</span>
-        <svg viewBox="0 0 120 40" aria-label="Προβολές ανά εβδομάδα, τελευταίες 12 εβδομάδες" role="img">${bars}</svg>
+        <b>${numOr(views.total)}</b>
+        ${w.length ? `<span class="${trend >= 0 ? 'is-up' : 'is-down'}">${trend >= 0 ? '+' : '−'}${Math.abs(trend)}% τον τελευταίο μήνα</span>
+        <svg viewBox="0 0 120 40" aria-label="Προβολές ανά εβδομάδα, τελευταίες 12 εβδομάδες" role="img">${bars}</svg>`
+          : known(views.last30) ? `<span>${num(views.last30)} τον τελευταίο μήνα</span>` : ''}
       </div>
-      <div class="op-kpi"><div class="op-label">Στα αγαπημένα</div><b>${num(p.saves)}</b><span>χρήστες το αποθήκευσαν</span></div>
-      <div class="op-kpi"><div class="op-label">Ερωτήσεις</div><b>${num(p.inquiries)}</b><span>από ενδιαφερόμενους</span></div>
-      <div class="op-kpi"><div class="op-label">Υποδείξεις</div><b>${num(p.viewings)}</b><span>επισκέψεις στο ακίνητο</span></div>
+      <div class="op-kpi"><div class="op-label">Στα αγαπημένα</div><b>${numOr(p.saves)}</b><span>χρήστες το αποθήκευσαν</span></div>
+      <div class="op-kpi"><div class="op-label">Ερωτήσεις</div><b>${numOr(p.inquiries)}</b><span>από ενδιαφερόμενους</span></div>
+      <div class="op-kpi"><div class="op-label">Υποδείξεις</div><b>${numOr(p.viewings)}</b><span>επισκέψεις στο ακίνητο</span></div>
     </div>
 
     <div class="op-grid">
@@ -190,10 +195,10 @@ function activeHtml(p) {
         ${marketHtml(l, per, c)}
       </section>
 
-      <section class="op-box" aria-labelledby="t-${p.id}">
+      ${known(p.events) ? `<section class="op-box" aria-labelledby="t-${p.id}">
         <h3 id="t-${p.id}">Τι έγινε πρόσφατα</h3>
-        <ol class="op-events">${(p.events || []).map((e) => `<li class="op-ev op-ev--${e.kind}"><time datetime="${e.date}">${esc(day(e.date))}</time><span>${esc(e.text)}</span></li>`).join('')}</ol>
-      </section>
+        <ol class="op-events">${p.events.map((e) => `<li class="op-ev op-ev--${e.kind}"><time datetime="${e.date}">${esc(day(e.date))}</time><span>${esc(e.text)}</span></li>`).join('')}</ol>
+      </section>` : ''}
     </div>
   </article>`;
 }
@@ -215,9 +220,9 @@ function reviewHtml(p) {
   const rent = d.mode === 'rent';
   const similar = listings.filter((x) => x.mode === d.mode && RES.includes(x.type) && x.muni === d.muni && x.pref === d.pref && !x.ask && x.sqm > 0);
   const per = median(similar.map((x) => x.price / x.sqm));
-  const typical = similar.length >= 3 ? Math.round((per * d.sqm) / (rent ? 10 : 1000)) * (rent ? 10 : 1000) : null;
+  const typical = similar.length >= 3 && known(d.sqm) ? Math.round((per * d.sqm) / (rent ? 10 : 1000)) * (rent ? 10 : 1000) : null;
   const steps = [
-    ['Η καταχώρησή σου', `Στάλθηκε ${day(p.submitted, { day: 'numeric', month: 'short' })}`, 'done'],
+    ['Η καταχώρησή σου', known(p.submitted) ? `Στάλθηκε ${day(p.submitted, { day: 'numeric', month: 'short' })}` : '', 'done'],
     ['Σε καλεί η σύμβουλος', 'Μέσα σε μία εργάσιμη, για να γνωριστείτε και να κλείσετε ραντεβού', 'now'],
     ['Επίσκεψη και φωτογράφιση', 'Εκτίμηση τιμής και φωτογραφίες από επαγγελματία', ''],
     ['Δημοσίευση', 'Στο rewize.com και στα συνεργαζόμενα portals', ''],
@@ -227,8 +232,8 @@ function reviewHtml(p) {
       <div class="op-review__id">
         <span class="op-status op-status--review"><i></i>Σε έλεγχο</span>
         <div class="op-kind">${rent ? 'Ενοικίαση' : 'Πώληση'}</div>
-        <h2>${esc(d.type)} ${num(d.sqm)} τ.μ. <span class="soft">${esc(d.area)}</span></h2>
-        <div class="op-price"><b>${euro(d.price)}</b>${rent ? '<span>τον μήνα</span>' : ''}</div>
+        <h2>${esc(d.type)}${known(d.sqm) ? ` ${num(d.sqm)} τ.μ.` : ''} <span class="soft">${esc(d.area)}</span></h2>
+        ${known(d.price) ? `<div class="op-price"><b>${euro(d.price)}</b>${rent ? '<span>τον μήνα</span>' : ''}</div>` : ''}
         ${typical ? `<p class="op-review__hint">Για ${num(d.sqm)} τ.μ. ${rent ? 'σε ενοικίαση ' : ''}στον Δήμο ${esc(d.muni)}, το τυπικό ${rent ? 'μίσθωμα' : 'ζητούμενο'} είναι γύρω στα <b>${euro(typical)}</b>${rent ? ' τον μήνα' : ''} (${num(similar.length)} αγγελίες).</p>` : ''}
         <div class="op-actions"><a class="btn btn--ghost" href="me.html#chat">Μήνυμα στην ${esc(demo.agent.first)}</a></div>
       </div>

@@ -108,6 +108,7 @@ try {
   r = await api('send', { kind: 'property_request', payload: { property_id: 20005, intent: 'financing', name: 'Νίκος Παπάς', mobile: '+306900000000', email: 'nikos@x.gr', message: '' }, lang: 'en' });
   const inq = calls.filter((c) => c.path === 'inquiry').at(-1);
   check('property request → inquiry with property, lang, member ticket', r.body.ok && inq.body.propertyId === '20005' && inq.body.lang === 'en' && /Financing/.test(inq.body.message) && inq.token === 'tok-nikos@x.gr');
+  check('financing request carries the CRM topic (REQ-012 R6)', inq.body.topic === 'financing');
   r = await api('send', { kind: 'contact', payload: { role: 'owner', name: 'Α', surname: 'Β', phone: '', email: 'a@b.gr', message: 'Γεια' } });
   check('contact → inquiry, role in message', r.body.ok && calls.filter((c) => c.path === 'inquiry').at(-1).body.message === '[owner] Γεια');
   check('phone-only contact → the CRM phone-lead address', (await api('send', { kind: 'contact', payload: { name: 'Α', surname: '', phone: '6901112222', email: '', message: 'x' } })).body.ok && calls.filter((c) => c.path === 'inquiry').at(-1).body.email === 'p306901112222@lead.local');

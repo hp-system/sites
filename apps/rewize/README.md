@@ -22,3 +22,21 @@ Pages by their file names (`/list.html`, `/property.html?id=…`), never indexab
   `unavailable` (REQ-011 draft §D). Off → Theo's demo answers everything.
 - Tests: `pnpm test` = hashes, adapter (Theo's own filters on CRM data), server (demo + CRM-shaped data), live (fake CRM).
   `KEEP=1 node scripts/test-live.mjs` leaves the live site and fake CRM running for a browser check (code `123456`).
+
+## Deploy on rw-front-web (Sergei's team)
+The ReWize site is deployed by us, never by George's side ([[D-20261211-SS-1]]). George's side prepares what it needs
+(REQ-012 P11): `site.env` with the ReWize key, `public-db.env` from `new-site.sh`, the networks `edge_rewize` (with
+the tunnel) and `pubnet_rewize` (with `public-db`), the Access-protected route `rewize-new.rewize.app`.
+
+From a clone of `hp-system/sites`, Git Bash, with `ssh rw-front-web` working:
+```
+apps/rewize/scripts/deploy.sh <commit>          # read-only preflight: every file, mode and network above
+apps/rewize/scripts/deploy.sh <commit> --yes    # ship, archive the old folder, build, start, check
+```
+- `docker-compose.yml` wires the mirror: `public-db.env`, network `pubnet_rewize` (`gw_priority -1`, so the default
+  route stays on `edge_rewize`), `PUBLIC_DB_HOST=public-db`, the CA from `/opt/hp-public-db/tls/ca.crt` read-only.
+- `RW_LIVE=1` is written to `.env` by the script; live mode still stays off without `SITE_KEY`.
+- Checks: container up; home 200; `data/listings.json` count is a number other than Theo's demo 1096 (else the
+  mirror is not read); no `public DB` errors; the public host answers 302 (Access); HP 200.
+- Rollback: `docker compose stop` in `/opt/rewize-site`, move `/opt/_archive/rewize-site-<time>` back, `up -d`.
+- Nothing is printed from `site.env` or `public-db.env`: the preflight checks names and modes only.

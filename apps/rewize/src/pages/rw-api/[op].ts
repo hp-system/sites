@@ -148,6 +148,9 @@ export const POST: APIRoute = async ({ params, request, cookies, clientAddress }
           return inquiry({
             name: s(p.name, 120) || me?.name || '', email: s(p.email, 200) || me?.email || '', phone: s(p.mobile, 40) || me?.mobile || '',
             message: [p.intent === 'financing' ? 'Financing request.' : '', s(p.message, 2000)].filter(Boolean).join('\n'), propertyId: s(p.property_id, 40),
+            // REQ-012 R6: the CRM's own topic. Until its release the CRM does not know it and takes a plain inquiry
+            // (parseTopic: unknown → none), so sending it now changes nothing; the text line stays for the office.
+            ...(p.intent === 'financing' ? { topic: 'financing' } : {}),
           });
         case 'contact':
           return inquiry({

@@ -15,7 +15,7 @@ cpSync(join(root, 'theo'), pub, {
     const rel = src.slice(join(root, 'theo').length).split('\\').join('/');
     // HTML and robots.txt: served by src/pages. The listing data: served by src/pages/data from the CRM (or, with no
     // public DB, from theo/data itself), so it must not shadow those routes as static files.
-    return !(/^\/[^/]+\.html$/.test(rel) || rel === '/robots.txt' || rel === '/data/listings.json' || rel === '/data/est.json' || rel.startsWith('/data/property'));
+    return !(/^\/[^/]+\.html$/.test(rel) || rel === '/robots.txt' || rel === '/data/listings.json' || rel === '/data/est.json' || rel === '/data/demo-user.json' || rel.startsWith('/data/property'));
   },
 });
 cpSync(join(root, 'bridge'), join(pub, '_rw'), { recursive: true });

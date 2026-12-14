@@ -1,14 +1,24 @@
 import type { APIRoute } from 'astro';
 import { pageFor, render } from '../lib/theo';
 import { indexable } from '../lib/site';
+import { LIVE, COOKIE, meOf, sessionOf, searchesOf } from '../lib/live';
 
 // Every Theo page by its file name (/list.html?…, /property.html?id=…), and / = his home.
-// Real rewize.com addresses (/akinita, /akinito/<id>) come with stage 6: Theo's scripts read the page from the
-// file name and the listing from ?id=, so they need a small seam in his repo first (plan-rewize-site-on-ealida).
-export const GET: APIRoute = ({ params, request }) => {
+// Real rewize.com addresses (/akinita, /akinito/<id>) come with stage 6 through his RWRoute seam.
+// Live mode: the member's state is put in the page (window.RWLive) so the bridge writes it into localStorage before
+// his scripts read it; such a page is the member's own and is never cached.
+export const GET: APIRoute = async ({ params, request, cookies }) => {
   const page = pageFor(params.path ?? '');
   if (!page) return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
-  return new Response(render(page, { indexable: indexable(request) }), {
-    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' },
+  let live: unknown;
+  if (LIVE) {
+    const token = cookies.get(COOKIE)?.value;
+    const me = await meOf(token);
+    live = me && token
+      ? { on: true, session: sessionOf(me), favourites: me.favorites, searches: await searchesOf(token) }
+      : { on: true, session: null };
+  }
+  return new Response(render(page, { indexable: indexable(request), live }), {
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': LIVE ? 'private, no-store' : 'no-cache' },
   });
 };

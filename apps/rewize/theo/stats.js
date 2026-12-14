@@ -13,6 +13,10 @@ const iso = (t) => new Date(t).toISOString().slice(0, 10);
 const at = (s) => Date.parse(s + 'T00:00:00Z');
 const fmt = (t, opts) => new Date(t).toLocaleDateString('el-GR', { timeZone: 'UTC', ...opts });
 const thumbs = () => {};
+// A value the backend gave us. null/undefined/'' (and an empty list) mean "unknown", never zero.
+const known = (v) => v != null && v !== '' && !(Array.isArray(v) && !v.length);
+// Daily statistics: a backend may send the arrays empty, which means none yet (not zero every day).
+const daily = (p) => known(p.stats?.views);
 
 function photo(l) {
   return `<img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">`;
@@ -82,7 +86,7 @@ Promise.all([
 function days(p) {
   const s = p.stats, t0 = at(s.start);
   const rows = s.views.map((v, i) => ({ t: t0 + i * DAY, views: v, visitors: s.visitors[i], saves: 0, requests: 0, viewings: 0, offers: 0, price: null }));
-  for (const k of DATED) for (const d of s[k]) { const r = rows[Math.round((at(d) - t0) / DAY)]; if (r) r[k] += 1; }
+  for (const k of DATED) for (const d of s[k] || []) { const r = rows[Math.round((at(d) - t0) / DAY)]; if (r) r[k] += 1; }
   for (const h of (p.priceHistory || []).slice(1)) { const r = rows[Math.round((at(h.date) - t0) / DAY)]; if (r) r.price = h.price; }
   return rows;
 }
@@ -100,13 +104,25 @@ function window_(rows) {
 
 // ---------- Render ----------
 
+// The parts drawn from daily figures, hidden for a listing that has none yet.
+const DAILY_PARTS = ['#st-period', '#st-csv', '#st-kpis', '.st-chart', '.st-grid'];
+
 function render() {
+  const has = daily(prop);
+  DAILY_PARTS.forEach((sel) => { const el = document.querySelector(sel); if (has) el.style.removeProperty('display'); else el.style.display = 'none'; });
+  if (!has) {
+    $('st-sum').textContent = 'Τα στατιστικά ανά ημέρα δεν είναι ακόμη διαθέσιμα.';
+    series = [];
+    leave();
+    tips();
+    return;
+  }
   const rows = days(prop);
   const { cur, prev } = window_(rows);
   const P = PERIODS[period];
   const tot = Object.fromEntries(KPIS.map(([k]) => [k, sum(cur, k)]));
   const was = prev && Object.fromEntries(KPIS.map(([k]) => [k, sum(prev, k)]));
-  const booked = prop.stats.viewings.filter((d) => at(d) > today);
+  const booked = (prop.stats.viewings || []).filter((d) => at(d) > today);
 
   $('st-sum').innerHTML = `${P.label}: <b>${num(tot.views)}</b> ${tot.views === 1 ? 'προβολή' : 'προβολές'} από ${num(tot.visitors)} ${tot.visitors === 1 ? 'επισκέπτη' : 'επισκέπτες'}, ${count(tot.saves, 'αποθήκευση', 'αποθηκεύσεις')} και ${count(tot.requests, 'ζήτηση', 'ζητήσεις')}. Στοιχεία έως ${esc(fmt(today, { day: 'numeric', month: 'long', year: 'numeric' }))}.`;
 
@@ -276,8 +292,9 @@ function funnel(t) {
 }
 
 function countries(visitors) {
-  const list = prop.stats.countries;
-  $('st-countries-lead').textContent = visitors ? `Από τη θέση της σύνδεσης, για ${count(visitors, 'επισκέπτη', 'επισκέπτες')}.` : '';
+  const list = prop.stats.countries || [];
+  $('st-countries-lead').textContent = visitors && list.length ? `Από τη θέση της σύνδεσης, για ${count(visitors, 'επισκέπτη', 'επισκέπτες')}.` : '';
+  if (visitors && !list.length) { $('st-countries').innerHTML = ''; return; }  // countries unknown
   if (!visitors) {
     $('st-countries').innerHTML = '<li class="st-none">Δεν υπάρχουν επισκέπτες σε αυτή την περίοδο.</li>';
     return;
@@ -311,7 +328,7 @@ function propHtml(waiting) {
     : '';
   $('st-prop').innerHTML = `<span class="st-prop__img">${photo(l)}</span>
     <span class="st-prop__text"><b>${esc(l.type)} ${num(l.sqm)} τ.μ. · ${esc(l.area || l.muni)}</b>
-    <small>#${l.id} · στον αέρα από ${esc(fmt(at(p.listed), { day: 'numeric', month: 'short', year: 'numeric' }))}${waiting.length ? ` · ${waiting.length === 1 ? 'ένα ακίνητο σε έλεγχο, χωρίς στατιστικά ακόμη' : `${num(waiting.length)} σε έλεγχο`}` : ''}</small></span>${pick}`;
+    <small>#${l.id}${p.listed ? ` · στον αέρα από ${esc(fmt(at(p.listed), { day: 'numeric', month: 'short', year: 'numeric' }))}` : ''}${waiting.length ? ` · ${waiting.length === 1 ? 'ένα ακίνητο σε έλεγχο, χωρίς στατιστικά ακόμη' : `${num(waiting.length)} σε έλεγχο`}` : ''}</small></span>${pick}`;
   thumbs($('st-prop'));
 }
 

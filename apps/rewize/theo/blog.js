@@ -15,7 +15,7 @@
   let articles = [];
   let shown = 0;
   let list = [];
-  const params = new URLSearchParams(location.search);
+  const params = RWRoute.params();
   const state = { cat: params.get('cat') || '', q: params.get('q') || '' };
 
   const url = (a) => `article.html?a=${encodeURIComponent(a.slug)}`;
@@ -68,7 +68,7 @@
     const p = new URLSearchParams();
     if (state.cat) p.set('cat', state.cat);
     if (state.q.trim()) p.set('q', state.q.trim());
-    history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
+    RWRoute.setParams(p, { hash: false });
     seo();
   }
 

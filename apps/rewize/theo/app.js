@@ -37,7 +37,7 @@
 })();
 
 (() => {
-  const page = (location.pathname.split('/').pop() || 'mix.html').replace(/\.html$/, '') || 'mix';
+  const page = RWRoute.page();
   // Each page: its tab, and for a page inside a tab its short title and where Back goes without history.
   const PAGES = {
     mix: { tab: 'home', top: true }, index: { tab: 'home', top: true },

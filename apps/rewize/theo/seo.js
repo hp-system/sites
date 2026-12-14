@@ -5,7 +5,6 @@
 // (data/listings.json), so it matches the list page. Writes the title, description, canonical URL and
 // structured data (BreadcrumbList, ItemList, FAQPage), which rewize.com renders on the server.
 
-const MEDIA = 'https://media.rewize.com/properties/ums_';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const num = (n) => Number(n).toLocaleString('el-GR');
@@ -368,7 +367,7 @@ function card(l) {
   if (l.bath > 0) chips.push(`${l.bath} ${l.bath === 1 ? 'μπάνιο' : 'μπάνια'}`);
   const where = l.area && l.area !== l.pref ? `${l.area} · ${l.pref}` : l.pref;
   return `<article class="card" data-id="${l.id}"><a class="card__link" ${RWSearch.listingLink(l.id)}>
-    <div class="card__media"><img src="${MEDIA}${l.id}/${encodeURIComponent(l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
+    <div class="card__media"><img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
     <div class="card__price">${esc(price)}${per}</div>
     <h3 class="card__title">${esc(l.type)} ${esc(l.sqm)} τ.μ.</h3>
     <div class="card__area">${esc(where)}</div>
@@ -390,6 +389,7 @@ function setFav(l, on) {
   if (on) fav.added.unshift({ id: l.id, saved: new Date().toISOString().slice(0, 10), savedPrice: l.ask ? null : l.price });
   else fav.removed.push(l.id);
   keep('rw-favourites', fav);
+  RWData.changed('rw-favourites', fav);
   paintSaved();
   toast(on ? 'Αποθηκεύτηκε στα αγαπημένα σου.' : 'Αφαιρέθηκε από τα αγαπημένα σου.', on ? ['favorites.html', 'Αγαπημένα'] : null);
 }
@@ -437,7 +437,7 @@ Promise.all([
   areas = as;
   demoFavs = (demo.favourites || []).map((f) => f.id);
   snapshot = `Ενημέρωση ${new Date(cat.snapshot).toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
-  const q = new URLSearchParams(location.search);
+  const q = RWRoute.params();
   kindKey = ALIAS[q.get('k')] || q.get('k') || 'polisi';
   placeKey = q.get('p') || 'thessaloniki';
   kind = KINDS[kindKey];

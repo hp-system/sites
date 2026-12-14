@@ -4,7 +4,6 @@
 // frequency, deletions) is kept in this browser only. ?as= (panel.js) shows the page as another kind of user: an owner or a new account has no saved searches.
 
 const $ = (id) => document.getElementById(id);
-const MEDIA = 'https://media.rewize.com/properties/ums_';
 const STORE = 'rw-searches';
 const FEW = 12;
 
@@ -22,7 +21,7 @@ const thumbs = () => {};
 const keyOf = (v) => (/^\d+$/.test(v) ? Number(v) : v);
 
 function photo(l) {
-  return `<img src="${MEDIA}${l.id}/${encodeURIComponent(l.img)}" alt="" loading="lazy">`;
+  return `<img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">`;
 }
 
 // A place filter from its key, as list.html writes it ("pref|…", "muni|…|…", "area|…|…|…").
@@ -40,7 +39,7 @@ const saved = (() => {
 saved.removed ||= [];
 saved.names ||= {};
 saved.freq ||= {};
-const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch { /* private window */ } };
+const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch { /* private window */ } RWData.changed(STORE, saved); };
 
 let demo, listings, searches = [];
 

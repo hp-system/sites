@@ -5,7 +5,6 @@
 // kept, in this browser. ?as= (panel.js) shows the page as another kind of user: a buyer or a new account has nothing listed.
 
 const $ = (id) => document.getElementById(id);
-const MEDIA = 'https://media.rewize.com/properties/ums_';
 const STORE = 'rw-properties';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -19,7 +18,7 @@ const listingUrl = (id) => `https://rewize.com/akinito/${id}`;
 const thumbs = () => {};
 
 function photo(l) {
-  return `<img src="${MEDIA}${l.id}/${encodeURIComponent(l.img)}" alt="" loading="lazy">`;
+  return `<img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">`;
 }
 
 // The papers a sale needs, in the order a buyer's lawyer and the notary ask for them.
@@ -48,7 +47,19 @@ const saved = (() => {
   try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; }
 })();
 saved.docs ||= {};
-const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch { /* private window */ } };
+const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch { /* private window */ } RWData.changed(STORE, saved); };
+const FAILED = 'Δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.';
+const pid = (id) => (/^\d+$/.test(id) ? Number(id) : id);  // a listing's number, or a draft's own key ('draft-1')
+// A document added (a File) or removed (null), sent with RWData.send('document', …), then kept here.
+function setDoc(id, doc, file) {
+  RWData.send('document', { property_id: pid(id), doc, file }).then((r) => {
+    if (!r.ok) { toast(FAILED); return; }
+    (saved.docs[id] ||= {})[doc] = file ? { name: file.name, date: new Date().toISOString().slice(0, 10) } : null;
+    persist();
+    render();
+    if (file) toast(RWData.live ? `Προστέθηκε: ${file.name}.` : `Προστέθηκε: ${file.name}. Στο παράδειγμα το αρχείο δεν ανεβαίνει πουθενά.`);
+  }, () => toast(FAILED));
+}
 
 let demo, listings, today, props = [];
 
@@ -233,11 +244,7 @@ function wire() {
   list.querySelectorAll('[data-up]').forEach((input) => input.addEventListener('change', () => {
     const file = input.files[0];
     if (!file) return;
-    const id = input.closest('.op-card').dataset.id;
-    (saved.docs[id] ||= {})[input.dataset.up] = { name: file.name, date: new Date().toISOString().slice(0, 10) };
-    persist();
-    render();
-    toast(`Προστέθηκε: ${file.name}. Στο παράδειγμα το αρχείο δεν ανεβαίνει πουθενά.`);
+    setDoc(input.closest('.op-card').dataset.id, input.dataset.up, file);
   }));
   // Drop a file on a document's row.
   list.querySelectorAll('.op-docs li:not(.is-ok)').forEach((li) => {
@@ -247,18 +254,11 @@ function wire() {
       e.preventDefault();
       const file = e.dataTransfer.files[0];
       if (!file) return;
-      const id = li.closest('.op-card').dataset.id;
-      (saved.docs[id] ||= {})[li.dataset.doc] = { name: file.name, date: new Date().toISOString().slice(0, 10) };
-      persist();
-      render();
-      toast(`Προστέθηκε: ${file.name}. Στο παράδειγμα το αρχείο δεν ανεβαίνει πουθενά.`);
+      setDoc(li.closest('.op-card').dataset.id, li.dataset.doc, file);
     });
   });
   list.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => {
-    const id = b.closest('.op-card').dataset.id;
-    (saved.docs[id] ||= {})[b.dataset.rm] = null;
-    persist();
-    render();
+    setDoc(b.closest('.op-card').dataset.id, b.dataset.rm, null);
   }));
   list.querySelectorAll('[data-price]').forEach((b) => b.addEventListener('click', () => {
     const form = list.querySelector(`[data-propose="${b.dataset.price}"]`);
@@ -280,8 +280,12 @@ function wire() {
       e.preventDefault();
       const v = Number(input.value.replace(/\D/g, ''));
       if (!v) { input.focus(); return; }
-      form.hidden = true;
-      toast(`Η πρότασή σου για ${euro(v)} πάει στην ${demo.agent.first}, που θα σε πάρει τηλέφωνο. Στο παράδειγμα δεν στάλθηκε.`);
+      RWData.send('price_proposal', { property_id: pid(form.dataset.propose), price: v }).then((r) => {
+        if (!r.ok) { toast(FAILED); return; }
+        form.hidden = true;
+        toast(RWData.live ? `Η πρότασή σου για ${euro(v)} πάει στην ${demo.agent.first}, που θα σε πάρει τηλέφωνο.`
+          : `Η πρότασή σου για ${euro(v)} πάει στην ${demo.agent.first}, που θα σε πάρει τηλέφωνο. Στο παράδειγμα δεν στάλθηκε.`);
+      }, () => toast(FAILED));
     });
   });
 }

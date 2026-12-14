@@ -4,7 +4,6 @@
 // snapshot, so it matches the list page. Also writes the page's title, description, canonical URL
 // and structured data (BreadcrumbList, ItemList, FAQPage), which rewize.com renders on the server.
 
-const MEDIA = 'https://media.rewize.com/properties/ums_';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const num = (n) => Number(n).toLocaleString('el-GR');
@@ -161,7 +160,7 @@ function card(l) {
   if (l.bed > 0) chips.push(`${l.bed} ${l.bed === 1 ? 'υπνοδωμάτιο' : 'υπνοδωμάτια'}`);
   if (l.bath > 0) chips.push(`${l.bath} ${l.bath === 1 ? 'μπάνιο' : 'μπάνια'}`);
   return `<a class="card" href="https://rewize.com/akinito/${l.id}" target="_blank" rel="noopener" data-id="${l.id}">
-    <div class="card__media"><img src="${MEDIA}${l.id}/${encodeURIComponent(l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
+    <div class="card__media"><img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
     <div class="card__price">${esc(price)}${per}</div>
     <div class="card__title">${esc(l.type)} ${esc(l.sqm)} τ.μ.</div>
     <div class="card__area">${esc(l.area || l.muni)}</div>
@@ -401,7 +400,7 @@ Promise.all([fetch('data/listings.json').then((r) => r.json()), fetch(RWI18n.dat
   listings = cat.listings;
   snapshot = `στιγμιότυπο ${new Date(cat.snapshot).toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
   areas = as;
-  const slug = new URLSearchParams(location.search).get('a') || 'kalamaria';
+  const slug = RWRoute.param('a') || 'kalamaria';
   page = areas.find((a) => a.slug === slug);
   if (!page) {
     $('ar').innerHTML = `<section class="wrap ar-missing"><h1>Δεν βρέθηκε αυτή η περιοχή</h1><p>Διαλέξτε μία από τις περιοχές μας:</p><ul>${areas.map((a) => `<li><a href="area.html?a=${esc(a.slug)}">${esc(a.name)}</a></li>`).join('')}</ul></section>`;

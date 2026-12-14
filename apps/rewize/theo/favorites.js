@@ -4,7 +4,6 @@
 // browser only. ?as= (panel.js) shows the page as another kind of user: an owner or a new account has no favourites.
 
 const $ = (id) => document.getElementById(id);
-const MEDIA = 'https://media.rewize.com/properties/ums_';
 const STORE = 'rw-favourites';
 const MAX_COMPARE = 4;
 
@@ -24,7 +23,7 @@ const listingUrl = (id) => `https://rewize.com/akinito/${id}`;
 const thumbs = () => {};
 
 function photo(l) {
-  return `<img src="${MEDIA}${l.id}/${encodeURIComponent(l.img)}" alt="" loading="lazy">`;
+  return `<img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">`;
 }
 
 // ---------- Saved state (this browser only) ----------
@@ -35,7 +34,7 @@ const saved = (() => {
 saved.removed ||= [];
 saved.notes ||= {};
 saved.compare ||= [];
-const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch { /* private window */ } };
+const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch { /* private window */ } RWData.changed(STORE, saved); };
 
 let demo, listings, favs = [];
 

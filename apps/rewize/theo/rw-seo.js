@@ -14,7 +14,7 @@
   const LOGO = `${ORIGIN}/assets/img/app-icon-512.png`;
   const SHARE_IMG = `${ORIGIN}/assets/img/og-rewize.jpg`;  // 1200×630, to be made by ReWize (see the spec)
   const lang = () => (window.RWI18n && RWI18n.lang === 'en' ? 'en' : 'el');
-  const page = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
+  const page = RWRoute.page('index');
 
   // Page file → [Greek path, English path], from rewize.com/sitemap.xml (2026-11-11).
   const ROUTES = {
@@ -127,7 +127,7 @@
     // A list with filters in its URL is a view of /akinita, not a page of its own: crawled, not indexed.
     // ?page=N is not a filter: rewize.com's /akinita?page=2… are indexed today with their own canonical.
     // (Searches worth a page of their own have one: /akinita/<kind>/<place>, seo.html.)
-    const filtered = page === 'list' && [...new URLSearchParams(location.search).keys()].some((k) => k !== 'lang' && k !== 'page');
+    const filtered = page === 'list' && [...RWRoute.params().keys()].some((k) => k !== 'lang' && k !== 'page');
     // Breadcrumbs for pages without their own (company.html and prices.html write theirs).
     const names = { list: 'Ακίνητα', sell: 'Πώληση μαζί μας', contact: 'Επικοινωνία', areas: 'Περιοχές', blog: 'Blog', 'list-property': 'Καταχώρηση ακινήτου' };
     set({ el, en, noindex: filtered || page === 'index', crumbs: names[page] ? crumbsOf(names[page], el) : undefined });

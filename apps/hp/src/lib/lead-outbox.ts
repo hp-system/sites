@@ -13,6 +13,7 @@ import { appendFile, mkdir, readdir, readFile, rename, writeFile, chmod } from '
 import { join } from 'node:path';
 
 import { API } from './crm';
+import { putLead } from './lead-inbox';
 const DIR = (process.env.LEAD_OUTBOX_DIR ?? '').trim();
 const EVERY_MS = 5 * 60_000;
 
@@ -42,6 +43,8 @@ async function keep(item: Kept): Promise<boolean> {
 
 /** Send one lead to the CRM; keep it for a retry when the CRM cannot take it now. */
 export async function sendLead(path: string, headers: Record<string, string>, body: unknown, timeout = 10_000): Promise<LeadResult> {
+  // D-20261216-SS-1: the lead inbox first, when it is switched on; any failure there falls through to the API path
+  if (await putLead(path, headers, body)) return { ok: true };
   startOutbox();
   try {
     const r = await post(path, headers, body, timeout);

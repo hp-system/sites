@@ -5,7 +5,8 @@
 // (D-20261211-SS-1; the list is REQ-011 draft §D).
 import type { APIRoute } from 'astro';
 import { LIVE, COOKIE, MAX_AGE, ORIGIN, crm, meOf, forget, sessionOf, searchesOf, type CrmAnswer } from '../../lib/live';
-import { clientIpOf } from '../../lib/clientip';
+import { clientIpOf, forwardIp } from '../../lib/clientip';
+import { putLead } from '../../lib/lead-inbox';
 
 /** A phone-only lead: the CRM's own «no e-mail» address, as HP sends it (apps/hp/src/lib/callback.ts phoneLeadEmail;
  *  the CRM treats `@lead.local` as no e-mail in its office mail). */
@@ -55,6 +56,7 @@ export const POST: APIRoute = async ({ params, request, cookies, clientAddress }
   const token = cookies.get(COOKIE)?.value;
   const ip = clientIpOf(request, clientAddress);
   const ctx = { request, ip, origin: ORIGIN || undefined };
+  const inboxHeaders = () => ({ ...forwardIp(request, ip), ...(ORIGIN ? { origin: ORIGIN } : {}) });
   const https = (ORIGIN || request.headers.get('x-forwarded-proto') || new URL(request.url).protocol).startsWith('https');
   const keep = (t: string) => cookies.set(COOKIE, t, { path: '/', httpOnly: true, sameSite: 'lax', secure: https, maxAge: MAX_AGE });
   const signedIn = async (t: string, fresh: boolean) => {
@@ -140,6 +142,8 @@ export const POST: APIRoute = async ({ params, request, cookies, clientAddress }
       const inquiry = async (f: { name: string; email: string; phone: string; message: string; propertyId?: string; topic?: string }) => {
         if (!f.email && f.phone) f = { ...f, email: phoneLeadEmail(e164(f.phone)) };
         if (!f.name || !f.email) return json({ ok: false, error: 'email_required' });
+        // D-20261216-SS-1: the lead inbox first when it is on (the body carries the person's contact, as HP's); else the API
+        if (await putLead('inquiry', inboxHeaders(), { ...f, lang })) return json({ ok: true });
         const r = await crm('POST', 'inquiry', { ...ctx, token, body: { ...f, lang } });
         return json(r.status === 200 || r.status === 201 ? { ok: true } : err(r));
       };
@@ -172,12 +176,14 @@ export const POST: APIRoute = async ({ params, request, cookies, clientAddress }
           // Never in the description: that one is public once the listing is published.
           const desc = ['mode', 'type', 'bed', 'floor', 'lift', 'energy', 'link', 'when']
             .map((k) => (p[k] ? `${k}: ${s(p[k], 300)}` : '')).filter(Boolean).join('\n');
-          const r = await crm('POST', 'property-submission', { ...ctx, token, body: {
+          const sub = {
             name: s(p.name, 120) || me?.name || '', email, phone, address: s(p.address, 160) || undefined,
             category: p.cat === 'land' ? 'land' : p.cat === 'pro' ? 'professional' : 'residency',
             area: s(p.place, 120), sqm: Number(p.sqm) || undefined, price: p.noprice ? undefined : Number(p.price) || undefined,
             description: desc, lang,
-          } });
+          };
+          if (await putLead('property-submission', inboxHeaders(), sub)) return json({ ok: true });
+          const r = await crm('POST', 'property-submission', { ...ctx, token, body: sub });
           return json(r.status === 200 || r.status === 201 ? { ok: true } : err(r));
         }
         case 'account_delete': {

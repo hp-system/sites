@@ -48,6 +48,8 @@ services:
       TYPEFACE: ""
       # Leads the CRM could not take wait here and are resent every 5 minutes (src/lib/lead-outbox.ts, 2026-11-11).
       LEAD_OUTBOX_DIR: /data/lead-outbox
+      # the last guest sets for a public-DB outage (#489), on a volume so they survive a re-create too
+      LAST_DATA_FILE: /data/last/hp-public-sets.json
     # 🔑 SITE_KEY (x-site-key on every CRM call, sites#491) comes from site.env next to this file, mode 600, written
     #    on the server only (REQ-010). No file = no key = today's behaviour. Never in git (R-015).
     env_file:
@@ -58,6 +60,17 @@ services:
       - consent-stats:/data/consent-stats
       # 🔒 the lead outbox holds personal data (name, e-mail, phone) until the CRM takes it: never shared, files 0600
       - lead-outbox:/data/lead-outbox
+      - last-data:/data/last
+    # Site standard (sites #528, ssot ops-site-standard): the same for every site container. The image cannot be
+    # changed from inside (read-only; only the volumes above and /tmp are writable), no Linux capabilities, no way
+    # to gain privileges, and a ceiling on memory and processes so one site cannot take the server down.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    pids_limit: 256
     # ⚠️ ΚΑΜΙΑ ΔΗΜΟΣΙΑ ΘΥΡΑ. Η πρόσβαση γίνεται ΜΟΝΟ μέσω Cloudflare Tunnel:
     #    hp.rewize.app → http://hp-site:4331
 
@@ -81,3 +94,4 @@ networks:
 volumes:
   consent-stats:
   lead-outbox:
+  last-data:

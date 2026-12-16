@@ -37,6 +37,9 @@ services:
       - /tmp
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
+    # site standard (sites #528): a ceiling on memory and processes, as for every site
+    mem_limit: 512m
+    pids_limit: 256
     networks:
       default: {}
       # only for the mirror database; the default route stays on edge_rewize

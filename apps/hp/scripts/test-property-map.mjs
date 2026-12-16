@@ -34,6 +34,8 @@ try {
 
   const x = await get('stub-exclusive');
   check('exclusive: exact point with pin', /data-lat="40\.223456"/.test(x) && /data-exact="1"/.test(x), 'exact');
+  const sp = await get('stub-special');
+  check('special member (D-20261216-SS-2): the exact point when the CRM says so, without exclusive extras', /data-lat="40\.223456"/.test(sp) && /data-exact="1"/.test(sp) && !/Odos Stub|stubVID01/.test(sp), 'exact');
   check('exclusive: open-in-maps link', /google\.com\/maps\/search\/\?api=1&(?:amp;)?query=40\.223456,23\.664321/.test(x), 'link');
   check('exclusive: address', x.includes('Odos Stub 7, 63077'), 'address');
   check('exclusive: video embedded (no-cookie)', x.includes('https://www.youtube-nocookie.com/embed/stubVID01') && x.includes('https://tour.example.com/10008'), 'video + tour');

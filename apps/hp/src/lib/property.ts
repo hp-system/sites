@@ -1139,12 +1139,14 @@ export function bizSqmOf(a: Attrs): number {
 export const CIRCLE_M = 2000;
 
 export type MapView = { lat: number; lng: number; exact: boolean };
-export function mapViewOf(a: Attrs, exclusive: boolean): MapView | null {
+export function mapViewOf(a: Attrs): MapView | null {
   const r = a as Record<string, unknown>;
   const lat = Number(r.lat), lng = Number(r.lng);
   if (!Number.isFinite(lat) || !Number.isFinite(lng) || (lat === 0 && lng === 0)) return null;
-  // Ακριβές ΜΟΝΟ αν και το επίπεδο και το CRM το λένε — ποτέ από το ένα μόνο.
-  const exact = exclusive && String(r.location_precision ?? '') === 'exact';
+  // D-20261216-SS-2: the exact point is the CRM's decision alone (only special members, switched on per account in the
+  // CRM, or a listing the office shows exactly). The site never decides it by member level: it shows the exact point
+  // when the member's own data says `location_precision: 'exact'`, and the moved point otherwise.
+  const exact = String(r.location_precision ?? '') === 'exact';
   // Στρογγυλεμένο στο μέλος: τα δεκαδικά του μετακινημένου σημείου δεν χρειάζονται.
   const round = (n: number) => (exact ? n : Math.round(n * 1000) / 1000);
   return { lat: round(lat), lng: round(lng), exact };

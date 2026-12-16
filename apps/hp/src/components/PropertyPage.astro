@@ -186,7 +186,7 @@ const abs = (x: string) => SITE_ORIGIN + encodeURI(x);
 const land = isLand(a);
 const biz = !land && isBusiness(a);
 // ── ΧΑΡΤΗΣ ΚΑΙ EXCLUSIVE (#53) — ΜΟΝΟ για μέλη· ο επισκέπτης δεν παίρνει ούτε αριθμό.
-const mapView = viewer.member ? mapViewOf(a, viewer.exclusive) : null;
+const mapView = viewer.member ? mapViewOf(a) : null;
 const xVideos = viewer.exclusive ? videosOf(a) : [];
 const xDocs = viewer.exclusive ? documentsOf(a) : [];
 const xHistory = viewer.exclusive ? priceHistoryOf(a) : [];

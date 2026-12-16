@@ -44,6 +44,23 @@ try {
   check('demo: data/est.json', Object.keys(await (await get('/data/est.json')).json()).length > 100);
   check('demo: unknown property 404', (await get('/data/property/99999999.json')).status === 404);
   check('demo: bad property id 404', (await get('/data/property/..%2F..%2Fpackage.json')).status === 404);
+  // Saved-search match (sites #525): Theo's own filter on the server, the same counts as his rules
+  const L = JSON.parse(readFileSync('theo/data/listings.json', 'utf8')).listings;
+  const one = L.find((x) => x.muni && x.mode === 'sale');
+  const mq = (q, extra = '') => get(`/api/match?q=${encodeURIComponent(q)}${extra}`).then((r) => r.json());
+  let m = await mq('mode=rent&cat=');
+  check('match: rent, all categories = every rent listing', m.ok && m.count === L.filter((x) => x.mode === 'rent').length);
+  m = await mq(`mode=sale&cat=&p=muni|${one.muni}|${one.pref}`);
+  check('match: a municipality place key', m.count === L.filter((x) => x.mode === 'sale' && x.muni === one.muni && x.pref === one.pref).length && m.count > 0);
+  m = await mq('mode=sale&cat=res&max=300000&bed=3');
+  check('match: price and bedrooms as Theo filters (asking-price listings left out)', m.count === L.filter((x) => x.mode === 'sale' && ['Διαμέρισμα', 'Μεζονέτα', 'Μονοκατοικία', 'Μονοκατοικία σε συγκρότημα', 'Στούντιο', 'Λοφτ'].includes(x.type) && !x.ask && x.price <= 300000 && x.bed >= 3).length);
+  check('match: newest first, at most 50, links to the property page', m.items.length <= 50 && m.items.every((x, i, a) => !i || a[i - 1].added >= x.added) && /\/property\.html\?id=\d+$/.test(m.items[0].link));
+  const since = m.items[3]?.added;
+  const ms = await mq('mode=sale&cat=res&max=300000&bed=3', `&since=${since}`);
+  check('match: since keeps only listings added that day or later', ms.items.every((x) => x.added >= since) && ms.count < m.count);
+  const big = await mq('mode=sale&cat=', '&limit=2000');
+  check('match: limit=2000 gives every match', big.items.length === big.count && big.count === L.filter((x) => x.mode === 'sale').length);
+  check('match: bad since → 400', (await get('/api/match?since=2026-1')).status === 400);
 } catch (e) {
   bad++; console.log('FAIL', e.message);
 } finally {

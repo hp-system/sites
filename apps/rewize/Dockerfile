@@ -22,5 +22,7 @@ ENV HOST=0.0.0.0
 ENV PORT=80
 ENV THEO_DIR=/app/theo
 EXPOSE 80
+# the last public sets, on a volume (site standard, sites #532), like apps/hp
+RUN mkdir -p /data/last && chmod 700 /data/last && chown -R node:node /data
 USER node
 CMD ["node", "./dist/server/entry.mjs"]

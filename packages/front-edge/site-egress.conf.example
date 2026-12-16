@@ -1,10 +1,30 @@
-# /etc/site-egress.conf on rw-front-web (REQ-008 D4). Start with `mode log` for a week, read
-# `site-egress.sh report`, add what the sites really need, then `mode enforce`.
-mode log
-# HP: its edge network and its mirror network (it has an address in both)
+# /etc/site-egress.conf on rw-front-web (REQ-008 D4; site standard, sites #528: every site the same rules).
+# A new site: log mode for a few days, `site-egress.sh report`, then enforce together with the others.
+# Previous version: in git at tag hp-v0.57.0.
+mode enforce
+# every subnet a site container has an address in: its edge network and, when it reads a mirror, its mirror network
 site hp 172.31.10.0/24
 site hp 172.30.0.0/24
+site rewize 172.31.11.0/24
+site rewize 172.31.21.0/24
 # Docker's resolver for the containers
 allow dns
 # the CRM over WireGuard (rw-core)
 allow 10.90.0.1/32 tcp 3020
+# Cloudflare, https only: the photo host behind it (HP /api/blur reads the photos; seen 2026-12-11..16 in log mode,
+# the only destination outside the CRM). Ranges from https://www.cloudflare.com/ips-v4 (2026-12-16).
+allow 173.245.48.0/20 tcp 443
+allow 103.21.244.0/22 tcp 443
+allow 103.22.200.0/22 tcp 443
+allow 103.31.4.0/22 tcp 443
+allow 141.101.64.0/18 tcp 443
+allow 108.162.192.0/18 tcp 443
+allow 190.93.240.0/20 tcp 443
+allow 188.114.96.0/20 tcp 443
+allow 197.234.240.0/22 tcp 443
+allow 198.41.128.0/17 tcp 443
+allow 162.158.0.0/15 tcp 443
+allow 104.16.0.0/13 tcp 443
+allow 104.24.0.0/14 tcp 443
+allow 172.64.0.0/13 tcp 443
+allow 131.0.72.0/22 tcp 443

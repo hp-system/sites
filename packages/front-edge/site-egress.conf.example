@@ -1,6 +1,6 @@
 # /etc/site-egress.conf on rw-front-web (REQ-008 D4; site standard, sites #528: every site the same rules).
 # A new site: log mode for a few days, `site-egress.sh report`, then enforce together with the others.
-# Previous version: site-egress.conf.example.old_20261216.
+# Previous version: in git at tag hp-v0.57.0.
 mode enforce
 # every subnet a site container has an address in: its edge network and, when it reads a mirror, its mirror network
 site hp 172.31.10.0/24

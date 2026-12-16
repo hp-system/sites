@@ -115,7 +115,8 @@ export async function startStub({ port = 4339, n = 1200, content = { t: {}, medi
       const tok = req.headers['x-member-token'];
       // `stub-exclusive` (#53): the level George grants by hand in the CRM.
       // `stub-phone` (#480): a member whose mobile is confirmed — forms send only for such an account
-      if (tok !== 'stub-token' && tok !== 'stub-noname' && tok !== 'stub-exclusive' && tok !== 'stub-phone') return send(401, { message: 'no session' });
+      // `stub-special` (D-20261216-SS-2): a member level account with the CRM's exact-location switch on
+      if (tok !== 'stub-token' && tok !== 'stub-noname' && tok !== 'stub-exclusive' && tok !== 'stub-phone' && tok !== 'stub-special') return send(401, { message: 'no session' });
       return send(200, { email: 'stub@example.com', name: tok === 'stub-token' || tok === 'stub-phone' ? 'Stub User' : '', phone: tok === 'stub-phone' ? '+4915123456789' : '', favorites: [...favs], level: tok === 'stub-exclusive' ? 'exclusive' : 'member', blocked: false });
     }
     if (url.pathname === '/api/site/properties') {
@@ -124,11 +125,13 @@ export async function startStub({ port = 4339, n = 1200, content = { t: {}, medi
       // As the CRM's publicAttrs (#53): coordinates moved and marked `approx` below exclusive;
       // exact point, address, video, documents and price history only for exclusive.
       const excl = req.headers['x-member-token'] === 'stub-exclusive';
+      const special = req.headers['x-member-token'] === 'stub-special';
       const view = (p) => {
         if (!p.attributes.x_exact) return p;
         const { x_exact, x_private, ...rest } = p.attributes;
         return { ...p, attributes: excl
           ? { ...rest, ...x_exact, ...x_private, location_precision: 'exact' }
+          : special ? { ...rest, ...x_exact, location_precision: 'exact' }
           : { ...rest, lat: x_exact.lat + 0.0071, lng: x_exact.lng - 0.0049, location_precision: 'approx' } };
       };
       return send(200, { total: items.length, page, limit, items: items.slice((page - 1) * limit, page * limit).map(view) });
@@ -142,9 +145,11 @@ export async function startStub({ port = 4339, n = 1200, content = { t: {}, medi
       // the member's token while that member's own set is still loading)
       if (!p.attributes.x_exact) return send(200, p);
       const excl = req.headers['x-member-token'] === 'stub-exclusive';
+      const special = req.headers['x-member-token'] === 'stub-special';
       const { x_exact, x_private, ...rest } = p.attributes;
       return send(200, { ...p, attributes: excl
         ? { ...rest, ...x_exact, ...x_private, location_precision: 'exact' }
+        : special ? { ...rest, ...x_exact, location_precision: 'exact' }
         : { ...rest, lat: x_exact.lat + 0.0071, lng: x_exact.lng - 0.0049, location_precision: 'approx' } });
     }
     return send(404, { message: 'stub: not implemented', path: url.pathname });

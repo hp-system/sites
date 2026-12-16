@@ -210,6 +210,11 @@ export const POST: APIRoute = async ({ params, request, cookies, clientAddress }
         case 'profile': {        // REQ-013 C7: a section of profile.js (contact, deal, notify)
           if (!token) return json({ ok: false, error: 'signed_out' }, 401);
           const sec = s(p.section, 20);
+          // The mobile and the e-mail do not change here (REQ-013 C7: the e-mail is the sign-in, the mobile changes only
+          // through the SMS check). Theo's contact form sends both; a changed one would look saved while it is not.
+          if (sec === 'contact' && me && ((s(p.mobile, 40) && e164(s(p.mobile, 40)) !== me.mobile) || (s(p.email, 200) && s(p.email, 200).toLowerCase() !== me.email.toLowerCase()))) {
+            return json({ ok: false, error: 'unavailable' });
+          }
           const r = sec === 'notify'
             ? await crm('PATCH', 'member/preferences', { ...ctx, token, body: { notify: p.notify && typeof p.notify === 'object' ? p.notify : {} } })
             : sec === 'contact'

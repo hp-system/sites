@@ -58,6 +58,8 @@ try {
   const since = m.items[3]?.added;
   const ms = await mq('mode=sale&cat=res&max=300000&bed=3', `&since=${since}`);
   check('match: since keeps only listings added that day or later', ms.items.every((x) => x.added >= since) && ms.count < m.count);
+  const big = await mq('mode=sale&cat=', '&limit=2000');
+  check('match: limit=2000 gives every match', big.items.length === big.count && big.count === L.filter((x) => x.mode === 'sale').length);
   check('match: bad since → 400', (await get('/api/match?since=2026-1')).status === 400);
 } catch (e) {
   bad++; console.log('FAIL', e.message);

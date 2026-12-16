@@ -180,6 +180,8 @@ try {
   n = calls.length;
   r = await api('send', { kind: 'message', payload: { text: 'Πότε;' } });
   check('C4: a message goes to the chat, not as an inquiry', r.body.ok && calls.slice(n).some((c) => c.path === 'member/messages' && c.body.text === 'Πότε;') && !calls.slice(n).some((c) => c.path === 'inquiry'));
+  check('C7: a changed mobile is refused (only the SMS flow changes it)', (await api('send', { kind: 'profile', payload: { section: 'contact', first: 'Ν', mobile: '+306911111111', email: 'nikos@x.gr' } })).body.error === 'unavailable');
+  check('C7: contact with the same mobile and e-mail saved', (await api('send', { kind: 'profile', payload: { section: 'contact', first: 'Ν', mobile: '+30 690 000 0000', email: 'Nikos@x.gr' } })).body.ok);
   check('C7: contact saved', (await api('send', { kind: 'profile', payload: { section: 'contact', first: 'Ν', last: 'Π', hours: ['morning'] } })).body.ok);
   check('C7: notify saved', (await api('send', { kind: 'profile', payload: { section: 'notify', notify: { channels: ['email'], newSearches: 'daily' } } })).body.ok);
   check('C7: wrong current password', (await api('send', { kind: 'password_change', payload: { current: 'x', password: 'longenough1' } })).body.error === 'wrong_password');

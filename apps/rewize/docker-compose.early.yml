@@ -1,0 +1,14 @@
+# Early preview, before REQ-012 P11 (no ReWize key, no pubdb_rewize yet): only edge_rewize, Theo's demo data, live mode off.
+# Used by `scripts/deploy.sh <commit> --early --yes`; the full deploy (no --early) adds the mirror back.
+services:
+  rewize-site:
+    networks: !override
+      default: {}
+    volumes: !reset []
+    environment:
+      PUBLIC_DB_HOST: ""
+      RW_LIVE: "0"
+networks: !override
+  default:
+    name: ${REWIZE_EDGE_NETWORK:-edge_rewize}
+    external: true

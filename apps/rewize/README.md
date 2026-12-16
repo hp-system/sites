@@ -1,6 +1,42 @@
-# apps/rewize — Rewize template (white label)
+# apps/rewize — rewize.com: Theo's site on the CRM
 
-Owners: the Rewize team. The Rewize site is rebuilt here as the second template on the CRM
-(D-175). Later offered to agencies as white label: agency = configuration + content.
-Data: guest fields from the public DB / site API only; member-tier fields only through the CRM
-API (D-174). Its admin: decision pending (inside the CRM admin is the recommendation).
+Decision [[D-20261211-SS-1]], plan `ssot/docs/10_governance/plans/plan-rewize-site-on-ealida.md`.
+
+| Path | What |
+|---|---|
+| `theo/` | Theo's `site/` from `hp-system/ReWize-new-site` at `THEO_COMMIT`, **unchanged**. Never edit it: CI checks every file against `theo.sha256`. |
+| `scripts/sync-theo.sh <commit>` | the only way to update `theo/` (needs a clone of ReWize-new-site next to `sites`) |
+| `src/` | the server: serves Theo's pages, adds the robots guard and the bridge script; later the CRM routes |
+| `bridge/` | browser script loaded before Theo's scripts: in live mode it implements his `RWData` seam through `/rw-api/*` |
+| `Dockerfile`, `docker-compose.yml` | container `rewize-site`, port 80, network `edge_rewize`, `site.env` on the server only |
+
+Run locally: `pnpm install && pnpm dev` → http://localhost:4340/ . Build and test: `pnpm build && pnpm test`.
+
+Pages by their file names (`/list.html`, `/property.html?id=…`), never indexable before stage 6.
+- **Data** (stage 2): `/data/listings.json`, `/data/est.json`, `/data/property/<id>.json` from `pubdb_rewize` in Theo's
+  shapes (`src/lib/crm-listing.ts`; every CRM field read is in `src/lib/crm-contract.ts`). No public DB → his demo files;
+  `FIXTURE_DOCS=fixtures/crm-docs.json` (made by `scripts/make-fixture.mjs`) → CRM-shaped data locally.
+- **Live** (stage 3, `RW_LIVE=1` + `SITE_KEY`): sign-in by code, favourites, saved searches and forms go to the CRM
+  through `src/pages/rw-api/[op].ts`; the member ticket is an HttpOnly cookie `rw_member`; the member's state is put in
+  the page (`window.RWLive`) and written into Theo's localStorage keys by `bridge/bridge.js`. What the CRM lacks answers
+  `unavailable` (REQ-011 draft §D). Off → Theo's demo answers everything.
+- Tests: `pnpm test` = hashes, adapter (Theo's own filters on CRM data), server (demo + CRM-shaped data), live (fake CRM).
+  `KEEP=1 node scripts/test-live.mjs` leaves the live site and fake CRM running for a browser check (code `123456`).
+
+## Deploy on rw-front-web (Sergei's team)
+The ReWize site is deployed by us, never by George's side ([[D-20261211-SS-1]]). George's side prepares what it needs
+(REQ-012 P11): `site.env` with the ReWize key, `public-db.env` from `new-site.sh`, the networks `edge_rewize` (with
+the tunnel) and `pubnet_rewize` (with `public-db`), the Access-protected route `rewize-new.rewize.app`.
+
+From a clone of `hp-system/sites`, Git Bash, with `ssh rw-front-web` working:
+```
+apps/rewize/scripts/deploy.sh <commit>          # read-only preflight: every file, mode and network above
+apps/rewize/scripts/deploy.sh <commit> --yes    # ship, archive the old folder, build, start, check
+```
+- `docker-compose.yml` wires the mirror: `public-db.env`, network `pubnet_rewize` (`gw_priority -1`, so the default
+  route stays on `edge_rewize`), `PUBLIC_DB_HOST=public-db`, the CA from `/opt/hp-public-db/tls/ca.crt` read-only.
+- `RW_LIVE=1` is written to `.env` by the script; live mode still stays off without `SITE_KEY`.
+- Checks: container up; home 200; `data/listings.json` count is a number other than Theo's demo 1096 (else the
+  mirror is not read); no `public DB` errors; the public host answers 302 (Access); HP 200.
+- Rollback: `docker compose stop` in `/opt/rewize-site`, move `/opt/_archive/rewize-site-<time>` back, `up -d`.
+- Nothing is printed from `site.env` or `public-db.env`: the preflight checks names and modes only.

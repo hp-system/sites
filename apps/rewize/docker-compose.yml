@@ -1,0 +1,53 @@
+# rewize-site on rw-front-web: /opt/rewize-site/ (plan-rewize-site-on-ealida, runbook ops-front-edge-isolation R1).
+# No public port: Cloudflare tunnel → http://rewize-site:80 on edge_rewize, behind Cloudflare Access.
+name: rewize-site
+
+services:
+  rewize-site:
+    build: .
+    restart: unless-stopped
+    environment:
+      # Never `production` until rewize.com go-live (stage 6); even then only production hosts index (src/lib/site.ts).
+      SITE_ENV: preview
+      PUBLIC_ORIGIN: https://rewize-new.rewize.app
+      # The CRM over WireGuard (rw-core): sign-in, favourites, searches, forms (stage 3).
+      EALIDA_API: http://10.90.0.1:3020/api
+      # Live sign-in and forms: 1 only after the CRM issued the ReWize site key into site.env (REQ-012 P3 c).
+      # Without SITE_KEY live mode stays off by itself (src/lib/live.ts): the CRM would answer as HP.
+      RW_LIVE: ${RW_LIVE:-0}
+      # The ReWize mirror (pubdb_rewize on `public-db`), reached on pubnet_rewize by the name in the server cert's SAN.
+      PUBLIC_DB_HOST: public-db
+      PUBLIC_DB_CA: /run/pki/public-db-ca.crt
+    # Written on the server only, mode 600, never in git:
+    #  - site.env: SITE_KEY (REQ-012 P3 c);
+    #  - public-db.env: PUBLIC_DB_PASSWORD, PUBLIC_DB_NAME, PUBLIC_DB_USER, from new-site.sh (REQ-012 P6).
+    # Without public-db.env the site serves Theo's demo data (src/lib/publicdb.ts).
+    env_file:
+      - path: ./site.env
+        required: false
+      - path: ./public-db.env
+        required: false
+    volumes:
+      # public-db's own CA (infra-public-db: /opt/hp-public-db/tls/ca.crt), read-only. scripts/deploy.sh checks it exists.
+      - ${PUBLIC_DB_CA_FILE:-/opt/hp-public-db/tls/ca.crt}:/run/pki/public-db-ca.crt:ro
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: "0"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks:
+      default: {}
+      # only for the mirror database; the default route stays on edge_rewize
+      pubnet: { gw_priority: -1 }
+
+# edge_rewize: its own network, shared only with the tunnel (D3), made by `site-net.sh rewize 172.31.11.0/24 --yes`.
+# pubnet_rewize: shared only with public-db (new-site.sh, REQ-012 P6). Both prepared by George's side (REQ-012 P11).
+networks:
+  default:
+    name: ${REWIZE_EDGE_NETWORK:-edge_rewize}
+    external: true
+  pubnet:
+    name: ${REWIZE_PUBNET:-pubnet_rewize}
+    external: true

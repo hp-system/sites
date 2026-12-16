@@ -1,0 +1,108 @@
+/* SEO search page (seo.html). Built on area.css (crumbs, cards, list rows, FAQ, links); this file adds
+   the head with its facts and chips, the price table, "where to look", "what to know", and the heart. */
+
+.sp h1 { margin: 12px 0 0; max-width: 18ch; font-size: clamp(34px, 4vw, 56px); line-height: 1.04; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+
+/* ---------- Head ---------- */
+
+.sp-head { padding-block: 32px 0; }
+.sp-head .eyebrow { color: var(--muted); }
+.sp-lead { max-width: 760px; margin: 18px 0 0; font-size: 18px; line-height: 1.6; font-weight: 300; color: var(--ink-soft); }
+.sp-facts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.sp-fact { display: flex; flex-direction: column; gap: 2px; padding: 14px 20px; border-radius: 18px; background: var(--chip); }
+.sp-fact b { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sp-fact span { font-size: 13px; color: var(--chip-ink); }
+.sp-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; }
+.sp-chips a { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 500; color: var(--ink); transition: border-color 0.2s ease, color 0.2s ease; }
+.sp-chips a:hover { border-color: var(--accent); color: var(--accent-ink); }
+.sp-chips a.is-kind { background: var(--tile); border-color: var(--tile); }
+
+/* ---------- Listings ---------- */
+
+.sp-list { padding-block: 72px 0; }
+.sp-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sp-all { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 4px; }
+.sp-all[hidden], .sp-list .btn[hidden] { display: none; }
+.sp-cards .card { position: relative; }
+.sp-cards .card__title { margin: 4px 0 0; font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-soft); }
+.card__link { display: block; border-radius: 22px; }
+.card__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.card__fav {
+  position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 50%; background: rgba(14, 41, 43, 0.42); color: #FFFFFF; cursor: pointer; backdrop-filter: blur(6px);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.card__fav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.card__fav:hover { transform: scale(1.06); background: rgba(14, 41, 43, 0.6); }
+.card__fav:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.card__fav[aria-pressed="true"] { color: #FF8796; }
+.card__fav[aria-pressed="true"] svg { fill: currentColor; }
+
+/* ---------- Prices by type ---------- */
+
+.sp-prices { padding-block: 112px 0; }
+.sp-prices[hidden], .sp-where[hidden] { display: none; }
+.sp-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+.sp-table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.sp-table th, .sp-table td { padding: 16px 20px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.sp-table thead th { font-size: 13px; font-weight: 500; color: var(--muted); background: var(--tile); }
+.sp-table th:first-child { text-align: left; }
+.sp-table tbody th { font-weight: 500; color: var(--ink); }
+.sp-table tbody td { color: var(--ink-soft); }
+.sp-table tbody tr:last-child > * { border-bottom: 0; }
+
+/* ---------- Where to look ---------- */
+
+.sp-where { padding-block: 112px 0; }
+.sp-where__list { margin-top: 0; columns: 2; column-gap: 48px; }
+.sp-where__list li { break-inside: avoid; }
+
+/* ---------- What to know ---------- */
+
+.sp-know { max-width: 1044px; padding-block: 112px 0; }
+.sp-know h2 { margin-bottom: 24px; }
+.sp-know__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.sp-know__list li { position: relative; padding-left: 28px; font-size: 17px; line-height: 1.65; font-weight: 300; color: var(--ink-soft); }
+.sp-know__list li::before { content: ""; position: absolute; left: 4px; top: 0.7em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.sp-guide {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 16px; margin-top: 32px; padding: 20px 24px;
+  border-radius: 22px; background: linear-gradient(160deg, var(--panel), var(--panel-2)); color: var(--panel-ink);
+}
+.sp-guide[hidden] { display: none; }
+.sp-guide span { grid-column: 1; font-size: 13px; color: var(--panel-muted); }
+.sp-guide b { grid-column: 1; font-size: 18px; font-weight: 500; }
+.sp-guide svg { grid-column: 2; grid-row: 1 / span 2; width: 22px; height: 22px; color: var(--accent-hi); transition: transform 0.2s ease; }
+.sp-guide:hover svg { transform: translateX(4px); }
+
+/* ---------- Toast (the heart) ---------- */
+
+.lt-toast { position: fixed; left: 50%; bottom: 32px; z-index: 100001; transform: translateX(-50%); display: flex; width: max-content; align-items: center; gap: 16px; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 16px; background: #14292A; color: #FFFFFF; font-size: 14px; box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.4); }
+.lt-toast[hidden] { display: none; }
+.lt-toast a { flex: none; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font-weight: 600; color: #FFFFFF; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1080px) {
+  .sp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp-where__list { columns: 1; }
+}
+
+@media (max-width: 760px) {
+  .sp-head { padding-top: 16px; }
+  .sp-lead { font-size: 16px; }
+  .sp-facts { gap: 8px; margin-top: 20px; }
+  .sp-fact { padding: 12px 16px; }
+  .sp-fact b { font-size: 17px; }
+  .sp-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+  .sp-chips::-webkit-scrollbar { display: none; }
+  .sp-chips a { white-space: nowrap; }
+  .sp-list { padding-top: 48px; }
+  .sp-list .ar-head .sp-all { display: none; }
+  /* Cards: a strip to swipe, as on the area guide */
+  .sp-cards { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+  .sp-cards::-webkit-scrollbar { display: none; }
+  .sp-cards .card { scroll-snap-align: start; }
+  .sp-prices, .sp-where, .sp-know { padding-top: 72px; }
+  .sp-table th, .sp-table td { padding: 12px 14px; font-size: 14px; }
+  .sp-know__list li { font-size: 16px; }
+}

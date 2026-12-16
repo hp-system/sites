@@ -1,0 +1,18 @@
+/* "Σύνδεση" (login.html): the sign-in card beside what an account gives you. The steps are auth.css. */
+
+.lg { background: var(--tile); }
+.lg-wrap { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 420px); justify-content: center; align-items: center; gap: 56px; max-width: 1180px; min-height: calc(100svh - 96px); margin: 0 auto; padding: 48px 24px 72px; }
+.lg-card { padding: 28px 28px 22px; border-radius: 28px; background: var(--surface); box-shadow: 0 24px 60px -32px rgba(14, 41, 43, 0.35); }
+.lg-why h2 { margin: 0 0 20px; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+.lg-why h2 .soft { display: block; }
+.lg-why ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.lg-why li { display: flex; flex-direction: column; gap: 3px; padding-left: 30px; position: relative; }
+.lg-why li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5.5 10.5 3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.lg-why b { font-size: 16px; font-weight: 600; }
+.lg-why li span { font-size: 14.5px; line-height: 1.5; font-weight: 300; color: var(--ink-soft); }
+.lg-why p { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .lg-wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; min-height: 0; padding: 20px 16px 56px; }
+  .lg-card { padding: 22px 18px 18px; }
+}

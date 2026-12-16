@@ -1,0 +1,4 @@
+# Own workspace like apps/hp: the image is built from this folder alone with its own lockfile.
+allowBuilds:
+  esbuild: true
+  sharp: true

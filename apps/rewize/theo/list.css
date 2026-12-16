@@ -1,0 +1,586 @@
+/* Property list (list.html). Built on styles.css (Version A tokens) and mix.css; the header is
+   rewize.com's (rewize-old.css). Two views: .view-grid (cards) and .view-split (cards + map). */
+
+.theme-day {
+  --sea: #DCEAEC;
+  --land: #FBFAF7;
+  --land-line: #D9D5CB;
+  --pin: #14292A;
+  --pin-ink: #FFFFFF;
+  --pin-hot: #25767C;
+  --gut: clamp(16px, 2.8vw, 40px);   /* same side gutter as rewize.com's header at desktop widths */
+}
+
+/* Popovers, cards and buttons are toggled with [hidden]; their own display must not reopen them. */
+.lt-toolbar [hidden], .lt-main [hidden], .lt-mapswitch[hidden] { display: none !important; }
+
+/* ---------- Toolbar ---------- */
+
+.lt-toolbar {
+  position: sticky; top: var(--hdr, 0px); z-index: 30; transition: top .3s ease;   /* under the header when it is back (app.js) */
+  background: rgba(252, 252, 252, 0.94); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding-left: max(var(--gut), env(safe-area-inset-left, 0px)); padding-right: max(var(--gut), env(safe-area-inset-right, 0px));
+}
+.lt-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-block: 12px 8px; max-width: 1600px; margin: 0 auto; }
+.lt-bar__end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.lt-sub { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; padding-block: 4px 12px; max-width: 1600px; margin: 0 auto; }
+.lt-count { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); }
+.lt-count small { font-weight: 300; color: var(--muted); font-size: 15px; }
+
+/* Segmented controls: transaction and view */
+.seg, .views { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--tile); border: 1px solid var(--line); }
+.seg button, .views button {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent;
+  font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; transition: background .2s ease, color .2s ease;
+}
+.seg button[aria-checked="true"], .views button[aria-checked="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px -4px rgba(14, 41, 43, 0.35); }
+.views svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.seg button:focus-visible, .views button:focus-visible, .flt__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Filter buttons and their popovers */
+.flt { position: relative; }
+.flt__btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; white-space: nowrap;
+  transition: border-color .2s ease, background .2s ease;
+}
+.flt__btn:hover { border-color: #C9CED6; }
+.flt__btn.is-set { border-color: var(--accent-ink); background: var(--chip); color: var(--chip-ink); }
+.flt__btn svg { width: 16px; height: 16px; flex: none; }
+.flt__btn > span { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.flt__count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent-ink); color: #FFFFFF; font-size: 11px; display: grid; place-items: center; }
+.flt__count[hidden] { display: none; }
+
+.pop {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 40;
+  width: 280px; padding: 16px; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(14, 41, 43, 0.45);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.pop--wide { width: 360px; }
+/* Two selects side by side: wide enough for "Χωρίς όριο" and "€3.000/μήνα". Phones use a full-width sheet. */
+@media (min-width: 761px) { #pop-price { width: 340px; } }
+.pop__title { font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.pop__hint { margin: 0; font-size: 13px; color: #B42318; }
+.pop__input, .range2 select, .idform input {
+  width: 100%; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface); font-size: 14px; color: var(--ink); outline: none;
+}
+.pop__input:focus, .range2 select:focus, .idform input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 118, 124, 0.18); }
+.pop__picked { display: flex; flex-wrap: wrap; gap: 6px; }
+.pop__picked:empty { display: none; }
+
+.opts { display: flex; flex-direction: column; gap: 2px; }
+.opts button, .sugg li {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; text-align: left;
+  font-size: 14px; color: var(--ink); cursor: pointer;
+}
+.opts button:hover, .sugg li:hover, .sugg li.is-active { background: var(--tile); }
+.opts button[aria-checked="true"] { font-weight: 600; color: var(--accent-ink); }
+.opts button[aria-checked="true"]::after, .sugg li[aria-selected="true"]::after { content: "✓"; color: var(--accent-ink); font-weight: 600; }
+.opts small, .sugg small { color: var(--faint); font-size: 12px; font-weight: 400; }
+.sugg { list-style: none; margin: 0; padding: 0; max-height: 280px; overflow: auto; display: flex; flex-direction: column; gap: 2px; }
+.sugg li { flex-wrap: nowrap; }
+.sugg li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sugg__empty { padding: 8px 12px; font-size: 13px; color: var(--muted); }
+/* The area box in the AI search's look (list.js renderSugg): small labels as "Δοκίμασε:", green tags for what is
+   chosen, round buttons for the suggestions. */
+.pop__k { margin: 0; font-size: 12px; color: var(--muted); }
+.pop__k[hidden] { display: none; }
+#pop-place { gap: 12px; }
+@media (min-width: 761px) { #pop-place { width: 440px; } }
+#pop-place .pop__picked { align-items: center; }
+.sugg--pills { flex-direction: row; flex-wrap: wrap; gap: 6px; max-height: 236px; }
+.sugg--pills li {
+  justify-content: flex-start; gap: 6px; max-width: 100%; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); font-size: 13px; line-height: 1.3;
+}
+.sugg--pills li span { max-width: 220px; }
+.sugg--pills li em { flex: none; font-style: normal; font-size: 12px; color: var(--muted); }
+.sugg--pills li small { flex: none; font-size: 12px; font-weight: 600; color: var(--accent-ink); }
+.sugg--pills li:hover, .sugg--pills li.is-active { background: var(--surface); border-color: var(--accent-ink); color: var(--accent-ink); }
+.sugg--pills li[aria-selected="true"] { background: var(--chip); border-color: var(--chip); color: var(--chip-ink); }
+.sugg--pills li[aria-selected="true"]::after { font-size: 12px; }
+.sugg--pills .sugg__empty { padding: 4px 0; border: 0; border-radius: 0; cursor: default; }
+
+.range2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.range2 label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+
+.steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.steps button {
+  height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  font-size: 13px; font-weight: 500; color: var(--ink); cursor: pointer;
+}
+.steps button[aria-checked="true"] { background: var(--pin); border-color: var(--pin); color: #FFFFFF; }
+
+.check { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; padding: 4px 0; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent-ink); }
+.idform { display: flex; gap: 6px; }
+.idform button { flex: none; height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--btn); color: var(--btn-ink); font-size: 14px; font-weight: 500; cursor: pointer; }
+
+.sortsel { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.sortsel select {
+  height: 42px; padding: 0 34px 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 8 4 4 4-4' fill='none' stroke='%2314292A' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;
+}
+
+/* Active filter chips */
+.lt-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 6px 0 12px; border-radius: 999px;
+  background: var(--chip); color: var(--chip-ink); font-size: 13px; font-weight: 500; border: 0; cursor: pointer;
+}
+.chip b { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-weight: 400; font-size: 14px; line-height: 1; }
+.chip:hover b { background: rgba(29, 93, 98, 0.14); }
+.chip--clear { background: transparent; color: var(--muted); padding: 0 8px; text-decoration: underline; text-underline-offset: 3px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* ---------- AI search (demo) ---------- */
+
+.lt-ai[hidden] { display: none; }   /* off for now (RWSearch.AI_SEARCH) */
+.lt-ai { position: relative; display: flex; align-items: center; gap: 8px; max-width: 1600px; margin: 0 auto; padding-block: 12px 0; }
+.lt-ai__icon { position: absolute; left: 15px; top: 34px; transform: translateY(-50%); width: 20px; height: 20px; color: var(--accent-ink); pointer-events: none; }
+.lt-ai__icon svg { display: block; width: 20px; height: 20px; }
+.lt-ai input {
+  flex: 1; min-width: 0; max-width: 760px; height: 44px; padding: 0 16px 0 44px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); font-size: 14px; color: var(--ink); outline: none;
+}
+.lt-ai input::placeholder { color: var(--hint); }
+.lt-ai input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 118, 124, 0.18); }
+.lt-ai__go {
+  flex: none; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--btn); color: var(--btn-ink);
+  font-size: 14px; font-weight: 500; cursor: pointer; transition: filter .2s ease;
+}
+.lt-ai__go:hover { filter: brightness(1.08); }
+.lt-ai__go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lt-ai__pop {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 41; width: min(760px, 100%); padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 10px; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 24px 48px -24px rgba(14, 41, 43, 0.45);
+}
+.lt-ai__pop[hidden] { display: none; }
+.lt-ai__read { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 13px; }
+.lt-ai__read:empty { display: none; }
+.ai-k { font-weight: 500; }
+.ai-tag { padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--chip-ink); font-weight: 500; }
+.ai-n { margin-left: 4px; font-weight: 600; color: var(--accent-ink); }
+.lt-ai__examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.lt-ai__examples button {
+  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  font-size: 12px; color: var(--ink); cursor: pointer;
+}
+.lt-ai__examples button:hover { border-color: var(--accent-ink); color: var(--accent-ink); }
+.lt-ai__note { margin: 0; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.lt-ai__note b, .lt-ainote b {
+  display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 4px;
+  background: var(--ink); color: #FFFFFF; font-size: 10px; font-weight: 600; letter-spacing: 0.06em;
+}
+.lt-ainote { flex-basis: 100%; display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.lt-ainote[hidden] { display: none; }
+.lt-ainote button { flex: none; width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent; font-size: 16px; color: var(--muted); cursor: pointer; }
+.lt-ainote button:hover { background: var(--tile); }
+
+/* ---------- Quick filters and the drawer's options ---------- */
+
+.lt-quick { display: flex; flex-wrap: wrap; gap: 6px; max-width: 1600px; margin: 0 auto; padding-block: 0 8px; }
+.lt-quick:empty { display: none; }
+.opt {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 500; color: var(--ink);
+  cursor: pointer; transition: border-color .2s ease, background .2s ease;
+}
+.opt small { font-size: 11px; font-weight: 400; color: var(--faint); font-variant-numeric: tabular-nums; }
+.opt:hover:not(:disabled) { border-color: #C9CED6; }
+.opt[aria-pressed="true"] { background: var(--chip); border-color: var(--accent-ink); color: var(--chip-ink); }
+.opt[aria-pressed="true"] small { color: var(--chip-ink); }
+.opt:disabled { opacity: 0.45; cursor: not-allowed; }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Filters drawer ---------- */
+
+.has-drawer { overflow: hidden; }
+.lt-drawer { position: fixed; inset: 0; z-index: 200000; }  /* above rewize.com's header menus (100000) */
+.lt-drawer[hidden] { display: none; }
+.lt-drawer__scrim { position: absolute; inset: 0; background: rgba(14, 41, 43, 0.35); }
+.lt-drawer__panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(520px, 100%); display: flex; flex-direction: column;
+  background: var(--surface); border-radius: 24px 0 0 24px; box-shadow: -24px 0 48px -24px rgba(14, 41, 43, 0.45);
+}
+.lt-drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+.lt-drawer__head h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.lt-drawer__x { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--tile); font-size: 20px; color: var(--ink); cursor: pointer; }
+.lt-drawer__body { flex: 1; overflow-y: auto; padding: 0 24px 16px; }
+.dr-sec { padding: 18px 0; border-bottom: 1px solid var(--line); }
+#drawer-sections .dr-sec:last-child { border-bottom: 0; }
+.dr-sec h3 { margin: 0 0 12px; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.dr-sec h3 small { margin-left: 6px; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--faint); }
+.dr-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.lt-drawer__foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 24px calc(16px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line);
+}
+
+/* ---------- Results ---------- */
+
+.lt-main { max-width: 1600px; margin: 0 auto; padding-left: max(var(--gut), env(safe-area-inset-left, 0px)); padding-right: max(var(--gut), env(safe-area-inset-right, 0px)); }
+.lt-results { padding-block: 28px 64px; min-width: 0; }
+.lt-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 36px 20px; }
+.lt-cards .card .card__media, .lt-cards .card:nth-child(even) .card__media { aspect-ratio: 4 / 3; }
+.card__media img[data-thumb] { opacity: 0; }
+.card__media img { transition: opacity .3s ease, transform .6s ease; }
+.lt-cards .card { border-radius: 22px; outline: 2px solid transparent; outline-offset: 6px; transition: outline-color .2s ease; }
+.lt-cards .card.is-hot { outline-color: var(--accent); }
+.lt-cards .card { position: relative; }
+.card__link { display: block; border-radius: 22px; }
+.card__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+/* The heart, over the photo's corner (as on the property page) */
+.card__fav {
+  position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 50%; background: rgba(14, 41, 43, 0.42); color: #FFFFFF; cursor: pointer; backdrop-filter: blur(6px);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.card__fav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.card__fav:hover { transform: scale(1.06); background: rgba(14, 41, 43, 0.6); }
+.card__fav:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.card__fav[aria-pressed="true"] { color: #FF8796; }
+.card__fav[aria-pressed="true"] svg { fill: currentColor; }
+
+/* The account card, every 12th place in the grid when signed out (list.js, joinCard): the brand's dark panel,
+   #39ABB4 for the icon and the eyebrow, a white button at the bottom. As tall as the listing cards in its row. */
+.lt-join {
+  display: flex; flex-direction: column; align-items: flex-start; min-height: 100%; padding: 28px; border-radius: 22px;
+  background: var(--panel, #0E292B); color: #FFFFFF; box-shadow: 0 30px 60px -40px rgba(14, 41, 43, 0.6);
+}
+.lt-join__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(57, 171, 180, 0.16); color: #39ABB4; }
+.lt-join__icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lt-join__eyebrow { margin: 22px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #39ABB4; }
+.lt-join h3 { margin: 8px 0 0; font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+.lt-join__text { margin: 12px 0 24px; font-size: 15px; line-height: 1.55; font-weight: 300; color: rgba(255, 255, 255, 0.84); }
+.lt-join__btn {
+  align-self: stretch; margin-top: auto; height: 48px; border: 0; border-radius: 999px; background: #FFFFFF; color: #14292A;
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform .15s ease, background .2s ease;
+}
+.lt-join__btn:hover { transform: translateY(-1px); background: #E8F4F5; }
+.lt-join__btn:focus-visible { outline: 2px solid #39ABB4; outline-offset: 3px; }
+.lt-join__note { align-self: center; margin-top: 10px; font-size: 12px; color: rgba(255, 255, 255, 0.6); }
+
+/* Phone only (≤760px): buy/rent as a menu, sorting as a round button (see the media query). */
+.flt--mode, .lt-sortbtn { display: none; }
+/* Save this search: with the count, at the end of its row */
+.lt-savesearch {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; margin-left: auto; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease;
+}
+.lt-savesearch svg { width: 18px; height: 18px; fill: none; stroke: var(--accent-ink); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.lt-savesearch:hover { border-color: var(--accent); }
+.lt-savesearch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.lt-savesearch[aria-pressed="true"] { border-color: var(--chip); background: var(--chip); color: var(--chip-ink); }
+.lt-savesearch[aria-pressed="true"] svg { fill: var(--accent-ink); }
+
+/* "Save this search?": a card at the bottom right (a strip above the tab bar on phones) */
+.lt-nudge {
+  position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 360px; max-width: calc(100vw - 32px);
+  display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; padding: 20px 20px 18px;
+  border: 1px solid var(--line); border-radius: 24px; background: var(--surface);
+  box-shadow: 0 24px 48px -24px rgba(14, 43, 41, 0.45); animation: lt-nudge-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lt-nudge[hidden] { display: none; }
+@keyframes lt-nudge-in { from { opacity: 0; transform: translateY(16px); } }
+.lt-nudge__icon { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--chip); }
+.lt-nudge__icon svg { width: 20px; height: 20px; fill: none; stroke: var(--accent-ink); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.lt-nudge__title { margin: 2px 28px 4px 0; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.lt-nudge__text { margin: 0; font-size: 14px; font-weight: 300; line-height: 1.5; color: var(--ink-soft); }
+.lt-nudge__what { grid-column: 1 / -1; display: flex; flex-wrap: wrap; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.lt-nudge__what span + span::before { content: '·'; margin: 0 6px; }
+.lt-nudge__actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.lt-nudge__actions .btn { height: 44px; padding: 0 20px; font-size: 14px; }
+.lt-nudge__later { height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; }
+.lt-nudge__later:hover { background: var(--tile); }
+.lt-nudge__x { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; font-size: 20px; line-height: 1; color: var(--muted); cursor: pointer; }
+.lt-nudge__x:hover { background: var(--tile); color: var(--ink); }
+.lt-nudge button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .lt-nudge { animation: none; } }
+
+.lt-toast { position: fixed; left: 50%; bottom: 32px; z-index: 100001; transform: translateX(-50%); display: flex; width: max-content; align-items: center; gap: 16px; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 16px; background: #14292A; color: #FFFFFF; font-size: 14px; box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.4); }
+.lt-toast[hidden] { display: none; }
+.lt-toast a { flex: none; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font-weight: 600; color: #FFFFFF; }
+.lt-empty { padding: 72px 16px; text-align: center; }
+.lt-empty h2 { margin: 0 0 8px; font-size: 24px; font-weight: 500; }
+.lt-empty p { margin: 0 0 24px; color: var(--muted); }
+.more[hidden], .lt-empty[hidden] { display: none; }
+
+.lt-map { display: none; }
+
+/* ---------- Split view: cards on the left, map on the right ---------- */
+
+.view-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; max-width: none; }
+.view-split .lt-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 28px 16px; }
+.view-split .lt-map {
+  display: block; position: sticky; top: calc(var(--tb, 120px) + var(--hdr, 0px)); height: calc(100vh - var(--tb, 120px)); transition: top .3s ease;
+  margin-right: calc(-1 * max(var(--gut), env(safe-area-inset-right, 0px)));
+}
+
+#map { position: absolute; inset: 0; background: var(--sea); }
+.leaflet-container { font-family: "Geologica", system-ui, sans-serif; background: var(--sea); }
+.leaflet-control-zoom a { color: var(--ink) !important; }
+.leaflet-bar { border: 1px solid var(--line) !important; border-radius: 12px !important; overflow: hidden; box-shadow: 0 10px 24px -14px rgba(14, 41, 43, 0.5) !important; }
+.leaflet-top.leaflet-right { top: 8px; right: 8px; }
+
+.lt-map__follow {
+  position: absolute; top: 16px; left: 16px; z-index: 500;
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 24px -14px rgba(14, 41, 43, 0.5);
+  font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.lt-map__follow input { width: 16px; height: 16px; accent-color: var(--accent-ink); }
+
+/* Map markers: one per prefecture, municipality or area, depending on zoom. */
+.pin { background: none; border: 0; }
+.pin__b {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transform: translate(-50%, -50%);
+  height: 30px; padding: 0 12px; border-radius: 999px; background: var(--pin); color: var(--pin-ink);
+  font-size: 12px; font-weight: 500; box-shadow: 0 8px 18px -8px rgba(14, 41, 43, 0.7); cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.pin__b b { font-weight: 700; }
+.pin__b em { font-style: normal; font-weight: 300; opacity: 0.85; }
+.pin--group .pin__b { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.pin--group .pin__b b { color: var(--accent-ink); }
+.pin.is-hot .pin__b, .pin__b:hover { background: var(--pin-hot); color: #FFFFFF; transform: translate(-50%, -50%) scale(1.06); }
+.pin.is-hot .pin__b b, .pin__b:hover b { color: #FFFFFF; }
+.pin.is-sel .pin__b { background: var(--pin-hot); color: #FFFFFF; box-shadow: 0 0 0 4px rgba(37, 118, 124, 0.3), 0 8px 18px -8px rgba(14, 41, 43, 0.7); }
+.pin.is-sel .pin__b b { color: #FFFFFF; }
+
+/* Drawing an area (list.js): the pen button, the hint while drawing, the shape and its handles. */
+.lt-draw {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; margin-top: 10px !important; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 500;
+  box-shadow: 0 10px 24px -14px rgba(14, 41, 43, 0.5); cursor: pointer;
+}
+.lt-draw svg { width: 18px; height: 18px; fill: none; stroke: var(--accent-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lt-draw[aria-pressed="true"] { background: var(--pin-hot); border-color: var(--pin-hot); color: #FFFFFF; }
+.lt-draw[aria-pressed="true"] svg { stroke: #FFFFFF; }
+.is-drawing .leaflet-grab, .is-drawing .leaflet-interactive.lt-vx--first { cursor: crosshair; }
+.is-drawing .lt-layer { opacity: 0; pointer-events: none; }
+
+/* Satellite (list.js setSat): a button under the pen, Esri's credit at the bottom right while it shows. */
+.lt-layer {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; margin-top: 10px !important; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 500;
+  box-shadow: 0 10px 24px -14px rgba(14, 41, 43, 0.5); cursor: pointer;
+}
+.lt-layer svg { width: 18px; height: 18px; fill: none; stroke: var(--accent-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lt-layer[aria-pressed="true"] { background: var(--pin); border-color: var(--pin); color: #FFFFFF; }
+.lt-layer[aria-pressed="true"] svg { stroke: #FFFFFF; }
+.lt-layer:focus-visible, .lt-draw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lt-attr { position: absolute; right: 6px; bottom: 4px; z-index: 550; padding: 1px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.72); color: #3A4148; font-size: 10px; pointer-events: none; }
+.lt-attr[hidden] { display: none; }
+.is-sat { background: #1D2B2C; }
+.is-drawing .pin, .is-drawing .lt-map__follow { pointer-events: none; }
+.is-drawing .lt-map__follow { opacity: 0; }
+.lt-drawhint {
+  position: absolute; top: 16px; left: 50%; translate: -50% 0; z-index: 650; display: flex; align-items: center; gap: 12px;
+  width: max-content; max-width: calc(100% - 140px); padding: 8px 8px 8px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 12px 28px -14px rgba(14, 41, 43, 0.55); font-size: 14px; font-weight: 500;
+}
+.lt-drawhint[hidden] { display: none; }
+.lt-drawhint button { flex: none; height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--tile); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.lt-vx::before {
+  content: ""; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; box-sizing: border-box;
+  border-radius: 50%; border: 2px solid #25767C; background: #FFFFFF; cursor: grab;
+}
+.lt-vx--mid::before { left: -5px; top: -5px; width: 10px; height: 10px; border-width: 1.5px; opacity: 0.85; }
+.lt-vx--first::before { left: -11px; top: -11px; width: 22px; height: 22px; border: 3px solid #FFFFFF; background: #25767C; box-shadow: 0 2px 8px rgba(14, 41, 43, 0.4); }
+.lt-shape-x button {
+  position: absolute; left: 6px; top: -46px; width: 36px; height: 36px; border-radius: 50%; border: 2px solid #FFFFFF;
+  background: #0E292B; color: #FFFFFF; font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 0 6px 16px -6px rgba(14, 41, 43, 0.6);
+}
+
+.btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+/* Property card at the bottom of the map (list.js, showHome): a pin, or the whole map, with one listing. */
+.lt-homecard {
+  position: absolute; left: 16px; bottom: 16px; z-index: 600; width: min(400px, calc(100% - 32px));
+  display: flex; align-items: center; border-radius: 20px; background: var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 24px 48px -20px rgba(14, 41, 43, 0.6); animation: lt-home-in 0.22s ease-out;
+}
+.lt-homecard[hidden] { display: none; }
+.hc__link { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 20px; color: var(--ink); }
+.hc__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hc__link img { flex: none; width: 104px; height: 84px; border-radius: 14px; object-fit: cover; background: var(--tile); }
+.hc__body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hc__body > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hc__body .card__price { margin: 0; font-size: 17px; }
+.hc__body .card__ppsqm { display: none; }
+.hc__body .card__title { margin: 0; font-size: 14px; }
+.hc__body .card__area { margin: 0; font-size: 13px; }
+.hc__est { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.hc__est::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px dashed var(--accent-ink); }
+.hc__one { flex: 1; min-width: 0; display: flex; align-items: center; }
+/* Several (a merged pin at the closest zoom): a row to swipe, each nearly the card's width. */
+.lt-homecard.is-many { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.lt-homecard.is-many::-webkit-scrollbar { display: none; }
+.lt-homecard.is-many .hc__one { flex: 0 0 88%; scroll-snap-align: start; }
+.lt-homecard.is-many .hc__one + .hc__one { border-left: 1px solid var(--line); }
+.hc__fav {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-right: 10px; padding: 0;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.hc__fav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.hc__fav[aria-pressed="true"] { color: var(--accent-ink); }
+.hc__fav[aria-pressed="true"] svg { fill: currentColor; }
+.hc__fav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@keyframes lt-home-in { from { opacity: 0; translate: 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .lt-homecard { animation: none; } }
+
+/* Phone and tablet: the split view becomes list or map, switched by a floating button. */
+.lt-mapswitch {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 45;
+  display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; border: 0;
+  background: var(--pin); color: #FFFFFF; font-size: 15px; font-weight: 500; cursor: pointer;
+  box-shadow: 0 16px 32px -14px rgba(14, 41, 43, 0.7);
+}
+.lt-mapswitch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.lt-mapswitch[hidden] { display: none; }
+
+@media (max-width: 1100px) {
+  .lt-bar__end { margin-left: 0; width: 100%; justify-content: space-between; }
+  .view-split { grid-template-columns: minmax(0, 1fr); }
+  .view-split .lt-map { display: none; }
+  .view-split.is-mapmode .lt-results { display: none; }
+  /* Under the map's buttons there is no room at the top: the hint sits above the map/list button. */
+  .lt-nudge { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }  /* clear of the map/list button */
+  .lt-homecard { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }  /* above the map/list button */
+  .lt-drawhint { top: auto; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); max-width: calc(100% - 32px); border-radius: 18px; font-size: 13px; line-height: 1.35; }
+  .view-split.is-mapmode .lt-map { display: block; height: calc(100vh - var(--tb, 120px)); margin-inline: calc(-1 * max(var(--gut), env(safe-area-inset-left, 0px))) calc(-1 * max(var(--gut), env(safe-area-inset-right, 0px))); }
+}
+
+@media (max-width: 760px) {
+  /* One swipeable row of filters; sort and view sit at its end. Popovers become bottom sheets. */
+  .lt-bar { gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 10px 6px;
+    margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); }
+  .lt-bar::-webkit-scrollbar { display: none; }
+  .lt-bar > * { flex: none; }
+  .lt-bar__end { width: auto; margin-left: 0; }
+  .lt-sub { padding-block: 2px 10px; }
+  /* One row of filters: Filters, buy/rent, area, price, bedrooms, category. The quick filters (parking, lift…)
+     live in the Filters drawer; sort and Save search are round buttons beside the count; no view switch
+     (the floating Map button does that). */
+  .seg, .lt-bar__end, .lt-quick { display: none !important; }
+  .flt--mode { display: block; order: -2; }
+  #filters-btn { order: -3; }
+  .flt--place { order: -1; }
+  .flt--cat { order: 1; }
+  .lt-bar { padding-block: 10px 8px; }
+  .lt-sub { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+  .lt-sub > .lt-count { grid-area: 1 / 1; }
+  .lt-sub > .lt-sortbtn { grid-area: 1 / 2; }
+  .lt-sub > .lt-savesearch { grid-area: 1 / 3; }
+  .lt-sub > .lt-chips, .lt-sub > .lt-ainote { grid-column: 1 / -1; }
+  .lt-sub > .lt-chips:empty { display: none; }
+  .lt-sortbtn, .lt-savesearch {
+    position: relative; display: grid; place-items: center; width: 42px; height: 42px; margin: 0; padding: 0;
+    border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink);
+  }
+  .lt-sortbtn svg { width: 20px; height: 20px; fill: none; stroke: var(--accent-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .lt-sortbtn select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+  .lt-sortbtn.is-set { border-color: var(--accent-ink); background: var(--chip); }
+  .lt-sortbtn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .lt-savesearch svg { width: 20px; height: 20px; }
+  .lt-savesearch span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lt-nudge { left: 16px; right: 16px; width: auto; max-width: none; padding: 16px 16px 14px; border-radius: 20px; grid-template-columns: 36px 1fr; column-gap: 12px; }
+  .lt-nudge__icon { width: 36px; height: 36px; grid-row: auto; }
+  .lt-nudge__title { align-self: center; margin: 0 28px 0 0; font-size: 15px; }
+  .lt-nudge__text { display: none; }
+  .lt-nudge__what { margin-top: 10px; }
+  .lt-nudge__actions { margin-top: 12px; }
+  .lt-nudge__actions .btn { flex: 1; }
+  .flt__btn { height: 38px; padding: 0 12px; font-size: 13px; }
+  .seg button, .views button { height: 32px; padding: 0 12px; font-size: 13px; }
+  .views span { display: none; }
+  .sortsel span { display: none; }
+  .pop, .pop--wide { position: fixed; left: 12px; right: 12px; top: auto; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; max-height: 70vh; overflow: auto; }
+  .lt-count { font-size: 16px; }
+  .lt-ai { padding-block: 10px 0; }
+  .lt-ai__icon { top: 32px; }
+  .lt-ai__go { padding: 0 14px; }
+  .lt-quick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); }
+  .lt-quick::-webkit-scrollbar { display: none; }
+  .lt-quick > * { flex: none; }
+  .lt-drawer__panel { width: 100%; border-radius: 0; }
+  /* The slim bar that stays when the filters have scrolled away (list.js). */
+  .lt-mini {
+    position: fixed; left: 50%; top: 8px; z-index: 40; translate: -50% 0; display: inline-flex; align-items: center; gap: 8px;
+    max-width: calc(100vw - 32px); height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 94%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: 0 10px 24px -14px rgba(14, 41, 43, 0.45); color: var(--ink); font: inherit; font-size: 14px; font-weight: 500;
+    white-space: nowrap; cursor: pointer; transition: top 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: lt-mini-in 0.2s ease;
+  }
+  .lt-mini[hidden] { display: none; }
+  .lt-mini span { overflow: hidden; text-overflow: ellipsis; }
+  .lt-mini svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--accent-ink); stroke-width: 2; stroke-linecap: round; }
+}
+@keyframes lt-mini-in { from { opacity: 0; translate: -50% -8px; } }
+
+/* ---------- Phone: the map over the whole screen (list.js, html.lt-mapfull) ----------
+   The map covers the app bar and the tab bar. On top a bar of its own: back to the list, the count and
+   the filters. At the bottom, in reach of the thumb: the pen (draw with the finger) and the list button.
+   The `html.lt-mapfull` selectors outweigh app.css's !important rules for the same elements. */
+.lt-maptop { display: none; }
+@media (max-width: 760px) {
+  html.lt-mapfull, html.lt-mapfull body { overflow: hidden; overscroll-behavior: none; }
+  html.lt-mapfull .app-bar, html.lt-mapfull .app-tabs, html.lt-mapfull .lt-nudge, html.lt-mapfull .lt-mini { display: none !important; }
+  html.lt-mapfull .view-split.is-mapmode .lt-map { position: fixed !important; inset: 0; z-index: 9500; height: 100dvh !important; margin: 0 !important; }
+
+  html.lt-mapfull .lt-maptop {
+    position: absolute; z-index: 700; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 12px; right: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .lt-maptop > * {
+    flex: none; height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink);
+    box-shadow: 0 10px 24px -14px rgba(14, 41, 43, 0.5); font: inherit; font-size: 14px; font-weight: 500;
+  }
+  .lt-maptop svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .lt-maptop__back { display: grid; place-items: center; width: 44px; padding: 0; cursor: pointer; }
+  .lt-maptop__back svg { width: 22px; height: 22px; stroke-width: 2; }
+  .lt-maptop__count { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 0 12px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .lt-maptop__flt { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; cursor: pointer; }
+  .lt-maptop__flt svg { stroke: var(--accent-ink); }
+
+  /* Under the bar: "search as I move the map" (left), satellite (right), the hint while drawing. */
+  html.lt-mapfull .lt-map__follow { top: calc(env(safe-area-inset-top, 0px) + 64px); left: 12px; }
+  html.lt-mapfull .lt-layer {
+    position: fixed; top: calc(env(safe-area-inset-top, 0px) + 64px); right: 12px; margin: 0 !important;
+    width: 44px; height: 44px; padding: 0; justify-content: center;
+  }
+  html.lt-mapfull .lt-layer span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html.lt-mapfull .lt-attr { bottom: calc(env(safe-area-inset-bottom, 0px) + 2px); }
+  html.lt-mapfull .lt-drawhint { top: calc(env(safe-area-inset-top, 0px) + 64px); bottom: auto; max-width: calc(100% - 24px); }
+  /* Two fingers zoom: no +/- buttons. The pen and the list button sit at the bottom. */
+  html.lt-mapfull .leaflet-control-zoom { display: none; }
+  html.lt-mapfull .lt-draw {
+    position: fixed; left: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); margin: 0 !important;
+    height: 48px; padding: 0 18px; font-size: 15px; box-shadow: 0 16px 32px -14px rgba(14, 41, 43, 0.6);
+  }
+  html.lt-mapfull .lt-mapswitch {
+    left: auto; right: 12px; transform: none; z-index: 9600;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px) !important; height: 48px !important; padding: 0 20px !important; font-size: 15px !important;
+  }
+  /* With a shape on the map the pen is only its icon: the list button says how many listings it holds. */
+  html.lt-mapfull .has-shape .lt-draw { width: 48px; padding: 0; justify-content: center; }
+  html.lt-mapfull .has-shape .lt-draw span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* The property card sits above the pen and the list button. */
+  html.lt-mapfull .lt-homecard { left: 12px; right: 12px; width: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); }
+  /* While a finger draws, the page must not scroll or pull to refresh. */
+  .is-freehand .leaflet-container { touch-action: none !important; cursor: crosshair; }
+}

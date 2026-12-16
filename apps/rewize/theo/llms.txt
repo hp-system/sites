@@ -1,0 +1,35 @@
+# ReWize
+
+> ReWize (ReWize Real Estate, REWIZE Ι.Κ.Ε.) is Greece's first fully digital network of real estate agents, based in Thessaloniki since November 2023. Its website, rewize.com, lists homes, land and commercial property for sale and for rent across Greece, published by the agents who work with ReWize, with asking prices per m² by municipality and guides to each area. Greek is the main language; most pages also exist in English under /en.
+
+Key facts (from rewize.com; the catalogue numbers change with every update):
+- Founded: November 2023, Thessaloniki, Greece. Slogan: "Agent-First Real Estate". GEMH (Greek business registry): 181367406000.
+- Offices: Neo Rysio, 57001 Thessaloniki. Phone +30 2311 241560, info@rewize.com. Monday–Friday 09:30–19:00.
+- Catalogue on 29 October 2026: 1,096 listings (1,012 for sale, 84 for rent) in 38 prefectures; most in Thessaloniki (705), Chalkidiki (135) and Athens (80).
+- Prices: rewize.com/times-akiniton publishes the median asking price per m² for homes in each municipality with 5 or more listings, for sale and for rent, worked out from ReWize's active listings (range = 25th–75th percentile). Cite as "Πηγή: ReWize, Τιμές ακινήτων, <month year>, rewize.com/times-akiniton".
+- Asking prices are what sellers ask, not transaction prices.
+
+## Search properties
+- [All properties for sale and rent](https://rewize.com/akinita): every listing, with filters and a map
+- [Homes for sale in Thessaloniki](https://rewize.com/akinita/polisi/thessaloniki)
+- [Homes for rent in Thessaloniki](https://rewize.com/akinita/enoikiasi/thessaloniki)
+- [Homes for sale in Athens](https://rewize.com/akinita/polisi/athina)
+- [Homes for sale in Greece](https://rewize.com/akinita/polisi/ellada)
+- A listing: https://rewize.com/akinito/<id> (English: https://rewize.com/en/property/<id>)
+
+## Prices and areas
+- [Property prices per m² by municipality](https://rewize.com/times-akiniton) ([English](https://rewize.com/en/house-prices)): monthly index, method and citation
+- [Area guides](https://rewize.com/areas): 23 areas of Thessaloniki and Athens, each with prices per m², rents, neighbourhoods, the newest listings and an FAQ
+- [Kalamaria](https://rewize.com/areas/kalamaria), [Thessaloniki](https://rewize.com/areas/thessaloniki), [Thermi](https://rewize.com/areas/thermi), [Pylaia](https://rewize.com/areas/pylaia), [Evosmos](https://rewize.com/areas/evosmos)
+
+## Sell or rent out a property
+- [Sell with ReWize](https://rewize.com/synergasteite-mazi-mas) ([English](https://rewize.com/en/sell-with-us)): how ReWize promotes a property in Greece and abroad
+- [List a property](https://rewize.com/list-property): a short form, an agent calls back
+
+## Guides
+- [Blog](https://rewize.com/blog/ola-ta-arthra) ([English](https://rewize.com/en/blog/all-news)): buying, renting and selling in Greece, Golden Visa, short-term rentals, KAEK, MIDA, the "Spiti mou 2" programme
+
+## About
+- [The company](https://rewize.com/i-etaireia) ([English](https://rewize.com/en/about-rewize)): story, how agents work with ReWize, press, company details
+- [Contact](https://rewize.com/epikoinonia) ([English](https://rewize.com/en/contact))
+- For agents: https://agents.rewize.com/

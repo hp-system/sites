@@ -1,0 +1,86 @@
+/* Sign-in and sign-up (auth.js): the dialog, the login page's card, the signed-in line in the
+   user menu, and the toast. Uses the site's tokens (styles.css). */
+
+.au { width: min(440px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: 0; border: 0; border-radius: 28px; background: var(--surface, #FFFFFF); color: var(--ink, #14292A); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.45); overflow: auto; }
+.au::backdrop { background: rgba(14, 41, 43, 0.55); backdrop-filter: blur(2px); }
+.au[open] { animation: au-in .2s ease; }
+@keyframes au-in { from { opacity: 0; transform: translateY(12px); } }
+.au-card { position: relative; padding: 28px 28px 22px; }
+.au-x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--tile, #F5F6F8); font-size: 22px; line-height: 1; color: var(--ink-soft); cursor: pointer; }
+.au-x:hover { background: var(--line, #E7E9EE); }
+
+/* ---------- The steps ---------- */
+
+.au-body, #auth-page { display: flex; flex-direction: column; gap: 14px; }
+.au-head { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.au-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--chip, #E9F1F2); color: var(--accent-ink, #25767C); }
+.au-icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.au-head h2 { margin: 4px 0 0; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+.au-head p { margin: 0; max-width: 34ch; font-size: 14.5px; line-height: 1.5; color: var(--muted, #6B7280); }
+.au-head p b { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.au-back { align-self: flex-start; margin: -6px 0 -4px; padding: 6px 0; border: 0; background: none; font-size: 14px; color: var(--muted); cursor: pointer; }
+.au-back:hover { color: var(--ink); }
+
+.au-providers { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.au-provider { display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border-radius: 999px; border: 1px solid var(--line, #E7E9EE); background: var(--surface, #FFFFFF); font-size: 15px; font-weight: 500; color: var(--ink); cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.au-provider:hover { background: var(--tile, #F5F6F8); border-color: var(--faint, #9CA3AF); }
+.au-provider svg { width: 20px; height: 20px; flex: none; }
+.au-provider.is-busy { opacity: 0.6; cursor: progress; }
+.au-or { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+.au-or::before, .au-or::after { content: ""; flex: 1; height: 1px; background: var(--line, #E7E9EE); }
+
+.au-form { display: flex; flex-direction: column; gap: 8px; }
+.au-label { margin-top: 4px; font-size: 14px; font-weight: 500; }
+.au-input, .au-tel { height: 52px; border-radius: 14px; border: 1px solid var(--line, #E7E9EE); background: var(--surface, #FFFFFF); font-size: 16px; color: var(--ink); }
+.au-input { width: 100%; padding: 0 16px; }
+.au-input:focus, .au-tel:focus-within, .au-code:focus { outline: none; border-color: var(--accent, #25767C); box-shadow: 0 0 0 3px rgba(37, 118, 124, 0.18); }
+.au-input[aria-invalid="true"], .au-tel:has([aria-invalid="true"]), .au-code[aria-invalid="true"] { border-color: #B42318; }
+.au-input::placeholder, .au-tel input::placeholder { color: var(--hint, #8B929E); }
+.au-tel { display: flex; overflow: hidden; }
+.au-tel select { flex: none; width: 132px; padding: 0 6px 0 12px; border: 0; border-right: 1px solid var(--line); background: var(--tile, #F5F6F8); font-size: 14px; color: var(--ink); }
+.au-tel input { flex: 1; min-width: 0; padding: 0 14px; border: 0; background: none; font-size: 16px; font-variant-numeric: tabular-nums; outline: none; }
+.au-pass { position: relative; }
+.au-pass .au-input { padding-right: 96px; }
+.au-pass button { position: absolute; top: 8px; right: 8px; height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--tile); font-size: 13px; color: var(--ink-soft); cursor: pointer; }
+
+/* The code: one field, so pasting it and the phone's own autofill both work. */
+.au-code { width: 100%; height: 64px; padding: 0 0 0 0.5em; border: 1px solid var(--line, #E7E9EE); border-radius: 16px; background: var(--surface, #FFFFFF); font-size: 28px; font-weight: 600; letter-spacing: 0.5em; font-variant-numeric: tabular-nums; color: var(--ink); text-align: center; }
+.au-code::placeholder { color: var(--hint, #8B929E); }
+
+.au-error { margin: 0; font-size: 13.5px; line-height: 1.45; color: #B42318; }
+.au-error[hidden] { display: none; }
+.au-check { display: flex; align-items: flex-start; gap: 10px; margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); cursor: pointer; }
+.au-check input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--btn, #25767C); }
+.au-btn { display: flex; align-items: center; justify-content: center; height: 52px; margin-top: 8px; border: 0; border-radius: 999px; background: var(--btn, #25767C); color: var(--btn-ink, #FFFFFF); font-size: 16px; font-weight: 500; text-decoration: none; cursor: pointer; transition: filter .2s ease; }
+.au-btn:hover { filter: brightness(1.08); }
+.au-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+.au-links button { padding: 4px 0; border: 0; background: none; font-size: 14px; color: var(--accent-ink, #25767C); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.au-links button:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+.au-fine { margin: 0; font-size: 12.5px; line-height: 1.5; text-align: center; color: var(--muted); }
+.au-fine a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+.au-demo { margin: 2px 0 0; padding: 8px 12px; border-radius: 12px; border: 1px dashed var(--line); font-size: 12px; line-height: 1.5; color: var(--muted); }
+.au .sr-only, #auth-page .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Signed-in line in the header's user menu ---------- */
+
+.au-who { display: flex; flex-direction: column; gap: 1px; padding: 10px 16px 12px; border-bottom: 1px solid #E5E7EB; font-size: 13px; line-height: 1.35; color: var(--muted, #5F6673); }
+.au-who b { font-size: 14px; font-weight: 600; color: #14292A; }
+.au-who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.au-who[hidden] { display: none; }
+
+/* ---------- Toast ---------- */
+
+.au-toast { position: fixed; left: 50%; bottom: 32px; z-index: 100001; transform: translateX(-50%); display: flex; width: max-content; align-items: center; gap: 16px; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 16px; background: var(--ink, #14292A); color: #FFFFFF; font-size: 14px; box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.4); }
+.au-toast[hidden] { display: none; }
+.au-toast a { flex: none; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font-weight: 600; color: #FFFFFF; }
+
+/* ---------- Phones: a sheet from the bottom ---------- */
+
+@media (max-width: 560px) {
+  .au { width: 100vw; max-width: 100vw; max-height: 92svh; margin: auto 0 0; border-radius: 24px 24px 0 0; }
+  .au[open] { animation: au-up .25s ease; }
+  @keyframes au-up { from { transform: translateY(40px); opacity: 0; } }
+  .au-card { padding: 24px 20px calc(20px + env(safe-area-inset-bottom)); }
+  .au-head h2 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .au[open] { animation: none; } }

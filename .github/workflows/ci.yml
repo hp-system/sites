@@ -34,3 +34,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t hp-site-ci apps/hp
+  # ReWize (D-20261211-SS-1): Theo's copy must be unchanged, and the image must build from its own folder.
+  rewize-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node apps/rewize/scripts/check-theo.mjs
+      - run: docker build -t rewize-site-ci apps/rewize

@@ -1,0 +1,114 @@
+/* The chat button on every page and its window (chat.js). The brand green for the button and the visitor's
+   messages; the window's head on the dark panel, where #39ABB4 may be used. Desktop: a 380px window above the
+   button, bottom right. Phones: the button above the tab bar, the window full screen. */
+
+.rwc-launch {
+  position: fixed; right: 24px; bottom: 24px; z-index: 9500; display: grid; place-items: center;
+  width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: #25767C; color: #FFFFFF; box-shadow: 0 16px 34px -12px rgba(14, 41, 43, 0.6);
+  transition: transform .2s ease, background .2s ease;
+}
+.rwc-launch:hover { transform: translateY(-2px); background: #1F666B; }
+.rwc-launch:focus-visible { outline: 3px solid #25767C; outline-offset: 4px; }
+.rwc-launch svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rwc-launch[aria-expanded="true"] svg { opacity: .9; }
+.rwc-launch__dot { position: absolute; top: 6px; right: 6px; width: 14px; height: 14px; border-radius: 50%; background: #FF6B6B; border: 2px solid #FFFFFF; }
+.rwc-launch__dot[hidden] { display: none; }
+/* Room for it: the homepage's "back to top" goes above it, the list's save-search card too. */
+.toTop { bottom: 100px !important; }
+.lt-nudge { bottom: 100px !important; }
+
+.rwc {
+  position: fixed; right: 24px; bottom: 96px; z-index: 9500; display: flex; flex-direction: column;
+  width: 380px; height: min(620px, calc(100vh - 120px)); overflow: hidden; border-radius: 24px;
+  background: var(--surface, #FFFFFF); border: 1px solid var(--line, #E7E9EE);
+  box-shadow: 0 30px 70px -24px rgba(14, 41, 43, 0.45); animation: rwc-in .22s cubic-bezier(.2, .8, .2, 1);
+}
+.rwc[hidden] { display: none; }
+@keyframes rwc-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .rwc { animation: none; } .rwc-launch { transition: none; } }
+
+.rwc__head {
+  display: flex; align-items: center; gap: 12px; padding: 16px 14px 16px 18px; color: #FFFFFF;
+  background: linear-gradient(160deg, #0E292B 0%, #134144 100%);
+}
+.rwc__head > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rwc__head b { font-size: 16px; font-weight: 600; line-height: 1.2; }
+.rwc__head small { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255, 255, 255, 0.75); }
+.rwc__avatar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(57, 171, 180, 0.2); color: #39ABB4; font-size: 14px; font-weight: 600; }
+.rwc__avatar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.rwc__ai { padding: 1px 6px; border-radius: 6px; background: #39ABB4; color: #0E292B; font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+.rwc__x { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #FFFFFF; cursor: pointer; }
+.rwc__x:hover { background: rgba(255, 255, 255, 0.2); }
+.rwc__x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* Desktop: the QR to carry on from the phone. */
+.rwc__carry { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-bottom: 1px solid var(--line, #E7E9EE); background: color-mix(in srgb, #25767C 6%, var(--surface, #FFFFFF)); }
+.rwc__qr { flex: none; display: grid; place-items: center; width: 76px; height: 76px; padding: 6px; border-radius: 12px; background: #FFFFFF; border: 1px solid var(--line, #E7E9EE); }
+.rwc__qr svg { width: 100%; height: 100%; }
+.rwc__qr.is-off { display: none; }
+.rwc__carry p { margin: 0; display: flex; flex-direction: column; gap: 3px; }
+.rwc__carry b { font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--ink, #14292A); }
+.rwc__carry span { font-size: 12px; line-height: 1.45; color: var(--ink-soft, #2C484A); }
+/* Phones: the button to the app instead. */
+.rwc__app {
+  display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 16px 0; height: 44px; border-radius: 999px;
+  border: 1px solid #25767C; background: var(--surface, #FFFFFF); color: #25767C; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.rwc__app svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.rwc-soon { margin: 8px 16px 0; padding: 10px 12px; border-radius: 12px; background: var(--chip, #EEF3F3); font-size: 13px; line-height: 1.45; color: var(--ink-soft, #2C484A); }
+
+.rwc__msgs { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 16px; list-style: none; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+.rwc-msg { max-width: 86%; }
+.rwc-msg p { margin: 0; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rwc-msg--ai p, .rwc-msg--agent p { background: var(--chip, #EEF3F3); color: var(--ink, #14292A); border-bottom-left-radius: 6px; }
+.rwc-msg--me { align-self: flex-end; }
+.rwc-msg--me p { background: #25767C; color: #FFFFFF; border-bottom-right-radius: 6px; }
+.rwc-msg a { color: #25767C; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.rwc-typing { display: flex; gap: 4px; padding: 14px; border-radius: 16px; background: var(--chip, #EEF3F3); width: fit-content; }
+.rwc-typing i { width: 7px; height: 7px; border-radius: 50%; background: #25767C; opacity: .4; animation: rwc-dot 1s infinite; }
+.rwc-typing i:nth-child(2) { animation-delay: .15s; }
+.rwc-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes rwc-dot { 50% { opacity: 1; transform: translateY(-2px); } }
+
+/* After the first answer: the mobile, then the SMS code. */
+.rwc-card { padding: 14px; border-radius: 16px; border: 1px solid var(--line, #E7E9EE); background: var(--surface, #FFFFFF); box-shadow: 0 12px 28px -22px rgba(14, 41, 43, 0.5); }
+.rwc-card p { margin: 0 0 10px; display: flex; flex-direction: column; gap: 3px; }
+.rwc-card b { font-size: 14px; font-weight: 600; color: var(--ink, #14292A); }
+.rwc-card p > span { font-size: 13px; line-height: 1.45; color: var(--ink-soft, #2C484A); }
+.rwc-card__row { display: flex; gap: 8px; }
+.rwc-card__row input { flex: 1; min-width: 0; height: 42px; padding: 0 12px; border: 1px solid var(--line, #E7E9EE); border-radius: 12px; font: inherit; font-size: 15px; background: var(--surface, #FFFFFF); color: var(--ink, #14292A); }
+.rwc-card__row input:focus { outline: 2px solid #25767C; outline-offset: 1px; }
+.rwc-card__row .btn { height: 42px; padding: 0 16px; font-size: 14px; }
+.rwc-card__err { display: block; margin-top: 6px; font-size: 13px; font-style: normal; color: #B42318; }
+.rwc-card__err[hidden] { display: none; }
+.rwc-card__later { margin-top: 8px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; color: var(--ink-soft, #2C484A); text-decoration: underline; cursor: pointer; }
+
+.rwc__chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 10px; }
+.rwc__chips button { padding: 7px 12px; border: 1px solid #25767C; border-radius: 999px; background: var(--surface, #FFFFFF); color: #25767C; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.rwc__chips button:hover { background: #25767C; color: #FFFFFF; }
+
+.rwc__form { display: flex; align-items: flex-end; gap: 8px; margin: 0 12px; padding: 8px 8px 8px 14px; border: 1px solid var(--line, #E7E9EE); border-radius: 20px; background: var(--surface, #FFFFFF); }
+.rwc__form:focus-within { border-color: #25767C; }
+.rwc__form textarea { flex: 1; min-height: 24px; max-height: 120px; padding: 6px 0; border: 0; outline: 0; resize: none; font: inherit; font-size: 15px; line-height: 1.45; background: transparent; color: var(--ink, #14292A); }
+.rwc__form button { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: #25767C; color: #FFFFFF; cursor: pointer; }
+.rwc__form button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.rwc__fine { margin: 6px 16px 12px; font-size: 11px; line-height: 1.4; color: var(--ink-soft, #2C484A); text-align: center; }
+
+/* Phones: the button above the tab bar (and the property page's contact bar), the window full screen. */
+@media (max-width: 760px) {
+  .rwc-launch { right: 16px; bottom: calc(var(--app-tab-now, var(--app-tab, 0px)) + 16px); width: 54px; height: 54px; transition: bottom .25s ease, transform .2s ease; }
+  body:has(#pp-bar:not(:empty)) .rwc-launch { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  html.lt-mapfull .rwc-launch, body:has(.lt-nudge:not([hidden])) .rwc-launch, html.rwc-open .rwc-launch { opacity: 0; pointer-events: none; }
+  .toTop { bottom: calc(var(--app-tab-now, var(--app-tab, 0px)) + 84px) !important; }
+  .lt-nudge { bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important; }
+  .rwc {
+    inset: 0; width: auto; height: auto; border-radius: 0; border: 0; z-index: 10050;
+    padding-bottom: env(safe-area-inset-bottom, 0px); animation-name: rwc-up;
+  }
+  .rwc__head { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+  .rwc-msg { max-width: 88%; }
+  .rwc__form textarea { font-size: 16px; }   /* no zoom on focus in iOS Safari */
+  html.rwc-open { overflow: hidden; }
+}
+@keyframes rwc-up { from { transform: translateY(24px); opacity: 0; } }

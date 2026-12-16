@@ -35,10 +35,11 @@ export interface Catalog {
 let cat: Catalog | null = null;
 let started = false;
 
+let lastSeq = 0;
 async function keepLast(c: Catalog) {
   try {
     await mkdir(dirname(LAST_FILE), { recursive: true });
-    const tmp = `${LAST_FILE}.${process.pid}.tmp`;
+    const tmp = `${LAST_FILE}.${process.pid}.${++lastSeq}.tmp`;   // two loads at start must not share a tmp name (sites #532)
     await writeFile(tmp, JSON.stringify(c), { mode: 0o600 });
     await rename(tmp, LAST_FILE);
   } catch (e) { console.error(`[rewize-site] last data not kept: ${(e as Error).message}`); }

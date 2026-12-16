@@ -18,6 +18,8 @@ services:
       # The ReWize mirror (pubdb_rewize on `public-db`), reached on pubnet_rewize by the name in the server cert's SAN.
       PUBLIC_DB_HOST: public-db
       PUBLIC_DB_CA: /run/pki/public-db-ca.crt
+      # the last public sets survive a re-create (site standard, sites #532), as HP's
+      LAST_DATA_FILE: /data/last/rewize-public-sets.json
     # Written on the server only, mode 600, never in git:
     #  - site.env: SITE_KEY (REQ-012 P3 c);
     #  - public-db.env: PUBLIC_DB_PASSWORD, PUBLIC_DB_NAME, PUBLIC_DB_USER, from new-site.sh (REQ-012 P6).
@@ -30,6 +32,7 @@ services:
     volumes:
       # public-db's own CA (infra-public-db: /opt/hp-public-db/tls/ca.crt), read-only. scripts/deploy.sh checks it exists.
       - ${PUBLIC_DB_CA_FILE:-/opt/hp-public-db/tls/ca.crt}:/run/pki/public-db-ca.crt:ro
+      - last-data:/data/last
     sysctls:
       net.ipv4.ip_unprivileged_port_start: "0"
     read_only: true
@@ -54,3 +57,6 @@ networks:
   pubnet:
     name: ${REWIZE_PUBNET:-pubnet_rewize}
     external: true
+
+volumes:
+  last-data:

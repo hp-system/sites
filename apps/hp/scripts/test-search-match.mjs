@@ -24,9 +24,9 @@ try {
   const land = await m('category=land');
   const res = await m('category=residency');
   check('category splits the set', land.count > 0 && res.count > 0 && land.count + res.count <= all.count, `${land.count} + ${res.count} ≤ ${all.count}`);
-  const cheap = await m('price_max=200000');
-  check('price filter narrows', cheap.count < all.count && cheap.items.every((x) => x.price == null || x.price <= 200000), `${cheap.count}`);
-  const c = await list('price_max=200000');
+  const cheap = await m('price_max=120000');
+  check('price filter narrows', cheap.count < all.count && cheap.items.every((x) => x.price == null || x.price <= 120000), `${cheap.count}`);
+  const c = await list('price_max=120000');
   check('same count as the list page counter', typeof c.count !== 'number' || c.count === cheap.count, `count ${c.count} vs ${cheap.count}`);
   check('at most 50, newest first', all.items.length <= 50 && all.items.every((x, i, a) => !i || a[i - 1].added >= x.added), `${all.items.length}`);
   const it = all.items[0];

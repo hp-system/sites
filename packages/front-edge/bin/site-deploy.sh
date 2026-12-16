@@ -115,7 +115,10 @@ fi
 top=$(git rev-parse --show-toplevel)
 full=$(git -C "$top" rev-parse --verify "$REF^{commit}")
 git -C "$top" cat-file -e "$full:$APP/Dockerfile" || { echo "no $APP in $REF" >&2; exit 1; }
-LABEL=$(git -C "$top" describe --tags --exact-match "$full" 2>/dev/null | head -1 || true); LABEL=${LABEL:-$(echo "$full" | cut -c1-7)}
+# the site's own tag on that commit (hp-v…, rewize-v…; one release commit carries both), else any tag, else the short hash
+LABEL=$(git -C "$top" tag --points-at "$full" | grep "^$SITE-v" | head -1 || true)
+[ -n "$LABEL" ] || LABEL=$(git -C "$top" tag --points-at "$full" | head -1 || true)
+LABEL=${LABEL:-$(echo "$full" | cut -c1-7)}
 echo "$SITE from sites $LABEL ($full) → $HOST:$DIR${EARLY:+ (early: demo data, live off)}"
 
 echo "== preflight (read-only)"

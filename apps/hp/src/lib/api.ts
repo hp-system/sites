@@ -296,10 +296,11 @@ let publicAt: string | null = null;
 // else), mode 600. LAST_DATA_FILE moves it to a volume; the default lives as long as the container.
 const LAST_FILE = process.env.LAST_DATA_FILE || join(tmpdir(), 'hp-public-sets.json');
 type LastSets = { at: number; changedAt: string | null; all: SiteProperty[]; gr: SiteProperty[] };
+let lastSeq = 0;
 async function keepLast(d: LastSets): Promise<void> {
   try {
     await mkdir(dirname(LAST_FILE), { recursive: true });
-    const tmp = `${LAST_FILE}.${process.pid}.tmp`;
+    const tmp = `${LAST_FILE}.${process.pid}.${++lastSeq}.tmp`;   // two loads at start must not share a tmp name (sites #532)
     await writeFile(tmp, JSON.stringify(d), { mode: 0o600 });
     await rename(tmp, LAST_FILE);
   } catch (e) { console.error(`[hp-site] last data not kept: ${(e as Error).message}`); }

@@ -11,6 +11,8 @@ const check = (name, cond) => { if (cond) { ok++; console.log('ok  ', name); } e
 const calls = [];
 const members = new Map();   // token → { email, name, phone, favorites, searches }
 let keyMissing = 0;
+let released = false;   // REQ-013 C3–C10 in the fake CRM (before: 404, like today's CRM)
+const alerts = new Map(); const chat = new Map();
 const crm = http.createServer((req, res) => {
   let raw = '';
   req.on('data', (c) => { raw += c; });
@@ -31,13 +33,29 @@ const crm = http.createServer((req, res) => {
     }
     if (path === 'member/complete') { if (!m) return send(401, {}); m.pendingName = `${b.name} ${b.surname}`.trim(); m.pendingPhone = b.phone; return send(201, { ok: true, hint: '+30***99' }); }
     if (path === 'member/complete-verify') { if (!m || b.code !== '654321') return send(401, { message: 'Λάθος κωδικός.' }); m.name = m.pendingName; m.phone = m.pendingPhone; return send(201, { ok: true }); }
-    if (path === 'member/me') return m ? send(200, { email: m.email, name: m.name, phone: m.phone, favorites: m.favorites, level: 'member' }) : send(401, {});
+    if (path === 'member/me') return m ? send(200, { email: m.email, name: m.name, phone: m.phone, favorites: m.favorites, level: 'member',
+      ...(released ? { agent: { name: 'Ελένη Δήμου', role: 'Σύμβουλος', photo: 'https://media.rewize.com/a.jpg', office_phone: '+302310000000' }, profile: { first: 'Νίκος', last: 'Παπάς', contactBy: 'phone', hours: ['morning'], notify: { channels: ['email'], newSearches: 'weekly', favourites: true, ownerReport: false, news: false } }, createdAt: '2026-01-05T00:00:00Z' } : {}) }) : send(401, {});
+    if (path === 'member/preferences' && req.method === 'PATCH') return send(200, released ? { gender: '', notify: b.notify } : { gender: '', contactWays: [], frequency: '' });
+    if (path === 'member/provider' && released) return b.id_token === 'good' ? (members.set('tok-g', { email: 'g@x.gr', name: 'Γ Γ', phone: '+306900000001', favorites: [], searches: [] }), send(201, { ok: true, token: 'tok-g', needs: [] })) : send(401, { message: 'bad token' });
+    if (released && m) {
+      if (path === 'member/messages' && req.method === 'GET') return send(200, { items: chat.get(m.email) || [{ from: 'agent', at: '2026-12-15T10:00:00Z', text: 'Καλημέρα' }] });
+      if (path === 'member/messages' && req.method === 'POST') { const l = chat.get(m.email) || []; l.push({ from: 'me', at: 'now', text: b.text }); chat.set(m.email, l); return send(201, { ok: true }); }
+      if (path === 'member/requests') return send(200, { items: [{ id: 20003, kind: 'viewing', step: 2, date: '2026-12-20', note: '11:00' }] });
+      if (path === 'member/alerts' && req.method === 'GET') return send(200, { items: [...(alerts.get(m.email) || [])].map((ref) => ({ ref })) });
+      if (path === 'member/alerts' && req.method === 'POST') { const a = alerts.get(m.email) || new Set(); a.add(b.ref); alerts.set(m.email, a); return send(201, { ok: true }); }
+      if (path.startsWith('member/alerts/') && req.method === 'DELETE') { alerts.get(m.email)?.delete(decodeURIComponent(path.split('/')[2])); return send(200, { ok: true }); }
+      if (path === 'member/profile') return send(200, { ok: true });
+      if (path === 'member/password') return b.current === 'old-password' ? (b.password.length >= 10 ? send(201, { ok: true }) : send(400, { message: 'short' })) : send(403, {});
+      if (path === 'member/photo') return send(req.method === 'DELETE' ? 200 : 201, { ok: true });
+      if (/^member\/properties\/\d+\/(documents|price-proposal)/.test(path)) return send(201, { ok: true });
+    }
     if (path === 'member/favorite') { const i = m.favorites.indexOf(b.ref); i >= 0 ? m.favorites.splice(i, 1) : m.favorites.push(b.ref); return send(201, { favorite: i < 0 }); }
     if (path === 'member/searches' && req.method === 'GET') return send(200, { items: m.searches });
     if (path === 'member/searches' && req.method === 'POST') { const s = { id: `s${m.searches.length + 2}`, q: b.q, label: b.label, createdAt: '2026-12-11T00:00:00Z' }; m.searches.push(s); return send(201, s); }
     if (path.startsWith('member/searches/') && req.method === 'DELETE') { m.searches = m.searches.filter((s) => s.id !== decodeURIComponent(path.split('/')[2])); return send(200, { ok: true }); }
     if (path === 'member/properties') return m ? send(200, { items: [
-      { id: '20003', title: 'apartment · Καλαμαριά', status: 'published', published: true, createdAt: '2026-11-02T10:00:00Z', views: { members: 4, visitors: 30, last30: 12 }, attributes: { photos: [{ url: 'https://media.rewize.com/x.jpg' }], description_el: 'Κείμενο' } },
+      { id: '20003', title: 'apartment · Καλαμαριά', status: 'published', published: true, createdAt: '2026-11-02T10:00:00Z', views: { members: 4, visitors: 30, last30: 12, ...(released ? { weeks: [3, 5, 4] } : {}) }, attributes: { photos: [{ url: 'https://media.rewize.com/x.jpg' }], description_el: 'Κείμενο' },
+        ...(released ? { saves: 0, inquiries: 2, viewings: 1, assignmentEnds: '2027-05-01', events: [{ date: '2026-12-01', kind: 'viewing', text: 'Επίσκεψη' }], stats: { start: '2026-11-02', views: [1, 2], visitors: [1, 1], saves: [], requests: ['2026-12-01'], viewings: [], offers: [], countries: [['GR', 20], ['DE', 3]] } } : {}) },
       { id: 'b6f1c2d4-0000-4000-8000-000000000001', title: 'Διαμέρισμα 80 τ.μ.', status: 'draft', published: false, createdAt: '2026-12-10T09:00:00Z', views: { members: 0, visitors: 0, last30: 0 }, attributes: {} },
     ] }) : send(401, {});
     if (path === 'member/logout') return send(201, { ok: true });
@@ -137,6 +155,50 @@ try {
 
   check('password wrong → wrong_password', (await api('password', { email: 'p@x.gr', password: 'no' })).body.error === 'wrong_password');
   check('password right → session', (await api('password', { email: 'p@x.gr', password: 'right' })).body.ok);
+
+  // ── REQ-013 C3–C10: before the CRM release every new call keeps today's behaviour ──
+  await api('verify-code', { identifier: 'nikos@x.gr', code: '123456' });
+  let u = await (await fetch(`${base}/data/demo-user.json`, { headers: { cookie } })).json();
+  check('before C3: agent = the company, chat and requests empty', u.agent.name === 'ReWize' && u.chat.length === 0 && u.inquiries.length === 0);
+  check('before C6: owner counts unknown (null), not zero', u.properties[0].saves === null && u.properties[0].inquiries === null && u.properties[0].views.weeks.length === 0);
+  let n = calls.length;
+  r = await api('send', { kind: 'message', payload: { text: 'Γεια' } });
+  check('before C4: a message goes as an inquiry', r.body.ok && calls.slice(n).some((c) => c.path === 'inquiry' && c.body.message === 'Γεια'));
+  for (const [kind, payload] of [['password_change', { current: 'a', password: 'b' }], ['profile', { section: 'contact', first: 'Ν' }], ['profile', { section: 'notify', notify: { channels: ['email'] } }], ['profile_photo', { photo: null }], ['document', { property_id: '20003', doc: 'deed', file: null }]]) {
+    check(`before C7/C10: ${kind}${payload.section ? ' ' + payload.section : ''} → unavailable`, (await api('send', { kind, payload })).body.error === 'unavailable');
+  }
+  check('before C8: alerts → unavailable (the browser keeps them)', (await api('alerts', { ids: ['20003'] })).body.error === 'unavailable' && liveOf(await page('/me.html')).alerts === undefined);
+  check('before C9: provider → unavailable', (await api('provider', { provider: 'google', id_token: 'good' })).body.error === 'unavailable');
+
+  released = true; await api('sign-out', {}); await api('verify-code', { identifier: 'nikos@x.gr', code: '123456' });
+  u = await (await fetch(`${base}/data/demo-user.json`, { headers: { cookie } })).json();
+  check('C3: the member\'s agent', u.agent.name === 'Ελένη Δήμου' && u.agent.initials === 'ΕΔ' && u.agent.first === 'Ελένη' && u.agent.phone === '+302310000000');
+  check('C7: profile fields and notify in Theo\'s user', u.user.contactBy === 'phone' && u.user.since === '2026-01-05' && u.user.notify.newSearches === 'weekly');
+  check('C4/C5: chat and requests', u.chat[0].from === 'agent' && u.chat[0].text === 'Καλημέρα' && u.inquiries[0].kind === 'viewing' && u.inquiries[0].step === 2);
+  const op = u.properties[0];
+  check('C6: owner statistics, 0 kept as 0', op.saves === 0 && op.inquiries === 2 && op.views.weeks.join() === '3,5,4' && op.assignmentEnds === '2027-05-01' && op.stats.countries[0][0] === 'GR' && op.events.length === 1);
+  n = calls.length;
+  r = await api('send', { kind: 'message', payload: { text: 'Πότε;' } });
+  check('C4: a message goes to the chat, not as an inquiry', r.body.ok && calls.slice(n).some((c) => c.path === 'member/messages' && c.body.text === 'Πότε;') && !calls.slice(n).some((c) => c.path === 'inquiry'));
+  check('C7: contact saved', (await api('send', { kind: 'profile', payload: { section: 'contact', first: 'Ν', last: 'Π', hours: ['morning'] } })).body.ok);
+  check('C7: notify saved', (await api('send', { kind: 'profile', payload: { section: 'notify', notify: { channels: ['email'], newSearches: 'daily' } } })).body.ok);
+  check('C7: wrong current password', (await api('send', { kind: 'password_change', payload: { current: 'x', password: 'longenough1' } })).body.error === 'wrong_password');
+  check('C7: short password', (await api('send', { kind: 'password_change', payload: { current: 'old-password', password: 'short' } })).body.error === 'weak_password');
+  check('C7: password changed', (await api('send', { kind: 'password_change', payload: { current: 'old-password', password: 'longenough1' } })).body.ok);
+  check('C7: photo as data URL', (await api('send', { kind: 'profile_photo', payload: { photo: 'data:image/jpeg;base64,/9j/4AAQ' } })).body.ok && calls.at(-1).body.type === 'image/jpeg');
+  check('C7: not an image → bad_file', (await api('send', { kind: 'profile_photo', payload: { photo: 'javascript:1' } })).body.error === 'bad_file');
+  r = await api('alerts', { ids: ['20003', '20001'] });
+  check('C8: alerts synced', r.body.ok && r.body.alerts.sort().join() === '20001,20003' && liveOf(await page('/me.html')).alerts.length === 2);
+  check('C8: alert removed', (await api('alerts', { ids: ['20001'] })).body.alerts.join() === '20001');
+  r = await api('send', { kind: 'document', payload: { property_id: '20003', doc: 'deed', file: { name: 'deed.pdf', data: 'data:application/pdf;base64,JVBERi0=' } } });
+  check('C10: document to the own listing', r.body.ok && calls.at(-1).path === 'member/properties/20003/documents' && calls.at(-1).body.doc === 'deed');
+  check('C10: document on a draft → unavailable', (await api('send', { kind: 'document', payload: { property_id: 'draft-1', doc: 'deed', file: null } })).body.error === 'unavailable');
+  n = calls.length;
+  check('C10: price proposal to the CRM', (await api('send', { kind: 'price_proposal', payload: { property_id: '20003', price: 250000 } })).body.ok && calls.slice(n).some((c) => c.path === 'member/properties/20003/price-proposal' && c.body.price === 250000));
+  check('C9: bad provider token refused', (await api('provider', { provider: 'google', id_token: 'bad' })).body.ok === false);
+  r = await api('provider', { provider: 'google', id_token: 'good' });
+  check('C9: provider sign-in → session in the cookie', r.body.ok && r.body.session.email === 'g@x.gr' && /HttpOnly/i.test(r.sc || ''));
+  check('C9: page carries no client id when none is set', JSON.stringify(liveOf(await page('/list.html')).providers) === '{}');
 
   check('another site\'s origin refused', (await api('send', { kind: 'contact', payload: {} }, { origin: 'https://evil.example' })).status === 403);
   check('site key on every CRM call', keyMissing === 0 && calls.length > 20);

@@ -39,7 +39,14 @@ export async function crm(method: 'GET' | 'POST' | 'PATCH' | 'DELETE', path: str
  *  no PUBLIC_ORIGIN → no header → the CRM treats sign-up as closed (HP's rule, apps/hp/src/lib/origin.ts). */
 export const ORIGIN = (process.env.PUBLIC_ORIGIN || '').trim().replace(/\/$/, '');
 
-export interface Me { name: string; email: string; mobile: string; favorites: string[]; level: string }
+export interface Me {
+  name: string; email: string; mobile: string; favorites: string[]; level: string;
+  /** REQ-013 C3: the member's own agent (name, first, initials, role, photo, office_phone), or null until the CRM sends it */
+  agent: Record<string, unknown> | null;
+  /** REQ-013 C7: the profile the CRM keeps (first, last, contactBy, hours, address, vat, birth, notify…); {} until then */
+  profile: Record<string, unknown>;
+  since: string;
+}
 const cache = new Map<string, { at: number; me: Me | null }>();
 
 /** Who holds this ticket (GET member/me), 30 s in memory like HP. 401/403 = signed out; CRM down = last answer. */
@@ -54,6 +61,9 @@ export async function meOf(token: string | undefined, fresh = false): Promise<Me
   const me: Me = {
     name: String(b.name ?? ''), email: String(b.email ?? ''), mobile: String(b.phone ?? ''),
     favorites: Array.isArray(b.favorites) ? b.favorites.map(String) : [], level: String(b.level ?? 'member'),
+    agent: b.agent && typeof b.agent === 'object' ? b.agent : null,
+    profile: b.profile && typeof b.profile === 'object' ? b.profile : {},
+    since: String(b.createdAt ?? b.since ?? '').slice(0, 10),
   };
   cache.set(token, { at: Date.now(), me });
   if (cache.size > 500) { const k = cache.keys().next().value; if (k !== undefined) cache.delete(k); }
@@ -72,4 +82,14 @@ export async function searchesOf(token: string) {
     key: String(s.id), name: String(s.label ?? ''), query: String(s.q ?? ''),
     created: String(s.createdAt ?? '').slice(0, 10), freq: 'daily',
   }));
+}
+
+/** A CRM endpoint this CRM does not have yet (REQ-013 not released): the caller keeps today's behaviour. */
+export const missing = (r: { status: number }) => r.status === 404 || r.status === 405 || r.status === 501;
+
+/** A list endpoint of the member (GET member/messages, member/requests, member/alerts): the items, or null if missing. */
+export async function itemsOf(token: string, path: string): Promise<any[] | null> {
+  const r = await crm('GET', path, { token, timeout: 5_000 });
+  if (r.status !== 200) return null;
+  return Array.isArray(r.body?.items) ? r.body.items : Array.isArray(r.body) ? r.body : null;
 }

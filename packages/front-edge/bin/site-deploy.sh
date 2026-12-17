@@ -14,7 +14,7 @@
 #   2. the running image is tagged <image>:pre-<label> (rollback point); the source goes into <dir>.new by git archive;
 #   3. the server files are copied over, the old folder moves to /opt/_archive/<site>-site-<time> (nothing is deleted),
 #      the new folder takes its place;
-#   4. docker compose build + up -d (if the build fails, the running container is untouched);
+#   4. docker compose build --pull, then up -d --no-build; a failed build stops here (the running container is untouched);
 #   5. checks: the container is up and to the standard (read-only, no capabilities, no-new-privileges, memory and
 #      process limits, the networks it should have), its pages answer, the other sites still answer.
 # Secrets are never printed: env files are checked by name, mode and key names only.
@@ -162,7 +162,15 @@ echo "  previous folder: ${A:-none}"
 SWAP
 
 echo "== build and start (a few minutes; the other sites are untouched)"
-ssh "$HOST" "cd $DIR && docker compose build 2>&1 | tail -3 && docker compose up -d 2>&1 | tail -2"
+# --pull: the base image (node:22-bookworm-slim) is fresh, never an old cached one. The build's own exit status decides
+# (a pipe into tail would hide a failure and start the OLD image from the new folder, sites #542).
+if ! ssh "$HOST" "cd $DIR && docker compose build --pull > /tmp/site-deploy-build.log 2>&1"; then
+  ssh "$HOST" "tail -25 /tmp/site-deploy-build.log" || true
+  echo "BUILD FAILED: nothing was started; the running container is the old one, untouched." >&2
+  echo "The folder $DIR already holds the new code: put the old one back with  $0 $SITE --rollback --yes" >&2
+  exit 1
+fi
+ssh "$HOST" "tail -3 /tmp/site-deploy-build.log; cd $DIR && docker compose up -d --no-build 2>&1 | tail -2"
 
 echo "== checks"
 sleep 10

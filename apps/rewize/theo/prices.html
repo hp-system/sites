@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="assets/img/app-icon-180.png">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Τιμές ακινήτων ανά τ.μ. — ReWize</title>
-  <meta name="description" content="Διάμεση ζητούμενη τιμή ανά τετραγωνικό ανά δήμο, για αγορά και ενοικίαση κατοικίας, από τις ενεργές αγγελίες της ReWize. Υπολογιστής τιμής, γειτονιές και μέθοδος.">
+  <meta name="description" content="Διάμεση ζητούμενη τιμή ανά τ.μ. ανά δήμο, για αγορά και ενοικίαση κατοικίας, από τις αγγελίες της ReWize. Υπολογιστής τιμής, γειτονιές και μέθοδος.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F7F76'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='17' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="mix.css">
@@ -42,7 +42,7 @@
     <div class="pr-head__text">
       <div class="eyebrow">Τιμές ακινήτων · <span id="pr-month-eyebrow">Οκτώβριος 2026</span></div>
       <h1 id="pr-title">Πόσο κοστίζει το τετραγωνικό <span class="soft">σε κάθε δήμο</span></h1>
-      <p class="pr-lead">Διάμεση ζητούμενη τιμή ανά τετραγωνικό για διαμερίσματα και κατοικίες, από τις ενεργές αγγελίες του δικτύου ReWize στις <span id="pr-date">29 Οκτωβρίου 2026</span>. Ενημερώνεται μαζί με τον κατάλογο.</p>
+      <p class="pr-lead">Διάμεση ζητούμενη τιμή ανά τετραγωνικό για διαμερίσματα και κατοικίες, από τις ενεργές αγγελίες του δικτύου ReWize στις <time id="pr-date" datetime="2026-10-29">29 Οκτωβρίου 2026</time>. Ενημερώνεται μαζί με τον κατάλογο.</p>
       <ul class="pr-badges">
         <li><b id="pr-n-res">0</b> κατοικίες με τιμή και εμβαδόν</li>
         <li><b id="pr-n-muni">0</b> δήμοι με αρκετές αγγελίες</li>
@@ -165,18 +165,18 @@
   <!-- The same footer as the homepage (mix.html), on every page. -->
   <footer class="footer">
     <div>
-      <img src="assets/img/logo-white.png" alt="ReWize">
+      <img width="1920" height="381" src="assets/img/logo-white.png" alt="ReWize">
       <p>Ακίνητα προς πώληση και ενοικίαση σε όλη την Ελλάδα.</p>
     </div>
     <div>
-      <h4>Ακίνητα</h4>
+      <p class="footer__h">Ακίνητα</p>
       <a href="list.html">Όλα τα ακίνητα</a>
       <a href="list.html">Νέες καταχωρήσεις</a>
       <a href="prices.html">Τιμές ακινήτων</a>
       <a href="sell.html">Για ιδιοκτήτες</a>
     </div>
     <div>
-      <h4>ReWize</h4>
+      <p class="footer__h">ReWize</p>
       <a href="company.html">Η εταιρεία</a>
       <a href="contact.html">Επικοινωνία</a>
       <a href="blog.html">Blog</a>
@@ -185,7 +185,7 @@
       <a href="https://rewize.com/oroi-kai-proupotheseis">Όροι παροχής υπηρεσιών</a>
     </div>
     <div>
-      <h4>Γλώσσα</h4>
+      <p class="footer__h">Γλώσσα</p>
       <a href="https://rewize.com">Ελληνικά</a>
       <a href="https://rewize.com/en">English</a>
     </div>

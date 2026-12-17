@@ -34,7 +34,7 @@ const daily = (p) => known(p.stats?.views);
 const read = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
 
 function photo(l) {
-  return `<img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">`;
+  return `<img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">`;
 }
 
 // A place filter from its key, as list.html writes it (the same as searches.html).
@@ -589,7 +589,7 @@ function site(me, articles, areas) {
     ...articles])].slice(0, 3);
   $('ov-reads-all').href = cats.length === 1 ? `blog.html?cat=${cats[0]}` : 'blog.html';
   $('ov-reads').innerHTML = picked.map((a) => `<a class="ov-read" href="article.html?a=${encodeURIComponent(a.slug)}">
-    <span class="ov-read__img">${a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy">` : ''}</span>
+    <span class="ov-read__img">${a.img ? `<img width="800" height="533" src="${esc(a.img)}" alt="" loading="lazy">` : ''}</span>
     <span><b>${esc(a.title)}</b><small>${num(a.read)}′ ανάγνωση</small></span></a>`).join('');
   $('ov-reads').closest('.ov-reads').hidden = !picked.length;
 }

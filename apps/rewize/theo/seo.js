@@ -45,6 +45,9 @@ const OWN = {
   ellada: { name: 'Ελλάδα', in: 'στην Ελλάδα', level: 'all' },
   thessaloniki: { name: 'Θεσσαλονίκη', in: 'στη Θεσσαλονίκη', level: 'pref', pref: 'Θεσσαλονίκη' },
   athina: { name: 'Αθήνα', in: 'στην Αθήνα', level: 'pref', pref: 'Αθήνα' },
+  // New (2026-12, docs/SEO-AUDIT-2026-12.md T9): the catalogue's second prefecture (135 listings), which the homepage's
+  // popular searches sent to a filtered list. Add /akinita/<kind>/chalkidiki to sitemap-categories.xml.
+  chalkidiki: { name: 'Χαλκιδική', in: 'στη Χαλκιδική', level: 'pref', pref: 'Χαλκιδική' },
   // Municipalities with a search page on rewize.com today but no area guide (their old place-only pages,
   // /akinita/<slug>, are sent here with a 301: docs/REDIRECTS.md).
   'pylaia-panorama': { name: 'Πυλαία-Χορτιάτης', in: 'στον Δήμο Πυλαίας-Χορτιάτη', level: 'muni', pref: 'Θεσσαλονίκη', muni: 'Πυλαίας-Χορτιάτη' },
@@ -56,12 +59,7 @@ const OWN = {
 let listings = [], areas = [], snapshot = '';
 let kindKey, kind, placeKey, place, here = [], faq = [];
 const THIN = 3;
-const EN_KIND = {
-  polisi: 'for-sale', enoikiasi: 'for-rent', diamerismata: 'apartments', 'enoikiasi-diamerismaton': 'apartments-for-rent',
-  'diamerismata-polisi': 'apartments-for-sale', monokatoikies: 'houses', neodmita: 'new-builds', foititika: 'student-housing',
-  epaggelmatika: 'commercial', oikopeda: 'plots', stoudio: 'studios',
-};
-const EN_PLACE = { ellada: 'greece', athina: 'athens', 'kentro-thessalonikis': 'thessaloniki-city-centre' };
+const { EN_KIND, EN_PLACE } = RWSeo;  // the English paths' words (rw-seo.js)
 
 // "στην Καλαμαριά", "στη Θέρμη", "στο Φάληρο", "στα Εξάρχεια", "στον Εύοσμο" (as in area.js).
 const IN = { 'Σύνταγμα': 'στο Σύνταγμα', 'Χαριλάου': 'στη Χαριλάου', 'Μπότσαρη Θεσσαλονίκης': 'στου Μπότσαρη', '25ης Μαρτίου': 'στην 25ης Μαρτίου' };
@@ -112,8 +110,10 @@ function render() {
   const [one, many] = kind.noun;
 
   document.title = `${title} | ReWize`;
+  // With the median (€/τ.μ. for sale, the rent itself for rent) the description reaches 120–155 characters.
+  const mid = rent() ? (prices.length ? `, διάμεσο ενοίκιο ${euro(roundPrice(median(prices)))}` : '') : (per ? `, διάμεση τιμή ${euro(per)}/τ.μ.` : '');
   document.querySelector('meta[name="description"]').content = here.length
-    ? `${num(here.length)} ${here.length === 1 ? one : many} ${place.in}${lo != null ? `, από ${priceText(lo)}` : ''}. Τιμές, τετραγωνικά και φωτογραφίες από το δίκτυο μεσιτών ReWize.`
+    ? `${num(here.length)} ${here.length === 1 ? one : many} ${place.in}${lo != null ? `, από ${priceText(lo)}${mid}` : ''}. Τιμές, τετραγωνικά και φωτογραφίες από το δίκτυο μεσιτών ReWize.`
     : `${title}. Τιμές, τετραγωνικά και φωτογραφίες από το δίκτυο μεσιτών ReWize.`;
   $('sp-canonical').href = `https://rewize.com/akinita/${kindKey}/${place.slug}`;
   // English twin as rewize.com names it (sitemap-categories.xml). A search with fewer than THIN listings is a thin
@@ -131,7 +131,7 @@ function render() {
   $('sp-crumbs').innerHTML = crumbs.map(([t, h]) => `<li>${h ? `<a href="${esc(h)}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`}</li>`).join('');
 
   // Head
-  $('sp-eyebrow').textContent = snapshot;
+  $('sp-eyebrow').innerHTML = RWSeo.updated(snapshot);
   $('sp-title').textContent = title;
   $('sp-lead').innerHTML = here.length ? lead(here, lo, hi, per) : `Αυτή τη στιγμή δεν έχουμε ${many} ${place.in}. Αποθήκευσε την αναζήτηση στη λίστα και θα σε ειδοποιήσουμε μόλις μπει κάποιο.`;
   const facts = [
@@ -367,7 +367,7 @@ function card(l) {
   if (l.bath > 0) chips.push(`${l.bath} ${l.bath === 1 ? 'μπάνιο' : 'μπάνια'}`);
   const where = l.area && l.area !== l.pref ? `${l.area} · ${l.pref}` : l.pref;
   return `<article class="card" data-id="${l.id}"><a class="card__link" ${RWSearch.listingLink(l.id)}>
-    <div class="card__media"><img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
+    <div class="card__media"><img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
     <div class="card__price">${esc(price)}${per}</div>
     <h3 class="card__title">${esc(l.type)} ${esc(l.sqm)} τ.μ.</h3>
     <div class="card__area">${esc(where)}</div>
@@ -424,6 +424,7 @@ function toast(text, link) {
 // ---------- Boot ----------
 
 function missing(text) {
+  RWSeo.notFound(text);
   const links = Object.keys(KINDS).map((k) => `<li><a href="${pageUrl(k, 'thessaloniki')}">${esc(KINDS[k].label)} στη Θεσσαλονίκη</a></li>`).join('');
   $('sp').innerHTML = `<section class="wrap ar-missing"><h1>${esc(text)}</h1><p>Δες μία από αυτές:</p><ul>${links}</ul></section>`;
 }
@@ -436,7 +437,7 @@ Promise.all([
   listings = cat.listings;
   areas = as;
   demoFavs = (demo.favourites || []).map((f) => f.id);
-  snapshot = `Ενημέρωση ${new Date(cat.snapshot).toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+  snapshot = cat.snapshot;
   const q = RWRoute.params();
   kindKey = ALIAS[q.get('k')] || q.get('k') || 'polisi';
   placeKey = q.get('p') || 'thessaloniki';

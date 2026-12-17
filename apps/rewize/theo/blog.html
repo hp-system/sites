@@ -33,14 +33,14 @@
 </div>
 
 <main class="bl" id="bl">
-  <nav class="bl-crumbs wrap" aria-label="Διαδρομή"><ol><li><a href="mix.html">Αρχική</a></li><li><span aria-current="page">Blog</span></li></ol></nav>
+  <nav class="bl-crumbs wrap" aria-label="Διαδρομή"><ol id="bl-crumbs"><li><a href="mix.html">Αρχική</a></li><li><span aria-current="page">Blog</span></li></ol></nav>
 
   <!-- Head: the page's promise, a search over all articles, the categories with their counts -->
   <section class="bl-head wrap" aria-labelledby="bl-title">
     <div class="bl-head__copy">
       <div class="eyebrow">Το Blog μας</div>
       <h1 id="bl-title">Άρθρα και οδηγοί <span class="soft">για ακίνητα</span></h1>
-      <p>Οδηγοί για αγορά, ενοικίαση και πώληση ακινήτου, ειδήσεις της αγοράς και πρακτικές απαντήσεις για ΚΑΕΚ, ΜΙΔΑ, μισθώσεις και προγράμματα στέγασης.</p>
+      <p id="bl-intro">Οδηγοί για αγορά, ενοικίαση και πώληση ακινήτου, ειδήσεις της αγοράς και πρακτικές απαντήσεις για ΚΑΕΚ, ΜΙΔΑ, μισθώσεις και προγράμματα στέγασης.</p>
     </div>
     <label class="bl-search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -60,8 +60,9 @@
       <p class="bl-list__count" id="bl-count" aria-live="polite"></p>
     </div>
     <div class="bl-grid" id="bl-grid"></div>
-    <p class="bl-empty" id="bl-empty" hidden>Δεν βρέθηκε άρθρο. <button type="button" id="bl-reset">Δείτε όλα τα άρθρα</button></p>
+    <p class="bl-empty" id="bl-empty" hidden>Δεν βρέθηκε άρθρο. <button type="button" id="bl-reset">Δες όλα τα άρθρα</button></p>
     <div class="bl-more"><button class="btn btn--ghost" type="button" id="bl-more" hidden></button></div>
+    <div id="bl-pager"></div>
   </section>
 
   <!-- From reading to doing: the two ways into the site -->
@@ -83,18 +84,18 @@
   <!-- The same footer as the homepage (mix.html), on every page. -->
   <footer class="footer">
     <div>
-      <img src="assets/img/logo-white.png" alt="ReWize">
+      <img width="1920" height="381" src="assets/img/logo-white.png" alt="ReWize">
       <p>Ακίνητα προς πώληση και ενοικίαση σε όλη την Ελλάδα.</p>
     </div>
     <div>
-      <h4>Ακίνητα</h4>
+      <p class="footer__h">Ακίνητα</p>
       <a href="list.html">Όλα τα ακίνητα</a>
       <a href="list.html">Νέες καταχωρήσεις</a>
       <a href="prices.html">Τιμές ακινήτων</a>
       <a href="sell.html">Για ιδιοκτήτες</a>
     </div>
     <div>
-      <h4>ReWize</h4>
+      <p class="footer__h">ReWize</p>
       <a href="company.html">Η εταιρεία</a>
       <a href="contact.html">Επικοινωνία</a>
       <a href="blog.html">Blog</a>
@@ -103,7 +104,7 @@
       <a href="https://rewize.com/oroi-kai-proupotheseis">Όροι παροχής υπηρεσιών</a>
     </div>
     <div>
-      <h4>Γλώσσα</h4>
+      <p class="footer__h">Γλώσσα</p>
       <a href="https://rewize.com">Ελληνικά</a>
       <a href="https://rewize.com/en">English</a>
     </div>

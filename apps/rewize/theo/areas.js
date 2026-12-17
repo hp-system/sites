@@ -26,7 +26,7 @@
       return `<section class="ar-index__group" aria-label="${esc(g)}">
         <h2>${esc(g)} <small>${num(items.length)} ${items.length === 1 ? 'περιοχή' : 'περιοχές'}</small></h2>
         <div class="ar-areas">${items.map(({ a, n, per }) => `<a class="ar-area" href="area.html?a=${esc(a.slug)}">
-          <span class="ar-area__img"><img src="${esc(a.img)}" alt="" loading="lazy"></span>
+          <span class="ar-area__img"><img width="800" height="533" src="${esc(a.img)}" alt="" loading="lazy"></span>
           <span class="ar-area__name">${esc(a.name)}</span>
           <span class="ar-area__meta">${n ? `${num(n)} ${n === 1 ? 'ακίνητο' : 'ακίνητα'}` : 'Οδηγός περιοχής'}${per ? ` · ${num(Math.round(per))} €/τ.μ.` : ''}</span></a>`).join('')}</div>
       </section>`;

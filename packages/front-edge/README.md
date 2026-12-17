@@ -6,6 +6,8 @@ Runbook with the order of steps, checks and rollback: ssot `docs/80_operations/o
 | File | What |
 |---|---|
 | `bin/site-deploy.sh <site> <tag> [--yes]` · `--check` · `--rollback --yes` | **site standard** (sites #528): one deploy for every site, from Sergei's machine — preflight, rollback image tag, archive of the old folder, build, checks of the standard (read-only, no capabilities, no-new-privileges, memory/process limits, networks, pages, the other sites). `--check` audits a running site. ssot `ops-site-standard` |
+| `bin/front-backup.sh` + `systemd/front-backup.{service,timer}` | nightly 02:30 UTC archive of the server's own data (volumes, `pubdb*` dumps, site env and key files, egress and alerts config, public-db TLS) into `/var/backups/front/nightly`, 7 kept (sites #537) |
+| `bin/front-backup-serve` | forced command of the `site-backup` key: `list` / `get front-YYYYMMDD.tar.gz` only. Sergei's PC pulls hourly into `elida\server-backups\rw-front-web\nightly` (30 kept), Synology Drive → NAS |
 | `bin/site-net.sh <key> <subnet> [--yes]` | D3: network `edge_<key>` for one site, the tunnel connected to it (never as its default route) |
 | `bin/site-egress.sh status\|apply\|off\|report` | D4: outbound filter for the site subnets (`mode log` → `mode enforce`) |
 | `bin/site-net-guard.sh` | puts the tunnel back on every `front.site` network when compose re-created it (until G1, George's compose) |

@@ -71,7 +71,7 @@ function listingCard(l) {
   if (l.bed > 0) chips.push(`${l.bed} ${l.bed === 1 ? 'υπνοδωμάτιο' : 'υπνοδωμάτια'}`);
   if (l.bath > 0) chips.push(`${l.bath} ${l.bath === 1 ? 'μπάνιο' : 'μπάνια'}`);
   return `<a class="card" href="https://rewize.com/akinito/${l.id}" target="_blank" rel="noopener">
-    <div class="card__media"><img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
+    <div class="card__media"><img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
     <div class="card__price">${esc(price)}</div>
     <div class="card__title">${esc(l.type)} ${esc(l.sqm)} m<sup>2</sup></div>
     <div class="card__area">${esc(l.area && l.area !== l.muni ? `${l.area}, ${l.muni}` : l.muni)}</div>
@@ -81,7 +81,7 @@ function listingCard(l) {
 
 function articleCard(a) {
   return `<a class="at-rel" href="article.html?a=${encodeURIComponent(a.slug)}">
-    <span class="at-rel__img"><img src="${esc(a.img)}" alt="" loading="lazy"></span>
+    <span class="at-rel__img"><img width="800" height="533" src="${esc(a.img)}" alt="" loading="lazy"></span>
     <span class="at-tag">${esc(cats[a.cat] || a.cat)}</span>
     <span class="at-rel__title">${esc(a.title)}</span>
     <span class="at-rel__meta">${esc(date(a.date))}${a.read ? ` · ${a.read}' ανάγνωση` : ''}</span>
@@ -98,7 +98,9 @@ function render(body, listings) {
     document.querySelectorAll('title, meta[name="description"]').forEach((el) => el.setAttribute('translate', 'no'));
     $('at-text').insertAdjacentHTML('beforebegin', '<p class="at-only-el">This article is available in Greek only.</p>');
   }
-  document.title = `${(body.title2 || a.title).replace(/\s*[|—–-]\s*ReWize\s*$/i, '')} | ReWize`;  // some SEO titles already end in the brand
+  // Some SEO titles already end in the brand; the brand goes when it would take the title past 60 characters.
+  const t0 = (body.title2 || a.title).replace(/\s*[|—–-]\s*ReWize\s*$/i, '');
+  document.title = t0.length + 9 > 60 ? t0 : `${t0} | ReWize`;
   document.querySelector('meta[name="description"]').content = a.desc;
   $('at-canonical').href = url;
   // Greek and English are the same article id; an article rewize.com has only in Greek has no English twin.
@@ -112,7 +114,9 @@ function render(body, listings) {
   $('at-dek').textContent = a.desc;
   $('at-author').textContent = a.author;
   $('at-avatar').textContent = a.author.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
-  $('at-meta').innerHTML = `<time datetime="${a.date}">${esc(date(a.date))}</time>${a.read ? ` · ${a.read}' ανάγνωση` : ''}`;
+  // "Ενημερώθηκε" when the text changed after it went out (blog.json has no such date yet: rewize.com's backend gives it).
+  const upd = a.updated && a.updated > a.date ? ` · ${RWSeo.updated(a.updated)}` : '';
+  $('at-meta').innerHTML = `<time datetime="${a.date}">${esc(date(a.date))}</time>${upd}${a.read ? ` · ${a.read}' ανάγνωση` : ''}`;
   $('at-img').src = a.img;
   $('at-img').alt = a.title;
   $('at-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
@@ -126,6 +130,7 @@ function render(body, listings) {
   const root = clean(body.html);
   const first = root.firstElementChild;
   if (first && /^H\d$/.test(first.tagName) && first.textContent.trim().length > 20 && a.title.includes(first.textContent.trim().slice(0, 20))) first.remove();
+  faq = faqOf(root);
   const heads = [...root.querySelectorAll('h2')];
   heads.forEach((h, i) => { h.id = `s${i + 1}`; });
   $('at-text').innerHTML = root.innerHTML;
@@ -173,16 +178,46 @@ function render(body, listings) {
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Αρχική', 'https://rewize.com/'], ['Blog', RWI18n.lang === 'en' ? 'https://rewize.com/en/blog/all-news' : 'https://rewize.com/blog/ola-ta-arthra'], [catName, `https://rewize.com${RWI18n.lang === 'en' && !greekOnly ? '/en' : ''}/blog/${a.cat}`], [a.title, url]]
       .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ];
+  if (faq.length >= 2) {
+    ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({
+      '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) });
+  }
   const s = document.createElement('script');
   s.type = 'application/ld+json';
   s.textContent = JSON.stringify(ld);
   document.head.append(s);
 }
 
+// The article's own FAQ section ("Συχνές ερωτήσεις", "FAQ" heading), as [question, answer] pairs for FAQPage
+// (docs/SEO-AUDIT-2026-12.md T8). The articles write it in several ways: a question as a heading or a paragraph of
+// its own, a bold question with its answer after it in the same paragraph, or both in one plain paragraph.
+let faq = [];
+function faqOf(root) {
+  const head = [...root.querySelectorAll('h2')].find((h) => /συχνές ερωτήσεις|frequently asked|faq/i.test(h.textContent));
+  if (!head) return [];
+  const QM = /[?;;]$/;
+  const out = [];
+  const add = (q, ans) => out.push([q.trim(), ans.trim()]);
+  const more = (ans) => { if (out.length) out[out.length - 1][1] = `${out[out.length - 1][1]} ${ans}`.trim(); };
+  for (let el = head.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
+    const text = el.textContent.replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+    const strong = el.firstElementChild?.tagName === 'STRONG' && el.textContent.trim().startsWith(el.firstElementChild.textContent.trim())
+      ? el.firstElementChild.textContent.replace(/\s+/g, ' ').trim() : '';
+    if (/^H[3-6]$/.test(el.tagName) || (QM.test(text) && text.length < 200)) add(text, '');
+    else if (strong && QM.test(strong)) add(strong, text.slice(strong.length));
+    else if (el.tagName === 'P' && /^(.{10,160}?[?;;])\s+(.+)$/.test(text) && (!out.length || out.at(-1)[1])) {  // a paragraph that opens with a question, after an answer
+      const [, q, ans] = text.match(/^(.{10,160}?[?;;])\s+(.+)$/);
+      add(q, ans);
+    } else more(text);
+  }
+  return out.filter(([q, ans]) => q && ans);
+}
+
 // A video loads its player (and YouTube's cookies) only after a click.
 function video(id, title) {
   return `<figure class="at-video"><button type="button" class="at-video__play" onclick="this.outerHTML='<iframe src=&quot;https://www.youtube-nocookie.com/embed/${id}?autoplay=1&amp;rel=0&quot; title=&quot;Βίντεο&quot; allow=&quot;autoplay; encrypted-media; fullscreen&quot;></iframe>'">
-    <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="at-video__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+    <img width="480" height="360" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="at-video__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
     <span class="sr-only">Αναπαραγωγή βίντεο: ${esc(title)}</span></button></figure>`;
 }
 
@@ -204,7 +239,8 @@ load(RWI18n.data('blog.json')).then(async (d) => {
     else if (g) { art = g; greekOnly = true; cats = { ...el.cats, ...cats }; text = `data/articles/${g.id}.json`; }
   }
   if (!art) {
-    $('at').innerHTML = `<section class="wrap at-missing"><h1>Δεν βρέθηκε αυτό το άρθρο</h1><p><a href="blog.html">Δείτε όλα τα άρθρα</a></p></section>`;
+    RWSeo.notFound('Δεν βρέθηκε αυτό το άρθρο');
+    $('at').innerHTML = `<section class="wrap at-missing"><h1>Δεν βρέθηκε αυτό το άρθρο</h1><p><a href="blog.html">Δες όλα τα άρθρα</a></p></section>`;
     return null;
   }
   const [gl, en] = await Promise.all([load('data/blog.json'), load('data/en/blog.json')]).catch(() => [{ articles: [] }, { articles: [] }]);

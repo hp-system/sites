@@ -28,9 +28,6 @@
 
 /* Back to the list */
 .pp-top { padding-block: 14px 16px; }
-.pp-back { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: var(--ink); }
-.pp-back:hover { color: var(--accent-ink); }
-.pp-back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Photos: five in a grid, the rest behind "+N" ---------- */
 

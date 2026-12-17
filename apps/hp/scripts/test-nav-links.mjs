@@ -47,7 +47,11 @@ try {
       if (r.status !== 200) return;
       const h = await r.text();
       for (const m of h.matchAll(/href="([^"#]+)/g)) {
-        const u = m[1].replace(/&amp;/g, '&');
+        // Only the first query parameter (sites #539). Astro 5 wrote «&» in attributes as «&#38;», which the «[^"#]»
+        // above cut at «#»: a list link with more parameters (sort, a second filter) was crawled as its first one only.
+        // Astro 7 writes «&amp;»; without this cut the crawl follows every sort × filter combination and the 6000-page
+        // cap is reached before the deep pages. Same pages as before; the links themselves are unchanged.
+        const u = m[1].replace(/&amp;/g, '&').replace(/&.*$/, '');
         if (skip(u)) continue;
         linked.add(u.split('?')[0]);
         if (!from.has(u)) from.set(u, p);

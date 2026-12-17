@@ -1,0 +1,14 @@
+#!/bin/sh
+# front-backup-serve — the only command the `site-backup` key may run (forced command, sites #537).
+#   list        → «name<TAB>size<TAB>mtime» per nightly archive
+#   get <name>  → the archive's bytes on stdout; only names front-YYYYMMDD.tar.gz in /var/backups/front/nightly
+set -eu
+DIR=/var/backups/front/nightly
+case "${SSH_ORIGINAL_COMMAND:-}" in
+  list)
+    for f in "$DIR"/front-*.tar.gz; do [ -f "$f" ] && printf '%s\t%s\t%s\n' "$(basename "$f")" "$(stat -c %s "$f")" "$(stat -c %Y "$f")"; done; exit 0 ;;
+  "get "*)
+    n=${SSH_ORIGINAL_COMMAND#get }
+    case "$n" in front-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].tar.gz) exec cat "$DIR/$n" ;; esac ;;
+esac
+echo "refused" >&2; exit 1

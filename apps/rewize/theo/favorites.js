@@ -23,7 +23,7 @@ const listingUrl = (id) => `https://rewize.com/akinito/${id}`;
 const thumbs = () => {};
 
 function photo(l) {
-  return `<img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">`;
+  return `<img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">`;
 }
 
 // ---------- Saved state (this browser only) ----------

@@ -91,7 +91,7 @@
     const el = document.createElement('header');
     el.className = 'app-bar';
     el.innerHTML = (me.top
-      ? `<a class="app-bar__logo" href="${home()}" aria-label="ReWize"><img src="assets/img/logo-rewize.svg" alt="ReWize"></a><span class="app-bar__spacer"></span>`
+      ? `<a class="app-bar__logo" href="${home()}" aria-label="ReWize"><img width="300" height="59" src="assets/img/logo-rewize.svg" alt="ReWize"></a><span class="app-bar__spacer"></span>`
       : `<button class="app-icon" type="button" data-back aria-label="Πίσω">${svg(I.back)}</button><p class="app-bar__title">${esc(me.title)}</p>`)
       + `<button class="app-icon" type="button" data-menu aria-label="Μενού" aria-haspopup="dialog">${svg(I.menu)}</button>`;
     document.body.prepend(el);

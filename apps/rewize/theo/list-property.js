@@ -144,7 +144,7 @@
   }
   function renderPhotos(note = '') {
     $('lp-photos').innerHTML = photos.map((p, i) => `<li>
-      <img src="${p.url}" alt="Φωτογραφία ${i + 1}">
+      <img width="800" height="600" src="${p.url}" alt="Φωτογραφία ${i + 1}">
       ${i === 0 ? '<span class="lp-cover">Εξώφυλλο</span>' : `<button type="button" class="lp-photo__cover" data-cover="${i}">Κάνε εξώφυλλο</button>`}
       <button type="button" class="lp-photo__x" data-remove="${i}" aria-label="Αφαίρεση φωτογραφίας ${i + 1}">×</button></li>`).join('');
     $('lp-count').textContent = note || (photos.length ? `${num(photos.length)} από ${MAX_PHOTOS} φωτογραφίες` : '');

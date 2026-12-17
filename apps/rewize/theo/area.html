@@ -40,7 +40,7 @@
   <!-- Hero: the area's photo, the page's question (what's for sale here, at what price) and the way in.
        Same side edges as the homepage's hero (var(--edge)). -->
   <section class="ar-hero" aria-labelledby="ar-title">
-    <div class="ar-hero__media"><img id="ar-img" alt="" width="1600" height="900"></div>
+    <div class="ar-hero__media"><img id="ar-img" alt="" width="1600" height="900" fetchpriority="high"></div>
     <div class="ar-hero__copy">
       <div class="eyebrow" id="ar-eyebrow">Οδηγός περιοχής</div>
       <h1 id="ar-title"></h1>
@@ -93,7 +93,7 @@
       <div id="ar-text"></div>
       <figure class="ar-video" id="ar-video" hidden>
         <button type="button" class="ar-video__play" id="ar-video-play">
-          <img id="ar-video-img" alt="" loading="lazy">
+          <img width="480" height="360" id="ar-video-img" alt="" loading="lazy">
           <span class="ar-video__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
           <span class="sr-only" id="ar-video-label"></span>
         </button>
@@ -125,18 +125,18 @@
   <!-- The same footer as the homepage (mix.html), on every page. -->
   <footer class="footer">
     <div>
-      <img src="assets/img/logo-white.png" alt="ReWize">
+      <img width="1920" height="381" src="assets/img/logo-white.png" alt="ReWize">
       <p>Ακίνητα προς πώληση και ενοικίαση σε όλη την Ελλάδα.</p>
     </div>
     <div>
-      <h4>Ακίνητα</h4>
+      <p class="footer__h">Ακίνητα</p>
       <a href="list.html">Όλα τα ακίνητα</a>
       <a href="list.html">Νέες καταχωρήσεις</a>
       <a href="prices.html">Τιμές ακινήτων</a>
       <a href="sell.html">Για ιδιοκτήτες</a>
     </div>
     <div>
-      <h4>ReWize</h4>
+      <p class="footer__h">ReWize</p>
       <a href="company.html">Η εταιρεία</a>
       <a href="contact.html">Επικοινωνία</a>
       <a href="blog.html">Blog</a>
@@ -145,7 +145,7 @@
       <a href="https://rewize.com/oroi-kai-proupotheseis">Όροι παροχής υπηρεσιών</a>
     </div>
     <div>
-      <h4>Γλώσσα</h4>
+      <p class="footer__h">Γλώσσα</p>
       <a href="https://rewize.com">Ελληνικά</a>
       <a href="https://rewize.com/en">English</a>
     </div>

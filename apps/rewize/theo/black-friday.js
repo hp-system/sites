@@ -143,7 +143,7 @@
   function card(o) {
     const each = o.count > 1 ? ' το καθένα' : '';
     return `<article class="card bf-card" data-id="${o.id}"><a class="card__link" ${link(o.id)}>
-      <div class="card__media"><img src="${img(o)}" alt="" loading="lazy"><span class="bf-badge">−${pct(o)}%</span></div>
+      <div class="card__media"><img width="800" height="600" src="${img(o)}" alt="" loading="lazy"><span class="bf-badge">−${pct(o)}%</span></div>
       <div class="card__price">${price(o.now, o)} <s class="bf-was">${price(o.was, o)}</s></div>
       <div class="card__title">${titleM2(o)}</div>
       ${o.count > 1 ? `<div class="bf-same">${o.count} ίδιες αγγελίες με την ίδια μείωση</div>` : ''}

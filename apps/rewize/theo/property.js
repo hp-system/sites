@@ -116,8 +116,27 @@ function inPlace(p) {
   if (/[ςσ]$/.test(first)) return `στον ${p.replace(/([ηήαάοό])ς(?=$|[- ])/g, '$1')}`;
   return `${/^([αάεέηήιίοόυύωώκπτξψ]|γκ|μπ|ντ)/i.test(p) ? 'στην' : 'στη'} ${p}`;
 }
-const headline = () => `${typeName()} προς ${isRent() ? 'ενοικίαση' : 'πώληση'} ${inPlace(placeName())}`;
-const whereLine = () => [placeName(), prefName()].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
+// The neighbourhood: what people search for ("διαμέρισμα Νέα Ελβετία"), named with its city where the name alone
+// is not enough: "Νέα Ελβετία Θεσσαλονίκης", "Καραμπουρνάκι Καλαμαριάς", "Νικήτη Χαλκιδικής"; alone where it is the
+// municipality or already says the city ("Θέρμη", "Κέντρο Θεσσαλονίκης"). No neighbourhood: the municipality, as before.
+// (docs/SEO-AUDIT-2026-12.md O5. The snapshot copies it from the catalogue; rewize.com's server must give it.)
+const PREF_GEN = {
+  'Θεσσαλονίκη': 'Θεσσαλονίκης', 'Αθήνα': 'Αθήνας', 'Χαλκιδική': 'Χαλκιδικής', 'Εύβοια': 'Εύβοιας', 'Κορινθία': 'Κορινθίας',
+  'Πέλλα': 'Πέλλας', 'Αχαία': 'Αχαΐας', 'Αργολίδα': 'Αργολίδας', 'Καβάλα': 'Καβάλας', 'Ξάνθη': 'Ξάνθης', 'Λάρισα': 'Λάρισας',
+  'Μαγνησία': 'Μαγνησίας', 'Κοζάνη': 'Κοζάνης', 'Καστοριά': 'Καστοριάς', 'Πιερία': 'Πιερίας',
+};
+const hood = () => String(P.area || '').trim();
+function hoodPlace() {
+  const h = hood(), m = muniName(), pref = prefName();
+  if (!h) return placeName();
+  const n = (x) => RWSearch.norm(x);
+  if (n(m).includes(n(h).slice(0, 5)) || n(h).includes(n(placeName()).slice(0, 6))) return h;
+  const q = /Θεσσαλονίκη|Αθήνα|Πειραι|Αττικ/.test(pref) && NOM[m] && m !== 'Αθηνών' ? m : PREF_GEN[pref];
+  return q ? `${h} ${q}` : h;
+}
+const sale = () => (isRent() ? 'προς ενοικίαση' : 'προς πώληση');
+const headline = () => `${typeName()}${md.sq_meters ? ` ${num(md.sq_meters)} τ.μ.` : ''} ${sale()} ${inPlace(hoodPlace())}`;
+const whereLine = () => [hood(), placeName(), prefName()].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
 
 function energy() {
   const m = /^([A-ZΑ-Ω]\+{0,2})\s*Κλάση/u.exec(el(md.energy_class).trim());
@@ -268,8 +287,19 @@ function listHref() {
   return `list.html?${RWSearch.toParams(f)}`;
 }
 
+// Αρχική › Ακίνητα › the city's search page (/akinita/<kind>/<city>, where there is one) › this listing.
+// The same trail is the page's BreadcrumbList (writeMeta).
+const SEARCH_PLACE = { 'Θεσσαλονίκη': 'thessaloniki', 'Αθήνα': 'athina', 'Χαλκιδική': 'chalkidiki' };
+function searchCrumb() {
+  const p = SEARCH_PLACE[prefName()];
+  const k = kind() === 'res' ? (isRent() ? 'enoikiasi' : 'polisi')
+    : !isRent() && prefName() === 'Θεσσαλονίκη' ? { land: 'oikopeda', pro: 'epaggelmatika' }[kind()] : null;
+  return p && k ? [`seo.html?k=${k}&p=${p}`, prefName()] : null;
+}
 function paintBack() {
-  $('pp-back').href = listHref();
+  const sc = searchCrumb();
+  $('pp-crumbs').innerHTML = `<li><a href="mix.html">Αρχική</a></li><li><a href="list.html">Ακίνητα</a></li>${
+    sc ? `<li><a href="${sc[0]}">${esc(sc[1])}</a></li>` : ''}<li><span aria-current="page">${esc(title())}</span></li>`;
 }
 
 function paintGallery() {
@@ -279,7 +309,7 @@ function paintGallery() {
     Number(pd.lux_prop) ? '<span class="pp-tag pp-tag--lux">Πολυτελές</span>' : '',
   ].join('');
   const tile = (im, i) => `<button type="button" class="pp-ph" data-photo="${i}" aria-label="Φωτογραφία ${i + 1} από ${ims.length}">
-      <img src="${img(pd.id, im.file, '800w')}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
+      <img width="800" height="600" src="${img(pd.id, im.file, '800w')}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
       ${i === 4 && ims.length > 5 ? `<span class="pp-ph__more">+${ims.length - 5} φωτογραφίες</span>` : ''}</button>`;
   $('pp-gallery').innerHTML = `<div class="pp-photos${ims.length < 5 ? ' pp-photos--few' : ''}" id="pp-photos">${ims.map(tile).join('')}</div>
     <a class="pp-round pp-round--back" href="${listHref()}" aria-label="Λίστα ακινήτων">${icon('left')}</a>
@@ -492,7 +522,7 @@ const waText = () => (RWI18n.lang === 'en'
   ? `Hello, I'm interested in property #${pd.id} (${RWI18n.t(title())}, ${RWI18n.t(placeName())}). ${pageUrl()}`
   : `Γεια σας, ενδιαφέρομαι για το ακίνητο #${pd.id} (${title()}, ${placeName()}). ${pageUrl()}`);
 const waHref = () => `https://wa.me/${PHONE.slice(1)}?text=${encodeURIComponent(waText())}`;
-const avatar = (a, cls) => `<span class="${cls}${a.office ? ' is-logo' : ''}">${a.photo ? `<img src="${a.photo}" alt="" onerror="this.remove()">` : ''}<i>${esc(a.initials)}</i></span>`;
+const avatar = (a, cls) => `<span class="${cls}${a.office ? ' is-logo' : ''}">${a.photo ? `<img width="200" height="200" src="${a.photo}" alt="" onerror="this.remove()">` : ''}<i>${esc(a.initials)}</i></span>`;
 
 function paintSide() {
   const a = agent();
@@ -605,7 +635,7 @@ function openPhotos(start) {
   const ims = D.property_images;
   const dlg = $('pp-lightbox');
   dlg.innerHTML = `<div class="pp-lb__bar"><span id="pp-lb-n"></span><button type="button" class="pp-x pp-x--light" data-close aria-label="Κλείσιμο">${icon('close')}</button></div>
-    <div class="pp-lb__strip" id="pp-lb-strip">${ims.map((im, i) => `<figure><img src="${img(pd.id, im.file)}" alt="Φωτογραφία ${i + 1} από ${ims.length}" loading="lazy"></figure>`).join('')}</div>
+    <div class="pp-lb__strip" id="pp-lb-strip">${ims.map((im, i) => `<figure><img width="1920" height="1440" src="${img(pd.id, im.file)}" alt="Φωτογραφία ${i + 1} από ${ims.length}" loading="lazy"></figure>`).join('')}</div>
     <button type="button" class="pp-lb__nav pp-lb__nav--prev" data-step="-1" aria-label="Προηγούμενη">${icon('left')}</button>
     <button type="button" class="pp-lb__nav pp-lb__nav--next" data-step="1" aria-label="Επόμενη">${icon('right')}</button>`;
   const strip = $('pp-lb-strip');
@@ -634,7 +664,7 @@ function cardHtml(s) {
   const per = !rent && p && s.sq_meters ? `<span class="card__ppsqm">${euro(Math.round(p / s.sq_meters))}/τ.μ.</span>` : '';
   const chips = [s.bedrooms > 0 && `${s.bedrooms} ${s.bedrooms === 1 ? 'υπνοδωμάτιο' : 'υπνοδωμάτια'}`, s.bathrooms > 0 && `${s.bathrooms} ${s.bathrooms === 1 ? 'μπάνιο' : 'μπάνια'}`].filter(Boolean);
   return `<a class="card" href="${href}"${out} data-id="${s.id}">
-    <div class="card__media"><img src="${simImg(s)}" alt="" loading="lazy">${Number(s.lux_prop) ? '<span class="badge">Luxury</span>' : ''}</div>
+    <div class="card__media"><img width="800" height="600" src="${simImg(s)}" alt="" loading="lazy">${Number(s.lux_prop) ? '<span class="badge">Luxury</span>' : ''}</div>
     <div class="card__price">${p ? esc(euro(p) + (rent ? ' / μήνα' : '')) : 'Τιμή κατόπιν αιτήματος'}${per}</div>
     <div class="card__title">${esc(s.subcategory_el)} ${esc(s.sq_meters)} τ.μ.</div>
     <div class="card__area">${esc(NOM[s.municipality_el] || s.municipality_el)}</div>
@@ -667,11 +697,42 @@ function paintAlso() {
 
 // ---------- Page ----------
 
+// The description: the agent's own first sentences (as rewize.com does), then the price, 120–155 characters.
+// A text in capitals or too short for that gets the page's own line instead.
+function description() {
+  const en = RWI18n.lang === 'en';
+  const tail = ask() ? (en ? 'Price on request.' : 'Τιμή κατόπιν ζήτησης.') : `${RWI18n.t(euro(price()))}${isRent() ? (en ? ' a month' : ' τον μήνα') : ''}.`;
+  const text = String(RWI18n.pick(pd, 'short_desc') || RWI18n.pick(pd, 'desc') || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const caps = (text.match(/\p{Lu}/gu) || []).length > (text.match(/\p{Ll}/gu) || []).length;
+  const room = 155 - tail.length - 1;
+  // Sentences end at . ! ; before a capital ("τ.μ. στον", "sq. m." are not ends); the first one alone, if longer
+  // than the room, is cut at a word.
+  const sentences = text.match(/.+?[.!;](?=\s+[\p{Lu}«"]|$)/gu) || [];
+  const cut = (x, n) => `${x.trim().slice(0, n).replace(/[\s,;:]+\S*$/, '')}…`;
+  let lead = '', i = 0;
+  for (; i < sentences.length; i++) {
+    const next = `${lead} ${sentences[i].trim()}`.trim();
+    if (next.length > room) break;
+    lead = next;
+  }
+  // Short so far: the next sentence too, cut at a word where the room ends.
+  if (lead.length < 100 && sentences[i] && room - lead.length > 30) lead = `${lead} ${cut(sentences[i], room - lead.length - 2)}`.trim();
+  if (caps || lead.length + tail.length < 110) return `${headline()}. ${ask() ? 'Τιμή κατόπιν ζήτησης' : euro(price())}. Φωτογραφίες, στοιχεία, τι υπάρχει κοντά.`;
+  return `${lead} ${tail}`;
+}
+
 function writeMeta() {
-  const t = `${title()} ${isRent() ? 'προς ενοικίαση' : 'προς πώληση'} ${inPlace(placeName())}${ask() ? '' : `, ${euro(price())}`} | ReWize`;
+  // "Διαμέρισμα 52 τ.μ. προς ενοικίαση, Νέα Ελβετία Θεσσαλονίκης, 650 €": the brand goes when it would pass 60.
+  const tail = ask() ? '' : `, ${euro(price())}`;
+  // Over 60 characters the price goes first (the description has it), then the city ("Νέα Ελβετία", not "Νέα Ελβετία
+  // Θεσσαλονίκης"); the H1 keeps both.
+  const head = `${title()} ${sale()}, `;
+  const tries = [`${head}${hoodPlace()}${tail}`, `${head}${hoodPlace()}`].concat(hood() ? [`${head}${hood()}${tail}`, `${head}${hood()}`] : []);
+  const t0 = tries.find((x) => x.length <= 60) || tries[tries.length - 1];
+  const t = t0 !== tries[0] || t0.length + 9 > 60 ? t0 : `${t0} | ReWize`;
   document.title = t;
   const desc = document.querySelector('meta[name="description"]');
-  if (desc) desc.content = `${headline()}. ${ask() ? 'Τιμή κατόπιν ζήτησης' : euro(price())}. Φωτογραφίες, στοιχεία, τι υπάρχει κοντά.`;
+  if (desc) desc.content = description();
   // The listing page, its subject the home itself (a place and, through its offer, a product). No coordinates:
   // the site shows each listing at an estimated location only.
   const n = (v) => Number(v) || undefined;
@@ -696,11 +757,7 @@ function writeMeta() {
         availability: `https://schema.org/${sold ? 'SoldOut' : 'InStock'}`, offeredBy: { '@id': RWSeo.ORG },
       },
     },
-  }, {
-    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-    itemListElement: [['Αρχική', RWSeo.abs(RWI18n.lang === 'en' ? '/en' : '/')], ['Ακίνητα', RWSeo.abs(RWI18n.lang === 'en' ? '/en/properties' : '/akinita')], [headline(), pageUrl()]]
-      .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
-  }]);
+  }, RWSeo.crumbs('#pp-crumbs', `/akinito/${pd.id}`)]);
   document.head.append(ld);
   RWSeo.set({ el: `/akinito/${pd.id}`, en: `/en/property/${pd.id}`, image: images[0] });
 }
@@ -751,6 +808,7 @@ Promise.all([
   render();
 }).catch((e) => {
   console.error(e);
+  RWSeo.notFound('Δεν βρέθηκε αυτό το ακίνητο');
   $('pp').innerHTML = `<section class="wrap pp-404"><h1>Δεν βρέθηκε αυτό το ακίνητο</h1>
     <p>Στο δείγμα υπάρχουν: ${SAMPLES.map(([i, t]) => `<a href="?id=${i}">${t} #${i}</a>`).join(' · ')}</p><a class="btn" href="list.html">Όλα τα ακίνητα</a></section>`;
 });

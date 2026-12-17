@@ -88,6 +88,23 @@
     if (descEl) mo.observe(descEl, { attributes: true, attributeFilter: ['content'] });
   }
 
+  // A Greek path in the page's language, for breadcrumbs: the English page where rewize.com has a known one.
+  // Search pages' English words, as rewize.com names them (sitemap-categories.xml); seo.js uses the same.
+  const EN_KIND = {
+    polisi: 'for-sale', enoikiasi: 'for-rent', diamerismata: 'apartments', 'enoikiasi-diamerismaton': 'apartments-for-rent',
+    'diamerismata-polisi': 'apartments-for-sale', monokatoikies: 'houses', neodmita: 'new-builds', foititika: 'student-housing',
+    epaggelmatika: 'commercial', oikopeda: 'plots', stoudio: 'studios',
+  };
+  const EN_PLACE = { ellada: 'greece', athina: 'athens', 'kentro-thessalonikis': 'thessaloniki-city-centre' };
+  function inLang(p) {
+    if (p) p = p.replace(ORIGIN, '') || '/';
+    if (lang() !== 'en' || !p || p.startsWith('/en')) return p;
+    const r = Object.values(ROUTES).find(([el]) => el === p.replace(/\?.*$/, ''));
+    if (r) return r[1] + (p.match(/\?.*$/) || [''])[0];
+    return p.replace(/^\/akinito\/(\d+)$/, '/en/property/$1').replace(/^\/areas\/([\w-]+)$/, '/en/areas/$1')
+      .replace(/^\/akinita\/([\w-]+)\/([\w-]+)$/, (m, k, pl) => `/en/properties/${EN_KIND[k] || k}/${EN_PLACE[pl] || pl}`);
+  }
+
   // state: the paths this page was last set with, so a later call can change one thing (e.g. robots)
   const state = {};
   function set(o = {}) {
@@ -112,11 +129,32 @@
     if (crumbs) {
       jsonld('breadcrumbs', {
         '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-        itemListElement: crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path) })),
+        itemListElement: crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(inLang(path)) })),
       });
     }
     social();
     watch();
+  }
+
+  // ?page=N of a list (1 when absent or not a number).
+  function pageNo() { return Math.max(1, parseInt(RWRoute.param('page'), 10) || 1); }
+
+  // Numbered pages under a list: real links a crawler follows to page 2, 3… (docs/SEO-AUDIT-2026-12.md T3).
+  // The first, the last and two either side of the current one; href(n) is the link to page n.
+  function pager(cur, total, href) {
+    if (total < 2) return '';
+    const want = new Set([1, total]);
+    for (let i = cur - 2; i <= cur + 2; i++) if (i > 1 && i < total) want.add(i);
+    const nums = [...want].sort((a, b) => a - b);
+    let out = '', last = 0;
+    for (const i of nums) {
+      if (i - last > 1) out += '<span class="pager__gap" aria-hidden="true">…</span>';
+      out += i === cur ? `<span class="pager__n" aria-current="page">${i}</span>` : `<a class="pager__n" href="${href(i)}">${i}</a>`;
+      last = i;
+    }
+    const prev = cur > 1 ? `<a class="pager__step" href="${href(cur - 1)}" rel="prev"><span aria-hidden="true">‹</span> <span class="pager__word">Προηγούμενη</span></a>` : '';
+    const next = cur < total ? `<a class="pager__step" href="${href(cur + 1)}" rel="next"><span class="pager__word">Επόμενη</span> <span aria-hidden="true">›</span></a>` : '';
+    return `<nav class="pager" aria-label="Σελίδες">${prev}${out}${next}</nav>`;
   }
 
   // Per page: what the page itself does not write.
@@ -128,9 +166,12 @@
     // ?page=N is not a filter: rewize.com's /akinita?page=2… are indexed today with their own canonical.
     // (Searches worth a page of their own have one: /akinita/<kind>/<place>, seo.html.)
     const filtered = page === 'list' && [...RWRoute.params().keys()].some((k) => k !== 'lang' && k !== 'page');
+    // Page 2, 3… of the list or the blog is a page of its own, canonical to itself (never to page 1).
+    const n = pageNo();
+    const pg = (page === 'list' || page === 'blog') && !filtered && n > 1 ? `?page=${n}` : '';
     // Breadcrumbs for pages without their own (company.html and prices.html write theirs).
     const names = { list: 'Ακίνητα', sell: 'Πώληση μαζί μας', contact: 'Επικοινωνία', areas: 'Περιοχές', blog: 'Blog', 'list-property': 'Καταχώρηση ακινήτου' };
-    set({ el, en, noindex: filtered || page === 'index', crumbs: names[page] ? crumbsOf(names[page], el) : undefined });
+    set({ el: el + pg, en: en + pg, noindex: filtered || page === 'index', crumbs: names[page] ? crumbsOf(names[page], el) : undefined });
   }
   if (page === 'mix' || page === 'index') {
     jsonld('site', {
@@ -169,9 +210,10 @@
     if (f === 'seo') return q.get('k') && q.get('p') ? `/akinita/${q.get('k')}/${q.get('p')}` : null;
     if (f === 'property') return q.get('id') ? `/akinito/${q.get('id')}` : null;
     if (f === 'blog' && q.get('q')) return null;
-    if (f === 'blog' && q.get('cat')) return `/blog/${q.get('cat')}`;
+    const pg = Number(q.get('page')) > 1 ? `?page=${Number(q.get('page'))}` : '';
+    if (f === 'blog' && q.get('cat')) return `/blog/${q.get('cat')}${pg}`;
     if (f === 'list' && [...q.keys()].some((k) => k !== 'lang' && k !== 'page')) return null;
-    return ROUTES[f] ? ROUTES[f][0] : null;
+    return ROUTES[f] ? ROUTES[f][0] + (f === 'list' || f === 'blog' ? pg : '') : null;
   }
   // The page's visible breadcrumbs (<ol> of <li>, the last one the page itself) as BreadcrumbList JSON-LD.
   // Every item but the last needs its URL; a crumb that is not a page of its own is left out.
@@ -183,9 +225,36 @@
     }).filter(([, p]) => p);
     return {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-      itemListElement: items.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(p) })),
+      itemListElement: items.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(inLang(p)) })),
     };
   }
 
-  window.RWSeo = { set, crumbs, path, ORIGIN, ORG, abs, routes: ROUTES };
+  // The items of a list page (listings, articles) as ItemList, in the order shown: rewize.com paths. None: no ItemList
+  // (a filtered view, a search). docs/SEO-AUDIT-2026-12.md T8.
+  function items(paths) {
+    const old = head.querySelector('script[data-seo="items"]');
+    if (!paths || !paths.length) { old?.remove(); return; }
+    jsonld('items', { '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: paths.length,
+      itemListElement: paths.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(p) })) });
+  }
+
+  // "Ενημερώθηκε: 29 Οκτωβρίου 2026", dated for machines too: pages whose numbers come from the catalogue say when
+  // (docs/SEO-AUDIT-2026-12.md O8; answer engines prefer a dated source). iso: YYYY-MM-DD.
+  function updated(iso) {
+    const d = new Date(`${iso}T12:00:00`).toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric' });
+    return `<time datetime="${iso}">Ενημερώθηκε: ${d}</time>`;
+  }
+
+  // A listing, article, area or search that is not there: not a page to index. On rewize.com the server answers
+  // HTTP 404 for an id that never existed (a listing that did exist follows docs/SEO-AUDIT-2026-12.md §5.5);
+  // here the head says it: noindex, no canonical or language pairs, a title of its own.
+  function notFound(title) {
+    document.title = `${title} | ReWize`;
+    head.querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang], meta[property="og:url"]').forEach((e) => e.remove());
+    head.querySelectorAll('script[data-seo]').forEach((e) => e.remove());
+    meta('name', 'robots', 'noindex, follow');
+    head.querySelector('meta[name="robots"]').dataset.seo = '1';
+  }
+
+  window.RWSeo = { set, crumbs, path, pager, pageNo, notFound, updated, items, EN_KIND, EN_PLACE, ORIGIN, ORG, abs, routes: ROUTES };
 })();

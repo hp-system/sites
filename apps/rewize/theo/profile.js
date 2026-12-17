@@ -103,7 +103,7 @@ function who() {
   $('pf-sum').textContent = `Μέλος από τον ${MONTHS[since.getMonth()]} του ${since.getFullYear()} · ${user.email}`;
   const img = $('pf-avatar-img');
   img.querySelector('img')?.remove();
-  if (saved.photo) img.insertAdjacentHTML('afterbegin', `<img src="${saved.photo}" alt="Η φωτογραφία σου">`);
+  if (saved.photo) img.insertAdjacentHTML('afterbegin', `<img width="200" height="200" src="${saved.photo}" alt="Η φωτογραφία σου">`);
   $('pf-avatar').classList.toggle('has-photo', !!saved.photo);
   $('pf-photo-rm').hidden = !saved.photo;
   $('pf-pw-changed').textContent = `Τελευταία αλλαγή: ${day(user.passwordChanged)}.`;

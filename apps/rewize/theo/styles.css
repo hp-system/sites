@@ -401,6 +401,32 @@ button, input, select { font: inherit; color: inherit; }
 }
 .more:hover { background: var(--tile); }
 
+/* Numbered pages under a list (RWSeo.pager): quiet beside "more", there so every page has a link. */
+.pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin-top: 24px; font-size: 14px; }
+.pager a, .pager__n { display: inline-flex; gap: 6px; min-width: 40px; height: 40px; padding: 0 12px; border-radius: 999px; align-items: center; justify-content: center; color: var(--ink); text-decoration: none; }
+.pager a:hover { background: var(--tile); }
+.pager a:focus-visible { outline: 2px solid var(--accent, #25767C); outline-offset: 2px; }
+.pager__n[aria-current="page"] { background: #25767C; color: #FFFFFF; font-weight: 600; }
+.pager__gap { min-width: 24px; text-align: center; color: var(--muted); }
+.pager__step { font-weight: 500; }
+@media (max-width: 600px) {
+  .pager { gap: 2px; flex-wrap: nowrap; }
+  .pager__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pager a, .pager__n { min-width: 38px; height: 44px; padding: 0 6px; }
+  .pager__gap { min-width: 16px; }
+}
+
+/* Breadcrumbs of pages without their own style (property, list, contact, sell): the trail the page's
+   BreadcrumbList describes, visible (docs/SEO-AUDIT-2026-12.md T8). */
+.crumbs { padding-top: 24px; }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; color: var(--muted); }
+.crumbs li { min-width: 0; }
+.crumbs li + li::before { content: "›"; margin-right: 4px; color: var(--faint); }
+.crumbs a { color: inherit; text-decoration: none; }
+.crumbs a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.crumbs [aria-current] { color: var(--ink); font-weight: 500; }
+@media (max-width: 600px) { .crumbs { padding-top: 16px; } }
+
 /* ---------- Footer ---------- */
 
 .footer {
@@ -411,7 +437,7 @@ button, input, select { font: inherit; color: inherit; }
 .theme-night .footer { background: #081A1B; border: 1px solid rgba(255, 255, 255, 0.08); }
 .footer img { height: 26px; width: auto; }
 .footer p { margin: 18px 0 0; font-size: 14px; line-height: 1.6; color: var(--panel-muted); max-width: 300px; font-weight: 300; }
-.footer h4 { margin: 0 0 14px; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.footer h4, .footer .footer__h { margin: 0 0 14px; max-width: none; line-height: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 .footer a { display: block; font-size: 14px; padding: 5px 0; color: rgba(255, 255, 255, 0.86); }
 .footer a:hover { color: #FFFFFF; }
 .footer__base {

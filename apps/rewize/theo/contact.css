@@ -13,6 +13,7 @@
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px 64px; align-items: start;
   padding-block: 56px 96px;
 }
+.crumbs + .ct-top { padding-top: 32px; }
 .ct-intro { display: flex; flex-direction: column; gap: 20px; }
 .ct-top h1 { margin: 0; font-size: clamp(34px, 4vw, 56px); line-height: 1.02; font-weight: 600; letter-spacing: -0.03em; }
 .ct-top h1 .soft { display: block; }

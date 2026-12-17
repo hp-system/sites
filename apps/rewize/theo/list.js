@@ -51,6 +51,11 @@ let placeIndex = [];
 let matches = [];      // after filters
 let visible = [];      // after the map-bounds filter (follow mode)
 let shown = 0;
+// Pages of 24, as rewize.com's /akinita?page=N: page N is where the cards start, "more" appends the next page
+// and moves the address to it, and numbered links below let a crawler reach every page (docs/SEO-AUDIT-2026-12.md T3).
+let page = 1;
+let urlPage = 0;       // ?page=N from the address, used once, when the listings are in
+const LIST_TITLE = document.title;
 
 // ---------- Places: prefecture, municipality, area, or an area-guide name ----------
 
@@ -116,7 +121,7 @@ function card(l) {
   const place = l.area && l.area !== l.pref ? `${l.area} · ${l.pref}` : l.pref;
   // The heart sits beside the card's link, not inside it (a button can't be inside a link).
   return `<article class="card" data-id="${l.id}"><a class="card__link" ${RWSearch.listingLink(l.id)}>
-    <div class="card__media"><img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
+    <div class="card__media"><img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
     <div class="card__price">${esc(price)}${per}</div>
     <div class="card__title">${esc(l.type)} ${esc(l.sqm)} τ.μ.</div>
     <div class="card__area">${esc(place)}</div>
@@ -145,7 +150,7 @@ function joinCard(n) {
   return `<aside class="lt-join" data-join-card="${n % JOINS.length}" aria-label="Δωρεάν λογαριασμός">
     <span class="lt-join__icon"><svg viewBox="0 0 24 24" aria-hidden="true">${JOIN_ICON[j.icon]}</svg></span>
     <p class="lt-join__eyebrow">Δωρεάν λογαριασμός</p>
-    <h3>${esc(j.title)}</h3>
+    <p class="lt-join__title">${esc(j.title)}</p>
     <p class="lt-join__text">${esc(save || !j.plain ? j.text : j.plain)}</p>
     <button type="button" class="lt-join__btn" data-join-save="${save}">${save ? 'Αποθήκευση αναζήτησης' : 'Κάνε εγγραφή'}</button>
     <span class="lt-join__note">Email, κινητό και ένας κωδικός SMS</span>
@@ -164,14 +169,30 @@ function renderMore() {
   const next = visible.slice(shown, shown + PAGE);
   cards.insertAdjacentHTML('beforeend', withJoins(next, shown));
   shown += next.length;
+  page = Math.max(1, Math.ceil(shown / PAGE));
   const left = visible.length - shown;
   $('more').hidden = left <= 0;
   $('more').textContent = `Περισσότερα ακίνητα (${num(left)})`;
+  paintPager();
+}
+
+// The view the list opens with (homes for sale, no other filter, sort or map): /akinita itself, the only
+// view with pages of its own. Its address still says mode=sale&cat=res.
+const DEFAULT_QS = RWSearch.toParams(RWSearch.empty()).toString();
+const plainList = () => writeParams().toString() === DEFAULT_QS;
+function paintPager() {
+  const pages = Math.ceil(visible.length / PAGE);
+  $('pager').innerHTML = plainList() && window.RWSeo ? RWSeo.pager(page, pages, (n) => (n > 1 ? `list.html?page=${n}` : 'list.html')) : '';
+  // The page's listings, the ones its canonical (?page=N) shows.
+  const en = RWI18n.lang === 'en';
+  window.RWSeo?.items(plainList() ? visible.slice((page - 1) * PAGE, page * PAGE).map((l) => (en ? `/en/property/${l.id}` : `/akinito/${l.id}`)) : []);
 }
 
 function renderList() {
   cards.innerHTML = '';
-  shown = 0;
+  const pages = Math.max(1, Math.ceil(visible.length / PAGE));
+  if (urlPage && listings.length) { page = Math.min(urlPage, pages); urlPage = 0; } else page = 1;
+  shown = (page - 1) * PAGE;
   renderMore();
   $('empty').hidden = visible.length > 0;
   const [one, many] = CAT_RESULT[state.cat];
@@ -181,7 +202,7 @@ function renderList() {
     (where ? ` <small>· ${esc(where)}</small>` : '');
 }
 
-$('more').addEventListener('click', renderMore);
+$('more').addEventListener('click', () => { renderMore(); writeUrl(); });
 
 // ---------- Saving: the heart on each card, and the search itself ----------
 // Both ask for an account first (auth.js), then do what was asked. What they keep shows in the
@@ -965,7 +986,7 @@ function homeItem(l) {
   const per = l.mode === 'sale' && ppsqm(l) ? `<span class="card__ppsqm">${euro(Math.round(ppsqm(l)))}/τ.μ.</span>` : '';
   const place = l.area && l.area !== l.pref ? `${l.area} · ${l.pref}` : l.pref;
   return `<div class="hc__one"><a class="hc__link" ${RWSearch.listingLink(l.id)}>
-    <img src="${RWData.photo(l.id, l.img)}" alt="">
+    <img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="">
     <span class="hc__body">
       <span class="card__price">${esc(price)}${per}</span>
       <span class="card__title">${esc(l.type)} ${esc(l.sqm)} τ.μ.</span>
@@ -1178,13 +1199,26 @@ function readUrl() {
   if (['asc', 'desc', 'sqm', 'ppsqm'].includes(p.get('sort'))) state.sort = p.get('sort');
   if (p.get('view') === 'split') state.view = 'split';
   aiText = RWSearch.AI_SEARCH ? p.get('ai') || '' : '';
+  urlPage = Math.max(1, parseInt(p.get('page'), 10) || 1);
 }
-function writeUrl() {
+function writeParams() {
   const p = RWSearch.toParams(state);
   if (aiText) p.set('ai', aiText);
   if (state.sort !== 'new') p.set('sort', state.sort);
   if (state.view === 'split') p.set('view', 'split');
+  return p;
+}
+function writeUrl() {
+  const p = writeParams();
+  const plain = p.toString() === DEFAULT_QS;
+  if (plain && page > 1) p.set('page', page);
   try { RWRoute.setParams(p, { hash: false }); } catch (e) { /* not available in every viewer */ }
+  // The head follows: page N canonical to itself, a filtered view noindex (as rw-seo.js decides on load).
+  document.title = plain && page > 1 ? `${LIST_TITLE} · σελίδα ${page}` : LIST_TITLE;
+  if (window.RWSeo) {
+    const pg = plain && page > 1 ? `?page=${page}` : '';
+    RWSeo.set({ el: `/akinita${pg}`, en: `/en/properties${pg}`, noindex: !plain });
+  }
 }
 
 // ---------- Update cycle ----------

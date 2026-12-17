@@ -83,6 +83,7 @@ function writeDates(snap, nHomes) {
   const month = `${MONTHS[m - 1]} ${y}`;
   $('pr-month-eyebrow').textContent = month;
   $('pr-date').textContent = `${d} ${MONTHS_OF[m - 1]} ${y}`;
+  $('pr-date').setAttribute('datetime', snap);
   $('pr-n-res').textContent = num(nHomes);
   $('pr-n-muni').textContent = num(index.sale.length);
   $('cite-text').textContent = `Πηγή: ReWize, Τιμές ακινήτων, ${month}, rewize.com/times-akiniton`;

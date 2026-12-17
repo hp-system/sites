@@ -79,9 +79,24 @@ function stats(ls) {
 
 // ---------- Rendering ----------
 
+// The place a title names it by, where the name alone is ambiguous or rewize.com's own title adds it
+// ("Φάληρο Θεσσαλονίκης", not the Φάληρο of Athens): docs/SEO-AUDIT-2026-12.md O4.
+const IN_CITY = {
+  martiou: 'th', faliro: 'th', ippokrateio: 'th', 'ano-toumpa': 'th', charilaou: 'th', 'kato-toumpa': 'th', pylaia: 'th',
+  'nea-elvetia': 'th', 'agios-dimitrios': 'th', 'nea-paralia': 'th', evosmos: 'th', stavroupoli: 'th', thermi: 'th',
+  'nea-krini': 'kal', karabournaki: 'kal', syntagma: 'ath',
+};
+const CITY = { th: ['Θεσσαλονίκης', 'Thessaloniki'], kal: ['Καλαμαριάς', 'Kalamaria'], ath: ['Αθήνας', 'Athens'] };
+function titleName(p) {
+  const c = CITY[IN_CITY[p.slug]];
+  if (!c) return p.name;
+  return RWI18n.lang === 'en' ? `${p.name}, ${c[1]}` : `${p.name} ${c[0]}`;
+}
+
 function render() {
   const p = page;
   const name = p.name;
+  const named = titleName(p);
   const inTxt = inName(name);
   const s = stats(here);
   const pref = stats(listings.filter((l) => l.pref === p.pref));
@@ -90,13 +105,18 @@ function render() {
   const muniName = p.muni;  // already genitive: Καλαμαριάς, Αθηνών
 
   // Head: what rewize.com sends from the server, written here for the concept.
-  const desc = [
+  let desc = [
     `Ακίνητα ${inTxt}`,
     s.saleMin != null ? ` προς πώληση από ${euro(s.saleMin)}${s.ppsqm ? ` (διάμεση ${euro(s.ppsqm)}/τ.μ.)` : ''}` : '',
     s.rentMin != null ? `${s.saleMin != null ? ' και' : ''} προς ενοικίαση από ${euro(s.rentMin)}` : '',
     '. Πραγματικές φωτογραφίες και οδηγός της περιοχής.',
   ].join('');
-  document.title = `${name}: ακίνητα & τιμές €/τ.μ. | ReWize`;
+  // No listings here today: the guide's own opening says more than a bare line (120–155 characters).
+  const guide = String(p.desc || '').replace(/\s+/g, ' ').trim();
+  if (s.saleMin == null && s.rentMin == null && guide.length > 100) desc = guide.length > 155 ? `${guide.slice(0, 154).replace(/\s+\S*$/, '')}…` : guide;
+  // Over 60 characters the "€/τ.μ." goes (as on rewize.com), so the title is not cut in the results.
+  const long = `${named}: ακίνητα & τιμές €/τ.μ. | ReWize`;
+  document.title = long.length > 60 ? `${named}: ακίνητα & τιμές | ReWize` : long;
   document.querySelector('meta[name="description"]').content = desc;
   $('ar-canonical').href = `https://rewize.com/areas/${p.slug}`;
   RWSeo.set({ el: `/areas/${p.slug}`, en: `/en/areas/${p.slug}`, image: p.img });
@@ -110,14 +130,14 @@ function render() {
   // Hero
   $('ar-img').src = p.img;
   $('ar-img').alt = name;
-  $('ar-title').innerHTML = `${esc(name)}: <span class="soft">ακίνητα και τιμές</span>`;
+  $('ar-title').innerHTML = `${esc(named)}: <span class="soft">ακίνητα και τιμές</span>`;
   $('ar-lead').textContent = fallback
     ? `Αυτή τη στιγμή δεν έχουμε ακίνητα ${inTxt}. Δείτε τα ακίνητα του Δήμου ${muniName} και διαβάστε τον οδηγό μας για την περιοχή.`
     : [
       `${plural(here.length, 'ακίνητο', 'ακίνητα')} ${inTxt}`,
       s.saleMin != null ? `: κατοικίες προς πώληση από ${euro(s.saleMin)}${s.ppsqm ? ` (διάμεση τιμή ${euro(s.ppsqm)}/τ.μ.)` : ''}` : '',
       s.rentMin != null ? `${s.saleMin != null ? ' και' : ':'} προς ενοικίαση από ${euro(s.rentMin)} τον μήνα` : '',
-      '. Με πραγματικές φωτογραφίες, και ό,τι χρειάζεται να ξέρετε για την περιοχή.',
+      '. Με πραγματικές φωτογραφίες, και ό,τι χρειάζεται να ξέρεις για την περιοχή.',
     ].join('');
   $('ar-cta').innerHTML = [
     saleN ? `<a class="btn" href="${esc(listUrl({ mode: 'sale', cat: '' }))}">Προς πώληση <small>${num(saleN)}</small></a>` : '',
@@ -160,7 +180,7 @@ function card(l) {
   if (l.bed > 0) chips.push(`${l.bed} ${l.bed === 1 ? 'υπνοδωμάτιο' : 'υπνοδωμάτια'}`);
   if (l.bath > 0) chips.push(`${l.bath} ${l.bath === 1 ? 'μπάνιο' : 'μπάνια'}`);
   return `<a class="card" href="https://rewize.com/akinito/${l.id}" target="_blank" rel="noopener" data-id="${l.id}">
-    <div class="card__media"><img src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
+    <div class="card__media"><img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
     <div class="card__price">${esc(price)}${per}</div>
     <div class="card__title">${esc(l.type)} ${esc(l.sqm)} τ.μ.</div>
     <div class="card__area">${esc(l.area || l.muni)}</div>
@@ -347,7 +367,7 @@ function renderMore() {
     .sort((x, y) => (y.a.pref === p.pref) - (x.a.pref === p.pref) || (y.a.muni === p.muni) - (x.a.muni === p.muni) || y.n - x.n)
     .slice(0, 8);
   $('ar-areas').innerHTML = others.map(({ a, n, per }) => `<a class="ar-area" href="area.html?a=${esc(a.slug)}">
-      <span class="ar-area__img"><img src="${esc(a.img)}" alt="" loading="lazy"></span>
+      <span class="ar-area__img"><img width="800" height="533" src="${esc(a.img)}" alt="" loading="lazy"></span>
       <span class="ar-area__name">${esc(a.name)}</span>
       <span class="ar-area__meta">${n ? plural(n, 'ακίνητο', 'ακίνητα') : 'Οδηγός περιοχής'}${per ? ` · ${euro(per)}/τ.μ.` : ''}</span></a>`).join('');
 
@@ -399,11 +419,13 @@ $('ar-tabs').addEventListener('click', (e) => {
 Promise.all([fetch('data/listings.json').then((r) => r.json()), fetch(RWI18n.data('areas.json')).then((r) => r.json())]).then(([cat, as]) => {
   listings = cat.listings;
   snapshot = `στιγμιότυπο ${new Date(cat.snapshot).toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+  $('ar-eyebrow').innerHTML = `<span>Οδηγός περιοχής</span> · ${RWSeo.updated(cat.snapshot)}`;
   areas = as;
   const slug = RWRoute.param('a') || 'kalamaria';
   page = areas.find((a) => a.slug === slug);
   if (!page) {
-    $('ar').innerHTML = `<section class="wrap ar-missing"><h1>Δεν βρέθηκε αυτή η περιοχή</h1><p>Διαλέξτε μία από τις περιοχές μας:</p><ul>${areas.map((a) => `<li><a href="area.html?a=${esc(a.slug)}">${esc(a.name)}</a></li>`).join('')}</ul></section>`;
+    RWSeo.notFound('Δεν βρέθηκε αυτή η περιοχή');
+    $('ar').innerHTML = `<section class="wrap ar-missing"><h1>Δεν βρέθηκε αυτή η περιοχή</h1><p>Διάλεξε μία από τις περιοχές μας:</p><ul>${areas.map((a) => `<li><a href="area.html?a=${esc(a.slug)}">${esc(a.name)}</a></li>`).join('')}</ul></section>`;
     return;
   }
   place = placeOf(page);

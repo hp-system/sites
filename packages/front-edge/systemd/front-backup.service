@@ -1,0 +1,8 @@
+[Unit]
+Description=Nightly backup of rw-front-web's own data (sites #537)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/front-backup.sh

@@ -43,7 +43,10 @@ export async function allArticles(): Promise<Article[]> {
   const list = await getCollection('articles', (e) => (e.filePath ?? '').includes(`/articles/${ARTICLE_LANG}/`));
   // #152 / D-20261109-SS-2: an article the redirect table folds into a guide is no longer a page —
   // not in lists, not «related», not in the sitemap.
-  cache = list.filter((a) => !redirectFor(articleUrl(a))).sort((a, b) => stamp(b) - stamp(a));
+  // Newest first: last update, then publication, then slug, so equal dates never depend on the file order (sites #547).
+  const pub = (a: Article) => Date.parse(a.data.published || '') || 0;
+  cache = list.filter((a) => !redirectFor(articleUrl(a)))
+    .sort((a, b) => stamp(b) - stamp(a) || pub(b) - pub(a) || String(a.data.slug).localeCompare(String(b.data.slug)));
   return cache;
 }
 

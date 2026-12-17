@@ -1,0 +1,9 @@
+---
+// The 404 for a request no route answers by its method (sites #539): POST to a GET-only API, GET to a POST-only one,
+// PUT/DELETE anywhere. Astro 5 sent these to the catch-all [...path].astro, which showed the site's Greek 404 page;
+// Astro 7 shows its own built-in 404 page instead. This hands them to the catch-all again (as a GET of a path no page
+// has), so the answer is the site's 404 page as before. It imports no component on purpose: a component here would
+// change how the build splits the CSS, and with it the order of equal-weight rules on other pages.
+// Every GET of an unknown URL still goes straight to [...path].astro.
+return Astro.rewrite(new Request(new URL('/__no-page__', Astro.url), { method: 'GET', headers: Astro.request.headers }));
+---

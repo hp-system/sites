@@ -46,6 +46,7 @@ import { findArticle, isCategory, categoryUrl, inCategory, PER_PAGE, type Articl
 import { PAGE_KEYS, TRANSLATED_SLUG, pageContent, pageExists, pageLangs, contentUrl, type PageKey } from '../lib/pages';
 import { memberOf, type Member } from '../lib/member';
 import { PUBLISHED, DEFAULT_LANG, SLUG, prefix, type Lang } from '../lib/i18n';
+import { setPageCacheHeaders } from '../lib/page-cache';
 import { facetBySlug, PAIRS, type Facet } from '../lib/listing';
 import { allProperties, api, hasViewerSet, visitorCountry, refOf, REF_RE, type SiteProperty } from '../lib/api';
 
@@ -330,6 +331,7 @@ if (guide) notFound = false;
 
 if (notFound) Astro.response.status = propertyGone ? 410 : 404;
 if (crmDown) { Astro.response.status = 503; Astro.response.headers.set('Retry-After', '120'); }
+setPageCacheHeaders(Astro.response.headers, Astro.cookies); // sites #539: page level, not in the layout
 ---
 {guide ? <GuidePage page={guide} />
   : notFound ? <NotFoundPage lang={lang} />

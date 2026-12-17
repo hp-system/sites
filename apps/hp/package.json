@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "packageManager": "pnpm@12.11.2",
-  "description": "halkidikiproperties.com — νέο site από το μηδέν (Astro 5 SSR). Χτίζεται ΕΞΩ από το ~/EALIDA/build ώστε να μην το πιάνει το autodeploy μέχρι να είναι έτοιμο.",
+  "description": "halkidikiproperties.com — νέο site από το μηδέν (Astro 7 SSR). Χτίζεται ΕΞΩ από το ~/EALIDA/build ώστε να μην το πιάνει το autodeploy μέχρι να είναι έτοιμο.",
   "type": "module",
   "scripts": {
     "redirects:build": "node scripts/build-redirects.mjs",
@@ -23,8 +23,9 @@
     "rules": "node scripts/rules/check.mjs"
   },
   "dependencies": {
-    "@astrojs/node": "^9.0.0",
-    "astro": "^5.1.0",
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/node": "11.1.15",
+    "astro": "7.4.14",
     "pg": "8.13.1",
     "sharp": "^0.35.3"
   },
@@ -35,7 +36,7 @@
     ]
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.11",
+    "@astrojs/check": "^0.9.12",
     "@types/node": "^22.20.5",
     "@types/pg": "8.11.10",
     "playwright-core": "1.49.1",

@@ -206,6 +206,87 @@ const GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABA
   <script type="application/json" id="svcPopCfg" set:html={JSON.stringify(POP).replace(/</g, '\\u003c')}></script>
 </div>
 
+{/* Astro 7 renders style blocks in source order; Astro 5 reversed them. The blocks below are in reverse
+    order so the cascade stays as before (upgrade guide v6, «script and style tags are rendered in the order
+    they are defined»; sites #539). */}
+<style is:global>
+  /* The shared top of the info page (InfoPage.astro) as the design draws it on the services hub:
+     a centred breadcrumb, eyebrow and H1. Desktop only. */
+  .svc-eb { display: none; }
+  @media (min-width: 1024px) {
+    main.w1-svc > .info-top { text-align: center; padding-top: 20px; padding-bottom: 0; }
+    /* the breadcrumb at the top, centred over the eyebrow, as on every page (Sergei 2026-12-03, Q2 in rules-phone §18) */
+    main.w1-svc > .info-top .crumb { justify-content: center; margin-bottom: 14px; }
+    main.w1-svc > .info-top .svc-eb { display: block; margin: 0; font-size: var(--fs-s-1); font-weight: 600; line-height: 1.4; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
+    main.w1-svc > .info-top .info-h1 { margin: 10px auto 0; max-width: none; font-size: var(--fs-s4); font-weight: 300; line-height: 1.08; letter-spacing: -.022em; }
+    /* the intro under the H1: centred on the page like the heading, in even lines (Sergei 2026-11-16: «текст некрасиво
+       сверху» — the block sat left of centre with ragged lines) */
+    main.w1-svc > .info-top .svc-intro .st-intro { max-width: 96ch; margin-inline: auto; }
+    main.w1-svc > .info-top .svc-intro .st-intro p { text-wrap: balance; color: var(--ink-2); }
+  }
+
+  /* phones and tablets: the desktop's eyebrow «Services» above the title too (2026-12-02, same content on every device) */
+  @media (max-width: 1023px) {
+    main.w1-svc > .info-top .svc-eb { display: block; margin: 0; font-size: var(--fs-s-1); font-weight: 600; line-height: 1.4; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
+  }
+</style>
+
+<style>
+  /* ── phones, a hub with the brief's sections (Sergei 2026-11-11 «да»): the page in one column, app-like —
+     the roles a row of chips that scrolls sideways and leads to each card, every panel a card (photo, H2,
+     folding text, anchor), the doors and tiles stacked. Same HTML as the desktop: only the CSS differs. ── */
+  @media (max-width: 1023px) {
+    :global(.w1) .svc.svc--m { display: block; }
+    .svc--m .svc-top { padding: 0 16px; }
+    .svc--m .svc-lead { margin: 4px 0 0; font-size: var(--fs-s0); line-height: 1.6; color: var(--ink-2); }
+    .svc--m .lk2 { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .svc--m .svc-nav { display: flex; gap: 8px; overflow-x: auto; margin: 16px -16px 0; padding: 0 16px 14px; scroll-padding-inline: 16px; scroll-snap-type: x proximity; scrollbar-width: none; }
+    .svc--m .svc-nav::-webkit-scrollbar { display: none; }
+    .svc--m .svc-role { all: unset; flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; box-sizing: border-box;
+      border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: var(--fs-s-1); line-height: 1.2; white-space: nowrap; cursor: pointer; scroll-snap-align: start; }
+    .svc--m .svc-role svg { width: 22px; height: 22px; flex: none; }
+    .svc--m .svc-role:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+    .svc--m .svc-panels { background: var(--paper-2); padding: 16px 0 24px; }
+    .svc--m .svc-panels .wrap { display: flex; flex-direction: column; gap: 16px; }
+    .svc--m .svc-panel, .svc--m .svc-panel[hidden] { display: flex; flex-direction: column; visibility: visible; background: var(--paper); animation: none;
+      scroll-margin-top: calc(var(--hdr-h, 64px) + 12px); }
+    .svc--m .svc-panel__img { display: block; overflow: hidden; }
+    .svc--m .svc-panel__img img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .svc--m .svc-panel > div { padding: 20px 16px 22px; min-width: 0; }
+    .svc--m .svc-lbl { margin: 0; font-size: var(--fs-s-1); font-weight: 600; line-height: 1.4; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
+    .svc--m .svc-h { margin: 8px 0 0; font-size: var(--fs-s2); font-weight: 300; line-height: 1.15; letter-spacing: -.016em; color: var(--ink); }
+    .svc--m .svc-ft { margin: 14px 0 0; }
+    .svc--m .svc-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 18px 0 0; }
+    .svc--m .svc-go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: underline;
+      text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .svc--m .svc-go::before { content: '→'; text-decoration: none; display: inline-block; }
+    .svc--m .btnw { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; box-sizing: border-box; background: var(--paper);
+      color: var(--ink); border: 1px solid var(--line); font: inherit; font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+
+    .svc--m .svc-doors-s { background: var(--paper-2); padding: 8px 0 24px; }
+    .svc--m .svc-doors { display: flex; flex-direction: column; gap: 12px; }
+    .svc--m .svc-door { display: flex; flex-direction: column; gap: 16px; padding: 22px 16px 18px; background: var(--paper); color: var(--ink); text-decoration: none; }
+    .svc--m .svc-door b { display: block; font-size: var(--fs-s1); font-weight: 300; line-height: 1.2; }
+    .svc--m .svc-door .dp { display: block; margin-top: 8px; font-size: var(--fs-s0); line-height: 1.6; color: var(--muted); }
+    .svc--m .svc-door .dl { display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+
+    .svc--m .svc-tiles { padding: 24px 0; }
+    .svc--m .svc-tiles__in { display: flex; flex-direction: column; gap: 12px; }
+    .svc--m .svc-tile { display: flex; flex-direction: column; gap: 20px; padding: 24px 16px; background: var(--paper-2); }
+    .svc--m .svc-tile p { margin: 0; }
+    .svc--m .svc-tile h3 { margin: 8px 0 0; font-size: var(--fs-s2); font-weight: 300; line-height: 1.2; color: var(--ink); }
+    .svc--m .svc-tile--dk { background: var(--ink-deep); color: var(--paper); }
+    .svc--m .svc-tile--dk h3 { color: var(--paper); }
+    .svc--m .svc-tile .svc-acts { margin: 0; }
+
+    .svc--m .svc-ct { border-top: 1px solid var(--line-soft); padding: 28px 0 32px; }
+    .svc--m .svc-ct__in { display: flex; flex-direction: column; gap: 18px; }
+    .svc--m .svc-ct h2 { margin: 0; font-size: var(--fs-s2); font-weight: 300; line-height: 1.2; color: var(--ink); }
+    .svc--m .svc-ct__s { margin: 8px 0 0; font-size: var(--fs-s0); color: var(--muted); }
+  }
+</style>
+
 <style>
   .svc-pop { display: none; }
   @media (min-width: 1024px) {
@@ -332,84 +413,6 @@ const GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABA
   @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
     .svc-role, .svc-role svg, .svc-door, .svc-door b, .svc-door .dp, .svc-door .ar, .svc-gild, .lk2, .btnw, .fl2 input { transition: none; }
     .svc-panel.on, .svc-gild.grun, .svc-pop[open] { animation: none; }
-  }
-</style>
-
-<style>
-  /* ── phones, a hub with the brief's sections (Sergei 2026-11-11 «да»): the page in one column, app-like —
-     the roles a row of chips that scrolls sideways and leads to each card, every panel a card (photo, H2,
-     folding text, anchor), the doors and tiles stacked. Same HTML as the desktop: only the CSS differs. ── */
-  @media (max-width: 1023px) {
-    :global(.w1) .svc.svc--m { display: block; }
-    .svc--m .svc-top { padding: 0 16px; }
-    .svc--m .svc-lead { margin: 4px 0 0; font-size: var(--fs-s0); line-height: 1.6; color: var(--ink-2); }
-    .svc--m .lk2 { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-    .svc--m .svc-nav { display: flex; gap: 8px; overflow-x: auto; margin: 16px -16px 0; padding: 0 16px 14px; scroll-padding-inline: 16px; scroll-snap-type: x proximity; scrollbar-width: none; }
-    .svc--m .svc-nav::-webkit-scrollbar { display: none; }
-    .svc--m .svc-role { all: unset; flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; box-sizing: border-box;
-      border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: var(--fs-s-1); line-height: 1.2; white-space: nowrap; cursor: pointer; scroll-snap-align: start; }
-    .svc--m .svc-role svg { width: 22px; height: 22px; flex: none; }
-    .svc--m .svc-role:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-
-    .svc--m .svc-panels { background: var(--paper-2); padding: 16px 0 24px; }
-    .svc--m .svc-panels .wrap { display: flex; flex-direction: column; gap: 16px; }
-    .svc--m .svc-panel, .svc--m .svc-panel[hidden] { display: flex; flex-direction: column; visibility: visible; background: var(--paper); animation: none;
-      scroll-margin-top: calc(var(--hdr-h, 64px) + 12px); }
-    .svc--m .svc-panel__img { display: block; overflow: hidden; }
-    .svc--m .svc-panel__img img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
-    .svc--m .svc-panel > div { padding: 20px 16px 22px; min-width: 0; }
-    .svc--m .svc-lbl { margin: 0; font-size: var(--fs-s-1); font-weight: 600; line-height: 1.4; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
-    .svc--m .svc-h { margin: 8px 0 0; font-size: var(--fs-s2); font-weight: 300; line-height: 1.15; letter-spacing: -.016em; color: var(--ink); }
-    .svc--m .svc-ft { margin: 14px 0 0; }
-    .svc--m .svc-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 18px 0 0; }
-    .svc--m .svc-go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: underline;
-      text-underline-offset: 4px; text-decoration-thickness: 1px; }
-    .svc--m .svc-go::before { content: '→'; text-decoration: none; display: inline-block; }
-    .svc--m .btnw { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; box-sizing: border-box; background: var(--paper);
-      color: var(--ink); border: 1px solid var(--line); font: inherit; font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
-
-    .svc--m .svc-doors-s { background: var(--paper-2); padding: 8px 0 24px; }
-    .svc--m .svc-doors { display: flex; flex-direction: column; gap: 12px; }
-    .svc--m .svc-door { display: flex; flex-direction: column; gap: 16px; padding: 22px 16px 18px; background: var(--paper); color: var(--ink); text-decoration: none; }
-    .svc--m .svc-door b { display: block; font-size: var(--fs-s1); font-weight: 300; line-height: 1.2; }
-    .svc--m .svc-door .dp { display: block; margin-top: 8px; font-size: var(--fs-s0); line-height: 1.6; color: var(--muted); }
-    .svc--m .svc-door .dl { display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
-
-    .svc--m .svc-tiles { padding: 24px 0; }
-    .svc--m .svc-tiles__in { display: flex; flex-direction: column; gap: 12px; }
-    .svc--m .svc-tile { display: flex; flex-direction: column; gap: 20px; padding: 24px 16px; background: var(--paper-2); }
-    .svc--m .svc-tile p { margin: 0; }
-    .svc--m .svc-tile h3 { margin: 8px 0 0; font-size: var(--fs-s2); font-weight: 300; line-height: 1.2; color: var(--ink); }
-    .svc--m .svc-tile--dk { background: var(--ink-deep); color: var(--paper); }
-    .svc--m .svc-tile--dk h3 { color: var(--paper); }
-    .svc--m .svc-tile .svc-acts { margin: 0; }
-
-    .svc--m .svc-ct { border-top: 1px solid var(--line-soft); padding: 28px 0 32px; }
-    .svc--m .svc-ct__in { display: flex; flex-direction: column; gap: 18px; }
-    .svc--m .svc-ct h2 { margin: 0; font-size: var(--fs-s2); font-weight: 300; line-height: 1.2; color: var(--ink); }
-    .svc--m .svc-ct__s { margin: 8px 0 0; font-size: var(--fs-s0); color: var(--muted); }
-  }
-</style>
-
-<style is:global>
-  /* The shared top of the info page (InfoPage.astro) as the design draws it on the services hub:
-     a centred breadcrumb, eyebrow and H1. Desktop only. */
-  .svc-eb { display: none; }
-  @media (min-width: 1024px) {
-    main.w1-svc > .info-top { text-align: center; padding-top: 20px; padding-bottom: 0; }
-    /* the breadcrumb at the top, centred over the eyebrow, as on every page (Sergei 2026-12-03, Q2 in rules-phone §18) */
-    main.w1-svc > .info-top .crumb { justify-content: center; margin-bottom: 14px; }
-    main.w1-svc > .info-top .svc-eb { display: block; margin: 0; font-size: var(--fs-s-1); font-weight: 600; line-height: 1.4; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
-    main.w1-svc > .info-top .info-h1 { margin: 10px auto 0; max-width: none; font-size: var(--fs-s4); font-weight: 300; line-height: 1.08; letter-spacing: -.022em; }
-    /* the intro under the H1: centred on the page like the heading, in even lines (Sergei 2026-11-16: «текст некрасиво
-       сверху» — the block sat left of centre with ragged lines) */
-    main.w1-svc > .info-top .svc-intro .st-intro { max-width: 96ch; margin-inline: auto; }
-    main.w1-svc > .info-top .svc-intro .st-intro p { text-wrap: balance; color: var(--ink-2); }
-  }
-
-  /* phones and tablets: the desktop's eyebrow «Services» above the title too (2026-12-02, same content on every device) */
-  @media (max-width: 1023px) {
-    main.w1-svc > .info-top .svc-eb { display: block; margin: 0; font-size: var(--fs-s-1); font-weight: 600; line-height: 1.4; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
   }
 </style>
 

@@ -1,10 +1,12 @@
 import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
+import { unified } from '@astrojs/markdown-remark';
 // The production origin comes from the brand (src/brand) — one place for every company fact.
 import { brand } from './src/brand/index.ts';
 // Article widgets (the cost calculator) rendered from markdown markers.
 import { remarkWidgets } from './src/lib/remark-widgets.mjs';
 import { remarkFinalLinks } from './src/lib/remark-final-links.mjs';
+import { rehypeHeadingIdsV5 } from './src/lib/rehype-heading-ids-v5.mjs';
 
 // ───────────────────────────────────────────────────────────────────────────
 // SSR με node adapter — ΟΧΙ static build.
@@ -23,7 +25,9 @@ export default defineConfig({
   // cached; now the big sheets are files the browser keeps, small ones (< 4 KB) stay inline.
   build: { inlineStylesheets: 'auto' },   // ένα αίτημα λιγότερο στο κρίσιμο μονοπάτι
   compressHTML: true,
-  markdown: { remarkPlugins: [remarkWidgets, remarkFinalLinks] },
+  // Astro 7: Sätteri became the default Markdown processor; our remark plugins need unified, and heading ids
+  // stay as Astro 5 made them (no trailing hyphen) so no anchor changes (sites #539).
+  markdown: { processor: unified({ remarkPlugins: [remarkWidgets, remarkFinalLinks], rehypePlugins: [rehypeHeadingIdsV5] }) },
   server: { port: 4330, host: true },
   devToolbar: { enabled: false },
   // B-24: Astro's own CSRF check compares the browser Origin with the URL the container sees.

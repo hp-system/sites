@@ -348,31 +348,9 @@ if (spec?.faq.length) jsonLd.push({
   </button>
 </Base>
 
-<style>
-  /* 🕳️ ΤΟ ΚΕΝΟ ΚΑΤΩ ΑΠΟ ΤΗ ΜΠΑΡΑ ΑΝΑΖΗΤΗΣΗΣ (George, 30/7: «αρκετά μεγάλο,
-     μίκρυνέ το κατά 50%»). Ήταν 107px στο desktop και 97px στο κινητό, από ΔΥΟ
-     πηγές που καμία δεν ήταν γραμμένη ως «κενό κάτω από τη μπάρα»:
-       (α) μισή μπάρα φάντασμα από το `transform` — λύθηκε στο SearchBar.astro
-       (β) το κανονικό κενό κάθε τμήματος: 74px desktop, 48px κινητό
-
-     Το (β) είναι ΚΑΘΟΛΙΚΟ — ο ρυθμός ΟΛΗΣ της σελίδας (`.section` στο base.css).
-     ⛔ ΜΗΝ το αλλάξεις εκεί: θα μετακινούσε κάθε τμήμα σε κάθε σελίδα.
-     Μόνο το ΠΡΩΤΟ τμήμα χρειάζεται λιγότερο, επειδή από πάνω του δεν υπάρχει
-     άλλο τμήμα αλλά η μπάρα, που ήδη χωρίζει οπτικά.
-
-     Στο κινητό δεν χρειάζεται τίποτα: μόνο το (α) έφερε ήδη 97 → 48. */
-  @media (min-width: 760px) {
-    /* 🪤 `:global` ΥΠΟΧΡΕΩΤΙΚΟ: το `<section>` το παράγει ΑΛΛΟ αρχείο
-       (FeaturedGrid), οπότε χωρίς αυτό ο κανόνας δεν θα έβρισκε ποτέ στόχο
-       και θα «δούλευε» σιωπηλά χωρίς να κάνει τίποτα. */
-    #main > :global(section:first-of-type) { padding-top: 54px; }
-  }
-  /* #101 desktop: the mockup's rhythm — 40px under the bar. */
-  @media (min-width: 1024px) {
-    #main > :global(section:first-of-type) { padding-top: 40px; }
-  }
-</style>
-
+{/* Astro 7 renders style blocks in source order; Astro 5 reversed them. The blocks below are in reverse
+    order so the cascade stays as before (upgrade guide v6, «script and style tags are rendered in the order
+    they are defined»; sites #539). */}
 <style is:global>
   /* ═══════════════════════════════════════════════════════════════════════
      HOME — DESKTOP REDESIGN (#101, approved by George 2026-11-02).
@@ -467,6 +445,31 @@ if (spec?.faq.length) jsonLd.push({
   @keyframes h-grow { from { min-height: var(--hf-h, 242px); } to { min-height: max(420px, calc(100vh - 344px)); } }
   @keyframes h-bgpos { from { background-position: 50% 100%; } to { background-position: var(--focal, 50% 50%); } }
   @keyframes h-in { 0%, 65% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: none; } }
+</style>
+
+<style>
+  /* 🕳️ ΤΟ ΚΕΝΟ ΚΑΤΩ ΑΠΟ ΤΗ ΜΠΑΡΑ ΑΝΑΖΗΤΗΣΗΣ (George, 30/7: «αρκετά μεγάλο,
+     μίκρυνέ το κατά 50%»). Ήταν 107px στο desktop και 97px στο κινητό, από ΔΥΟ
+     πηγές που καμία δεν ήταν γραμμένη ως «κενό κάτω από τη μπάρα»:
+       (α) μισή μπάρα φάντασμα από το `transform` — λύθηκε στο SearchBar.astro
+       (β) το κανονικό κενό κάθε τμήματος: 74px desktop, 48px κινητό
+
+     Το (β) είναι ΚΑΘΟΛΙΚΟ — ο ρυθμός ΟΛΗΣ της σελίδας (`.section` στο base.css).
+     ⛔ ΜΗΝ το αλλάξεις εκεί: θα μετακινούσε κάθε τμήμα σε κάθε σελίδα.
+     Μόνο το ΠΡΩΤΟ τμήμα χρειάζεται λιγότερο, επειδή από πάνω του δεν υπάρχει
+     άλλο τμήμα αλλά η μπάρα, που ήδη χωρίζει οπτικά.
+
+     Στο κινητό δεν χρειάζεται τίποτα: μόνο το (α) έφερε ήδη 97 → 48. */
+  @media (min-width: 760px) {
+    /* 🪤 `:global` ΥΠΟΧΡΕΩΤΙΚΟ: το `<section>` το παράγει ΑΛΛΟ αρχείο
+       (FeaturedGrid), οπότε χωρίς αυτό ο κανόνας δεν θα έβρισκε ποτέ στόχο
+       και θα «δούλευε» σιωπηλά χωρίς να κάνει τίποτα. */
+    #main > :global(section:first-of-type) { padding-top: 54px; }
+  }
+  /* #101 desktop: the mockup's rhythm — 40px under the bar. */
+  @media (min-width: 1024px) {
+    #main > :global(section:first-of-type) { padding-top: 40px; }
+  }
 </style>
 
 <script>

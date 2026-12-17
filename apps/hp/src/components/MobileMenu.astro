@@ -195,6 +195,20 @@ const secs = menuSections(lang);
   }
 </script>
 
+{/* Astro 7 renders style blocks in source order; Astro 5 reversed them. The blocks below are in reverse
+    order so the cascade stays as before (upgrade guide v6, «script and style tags are rendered in the order
+    they are defined»; sites #539). */}
+<style>
+  /* Η έξοδος υπάρχει και εδώ: στο κινητό ο πίνακας είναι δύο πατήματα μακριά, και
+     όποιος θέλει να βγει το θέλει ΤΩΡΑ — συνήθως επειδή δεν είναι δικό του τηλέφωνο. */
+  .mm__out { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line); }
+  .mm__out button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+                    font-size: var(--fs-s0); color: var(--muted); }
+  .mm__out button:hover { color: var(--ink); }
+  :global([dir='rtl']) .mm__out svg { transform: scaleX(-1); }
+  .mm__out button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>
+
 <style>
   /* Το `display` ΜΟΝΟ στο [open] — δες τη σημείωση στο FilterSheet.astro:
      ένας κανόνας `display` στο ίδιο το <dialog> ακυρώνει το κρύψιμο του browser. */
@@ -278,15 +292,4 @@ const secs = menuSections(lang);
      πάγωναν αθόρυβα** μέχρι να κάνει ο χρήστης reload.
      ⛔ ΑΝ ΑΛΛΑΞΕΙ ΤΟ ΚΑΤΩΦΛΙ ΣΤΟ Header.astro, ΑΛΛΑΞΕ ΚΑΙ ΕΔΩ. */
   @media (min-width: 1080px) { .mm { display: none !important; } }
-</style>
-
-<style>
-  /* Η έξοδος υπάρχει και εδώ: στο κινητό ο πίνακας είναι δύο πατήματα μακριά, και
-     όποιος θέλει να βγει το θέλει ΤΩΡΑ — συνήθως επειδή δεν είναι δικό του τηλέφωνο. */
-  .mm__out { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line); }
-  .mm__out button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
-                    font-size: var(--fs-s0); color: var(--muted); }
-  .mm__out button:hover { color: var(--ink); }
-  :global([dir='rtl']) .mm__out svg { transform: scaleX(-1); }
-  .mm__out button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 </style>

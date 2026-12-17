@@ -1,0 +1,12 @@
+---
+// The 404 for a request no page answers by its method (sites #539): POST to a GET-only API, GET to a POST-only one,
+// PUT/DELETE anywhere. Astro 5 sent these to the catch-all [...path].astro, which showed the site's Greek 404 page;
+// Astro 7 shows its own built-in 404 page instead. This keeps the site's page (and its cache headers). Every GET of
+// an unknown URL still goes to [...path].astro as before.
+import NotFoundPage from '../components/NotFoundPage.astro';
+import { DEFAULT_LANG } from '../lib/i18n';
+import { setPageCacheHeaders } from '../lib/page-cache';
+
+setPageCacheHeaders(Astro.response.headers, Astro.cookies);
+---
+<NotFoundPage lang={DEFAULT_LANG} />

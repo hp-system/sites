@@ -1045,6 +1045,19 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
   <Footer lang={lang} munis={munis} />
 </Base>
 
+{/* Astro 7 renders style blocks in source order; Astro 5 reversed them. The blocks below are in reverse
+    order so the cascade stays as before (upgrade guide v6, «script and style tags are rendered in the order
+    they are defined»; sites #539). */}
+<style is:global>
+  /* #103: the gilded edge turns once on entering its box (same accent as home and the list). */
+  @property --gilda { syntax: '<angle>'; inherits: false; initial-value: 315deg; }
+  @keyframes p-gturn { from { --gilda: 315deg; } to { --gilda: 675deg; } }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .p-gild.grun, .lockover em.grun { animation: p-gturn 1.1s ease-in-out 1; }
+  }
+  @media (min-width: 1024px) { .qf__ph[hidden] { display: none !important; } }
+</style>
+
 <style>
   .strip.strip6 { display: none; }
 
@@ -1881,16 +1894,6 @@ const waHref = `https://wa.me/${co.whatsappE164.replace('+', '')}?text=${waText}
     .fl__s { display: block; margin-top: 2px; font-size: var(--fs-s-1); color: var(--muted); font-variant-numeric: lining-nums proportional-nums; }
   }
 
-</style>
-
-<style is:global>
-  /* #103: the gilded edge turns once on entering its box (same accent as home and the list). */
-  @property --gilda { syntax: '<angle>'; inherits: false; initial-value: 315deg; }
-  @keyframes p-gturn { from { --gilda: 315deg; } to { --gilda: 675deg; } }
-  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-    .p-gild.grun, .lockover em.grun { animation: p-gturn 1.1s ease-in-out 1; }
-  }
-  @media (min-width: 1024px) { .qf__ph[hidden] { display: none !important; } }
 </style>
 
 <script>

@@ -138,6 +138,62 @@ const has = (k: string) => pageExists(k as any);
   </div>
 </header>
 
+{/* Astro 7 renders style blocks in source order; Astro 5 reversed them. The blocks below are in reverse
+    order so the cascade stays as before (upgrade guide v6, «script and style tags are rendered in the order
+    they are defined»; sites #539). */}
+<style is:global>
+  /* ── Sergei 03/11: on every page the header leaves when the page scrolls down and comes
+        back (solid white, ink text) as soon as it scrolls up; at the top it is itself again ── */
+  header.site-header.hdr-pin {
+    position: fixed !important; top: 0; left: 0; right: 0; z-index: 900;   /* above every panel of the pages (the property «Nearby» list has 600), #250 */
+    background: var(--paper) !important; color: var(--ink) !important;
+    border-bottom: 1px solid var(--line-soft); box-shadow: 0 6px 20px rgba(10,14,16,.06);
+    transform: translateY(-100%); transition: transform .3s cubic-bezier(.4,0,.2,1);
+  }
+  header.site-header.hdr-pin.hdr-show { transform: none; }
+  header.site-header.hdr-pin .lsw > summary, header.site-header.hdr-pin .lsw > summary:hover { color: var(--ink); }
+  .hdr-spacer { display: block; }
+  /* while the bar is shown, sticky boxes sit under it, not behind it */
+  html.hdr-up .side, html.hdr-up .art-side, html.hdr-up .info-side { top: calc(var(--hdr-h, 88px) + 12px) !important; }
+  .art-side, .info-side { transition: top .25s ease; }
+  @media (prefers-reduced-motion: reduce) { header.site-header.hdr-pin { transition: none; } }
+</style>
+
+<style>
+  /* Ο λογαριασμός ξεχωρίζει διακριτικά από τους υπόλοιπους συνδέσμους — μια τελεία,
+     όχι εικονίδιο: το εικονίδιο «άνθρωπος» θα ζητούσε δεύτερο χρώμα και θα τραβούσε
+     το μάτι από το τηλέφωνο, που είναι ο πρώτος στόχος της κεφαλίδας. */
+  .acct { position: relative; padding-left: 13px; }
+  /* where the burger shows, the account is in the menu (Sergei 2026-12-01 «убери кнопку sergei») */
+  @media (max-width: 1079px) { .acct, .hlogin { display: none; } }   /* a guest's «Sign in» too: it sat next to the burger and is in the menu */
+  /* phone / tablet row: account · house · menu (Sergei 2026-12-01) */
+  .hme { display: none; }
+  @media (max-width: 1079px) {
+    .site-header .site-header__in { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }   /* minmax: a long name never pushes the house off centre */
+    .hme { display: inline-flex; align-items: center; justify-content: center; justify-self: start; position: relative;
+           width: 44px; height: 44px; margin-inline-start: -11px; color: inherit; }
+    .hme svg { width: 22px; height: 22px; }
+    /* a member sees the first name they gave (Sergei 2026-12-01), a guest a door with an arrow (sign in) */
+    .hme--in { width: auto; max-width: 100%; min-width: 0; margin-inline-start: 0; justify-content: flex-start;
+               font-size: var(--fs-s-1); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }   /* no dot: the name says it */
+    .hme__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* the door in brass: the dark-ground gold over the photo, the light-ground gold on the white header */
+    .hme__door .hg1 { stop-color: var(--gold-dk-lo); } .hme__door .hg2 { stop-color: var(--gold-dk); } .hme__door .hg3 { stop-color: var(--gold-dk-hi); }
+    .site-header--solid .hme__door .hg1 { stop-color: var(--gold-lo); }
+    .site-header--solid .hme__door .hg2 { stop-color: var(--gold); }
+    .site-header--solid .hme__door .hg3 { stop-color: var(--gold-hi); }
+    :global([dir='rtl']) .hme svg { transform: scaleX(-1); }
+    .brandlink { justify-self: center; }
+    .brandlink :global(.logo__word) { display: none; }   /* the house alone */
+    .brandlink :global(.logo) { --h: 30px; }
+    .navright { justify-self: end; }
+  }
+  .acct::before {
+    content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55;
+  }
+</style>
+
 <style>
   /* 🪤 ΤΟ ΜΕΝΟΥ ΕΜΦΑΝΙΖΕΤΑΙ ΜΟΝΟ ΟΤΑΝ ΧΩΡΑΕΙ — στα 1080, όχι στα 760.
      Με το παλιό κατώφλι, στα 760-1080 (tablet, μικρό laptop) οι πέντε σύνδεσμοι
@@ -254,59 +310,6 @@ const has = (k: string) => pageExists(k as any);
     .navright { gap: var(--s3); }
     .tel__n { display: none; }
   }
-</style>
-
-<style>
-  /* Ο λογαριασμός ξεχωρίζει διακριτικά από τους υπόλοιπους συνδέσμους — μια τελεία,
-     όχι εικονίδιο: το εικονίδιο «άνθρωπος» θα ζητούσε δεύτερο χρώμα και θα τραβούσε
-     το μάτι από το τηλέφωνο, που είναι ο πρώτος στόχος της κεφαλίδας. */
-  .acct { position: relative; padding-left: 13px; }
-  /* where the burger shows, the account is in the menu (Sergei 2026-12-01 «убери кнопку sergei») */
-  @media (max-width: 1079px) { .acct, .hlogin { display: none; } }   /* a guest's «Sign in» too: it sat next to the burger and is in the menu */
-  /* phone / tablet row: account · house · menu (Sergei 2026-12-01) */
-  .hme { display: none; }
-  @media (max-width: 1079px) {
-    .site-header .site-header__in { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }   /* minmax: a long name never pushes the house off centre */
-    .hme { display: inline-flex; align-items: center; justify-content: center; justify-self: start; position: relative;
-           width: 44px; height: 44px; margin-inline-start: -11px; color: inherit; }
-    .hme svg { width: 22px; height: 22px; }
-    /* a member sees the first name they gave (Sergei 2026-12-01), a guest a door with an arrow (sign in) */
-    .hme--in { width: auto; max-width: 100%; min-width: 0; margin-inline-start: 0; justify-content: flex-start;
-               font-size: var(--fs-s-1); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }   /* no dot: the name says it */
-    .hme__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    /* the door in brass: the dark-ground gold over the photo, the light-ground gold on the white header */
-    .hme__door .hg1 { stop-color: var(--gold-dk-lo); } .hme__door .hg2 { stop-color: var(--gold-dk); } .hme__door .hg3 { stop-color: var(--gold-dk-hi); }
-    .site-header--solid .hme__door .hg1 { stop-color: var(--gold-lo); }
-    .site-header--solid .hme__door .hg2 { stop-color: var(--gold); }
-    .site-header--solid .hme__door .hg3 { stop-color: var(--gold-hi); }
-    :global([dir='rtl']) .hme svg { transform: scaleX(-1); }
-    .brandlink { justify-self: center; }
-    .brandlink :global(.logo__word) { display: none; }   /* the house alone */
-    .brandlink :global(.logo) { --h: 30px; }
-    .navright { justify-self: end; }
-  }
-  .acct::before {
-    content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-    width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55;
-  }
-</style>
-
-<style is:global>
-  /* ── Sergei 03/11: on every page the header leaves when the page scrolls down and comes
-        back (solid white, ink text) as soon as it scrolls up; at the top it is itself again ── */
-  header.site-header.hdr-pin {
-    position: fixed !important; top: 0; left: 0; right: 0; z-index: 900;   /* above every panel of the pages (the property «Nearby» list has 600), #250 */
-    background: var(--paper) !important; color: var(--ink) !important;
-    border-bottom: 1px solid var(--line-soft); box-shadow: 0 6px 20px rgba(10,14,16,.06);
-    transform: translateY(-100%); transition: transform .3s cubic-bezier(.4,0,.2,1);
-  }
-  header.site-header.hdr-pin.hdr-show { transform: none; }
-  header.site-header.hdr-pin .lsw > summary, header.site-header.hdr-pin .lsw > summary:hover { color: var(--ink); }
-  .hdr-spacer { display: block; }
-  /* while the bar is shown, sticky boxes sit under it, not behind it */
-  html.hdr-up .side, html.hdr-up .art-side, html.hdr-up .info-side { top: calc(var(--hdr-h, 88px) + 12px) !important; }
-  .art-side, .info-side { transition: top .25s ease; }
-  @media (prefers-reduced-motion: reduce) { header.site-header.hdr-pin { transition: none; } }
 </style>
 
 <script>

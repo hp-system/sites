@@ -44,6 +44,8 @@ interface Props {
   pathFor?: (l: Lang) => string;
   /** Ρητό «μη με ευρετηριάζεις» — π.χ. λίστα με παραμέτρους ή σελίδα >1. */
   noindex?: boolean;
+  /** An error page (404/410): no canonical, no hreflang, no og:url — it must not point Google at other URLs (D-20261221-SS-1 §5.1). */
+  errorPage?: boolean;
   /** B-16: languages that have this page's own text (hreflang lists only these; needs `pathFor`). */
   langs?: Lang[];
   /** B-16: canonical points to this language's URL (a fallback page → its English original). */
@@ -59,7 +61,7 @@ interface Props {
 }
 const {
   lang, title, description, path = '/',
-  ogImage: ogOwn, ogImageW: ogOwnW, ogImageH: ogOwnH, ogImageAlt: ogOwnAlt, pathFor, noindex = false, jsonLd = [],
+  ogImage: ogOwn, ogImageW: ogOwnW, ogImageH: ogOwnH, ogImageAlt: ogOwnAlt, pathFor, noindex = false, errorPage = false, jsonLd = [],
   langs, canonicalLang, embed = false, ogTitle, query = '',
 } = Astro.props;
 // The cache headers (Cache-Control by member cookie, Vary) are set by the page, not here: lib/page-cache.ts
@@ -128,10 +130,10 @@ const tf = typeface();   // 'mont' | 'fallback' — μία ρύθμιση, δε�
   <script is:inline id="consent-default" set:html={headScript} />
   <title>{pageTitle}</title>
   <meta name="description" content={pageDesc} />
-  <link rel="canonical" href={canonical} />
+  {!errorPage && <link rel="canonical" href={canonical} />}
 
-  {/* hreflang — πλήρες σύμπλεγμα, με x-default */}
-  {alts.map((a) => (
+  {/* hreflang — πλήρες σύμπλεγμα, με x-default (none on an error page) */}
+  {!errorPage && alts.map((a) => (
     <link rel="alternate" hreflang={a.lang} href={`${site}${a.href}`} />
   ))}
 
@@ -147,7 +149,7 @@ const tf = typeface();   // 'mont' | 'fallback' — μία ρύθμιση, δε�
   <meta property="og:locale" content={OG_LOCALE[lang] ?? lang} />
   <meta property="og:title" content={cms?.ogTitle || ogTitle || pageTitle} />
   <meta property="og:description" content={cms?.ogDescription || pageDesc} />
-  <meta property="og:url" content={canonical} />
+  {!errorPage && <meta property="og:url" content={canonical} />}
   {/* Το `twitter:card` δήλωνε μεγάλη εικόνα ενώ δεν υπήρχε `twitter:image` πουθενά —
       καμία εικόνα δεν εμφανιζόταν. Το `secure_url` το ζητούν ακόμα παλιοί καταναλωτές. */}
   {ogImage && (

@@ -164,7 +164,7 @@ const jsonLd: unknown[] = [
 // D-20261221-SS-1 §5.6: the English guide lists its articles (articles exist in English only)
 const guideArticles = lang === 'en' ? await articlesOfGuide(page.id, 8) : [];
 ---
-<Base lang={lang} title={specTitle(page.title, brand.name)} description={page.meta} pathFor={pathFor} langs={own}
+<Base font400 lang={lang} title={specTitle(page.title, brand.name)} description={page.meta} pathFor={pathFor} langs={own}
       ogTitle={page.ogTitle} jsonLd={jsonLd} ogImage={image ? (image.startsWith('/') ? siteRoot + image : image) : undefined} ogImageAlt={imageAlt}>
   <Header lang={lang} solid pathFor={pathFor} />
   <main id="main" class:list={['gp', lux && 'gp--lux']}>

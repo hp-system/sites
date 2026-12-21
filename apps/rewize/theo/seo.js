@@ -147,10 +147,12 @@ function render() {
     ...kinds.map((k) => `<li><a class="is-kind" href="${esc(pageUrl(k.key, place.slug))}">${esc(k.short)}</a></li>`),
   ].join('');
 
-  // Listings
+  // Listings, and under a thin page the same kind nearby, so it never stands (almost) empty
   const all = [...here].sort((a, b) => b.id - a.id);
-  $('sp-cards').innerHTML = all.slice(0, CARDS).map(card).join('');
-  $('sp-empty').hidden = here.length > 0;
+  const near = nearby();
+  $('sp-cards').innerHTML = all.slice(0, CARDS).map(card).join('')
+    + (near ? `<p class="sp-near"><b>Κοντινά ακίνητα</b> <span>${esc(near.in)}</span></p>${near.ls.map(card).join('')}` : '');
+  $('sp-empty').hidden = here.length > 0 || !!near;
   $('sp-empty').textContent = 'Δεν υπάρχουν ακίνητα αυτή τη στιγμή.';
   const allText = `Δες όλα τα ${num(here.length)} ακίνητα`;
   $('sp-all').href = $('sp-all-top').href = listUrl(f);
@@ -165,6 +167,19 @@ function render() {
   renderMore();
   paintSaved();
   writeJsonLd();
+}
+
+// A thin search (fewer than THIN listings, noindex) shows the same kind in the wider place: an area's municipality,
+// else a municipality's prefecture (docs/SEO-AUDIT-2026-12.md §5.6). On rewize.com the server keeps the hysteresis:
+// a page enters the index at 3 listings and leaves only after 30 days under 2; this only fills the page meanwhile.
+function nearby() {
+  if (here.length >= THIN) return null;
+  const w = place.level === 'area' ? { in: inSub(`Δήμος ${place.muni}`), test: (l) => l.pref === place.pref && l.muni === place.muni }
+    : place.level === 'muni' ? { in: inName(place.pref), test: (l) => l.pref === place.pref } : null;
+  if (!w) return null;
+  const f = filterOf(kindKey, { key: null });
+  const ls = listings.filter((l) => w.test(l) && !here.includes(l) && RWSearch.matches(l, f)).sort((a, b) => b.id - a.id).slice(0, 6);
+  return ls.length ? { in: w.in, ls } : null;
 }
 
 // One sentence on the market: how many, at what prices, and where most of them are.
@@ -367,7 +382,7 @@ function card(l) {
   if (l.bath > 0) chips.push(`${l.bath} ${l.bath === 1 ? 'μπάνιο' : 'μπάνια'}`);
   const where = l.area && l.area !== l.pref ? `${l.area} · ${l.pref}` : l.pref;
   return `<article class="card" data-id="${l.id}"><a class="card__link" ${RWSearch.listingLink(l.id)}>
-    <div class="card__media"><img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
+    <div class="card__media"><img width="800" height="600" src="${RWData.photo(l.id, l.img)}" srcset="${RWData.srcset(l.id, l.img)}" sizes="(max-width: 760px) 92vw, 340px" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
     <div class="card__price">${esc(price)}${per}</div>
     <h3 class="card__title">${esc(l.type)} ${esc(l.sqm)} τ.μ.</h3>
     <div class="card__area">${esc(where)}</div>

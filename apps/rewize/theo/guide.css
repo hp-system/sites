@@ -1,0 +1,34 @@
+/* Guide (guide.html): a topic's articles on one page. Built on blog.css (head, cards, lead, list, CTA) and area.css
+   (FAQ, "see also" links); only what is the guide's own is here. */
+
+.gd-head { align-items: start; }
+.gd-head .eyebrow time { font-weight: inherit; }
+
+/* What the guide holds: its articles in order, each a link to the article itself */
+.gd-toc { padding: 24px 24px 20px; border-radius: 24px; background: var(--tile); }
+.gd-toc__h { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.gd-toc ol { margin: 0; padding: 0; list-style: none; counter-reset: gd; display: flex; flex-direction: column; }
+.gd-toc li { counter-increment: gd; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.45; }
+.gd-toc li:first-child { border-top: 0; }
+.gd-toc li::before { content: counter(gd, decimal-leading-zero); font-size: 12px; line-height: 20px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.gd-toc a { color: var(--ink); }
+.gd-toc a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* "Ξεκίνα από εδώ" over the lead */
+.gd-start { grid-column: 1 / -1; margin: 0 0 -8px; font-size: clamp(26px, 3vw, 36px); font-weight: 600; letter-spacing: -0.02em; }
+.gd-lead .bl-card--big .bl-card__title { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; }
+
+.gd-greek { margin-top: 48px; }
+.gd-greek .ar-more__h { margin-top: 0; }
+.gd-faq details p a { margin-left: 4px; }
+.gd-more { padding-bottom: 0; }
+.gd-missing { padding-block: 96px; }
+
+@media (max-width: 1080px) {
+  .gd-head { grid-template-columns: 1fr; }
+}
+
+/* On a phone the cards follow at once with the same links: the list of contents would only push them down. */
+@media (max-width: 760px) {
+  .gd-toc { display: none; }
+}

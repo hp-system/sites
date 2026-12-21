@@ -15,6 +15,7 @@
     "seo-crawl": "node scripts/seo-crawl.mjs",
     "i18n-crawl": "node scripts/i18n-crawl.mjs",
     "seo-check": "node scripts/seo-check.mjs",
+    "audit:render": "node scripts/render-audit.mjs",
     "check": "astro check",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:fonts": "node scripts/check-font-sizes.mjs",

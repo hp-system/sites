@@ -175,12 +175,12 @@
   },
   {
    "from": "/bg/имоти-в-гърция",
-   "to": "/bg",
+   "to": "/bg/Имоти",
    "status": 301,
    "lang": "bg",
    "src": "spec",
    "clicks": 0,
-   "note": "topic"
+   "note": "D-20261221-SS-1 §5.3: same-language list, not a home page"
   },
   {
    "from": "/bg/имоти-в-халкидики-гърция",
@@ -1147,12 +1147,12 @@
   },
   {
    "from": "/bg/халкидики-имоти-гърция",
-   "to": "/bg",
+   "to": "/bg/Имоти",
    "status": 301,
    "lang": "bg",
    "src": "override",
    "clicks": 0,
-   "note": "legacy .htaccess rule"
+   "note": "D-20261221-SS-1 §5.3: same-language list, not a home page"
   },
   {
    "from": "/bg/цени-имоти-халкидики",
@@ -1804,12 +1804,12 @@
   },
   {
    "from": "/de/griechenland-immobilien-chalkidiki",
-   "to": "/de",
+   "to": "/de/immobilien-griechenland",
    "status": 301,
    "lang": "de",
    "src": "override",
    "clicks": 0,
-   "note": "legacy .htaccess rule"
+   "note": "D-20261221-SS-1 §5.3: same-language list, not a home page"
   },
   {
    "from": "/de/haus-kaufen-griechenland",
@@ -2380,12 +2380,12 @@
   },
   {
    "from": "/el/akinhta-xalkidikh-katoikies-xalkidikh",
-   "to": "/",
+   "to": "/ακινητα",
    "status": 301,
    "lang": "el",
    "src": "override",
    "clicks": 0,
-   "note": "legacy .htaccess rule"
+   "note": "D-20261221-SS-1 §5.3: same-language list, not a home page"
   },
   {
    "from": "/el/faq",
@@ -3767,11 +3767,11 @@
   {
    "from": "/el/φοροι-ακινητων",
    "to": "/φοροι-ακινητων",
-   "status": "pending",
+   "status": 301,
    "lang": "el",
-   "src": "spec",
-   "clicks": 1,
-   "note": "legal page: keep same URL (new site must serve it)"
+   "src": "override",
+   "clicks": 0,
+   "note": "sites #559 (readiness B5): the old Greek tax guide and calculator is served at its own URL without /el (was pending until the page existed)"
   },
   {
    "from": "/en/articles",
@@ -4270,12 +4270,12 @@
   },
   {
    "from": "/en/halkidiki-real-estate",
-   "to": "/en",
+   "to": "/en/properties",
    "status": 301,
    "lang": "en",
    "src": "override",
    "clicks": 0,
-   "note": "legacy .htaccess rule"
+   "note": "D-20261221-SS-1 §5.3: same-language list, not a home page"
   },
   {
    "from": "/en/halkidiki-villas",
@@ -5467,12 +5467,12 @@
   },
   {
    "from": "/sr/nekretnine-u-grckoj",
-   "to": "/sr",
+   "to": "/sr/nekretnina",
    "status": 301,
    "lang": "sr",
    "src": "spec",
    "clicks": 1,
-   "note": "topic"
+   "note": "D-20261221-SS-1 §5.3: same-language list, not a home page"
   },
   {
    "from": "/sr/nekretnine-u/aristotelis",

@@ -21,6 +21,8 @@
 .bl-head h1 { margin: 0; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; font-weight: 600; letter-spacing: -0.03em; }
 .bl-head h1 .soft { display: block; }
 .bl-head p { margin: 0; max-width: 60ch; font-size: 17px; line-height: 1.65; font-weight: 300; color: var(--ink-soft); }
+.bl-head p a { color: #25767C; font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.bl-head p a:hover { text-decoration-thickness: 2px; }
 .bl-search { position: relative; display: block; }
 .bl-search svg { position: absolute; left: 16px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 .bl-search input {
@@ -83,6 +85,17 @@
 
 /* ---------- From reading to doing ---------- */
 
+/* ---------- Guides by topic ---------- */
+
+.bl-guides { padding-top: 120px; }
+.bl-guides[hidden] { display: none; }
+.bl-guides h2 { margin: 0 0 28px; font-size: clamp(26px, 3vw, 36px); font-weight: 600; letter-spacing: -0.02em; }
+.bl-guides__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bl-guides__list a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); transition: border-color 0.2s ease, transform 0.2s ease; }
+.bl-guides__list a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.bl-guides__list strong { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.bl-guides__list span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.55; font-weight: 300; color: var(--ink-soft); }
+
 .bl-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-block: 120px 96px; }
 .bl-cta__card {
   display: flex; flex-direction: column; gap: 10px; min-height: 220px; padding: 32px; border-radius: 28px;
@@ -102,6 +115,7 @@
   .bl-head { grid-template-columns: 1fr; align-items: start; }
   .bl-lead { grid-template-columns: 1fr; }
   .bl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bl-guides__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
@@ -116,6 +130,8 @@
   .bl-lead__side .bl-card { grid-template-columns: 120px minmax(0, 1fr); gap: 14px; }
   .bl-lead__side .bl-card__desc { display: none; }
   .bl-grid { grid-template-columns: 1fr; gap: 40px; }
+  .bl-guides { padding-top: 80px; }
+  .bl-guides__list { grid-template-columns: 1fr; }
   .bl-cta { grid-template-columns: 1fr; padding-block: 80px 64px; }
   .bl-cta__card { min-height: 0; padding: 24px; }
 }

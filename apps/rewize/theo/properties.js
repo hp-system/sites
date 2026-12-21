@@ -21,7 +21,7 @@ const known = (v) => v != null && v !== '' && !(Array.isArray(v) && !v.length);
 const numOr = (n) => (known(n) ? num(n) : '—');
 
 function photo(l) {
-  return `<img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">`;
+  return `<img width="800" height="600" src="${RWData.photo(l.id, l.img)}" srcset="${RWData.srcset(l.id, l.img)}" sizes="(max-width: 760px) 92vw, 340px" alt="" loading="lazy">`;
 }
 
 // The papers a sale needs, in the order a buyer's lawyer and the notary ask for them.

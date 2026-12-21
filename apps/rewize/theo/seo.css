@@ -106,3 +106,7 @@
   .sp-table th, .sp-table td { padding: 12px 14px; font-size: 14px; }
   .sp-know__list li { font-size: 16px; }
 }
+
+/* A thin search page: the same kind nearby, under its own few cards (seo.js nearby()). */
+.sp-near { grid-column: 1 / -1; margin: 12px 0 0; padding-top: 22px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); }
+.sp-near b { color: var(--ink); font-weight: 600; }

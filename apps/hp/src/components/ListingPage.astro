@@ -807,7 +807,7 @@ const tilePhoto = (() => {
         <ul class="grid">
           {res.items.map((p, i) => (
             <>
-              <li><PropertyCard p={p} lang={lang} viewer={viewer} eager={i < 3} /></li>
+              <li><PropertyCard p={p} lang={lang} viewer={viewer} eager={i < 3} priority={i === 0} /></li>
               {showJoin && i === JOIN_AFTER - 1 && (
                 <li class="join acct">
                   {/* #102 desktop: the free-account tile — a blurred, watermarked photo

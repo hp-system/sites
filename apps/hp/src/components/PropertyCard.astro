@@ -23,8 +23,8 @@ import { prefix } from '../lib/i18n';
 import { pui, subName } from '../lib/property';
 
 // `plain` (#103, property page «Similar»): the title as plain text, not six identical H3s.
-interface Props { p: SiteProperty; lang: Lang; viewer: Viewer; eager?: boolean; plain?: boolean }
-const { p, lang, viewer, eager = false, plain = false } = Astro.props;
+interface Props { p: SiteProperty; lang: Lang; viewer: Viewer; eager?: boolean; plain?: boolean; priority?: boolean }
+const { p, lang, viewer, eager = false, plain = false, priority = false } = Astro.props;   // priority: the page's LCP photo (D-20261221-SS-1 §5.4)
 const TitleTag = plain ? 'p' : 'h3';
 
 const a = p.attributes ?? {};
@@ -103,7 +103,7 @@ const backTo = `${prefix(lang)}/login?next=${encodeURIComponent(Astro.url.pathna
                data-srcset={i === 0 ? undefined : cardSrcSet(s.url)}
                sizes="(min-width: 1360px) 383px, (min-width: 760px) calc((100vw - 132px) / 3), calc(100vw - 40px)"
                alt={altOf(s, lang, title)} width="800" height="533"
-               loading={eager && i === 0 ? 'eager' : 'lazy'} decoding="async" />
+               loading={eager && i === 0 ? 'eager' : 'lazy'} fetchpriority={priority && i === 0 ? 'high' : undefined} decoding="async" />
         </a>
       ))}
       {more > 0 && (

@@ -47,7 +47,8 @@ import { PAGE_KEYS, TRANSLATED_SLUG, pageContent, pageExists, pageLangs, content
 import { memberOf, type Member } from '../lib/member';
 import { PUBLISHED, DEFAULT_LANG, SLUG, prefix, type Lang } from '../lib/i18n';
 import { setPageCacheHeaders } from '../lib/page-cache';
-import { facetBySlug, PAIRS, type Facet } from '../lib/listing';
+import { facetBySlug, facetUrl, PAIRS, type Facet } from '../lib/listing';
+import gone301 from '../data/gone-301.json';
 import { allProperties, api, hasViewerSet, visitorCountry, refOf, REF_RE, type SiteProperty } from '../lib/api';
 
 export const prerender = false;
@@ -162,6 +163,10 @@ if (maybeProp) {
   // D6 (Sergei 06/11: «Удаленные обьекты уходят с индексации мгновенно»): a property URL whose
   // property is no longer published answers 410 at once, not 404 — only when the CRM answered.
   if (!property && !crmDown) propertyGone = true;
+  // D6 exception list (D-20261221-SS-1 §5.2): a removed property whose old URL still has clicks or backlinks
+  // answers 301 to its area's list (same language) instead of 410. Only when the CRM answered «not published».
+  const goneTo = propertyGone ? (gone301.ids as Record<string, { to: string[] }>)[rest[1]]?.to : undefined;
+  if (goneTo) return Astro.redirect(encodeURI(facetUrl(lang, ...goneTo)), 301);   // a Location header is ASCII only
 }
 
 // ── ΟΙ ΣΕΛΙΔΕΣ ΤΟΥ ΜΕΝΟΥ ────────────────────────────────────────────────────

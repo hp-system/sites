@@ -74,9 +74,10 @@ async function baseline() {
           for (let e = jobs.shift(); e; e = jobs.shift()) {
             const t = Date.now();
             let r;
-            for (let attempt = 0; attempt < 2; attempt++) {
+            for (let attempt = 0; attempt < 3; attempt++) {
               r = await visibleText(browser, base, e.url, { viewport: vp, headers: COUNTRIES[country] });
-              if (!r.errors.some((x) => x.startsWith('goto:'))) break;  // a navigation timeout is retried once
+              // a navigation timeout or a harness failure (reset socket) is not the page's fault: run the page again
+              if (!r.errors.some((x) => /^(goto|harness):/.test(x))) break;
             }
             (timings[e.type] ??= []).push(Date.now() - t);
             for (const x of r.errors) errorsSeen[`${e.type} · ${x}`] = (errorsSeen[`${e.type} · ${x}`] || 0) + 1;

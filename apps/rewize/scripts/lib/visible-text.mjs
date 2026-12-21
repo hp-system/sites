@@ -111,20 +111,33 @@ export async function visibleText(browser, base, path, { viewport = 'desktop', h
     const day = FIXED_TIME.slice(0, 10);
     let domReady;
     const dcl = new Promise((r) => { domReady = r; });
+    // route.fetch through the local server can meet a reset socket under load (seen on Windows with 12 workers):
+    // retried, and a request that still fails is aborted and reported as `harness:` (the page is then run again).
+    const fetchRetry = async (route, o) => {
+      for (let i = 0; ; i++) {
+        try { return await route.fetch(o); } catch (e) { if (i >= 2) throw e; await new Promise((ok) => setTimeout(ok, 200 * (i + 1))); }
+      }
+    };
     await ctx.route((u) => u.origin !== origin || HELD.has(u.pathname) || u.pathname === '/data/listings.json', async (route) => {
+      try { await handle(route); } catch (e) {
+        errors.push('harness: ' + strip(String(e.message).split('\n')[0]) + ' ' + strip(route.request().url()));
+        await route.abort('failed').catch(() => {});
+      }
+    });
+    const handle = async (route) => {
       const req = route.request();
       const u = new URL(req.url());
       if (HELD.has(u.pathname)) {
         // A race in Theo's pages: rw-header.js inserts auth.js, which renames the header's «Σύνδεση» link to
         // login.html, but only if i18n.js (at DOMContentLoaded) has not yet translated that text on an English page.
         // The oracle holds auth.js until DOMContentLoaded, so the order is always: translate, then auth.js.
-        const r = await route.fetch();
+        const r = await fetchRetry(route);
         await Promise.race([dcl, new Promise((ok) => setTimeout(ok, 10000))]);
         return route.fulfill({ response: r });
       }
       if (u.origin === origin) {
         // The server stamps the catalogue with today's date (catalog.ts `snapshot`); pin it to the fixed clock's day.
-        const r = await route.fetch({ headers: { ...req.headers(), ...headers } });
+        const r = await fetchRetry(route, { headers: { ...req.headers(), ...headers } });
         const body = await r.json();
         if (body && typeof body === 'object' && 'snapshot' in body) body.snapshot = day;
         return route.fulfill({ response: r, json: body });
@@ -132,7 +145,7 @@ export async function visibleText(browser, base, path, { viewport = 'desktop', h
       if (CDN.has(u.hostname)) {
         let c = cdnCache.get(u.href);
         if (!c) {
-          const r = await route.fetch();
+          const r = await fetchRetry(route);
           c = { status: r.status(), headers: r.headers(), body: await r.body() };
           if (c.status === 200) cdnCache.set(u.href, c);
         }
@@ -140,7 +153,7 @@ export async function visibleText(browser, base, path, { viewport = 'desktop', h
       }
       if (req.resourceType() === 'image') return route.fulfill({ status: 200, contentType: 'image/png', body: PIXEL });
       return route.abort('blockedbyclient');
-    });
+    };
     const page = await ctx.newPage();
     page.once('domcontentloaded', () => domReady());
     page.on('pageerror', (e) => errors.push('pageerror: ' + strip(e.message)));

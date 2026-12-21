@@ -9,10 +9,18 @@ RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY . .
 RUN pnpm build
 
+# Production dependencies only: the test tools (devDependencies, e.g. playwright-core for the SSR oracle, sites #571)
+# never reach the image.
+FROM node:22-bookworm-slim AS prod-deps
+RUN corepack enable
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile --prod --ignore-scripts
+
 FROM node:22-bookworm-slim
 WORKDIR /app
 COPY --from=build /app/dist ./dist
-COPY --from=build /app/node_modules ./node_modules
+COPY --from=prod-deps /app/node_modules ./node_modules
 # Theo's HTML pages and robots.txt are read at run time by the server (src/lib/theo.ts).
 COPY --from=build /app/theo ./theo
 COPY --from=build /app/THEO_COMMIT ./THEO_COMMIT

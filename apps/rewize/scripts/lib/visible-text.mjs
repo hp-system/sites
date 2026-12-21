@@ -158,6 +158,13 @@ export async function visibleText(browser, base, path, { viewport = 'desktop', h
     page.once('domcontentloaded', () => domReady());
     page.on('pageerror', (e) => errors.push('pageerror: ' + strip(e.message)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + strip(m.text())); });
+    // A request to the local server that fails below HTTP (Windows runs out of sockets under load: ERR_NO_BUFFER_SPACE,
+    // ERR_ADDRESS_IN_USE) is the machine's fault, not the page's: reported as `harness:`, so the page is run again.
+    page.on('requestfailed', (r) => {
+      // net::ERR_ABORTED is the page itself cancelling a request (a new src, a navigation): not a harness failure.
+      const why = r.failure()?.errorText || '';
+      if (new URL(r.url()).origin === origin && why !== 'net::ERR_ABORTED') errors.push(`harness: ${why} ${strip(r.url())}`);
+    });
     let status = null;
     try {
       const r = await page.goto(base + path, { waitUntil: 'networkidle', timeout: timeoutMs });

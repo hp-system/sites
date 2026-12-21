@@ -35,6 +35,7 @@ import { postPhotos } from '../lib/post-photos';
 import { buildAreaTiles } from '../lib/area-tiles';
 import { listUrl } from '../lib/i18n';
 import { pageExists, contentUrl } from '../lib/pages';
+import { articlesOfGuide, articleUrl } from '../lib/articles';
 import { calcHtml } from '../lib/costcalc';
 
 interface Props { page: SpecPage }
@@ -160,6 +161,8 @@ const jsonLd: unknown[] = [
   ...(page.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
 ];
+// D-20261221-SS-1 §5.6: the English guide lists its articles (articles exist in English only)
+const guideArticles = lang === 'en' ? await articlesOfGuide(page.id, 8) : [];
 ---
 <Base lang={lang} title={specTitle(page.title, brand.name)} description={page.meta} pathFor={pathFor} langs={own}
       ogTitle={page.ogTitle} jsonLd={jsonLd} ogImage={image ? (image.startsWith('/') ? siteRoot + image : image) : undefined} ogImageAlt={imageAlt}>
@@ -248,6 +251,12 @@ const jsonLd: unknown[] = [
     {page.id === 'P21' && <PriceTeaser lang={lang} items={items as any} />}
     {gvLink && <GoldenVisaBand lang={lang} href={gvLink.href} anchor={gvLink.anchor} />}
     <SpecPosts page={postsPage} lang={lang} photos={photos} faqH={FAQ_H[lang]} member={Boolean(memberToken)} items={items as any} cta={cta} drop={page.id === 'P52' ? undefined : blocks.consumed} />
+    {guideArticles.length > 0 && (
+      <section class="wrap gp__kl" aria-labelledby="gp-art-h">
+        <p data-h id="gp-art-h" class="gp__label">Articles</p>
+        <ul>{guideArticles.map((a) => <li><a href={articleUrl(a)}>{a.data.h1}</a></li>)}</ul>
+      </section>
+    )}
     {kids.length > 0 && kidTiles.length === 0 && (
       <section class="wrap gp__kl" aria-labelledby="gp-kl-h">
         {/* the internal note in the name («Exclusive (ex VIP)») is not shown (Sergei 2026-11-27) */}

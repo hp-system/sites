@@ -80,7 +80,20 @@ export const onRequest: MiddlewareHandler = async (ctx, next) => {
       return new Response(null, { status: r.status, headers: { location: loc, 'cache-control': r.status === 301 ? 'public, max-age=3600' : 'no-store' } });
     }
   }
+  // One URL per page (D-20261221-SS-1 §5.3): a trailing slash 301s to the form without it.
+  if ((ctx.request.method === 'GET' || ctx.request.method === 'HEAD') && ctx.url.pathname.length > 1 && ctx.url.pathname.endsWith('/')) {
+    const to = ctx.url.pathname.replace(/\/+$/, '') || '/';
+    return new Response(null, { status: 301, headers: { location: to + ctx.url.search, 'cache-control': 'public, max-age=3600' } });
+  }
   let res = await next();
+  // A URL typed with Latin capitals (/EN/properties) that answers 404 301s to its lower-case form. Only Latin letters
+  // change: Cyrillic and Greek slugs keep their case (bg «Имоти» is a real slug), so a 404 makes at most one extra hop.
+  if (res.status === 404 && (ctx.request.method === 'GET' || ctx.request.method === 'HEAD')) {
+    let raw = ctx.url.pathname;
+    try { raw = decodeURI(raw); } catch { /* keep */ }
+    const low = raw.replace(/[A-Z]/g, (c) => c.toLowerCase());
+    if (low !== raw) return new Response(null, { status: 301, headers: { location: encodeURI(low) + ctx.url.search, 'cache-control': 'public, max-age=3600' } });
+  }
   // Headings show no colon: the part after it starts a new line, the colon stays for search engines (lib/heading-colon.ts).
   if (ctx.request.method === 'GET' && res.status === 200 && (res.headers.get('content-type') ?? '').startsWith('text/html')) {
     const html = await res.text();

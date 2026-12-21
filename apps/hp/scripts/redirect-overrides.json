@@ -105,27 +105,27 @@
     },
     {
       "from": "/en/halkidiki-real-estate",
-      "to": "/en",
+      "to": "/en/properties",
       "status": 301,
-      "reason": "legacy .htaccess rule"
+      "reason": "D-20261221-SS-1 §5.3 (audit S11): an old property-search page goes to the same-language list (Greece hub in de), not to a home page (soft 404); was → /en (legacy .htaccess rule)"
     },
     {
       "from": "/el/akinhta-xalkidikh-katoikies-xalkidikh",
-      "to": "/",
+      "to": "/ακινητα",
       "status": 301,
-      "reason": "legacy .htaccess rule"
+      "reason": "D-20261221-SS-1 §5.3 (audit S11): an old property-search page goes to the same-language list (Greece hub in de), not to a home page (soft 404); was → / (legacy .htaccess rule)"
     },
     {
       "from": "/de/griechenland-immobilien-chalkidiki",
-      "to": "/de",
+      "to": "/de/immobilien-griechenland",
       "status": 301,
-      "reason": "legacy .htaccess rule"
+      "reason": "D-20261221-SS-1 §5.3 (audit S11): an old property-search page goes to the same-language list (Greece hub in de), not to a home page (soft 404); was → /de (legacy .htaccess rule)"
     },
     {
       "from": "/bg/халкидики-имоти-гърция",
-      "to": "/bg",
+      "to": "/bg/Имоти",
       "status": 301,
-      "reason": "legacy .htaccess rule"
+      "reason": "D-20261221-SS-1 §5.3 (audit S11): an old property-search page goes to the same-language list (Greece hub in de), not to a home page (soft 404); was → /bg (legacy .htaccess rule)"
     },
     {
       "from": "/en/halkidiki-villas",
@@ -660,6 +660,18 @@
       "to": "/ru/prodat",
       "status": 301,
       "reason": "Sergei 2026-11-30: Add your property folded into Sell (the same owner action); Sell's button leads to the panel's property form"
+    },
+    {
+      "from": "/bg/имоти-в-гърция",
+      "to": "/bg/Имоти",
+      "status": 301,
+      "reason": "D-20261221-SS-1 §5.3 (audit S11): an old property-search page goes to the same-language list (Greece hub in de), not to a home page (soft 404)"
+    },
+    {
+      "from": "/sr/nekretnine-u-grckoj",
+      "to": "/sr/nekretnina",
+      "status": 301,
+      "reason": "D-20261221-SS-1 §5.3 (audit S11): an old property-search page goes to the same-language list (Greece hub in de), not to a home page (soft 404)"
     }
   ],
   "moves": [],

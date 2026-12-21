@@ -249,5 +249,5 @@ dialog[data-sheet='side']:not([open]) { translate: 100% 0; }
   .sa__links a, .a-links a, ul.links a, .src a, .pw-mx a, .gp__kl a, .side-box a, .card .title a { display: inline-block; padding-block: 4px; margin-block: -4px; }
   .ct__row { padding-block: 4px; margin-block: -4px; }
   .c-chk label { padding-block: 10px; margin-block: -10px; }   /* the calculator's check boxes: the whole label is the target */
-  .faq summary { padding-block: 9px; margin-block: -9px; }
+  .faq summary { padding-block: 9px; margin-block: -9px; min-height: 44px; box-sizing: border-box; }
 }

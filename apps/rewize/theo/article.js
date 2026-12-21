@@ -22,6 +22,7 @@ const CITY = { thessaloniki: ['Θεσσαλονίκη', 'στη Θεσσαλον
 let cats = {};
 let articles = [];
 let art;
+let faq = [];  // the article's own FAQ (rw-faq.js), for FAQPage
 
 // Where an article's own links should go in the concept: rewize.com pages it has, here.
 function localHref(href) {
@@ -71,7 +72,7 @@ function listingCard(l) {
   if (l.bed > 0) chips.push(`${l.bed} ${l.bed === 1 ? 'υπνοδωμάτιο' : 'υπνοδωμάτια'}`);
   if (l.bath > 0) chips.push(`${l.bath} ${l.bath === 1 ? 'μπάνιο' : 'μπάνια'}`);
   return `<a class="card" href="https://rewize.com/akinito/${l.id}" target="_blank" rel="noopener">
-    <div class="card__media"><img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
+    <div class="card__media"><img width="800" height="600" src="${RWData.photo(l.id, l.img)}" srcset="${RWData.srcset(l.id, l.img)}" sizes="(max-width: 760px) 92vw, 340px" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
     <div class="card__price">${esc(price)}</div>
     <div class="card__title">${esc(l.type)} ${esc(l.sqm)} m<sup>2</sup></div>
     <div class="card__area">${esc(l.area && l.area !== l.muni ? `${l.area}, ${l.muni}` : l.muni)}</div>
@@ -130,7 +131,7 @@ function render(body, listings) {
   const root = clean(body.html);
   const first = root.firstElementChild;
   if (first && /^H\d$/.test(first.tagName) && first.textContent.trim().length > 20 && a.title.includes(first.textContent.trim().slice(0, 20))) first.remove();
-  faq = faqOf(root);
+  faq = RWFaq.of(root);
   const heads = [...root.querySelectorAll('h2')];
   heads.forEach((h, i) => { h.id = `s${i + 1}`; });
   $('at-text').innerHTML = root.innerHTML;
@@ -148,6 +149,14 @@ function render(body, listings) {
   };
   window.addEventListener('scroll', mark, { passive: true });
   mark();
+
+  // The guide this article belongs to (guide.html, rewize.com/odigoi/<topic>): a link at the end of its text.
+  load('data/guides.json').then((g) => {
+    const gd = g.guides.find((x) => x.ids.includes(a.id) || x.slug === a.guide);
+    if (!gd) return;
+    const c = gd[RWI18n.lang === 'en' ? 'en' : 'el'];
+    $('at-text').insertAdjacentHTML('beforeend', `<a class="at-guide" href="guide.html?g=${encodeURIComponent(gd.slug)}"><span class="at-guide__k">Μέρος του οδηγού</span><strong>${esc(c.name)}</strong><span class="at-guide__go">Όλα τα άρθρα του θέματος <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></a>`);
+  }).catch(() => {});
 
   // Listings for the subject
   const [kind, city] = (body.topic.key || '').split('-');
@@ -186,32 +195,6 @@ function render(body, listings) {
   s.type = 'application/ld+json';
   s.textContent = JSON.stringify(ld);
   document.head.append(s);
-}
-
-// The article's own FAQ section ("Συχνές ερωτήσεις", "FAQ" heading), as [question, answer] pairs for FAQPage
-// (docs/SEO-AUDIT-2026-12.md T8). The articles write it in several ways: a question as a heading or a paragraph of
-// its own, a bold question with its answer after it in the same paragraph, or both in one plain paragraph.
-let faq = [];
-function faqOf(root) {
-  const head = [...root.querySelectorAll('h2')].find((h) => /συχνές ερωτήσεις|frequently asked|faq/i.test(h.textContent));
-  if (!head) return [];
-  const QM = /[?;;]$/;
-  const out = [];
-  const add = (q, ans) => out.push([q.trim(), ans.trim()]);
-  const more = (ans) => { if (out.length) out[out.length - 1][1] = `${out[out.length - 1][1]} ${ans}`.trim(); };
-  for (let el = head.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
-    const text = el.textContent.replace(/\s+/g, ' ').trim();
-    if (!text) continue;
-    const strong = el.firstElementChild?.tagName === 'STRONG' && el.textContent.trim().startsWith(el.firstElementChild.textContent.trim())
-      ? el.firstElementChild.textContent.replace(/\s+/g, ' ').trim() : '';
-    if (/^H[3-6]$/.test(el.tagName) || (QM.test(text) && text.length < 200)) add(text, '');
-    else if (strong && QM.test(strong)) add(strong, text.slice(strong.length));
-    else if (el.tagName === 'P' && /^(.{10,160}?[?;;])\s+(.+)$/.test(text) && (!out.length || out.at(-1)[1])) {  // a paragraph that opens with a question, after an answer
-      const [, q, ans] = text.match(/^(.{10,160}?[?;;])\s+(.+)$/);
-      add(q, ans);
-    } else more(text);
-  }
-  return out.filter(([q, ans]) => q && ans);
 }
 
 // A video loads its player (and YouTube's cookies) only after a click.

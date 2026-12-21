@@ -19,7 +19,7 @@ const known = (v) => v != null && v !== '' && !(Array.isArray(v) && !v.length);
 const daily = (p) => known(p.stats?.views);
 
 function photo(l) {
-  return `<img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">`;
+  return `<img width="800" height="600" src="${RWData.photo(l.id, l.img)}" srcset="${RWData.srcset(l.id, l.img)}" sizes="(max-width: 760px) 92vw, 340px" alt="" loading="lazy">`;
 }
 
 // The periods, as rewize.com offers them (week, month, half year, year), plus the whole life of the listing.

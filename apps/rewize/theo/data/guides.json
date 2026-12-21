@@ -1,0 +1,113 @@
+{
+ "_about": "Guide pages by topic (guide.html?g=<slug>, rewize.com/odigoi/<slug>, docs/SEO-AUDIT-2026-12.md §5.3). New URLs: the articles keep theirs. ids: the articles of the topic, the one to start from first (the same id in data/blog.json and data/en/blog.json). A new article joins a guide by its own field guide: <slug> in blog.json (the CRM sets it), after these.",
+ "guides": [
+  {
+   "slug": "epidotiseis-stegasis",
+   "slug_en": "housing-grants",
+   "ids": [135, 160, 115, 82, 183, 165, 64, 65, 107],
+   "homes": [["seo.html?k=polisi&p=thessaloniki", "Σπίτια και διαμερίσματα προς πώληση στη Θεσσαλονίκη", "Homes for sale in Thessaloniki"], ["seo.html?k=monokatoikies&p=thessaloniki", "Μονοκατοικίες και μεζονέτες στη Θεσσαλονίκη", "Houses and maisonettes in Thessaloniki"], ["prices.html", "Τιμές ακινήτων ανά περιοχή", "Property prices by area"]],
+   "el": {
+    "name": "Επιδοτήσεις στέγασης",
+    "h1": "Επιδοτήσεις <span class=\"soft\">στέγασης και ανακαίνισης</span>",
+    "desc": "Τα προγράμματα για το σπίτι σε έναν οδηγό: Ανακαινίζω, Ανακαινίζω–Νοικιάζω, Σπίτι μου 2 και 3, έκπτωση φόρου ανακαίνισης. Ποιος δικαιούται, πώς κάνεις αίτηση.",
+    "intro": "Το κράτος στηρίζει με δύο τρόπους όποιον θέλει σπίτι: με επιδότηση για να ανακαινίσεις ένα ακίνητο που ήδη έχεις και με ευνοϊκό δάνειο για να αγοράσεις το πρώτο σου. Εδώ βρίσκεις όλα τα προγράμματα μαζί, Ανακαινίζω, Ανακαινίζω–Νοικιάζω, Σπίτι μου 2 και 3 και την έκπτωση φόρου για ανακαίνιση, με το ποιος δικαιούται, τι καλύπτει το καθένα και πώς κάνεις την αίτηση."
+   },
+   "en": {
+    "name": "Housing grants",
+    "h1": "Housing <span class=\"soft\">and renovation grants</span>",
+    "desc": "Greece's housing programmes in one guide: renovation grants, Spiti mou 2 and 3 and the renovation tax credit. Who qualifies and how to apply.",
+    "intro": "The Greek state helps people into a home in two ways: grants to renovate a property you already own and low-cost loans to buy your first one. This guide gathers the programmes in one place, the renovation grants, Spiti mou 2 and 3 and the tax credit for renovation work, with who qualifies, what each one covers and how you apply."
+   }
+  },
+  {
+   "slug": "ktimatologio-eggrafa",
+   "slug_en": "land-registry-documents",
+   "ids": [134, 168, 112, 101, 140, 138, 116],
+   "homes": [["sell.html", "Πώληση ακινήτου με τη ReWize", "Sell your property with ReWize"], ["list-property.html", "Καταχώρηση ακινήτου", "List your property"], ["prices.html", "Τιμές ακινήτων ανά περιοχή", "Property prices by area"]],
+   "el": {
+    "name": "Κτηματολόγιο και έγγραφα",
+    "h1": "Κτηματολόγιο <span class=\"soft\">και έγγραφα ακινήτου</span>",
+    "desc": "ΚΑΕΚ, ΜΙΔΑ, φάκελος ακινήτου, οικοδομικές άδειες και ενιαίο μητρώο ακινήτων: τι είναι, πού τα βρίσκεις, τι χρειάζεσαι για να πουλήσεις ή να νοικιάσεις.",
+    "intro": "Κάθε ακίνητο έχει τον «φάκελό» του, με αριθμούς και έγγραφα: τον ΚΑΕΚ του Κτηματολογίου, την εγγραφή στο ΜΙΔΑ της ΑΑΔΕ, τις οικοδομικές άδειες και, από το 2026, το ενιαίο μητρώο ακινήτων. Τα χρειάζεσαι όταν πουλάς, νοικιάζεις ή κληρονομείς. Εδώ μαθαίνεις τι είναι το καθένα, πού το βρίσκεις και τι κάνεις όταν κάτι λείπει ή έχει λήξει."
+   },
+   "en": {
+    "name": "Land registry and documents",
+    "h1": "Land registry <span class=\"soft\">and property documents</span>",
+    "desc": "The KAEK number, the MIDA register, the property file, building permits and the unified property registry: what they are and what you need to sell or rent.",
+    "intro": "Every property in Greece has its own file of numbers and documents: the KAEK number of the Land Registry, its entry in the MIDA register of the tax authority, its building permits and, from 2026, the unified property registry. You need them when you sell, rent out or inherit. This guide explains what each one is, where you find it and what to do when something is missing or has expired."
+   }
+  },
+  {
+   "slug": "misthoseis",
+   "slug_en": "renting",
+   "ids": [149, 150, 152, 157, 175, 93, 67],
+   "homes": [["seo.html?k=enoikiasi&p=thessaloniki", "Ενοικίαση σπιτιού στη Θεσσαλονίκη", "Homes for rent in Thessaloniki"], ["seo.html?k=enoikiasi-diamerismaton&p=thessaloniki", "Διαμερίσματα για ενοικίαση στη Θεσσαλονίκη", "Flats for rent in Thessaloniki"], ["seo.html?k=foititika&p=thessaloniki", "Φοιτητικά σπίτια στη Θεσσαλονίκη", "Student homes in Thessaloniki"]],
+   "el": {
+    "name": "Μισθώσεις και ενοίκια",
+    "h1": "Μισθώσεις <span class=\"soft\">και ενοίκια</span>",
+    "desc": "Για ενοικιαστές και ιδιοκτήτες: πώς νοικιάζεις σπίτι, πόσο επιτρέπεται να αυξηθεί το ενοίκιο, πώς λήγει η μίσθωση, φοιτητική στέγη και δήλωση ενοικίων.",
+    "intro": "Είτε ψάχνεις σπίτι να νοικιάσεις είτε νοικιάζεις το δικό σου, οι ίδιες ερωτήσεις έρχονται ξανά και ξανά: τι γράφει το μισθωτήριο, πόσο μπορεί να αυξηθεί το ενοίκιο, πότε και πώς φεύγεις, τι δηλώνεις στην εφορία. Εδώ θα βρεις τις απαντήσεις μαζεμένες, από την αναζήτηση του σπιτιού μέχρι τη λήξη της μίσθωσης, και ειδικά για τη φοιτητική στέγη."
+   },
+   "en": {
+    "name": "Renting",
+    "h1": "Renting <span class=\"soft\">a home in Greece</span>",
+    "desc": "For tenants and landlords: how to rent a home in Greece, rent increases, the end of a lease, student housing and declaring rental income.",
+    "intro": "Whether you are looking for a home to rent or letting your own, the same questions come back: what the lease says, how much the rent may rise, when and how you can leave, what you declare to the tax office. This guide gathers the answers, from finding the home to the end of the lease, with a part on student housing."
+   }
+  },
+  {
+   "slug": "vraxyxronia-misthosi",
+   "slug_en": "short-term-rentals",
+   "ids": [167, 145, 111, 109, 66],
+   "homes": [["seo.html?k=polisi&p=chalkidiki", "Σπίτια και διαμερίσματα προς πώληση στη Χαλκιδική", "Homes for sale in Chalkidiki"], ["seo.html?k=diamerismata&p=thessaloniki", "Διαμερίσματα προς πώληση στη Θεσσαλονίκη", "Flats for sale in Thessaloniki"], ["sell.html", "Πώληση ακινήτου με τη ReWize", "Sell your property with ReWize"]],
+   "el": {
+    "name": "Βραχυχρόνια μίσθωση",
+    "h1": "Βραχυχρόνια μίσθωση <span class=\"soft\">και Airbnb</span>",
+    "desc": "Οι κανόνες για Airbnb και βραχυχρόνια μίσθωση στην Ελλάδα: ΑΜΑ, φορολογία, προδιαγραφές του ακινήτου και οι περιοχές της Αθήνας με περιορισμούς.",
+    "intro": "Η βραχυχρόνια μίσθωση μέσω Airbnb ή Booking έχει δικούς της κανόνες, που αλλάζουν σχεδόν κάθε χρόνο. Πριν νοικιάσεις το ακίνητό σου σε επισκέπτες χρειάζεσαι αριθμό ΑΜΑ και πρέπει να ξέρεις πώς φορολογείται το εισόδημα, ποιες προδιαγραφές ζητά ο νόμος για το ακίνητο και αν η περιοχή σου έχει περιορισμούς, όπως το κέντρο της Αθήνας. Εδώ τα βρίσκεις όλα μαζί."
+   },
+   "en": {
+    "name": "Short-term rentals",
+    "h1": "Short-term rentals <span class=\"soft\">and Airbnb</span>",
+    "desc": "The rules for Airbnb and short-term rentals in Greece: the AMA number, tax, what the property must have and the areas of Athens with limits.",
+    "intro": "Short-term lets through Airbnb or Booking have rules of their own in Greece, and they change almost every year. Before you rent your property to guests you need an AMA number, and you should know how the income is taxed, what the law asks of the property and whether your area has limits, as central Athens does. This guide puts it all in one place."
+   }
+  },
+  {
+   "slug": "antiparohi",
+   "slug_en": "antiparochi",
+   "ids": [124, 114, 100, 81, 123],
+   "homes": [["seo.html?k=oikopeda&p=thessaloniki", "Οικόπεδα στη Θεσσαλονίκη", "Plots in Thessaloniki"], ["seo.html?k=oikopeda&p=chalkidiki", "Οικόπεδα στη Χαλκιδική", "Plots in Chalkidiki"], ["sell.html", "Πώληση ακινήτου με τη ReWize", "Sell your property with ReWize"]],
+   "el": {
+    "name": "Αντιπαροχή και οικόπεδα",
+    "h1": "Αντιπαροχή <span class=\"soft\">και οικόπεδα</span>",
+    "desc": "Αντιπαροχή οικοπέδου: ποσοστά και όροι, κοινωνική αντιπαροχή, ο νέος οικοδομικός κανονισμός, οικοδομικές άδειες και διατηρητέα κτίρια.",
+    "intro": "Με την αντιπαροχή δίνεις το οικόπεδό σου σε κατασκευαστή και παίρνεις πίσω διαμερίσματα στην πολυκατοικία που θα χτίσει. Το αν σε συμφέρει κρίνεται από το ποσοστό, τους όρους του συμβολαίου και το τι επιτρέπεται να χτιστεί στο οικόπεδο. Εδώ θα βρεις τα ποσοστά που συνηθίζονται, την κοινωνική αντιπαροχή, τον νέο οικοδομικό κανονισμό, τις οικοδομικές άδειες και τα διατηρητέα."
+   },
+   "en": {
+    "name": "Antiparochi and plots",
+    "h1": "Antiparochi <span class=\"soft\">and building plots</span>",
+    "desc": "Antiparochi, the Greek land-for-flats deal: usual shares and terms, social antiparochi, the new building regulation, permits and listed buildings.",
+    "intro": "In an antiparochi deal you give your plot to a builder and get flats back in the building they put up. Whether it pays depends on your share, the terms of the contract and what may be built on the plot. This guide covers the usual shares, social antiparochi, the new building regulation, building permits and listed buildings."
+   }
+  },
+  {
+   "slug": "agora-katoikias",
+   "slug_en": "buying-a-home",
+   "ids": [142, 143, 148, 146, 118, 91, 182, 172],
+   "homes": [["seo.html?k=polisi&p=thessaloniki", "Σπίτια και διαμερίσματα προς πώληση στη Θεσσαλονίκη", "Homes for sale in Thessaloniki"], ["seo.html?k=neodmita&p=thessaloniki", "Νεόδμητα στη Θεσσαλονίκη", "New-build homes in Thessaloniki"], ["prices.html", "Τιμές ακινήτων ανά περιοχή", "Property prices by area"]],
+   "el": {
+    "name": "Αγορά κατοικίας",
+    "h1": "Αγορά κατοικίας <span class=\"soft\">βήμα βήμα</span>",
+    "desc": "Πώς αγοράζεις σπίτι στην Ελλάδα: κόστος και φόροι, δάνειο, έλεγχος του ακινήτου, πλειστηριασμοί, αγορά από αλλοδαπούς και Golden Visa.",
+    "intro": "Η αγορά σπιτιού είναι μια σειρά από βήματα: υπολογίζεις τι μπορείς να διαθέσεις και πόσο θα κοστίσουν οι φόροι και τα έξοδα, βρίσκεις χρηματοδότηση, ελέγχεις το ακίνητο πριν υπογράψεις και κλείνεις στον συμβολαιογράφο. Εδώ τα βρίσκεις με τη σειρά, μαζί με τους πλειστηριασμούς, την αγορά ακινήτου από ξένους υπηκόους και τη Golden Visa."
+   },
+   "en": {
+    "name": "Buying a home",
+    "h1": "Buying a home <span class=\"soft\">step by step</span>",
+    "desc": "How to buy a home in Greece: costs and taxes, mortgages, checking the property, auctions, buying as a foreign national and the Golden Visa.",
+    "intro": "Buying a home is a series of steps: you work out what you can spend and what the taxes and fees will cost, find the financing, check the property before you sign and complete at the notary. This guide takes them in order, with auctions, buying property in Greece as a foreign national and the Golden Visa."
+   }
+  }
+ ]
+}

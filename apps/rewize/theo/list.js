@@ -121,7 +121,7 @@ function card(l) {
   const place = l.area && l.area !== l.pref ? `${l.area} · ${l.pref}` : l.pref;
   // The heart sits beside the card's link, not inside it (a button can't be inside a link).
   return `<article class="card" data-id="${l.id}"><a class="card__link" ${RWSearch.listingLink(l.id)}>
-    <div class="card__media"><img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
+    <div class="card__media"><img width="800" height="600" src="${RWData.photo(l.id, l.img)}" srcset="${RWData.srcset(l.id, l.img)}" sizes="(max-width: 760px) 92vw, 340px" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
     <div class="card__price">${esc(price)}${per}</div>
     <div class="card__title">${esc(l.type)} ${esc(l.sqm)} τ.μ.</div>
     <div class="card__area">${esc(place)}</div>
@@ -986,7 +986,7 @@ function homeItem(l) {
   const per = l.mode === 'sale' && ppsqm(l) ? `<span class="card__ppsqm">${euro(Math.round(ppsqm(l)))}/τ.μ.</span>` : '';
   const place = l.area && l.area !== l.pref ? `${l.area} · ${l.pref}` : l.pref;
   return `<div class="hc__one"><a class="hc__link" ${RWSearch.listingLink(l.id)}>
-    <img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="">
+    <img width="800" height="600" src="${RWData.photo(l.id, l.img)}" srcset="${RWData.srcset(l.id, l.img)}" sizes="(max-width: 760px) 92vw, 340px" alt="">
     <span class="hc__body">
       <span class="card__price">${esc(price)}${per}</span>
       <span class="card__title">${esc(l.type)} ${esc(l.sqm)} τ.μ.</span>

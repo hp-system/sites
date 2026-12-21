@@ -191,7 +191,8 @@
 .rwold .font-thin{font-weight: 100;}
 .rwold .leading-6{line-height: 1.5rem;}
 .rwold .text-\[\#25767C\]{--tw-text-opacity: 1; color: rgb(37 118 124/var(--tw-text-opacity));}
-.rwold .text-\[\#8F8F8F\]{--tw-text-opacity: 1; color: rgb(143 143 143/var(--tw-text-opacity));}
+/* rewize.com's #8F8F8F is 3.3:1 on white; #6E6E6E reaches 5.1:1 (WCAG AA, Lighthouse 2026-12-17). */
+.rwold .text-\[\#8F8F8F\]{--tw-text-opacity: 1; color: rgb(110 110 110/var(--tw-text-opacity));}
 .rwold .text-black{--tw-text-opacity: 1; color: rgb(0 0 0/var(--tw-text-opacity));}
 .rwold .text-gray-400{--tw-text-opacity: 1; color: rgb(156 163 175/var(--tw-text-opacity));}
 .rwold .text-gray-700{--tw-text-opacity: 1; color: rgb(55 65 81/var(--tw-text-opacity));}

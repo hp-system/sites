@@ -66,6 +66,13 @@ a.at-tag:hover { background: var(--accent-ink); color: #FFFFFF; }
 .at-prose strong, .at-prose b { font-weight: 600; color: var(--ink); }
 .at-prose em { font-style: italic; }
 .at-prose a { color: var(--accent-ink); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+/* The guide the article belongs to (article.js), at the end of the text */
+.at-prose a.at-guide { display: grid; gap: 6px; margin-top: 48px; padding: 24px 28px; border-radius: 24px; background: var(--tile); color: var(--ink); text-decoration: none; transition: background 0.2s ease; }
+.at-prose a.at-guide:hover { background: var(--chip); }
+.at-guide__k { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.at-guide strong { font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+.at-guide__go { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--accent-ink); }
+.at-guide__go svg { width: 18px; height: 18px; }
 .at-prose ul, .at-prose ol { margin: 0 0 22px; padding-left: 24px; }
 .at-prose li { margin: 6px 0; padding-left: 4px; }
 .at-prose li::marker { color: var(--accent-ink); }

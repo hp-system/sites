@@ -21,7 +21,7 @@ const thumbs = () => {};
 const keyOf = (v) => (/^\d+$/.test(v) ? Number(v) : v);
 
 function photo(l) {
-  return `<img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">`;
+  return `<img width="800" height="600" src="${RWData.photo(l.id, l.img)}" srcset="${RWData.srcset(l.id, l.img)}" sizes="(max-width: 760px) 92vw, 340px" alt="" loading="lazy">`;
 }
 
 // A place filter from its key, as list.html writes it ("pref|…", "muni|…|…", "area|…|…|…").

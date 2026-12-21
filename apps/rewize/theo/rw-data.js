@@ -23,6 +23,7 @@
 //   changed(key, value)   right after the site writes rw-favourites, rw-searches, rw-profile, rw-properties,
 //                         rw-alerts (value: what was written), and rw-session on sign-out (value: null)
 //   photo(id, file, size?) → the URL of a listing's photo (size: '800w' etc., a suffix before the extension)
+//   srcset(id, file)       → a srcset of the photo's 400w and 800w versions, or '' when there are none
 //   agentPhoto(agent)      → the URL of an agent's photo or office logo (rewize.com's agent object), or ''
 
 (() => {
@@ -85,6 +86,14 @@
     }
     if (f.startsWith('assets/')) return f;
     return `${MEDIA}${id}/${encodeURIComponent(sized(f, size))}`;
+  };
+  // rewize.com keeps every listing photo also at 400 and 800 px wide (_400w, _800w; no other size). A card
+  // 330 px wide then loads ~40 KB instead of the 300-600 KB original (Lighthouse, 2026-12-17). Only for
+  // rewize.com's own files: a full URL or a local photo may have no such versions.
+  D.srcset ||= (id, file) => {
+    const f = String(file || '');
+    if (!f || /^https?:\/\//.test(f) || f.startsWith('assets/')) return '';
+    return `${D.photo(id, f, '400w')} 400w, ${D.photo(id, f, '800w')} 800w`;
   };
   // An office's logo is under groups/<group_id>, a single agent's photo under users/<id>.
   D.agentPhoto ||= (a = {}) => (/^https?:\/\//.test(a.photo_url || '') ? a.photo_url

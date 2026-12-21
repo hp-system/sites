@@ -123,7 +123,7 @@ body .rwold { line-height: 1.5; }
 
 .areas {
   position: relative; padding: 24px 24px 96px; text-align: center;
-  background: url("assets/img/map-pattern.webp") center top / 1600px auto repeat-y;
+  background: url("assets/img/map-pattern-3200.webp") center top / 1600px auto repeat-y;
 }
 .areas::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;

@@ -136,12 +136,30 @@ function pick(list, n) {
   const out = []; for (let i = 0; out.length < n && groups.some((g) => g[i]); i++) for (const g of groups) if (g[i] && out.length < n) out.push(g[i]);
   return out;
 }
+// One property per language per round, each language starting further down its list, so the sample is
+// different listings and not the same listing in 9 languages.
 const sampleProps = (cands) => {
   const seen = new Set(); const uniq = cands.filter((p) => !seen.has(p) && seen.add(p));
-  const byLang = LANGS.map((l) => uniq.filter((p) => langOf(p) === l));
+  const byLang = LANGS.map((l, li) => { const g = uniq.filter((p) => langOf(p) === l); const k = g.length ? (li * 3) % g.length : 0; return [...g.slice(k), ...g.slice(0, k)]; });
   const out = []; for (let i = 0; out.length < PROPS && byLang.some((g) => g[i]); i++) for (const g of byLang) if (g[i] && out.length < PROPS) out.push(g[i]);
   return out;
 };
+// No sitemap (the preview serves none): find properties and articles in the links of the full list in each
+// language and of the article index.
+if (!sitemap) {
+  const seeds = [...byPath.values()].filter((u) => u.id === 'P02' || u.id === 'P66').map((u) => u.path);
+  for (const path of seeds) {
+    await gate();
+    try {
+      const h = await (await fetch(BASE + encodeURI(path), { headers })).text();
+      for (const m of h.matchAll(/href="([^"#?]+)"/g)) {
+        const p = dec(m[1].replace(/^https?:\/\/[^/]+/, ''));
+        if (isProperty(p) && LANGS.includes(langOf(p))) propCandidates.push(p);
+        else if (/^\/en\/articles\/[^/]+\/[^/]+$/.test(p) && SOURCE !== 'registry') add(p, { template: 'article' });
+      }
+    } catch { /* skip */ }
+  }
+}
 const pageList = [...byPath.values()];
 const propBudget = Math.min(PROPS, Number.isFinite(MAX) ? Math.max(0, Math.round(MAX * 0.12)) : PROPS);
 let targets = pick(pageList, Number.isFinite(MAX) ? MAX - propBudget : Infinity);
@@ -274,7 +292,8 @@ function specOf(id, lang) {
   return specCache.get(k);
 }
 // R-010 / George 17/10: no counts in an H1. A number standing alone that is not a price, size, year or ordinal.
-const countIn = (h) => h.replace(/[€$£]\s?[\d.,\s]+|[\d.,\s]+\s?(€|eur|m²|m2|τ\.μ\.?|кв\.?|sq|%)/gi, ' ').replace(/\b(19|20)\d\d\b/g, ' ').match(/(?<![\p{L}\d])\d{1,5}(?![\p{L}\d])/u)?.[0];
+const countIn = (h) => h.replace(/\d{1,3}(?:[.,\s\u00a0\u202f]\d{3})+/g, ' ')   // 150,000 / 400.000: a price, never a count
+  .replace(/[€$£]\s?[\d.,\s]+|[\d.,\s]+\s?(€|eur|euro|евро|ευρώ|avro|אירו|m²|m2|τ\.μ\.?|кв\.?|sq|%)/gi, ' ').replace(/\b(19|20)\d\d\b/g, ' ').match(/(?<![\p{L}\d])\d{1,5}(?![\p{L}\d])/u)?.[0];
 
 // ── 3. audit one URL ────────────────────────────────────────────────────────
 async function load(ctx, url) {
@@ -339,6 +358,8 @@ function score(r) {
   // Technical 40
   let tech = 40;
   const noindex = /noindex/i.test(`${r.robots ?? ''} ${r.xRobots ?? ''}`);
+  // As in Theo's table, a page that is rightly noindex (thin facet, spec rule 10; out of the sitemap) is not scored.
+  if (MODE === 'production' && noindex && sitemap && !r.inSitemap) { r.notScored = 'noindex, not in the sitemap (thin page, spec rule 10)'; return; }
   if (MODE === 'production' && noindex) tech -= lose(4, 'noindex');
   if (r.canonical.length !== 1) tech -= lose(4, `${r.canonical.length} canonical tags`);
   else if (self(r.canonical[0]) !== r.url) tech -= lose(2, `canonical → ${self(r.canonical[0])}`);
@@ -355,7 +376,8 @@ function score(r) {
   if (r.internal < 10) tech -= lose(3, `${r.internal} internal links`);
   if (r.emptyA) tech -= lose(2, `${r.emptyA} links without text`);
   if (r.clickNoA) tech -= lose(1, `${r.clickNoA} clickable non-links`);
-  if (['list', 'facet'].includes(r.template) && !r.pager) tech -= lose(2, 'no crawlable pagination');
+  // a facet may fit on one page, so only the full list must have numbered links
+  if (r.template === 'list' && !r.pager) tech -= lose(2, 'no crawlable pagination');
   if (r.noDims) tech -= lose(Math.min(3, (3 * r.noDims) / Math.max(1, r.imgs)), `${r.noDims}/${r.imgs} images without width/height`);
   if (r.lcp390 > 4000) tech -= lose(2, `LCP 390 ${r.lcp390} ms`); else if (r.lcp390 > 2500) tech -= lose(1, `LCP 390 ${r.lcp390} ms`);
   const cls = Math.max(r.cls390 ?? 0, r.cls1280 ?? 0);
@@ -402,17 +424,8 @@ const t0 = Date.now();
 const run = async (list) => { for (const t of list) { const r = await audit(t); results.push(r); process.stderr.write(`${results.length} ${r.status} ${r.template} ${r.url}${r.score ? ' ' + r.score.total : ''}\n`); } };
 console.error(`${targets.length} pages${sitemap ? `, sitemap ${sitemap.length} URLs` : ', no sitemap'}; mode ${MODE}; ${RPS} req/s; ${exe}`);
 await run(targets);
-// property sample: from the sitemap, else from the links of the list pages just read
+// property sample: from the sitemap, else from the links found above
 let props = sampleProps(propCandidates);
-if (props.length < PROPS) {
-  const lists = results.filter((r) => ['list', 'facet'].includes(r.template) && r.status === 200).slice(0, LANGS.length * 2);
-  const found = [];
-  for (const l of lists.filter((r) => r.template === 'list')) {
-    await gate();
-    try { const h = await (await fetch(BASE + encodeURI(l.url), { headers })).text(); for (const m of h.matchAll(/href="([^"#?]+)"/g)) { const p = dec(m[1].replace(/^https?:\/\/[^/]+/, '')); if (isProperty(p)) found.push(p); } } catch { /* skip */ }
-  }
-  props = sampleProps([...props, ...found]);
-}
 props = props.slice(0, Number.isFinite(MAX) ? Math.max(0, MAX - targets.length) : PROPS);
 await run(props.map((p) => ({ path: p, lang: langOf(p), template: 'property', inSitemap: !!sitemap?.includes(p) })));
 await phone.close(); await desk?.close(); await browser.close();
@@ -451,7 +464,7 @@ md.push(`${meta.when.slice(0, 16)} · ${results.length} URLs · ${LANGS.length} 
 md.push('| Template | URLs | Tech /40 | On-page /35 | Content /25 | **Score** | LCP 390 / 1280 ms | CLS | Words | What is missing for 100 (pages, avg points) |', '|---|---:|---:|---:|---:|---:|---|---:|---:|---|');
 for (const t of perTemplate) if (t.pages) md.push(`| ${t.template} | ${t.scored}/${t.pages} | ${t.tech ?? '—'} | ${t.onpage ?? '—'} | ${t.content ?? '—'} | **${t.score ?? '—'}** | ${t.lcp390 ?? '—'} / ${t.lcp1280 ?? '—'} | ${t.cls ?? '—'} | ${t.words ?? '—'} | ${t.top.join('; ')} |`);
 const all = results.filter((r) => r.score);
-md.push('', `Average of scored pages: **${Math.round(avg(all.map((r) => r.score.total)) ?? 0)}**. Not scored: non-200 answers (${results.length - all.length}).`, '');
+md.push('', `Average of scored pages: **${Math.round(avg(all.map((r) => r.score.total)) ?? 0)}**. Not scored: ${results.filter((r) => r.status !== 200).length} non-200 answer(s), ${results.filter((r) => r.notScored).length} rightly noindex page(s) out of the sitemap (thin, spec rule 10).`, '');
 md.push(`**Hard failures (${hard.length})**${hard.length ? '' : ': none'}`, ...hard.slice(0, 20).map((h) => `- ${h}`), '');
 const nonOk = results.filter((r) => r.status !== 200);
 if (nonOk.length) md.push(`**Not 200 (${nonOk.length})**`, ...nonOk.slice(0, 12).map((r) => `- ${r.status} ${r.url}${r.redirect ? ' → ' + dec(r.redirect) : ''}`), '');

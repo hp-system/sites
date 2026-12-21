@@ -1,5 +1,6 @@
 // Markdown widgets: `<!-- widget: cost-calculator -->` in an article becomes the
 // server-rendered calculator (src/lib/costcalc.ts). Unknown widgets are left as they are.
+// `<!-- widget: cost-calculator el -->`: the same calculator in Greek (/φοροι-ακινητων, sites #559); no argument = English.
 //
 // `<!-- widget: video <YouTube id> | <title> -->` (#62, George 21/10/2026: the videos the live
 // pages had go back, in the same place): a lazy youtube-nocookie player — no YouTube cookie
@@ -20,7 +21,7 @@ export function videoHtml(arg) {
     + `</div></figure>`;
 }
 
-const WIDGETS = { 'cost-calculator': () => calcHtml('cc'), video: (arg) => videoHtml(arg) };
+const WIDGETS = { 'cost-calculator': (arg) => calcHtml('cc', String(arg ?? '').trim() === 'el' ? 'el' : 'en'), video: (arg) => videoHtml(arg) };
 
 export function remarkWidgets() {
   return (tree) => {

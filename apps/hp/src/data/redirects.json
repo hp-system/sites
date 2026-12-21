@@ -3767,11 +3767,11 @@
   {
    "from": "/el/φοροι-ακινητων",
    "to": "/φοροι-ακινητων",
-   "status": "pending",
+   "status": 301,
    "lang": "el",
-   "src": "spec",
-   "clicks": 1,
-   "note": "legal page: keep same URL (new site must serve it)"
+   "src": "override",
+   "clicks": 0,
+   "note": "sites #559 (readiness B5): the old Greek tax guide and calculator is served at its own URL without /el (was pending until the page existed)"
   },
   {
    "from": "/en/articles",

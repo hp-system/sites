@@ -663,6 +663,18 @@ if (fresh?.postPhotos?.length) {
     mosaicPhotos.push(hit);
   }
 }
+// sites #559 (the Greek tax page): a text that marks `<!-- faq -->` gets its questions there, under its own FAQ heading, as
+// the old page had them; the text after the mark follows the questions. Only on a plain text page (no widget, no cards).
+const faqSplit = !d.widget && d.cards.length === 0 && d.faq.length > 0 && readHtmlAll.includes('<!-- faq -->')
+  ? readHtmlAll.split('<!-- faq -->', 2) : null;
+// …and a text with the cost calculator (the markdown marker) declares it, as the English tax article does
+if (/<div class="calc" data-calc/.test(readHtmlAll)) {
+  const calcName = readHtmlAll.match(/<h2[^>]*>([^<]*)<\/h2>\s*<div class="calc"/)?.[1]?.trim() || d.h1;
+  jsonLd.push({
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: calcName, applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any', inLanguage: lang, url: abs(url), offers: { '@type': 'Offer', price: '0', priceCurrency: brand.market.currency },
+  });
+}
 if (faqItems.length) {
   jsonLd.push({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -1158,7 +1170,7 @@ if (faqItems.length) {
           </address>
         )}
 
-        {!(hub && fresh) && <Content />}
+        {!(hub && fresh) && (faqSplit ? <Fragment set:html={faqSplit[0]} /> : <Content />)}
 
         {d.widget && <InfoWidget kind={d.widget} items={items} member={Boolean(memberToken)} lang={lang} />}
 
@@ -1181,6 +1193,7 @@ if (faqItems.length) {
             ))}
           </section>
         )}
+        {faqSplit && <Fragment set:html={faqSplit[1]} />}
 
         {d.form && <InfoForm source={d.form.source} when={d.key === 'book-an-online-appointment'} title={d.form.title || undefined} message={d.form.message} terms={terms} privacy={privacy} />}
       </article>
@@ -1726,5 +1739,7 @@ if (faqItems.length) {
       open();
     }
   }
+  // sites #559: the cost calculator in a page's text (the Greek tax page) — loaded only where one is
+  if (document.querySelector('[data-calc]')) import('../lib/costcalc').then((m) => m.wireCalculators(document));
 </script>
 

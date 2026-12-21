@@ -26,6 +26,12 @@
       "reason": "D-20261112-SS-1 (#262): the Greek page lives at George's slug without /el (was pending until the page existed)"
     },
     {
+      "from": "/el/φοροι-ακινητων",
+      "to": "/φοροι-ακινητων",
+      "status": 301,
+      "reason": "sites #559 (readiness B5): the old Greek tax guide and calculator is served at its own URL without /el (was pending until the page existed)"
+    },
+    {
       "from": "/sr/uslovi-usluga",
       "to": null,
       "status": "pending",

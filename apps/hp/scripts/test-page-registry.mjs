@@ -33,8 +33,10 @@ check('IDs are P + two digits and unique', ids.every((i) => /^P\d{2}$/.test(i)) 
 const specIds = Object.keys(seo).sort();
 check('every spec page is in the registry', specIds.every((i) => ids.includes(i)), specIds.filter((i) => !ids.includes(i)).join(' '));
 check('spec rows are exactly the spec IDs', pages.filter((p) => p.source === 'spec').every((p) => seo[p.id]));
-check('P22+ rows have an EN path', pages.filter((p) => p.source === 'page').every((p) => p.paths?.en?.startsWith('/en/')),
-  pages.filter((p) => p.source === 'page' && !p.paths?.en?.startsWith('/en/')).map((p) => p.id).join(' '));
+// `only: <lang>` (P68, sites #559): a page that exists in one language only (the old Greek tax guide) has that path instead
+const hasHome = (p) => (p.only ? Boolean(p.paths?.[p.only]) && Object.keys(p.paths).length === 1 : p.paths?.en?.startsWith('/en/'));
+check('P22+ rows have an EN path (or only their one language)', pages.filter((p) => p.source === 'page').every(hasHome),
+  pages.filter((p) => p.source === 'page' && !hasHome(p)).map((p) => p.id).join(' '));
 
 // URLs: EN of every page; all 9 languages of spec pages.
 const urls = {};
@@ -50,8 +52,10 @@ const placed = new Set([...pages.filter((p) => p.paths).map((p) => p.paths.en), 
 const unplaced = enPages.filter((p) => !placed.has(p));
 check('every EN info page is in the registry or retired', unplaced.length === 0, unplaced.join(' '));
 const live = pages.filter((p) => p.status === 'live' && p.template !== 'articles'); // articles: own collection
-const missing = live.filter((p) => !enPages.includes(p.paths.en));
-check('every «live» page exists on the site', missing.length === 0, missing.map((p) => `${p.id} ${p.paths.en}`).join(' '));
+const pagesOf = (l) => (existsSync(join(APP, 'src/content/pages', l)) ? walk(join(APP, 'src/content/pages', l)) : []).filter((f) => f.endsWith('.md'))
+  .map((f) => readFileSync(f, 'utf8').match(/^path:\s*(\S+)/m)?.[1]).filter(Boolean);
+const missing = live.filter((p) => (p.only ? !pagesOf(p.only).includes(p.paths[p.only]) : !enPages.includes(p.paths.en)));
+check('every «live» page exists on the site', missing.length === 0, missing.map((p) => `${p.id} ${p.paths[p.only ?? 'en']}`).join(' '));
 check('retired entries point to registry pages', reg.retired.every((r) => ids.includes(r.to)));
 
 // Menu and tree.

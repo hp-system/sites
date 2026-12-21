@@ -591,7 +591,7 @@ function openContact(intent) {
     </div>`}
     ${fin ? '' : `<label class="pp-field pp-field--wide"><span>Μήνυμα</span><textarea name="message" rows="4">${esc(msg())}</textarea></label>`}
     <button type="submit" class="btn pp-wide pp-send">${fin ? 'Θέλω να με καλέσετε' : 'Αποστολή'}</button>
-    <p class="pp-form__fine">${s ? '' : 'Θα χρησιμοποιήσουμε τα στοιχεία σου μόνο για αυτό το αίτημα. '}<a href="https://rewize.com/politiki-aporritou">Πολιτική απορρήτου</a></p>
+    <p class="pp-form__fine">${s ? '' : 'Θα χρησιμοποιήσουμε τα στοιχεία σου μόνο για αυτό το αίτημα. '}<a href="legal.html?doc=privacy" target="_blank" rel="noopener">Πολιτική απορρήτου</a></p>
   </form>`;
   const form = dlg.querySelector('form');
   dlg.querySelector('[data-close]').onclick = () => dlg.close();

@@ -212,6 +212,8 @@
 .ar-index__head { display: flex; flex-direction: column; gap: 16px; max-width: 720px; margin-bottom: 56px; }
 .ar-index h1 { margin: 0; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; font-weight: 600; letter-spacing: -0.03em; }
 .ar-index__head p { margin: 0; font-size: 17px; line-height: 1.65; font-weight: 300; color: var(--ink-soft); }
+.ar-index__head p a { color: #25767C; font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ar-index__head p a:hover { text-decoration-thickness: 2px; }
 .ar-index__group + .ar-index__group { margin-top: 72px; }
 .ar-index__group h2 { margin-bottom: 24px; font-size: clamp(24px, 2.6vw, 32px); }
 .ar-index__group h2 small { margin-left: 8px; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); }

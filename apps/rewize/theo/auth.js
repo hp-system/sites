@@ -87,7 +87,7 @@
         <p class="au-error" id="au-email-err" role="alert" hidden></p>
         <button class="au-btn" type="submit">Συνέχεια</button>
       </form>
-      <p class="au-fine">Συνεχίζοντας αποδέχεσαι τους <a href="https://rewize.com/oroi-kai-proupotheseis" target="_blank" rel="noopener">Όρους</a> και την <a href="https://rewize.com/politiki-aporritou" target="_blank" rel="noopener">Πολιτική απορρήτου</a>.</p>
+      <p class="au-fine">Συνεχίζοντας αποδέχεσαι τους <a href="legal.html?doc=terms" target="_blank" rel="noopener">Όρους</a> και την <a href="legal.html?doc=privacy" target="_blank" rel="noopener">Πολιτική απορρήτου</a>.</p>
       ${demo('Παράδειγμα: δεν στέλνεται email. Το nikos.athanasiou@example.com έχει λογαριασμό, κάθε άλλο είναι νέο. Το Google μπαίνει σε αυτόν τον λογαριασμό, το Apple ανοίγει νέο.')}`;
   }
 

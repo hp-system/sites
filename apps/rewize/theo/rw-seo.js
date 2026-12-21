@@ -30,6 +30,13 @@
     'black-friday': ['/black-friday', '/en/black-friday'],  // new page (2026-11): add to rewize.com's sitemap while it runs
     'list-property': ['/list-property', '/en/list-property'],  // not in rewize.com's sitemap today: add it
   };
+  // The legal texts: legal.html?doc= and order.html?doc= (one page each, the paths rewize.com has today).
+  const DOCS = {
+    terms: ['/oroi-kai-proupotheseis', '/en/terms-of-services'],
+    privacy: ['/politiki-aporritou', '/en/privacy-policy'],
+    anathesi: ['/entoli-anathesis', '/en/assignment-order'],
+    upodeiksi: ['/entoli-upodeiksis', '/en/indication-order'],
+  };
 
   // The full entity, on the homepage and the contact page (company.html carries it in its own JSON-LD).
   const ORG_NODE = {
@@ -99,7 +106,7 @@
   function inLang(p) {
     if (p) p = p.replace(ORIGIN, '') || '/';
     if (lang() !== 'en' || !p || p.startsWith('/en')) return p;
-    const r = Object.values(ROUTES).find(([el]) => el === p.replace(/\?.*$/, ''));
+    const r = [...Object.values(ROUTES), ...Object.values(DOCS)].find(([el]) => el === p.replace(/\?.*$/, ''));
     if (r) return r[1] + (p.match(/\?.*$/) || [''])[0];
     return p.replace(/^\/akinito\/(\d+)$/, '/en/property/$1').replace(/^\/areas\/([\w-]+)$/, '/en/areas/$1')
       .replace(/^\/akinita\/([\w-]+)\/([\w-]+)$/, (m, k, pl) => `/en/properties/${EN_KIND[k] || k}/${EN_PLACE[pl] || pl}`);
@@ -209,6 +216,7 @@
     if (f === 'area') return q.get('a') ? `/areas/${q.get('a')}` : null;
     if (f === 'seo') return q.get('k') && q.get('p') ? `/akinita/${q.get('k')}/${q.get('p')}` : null;
     if (f === 'property') return q.get('id') ? `/akinito/${q.get('id')}` : null;
+    if (f === 'legal' || f === 'order') return DOCS[q.get('doc')] ? DOCS[q.get('doc')][0] : null;
     if (f === 'blog' && q.get('q')) return null;
     const pg = Number(q.get('page')) > 1 ? `?page=${Number(q.get('page'))}` : '';
     if (f === 'blog' && q.get('cat')) return `/blog/${q.get('cat')}${pg}`;
@@ -256,5 +264,5 @@
     head.querySelector('meta[name="robots"]').dataset.seo = '1';
   }
 
-  window.RWSeo = { set, crumbs, path, pager, pageNo, notFound, updated, items, EN_KIND, EN_PLACE, ORIGIN, ORG, abs, routes: ROUTES };
+  window.RWSeo = { set, crumbs, path, pager, pageNo, notFound, updated, items, EN_KIND, EN_PLACE, ORIGIN, ORG, abs, routes: ROUTES, docs: DOCS };
 })();

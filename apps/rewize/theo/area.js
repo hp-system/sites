@@ -180,7 +180,7 @@ function card(l) {
   if (l.bed > 0) chips.push(`${l.bed} ${l.bed === 1 ? 'υπνοδωμάτιο' : 'υπνοδωμάτια'}`);
   if (l.bath > 0) chips.push(`${l.bath} ${l.bath === 1 ? 'μπάνιο' : 'μπάνια'}`);
   return `<a class="card" href="https://rewize.com/akinito/${l.id}" target="_blank" rel="noopener" data-id="${l.id}">
-    <div class="card__media"><img width="800" height="600" src="${RWData.photo(l.id, l.img)}" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
+    <div class="card__media"><img width="800" height="600" src="${RWData.photo(l.id, l.img)}" srcset="${RWData.srcset(l.id, l.img)}" sizes="(max-width: 760px) 92vw, 340px" alt="" loading="lazy">${l.lux ? '<span class="badge">Luxury</span>' : ''}</div>
     <div class="card__price">${esc(price)}${per}</div>
     <div class="card__title">${esc(l.type)} ${esc(l.sqm)} τ.μ.</div>
     <div class="card__area">${esc(l.area || l.muni)}</div>

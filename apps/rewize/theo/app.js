@@ -180,7 +180,7 @@
           <a href="${window.RWI18n?.href('el') || '?lang=el'}" lang="el"${lang === 'el' ? ' aria-current="true"' : ''}>Ελληνικά</a>
           <a href="${window.RWI18n?.href('en') || '?lang=en'}" lang="en"${lang === 'en' ? ' aria-current="true"' : ''}>English</a>
         </div>
-        <p class="app-sheet__fine"><a href="https://rewize.com/politiki-aporritou" target="_blank" rel="noopener">Πολιτική απορρήτου</a><a href="https://rewize.com/oroi-kai-proupotheseis" target="_blank" rel="noopener">Όροι παροχής υπηρεσιών</a><span translate="no">© 2026 ReWize</span></p>
+        <p class="app-sheet__fine"><a href="legal.html?doc=privacy">Πολιτική απορρήτου</a><a href="legal.html?doc=terms">Όροι παροχής υπηρεσιών</a><span translate="no">© 2026 ReWize</span></p>
       </div>`;
     const close = () => { sheet.hidden = true; document.documentElement.classList.remove('app-locked'); opener?.focus(); };
     const opener = document.activeElement;

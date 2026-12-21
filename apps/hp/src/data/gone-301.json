@@ -1,0 +1,569 @@
+{
+ "_about": "D6 exception list (D-20261106-SS-1 D6, D-20261221-SS-1 §5.2, sites #554): removed properties whose old URLs have GSC clicks or backlinks (export 2026-11-06, ssot 70_seo/files/old-urls-value-2026-11-06.csv). They answer 301 to the list of their area (Sithonia homes → the sithonia×homes page; no area → the list), in the URL's own language, instead of 410 — only while the CRM says the property is not published. old_title: the old site's <title> on 2026-12-21 (an old site that had already folded the page into its area shows the area page title).",
+ "ids": {
+  "1389": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 0.0,
+   "backlinks": 34.0,
+   "old_title": "Detached house for sale in Kassandra, Halkidiki, Greece | #1389"
+  },
+  "1496": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "1721": {
+   "to": [
+    "sithonia",
+    "homes"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Maisonette for sale in Sithonia, Halkidiki, Greece | #1721"
+  },
+  "1916": {
+   "to": [
+    "aristotelis"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Aristotelis, Halkidiki (2026), from €120,000"
+  },
+  "2070": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Hotel for sale in Sithonia, Halkidiki, Greece | #2070"
+  },
+  "2355": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 43.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "3235": {
+   "to": [
+    "propontida"
+   ],
+   "clicks": 2.0,
+   "backlinks": 0.0,
+   "old_title": "Not available: Detached house for sale in Nea Propontida, Halkidiki, Greece | #3235"
+  },
+  "3307": {
+   "to": [
+    "aristotelis"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Aristotelis, Halkidiki (2026), from €120,000"
+  },
+  "4549": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Detached house in a complex for sale in Kassandra, Halkidiki, Greece | #4549"
+  },
+  "5218": {
+   "to": [
+    "aristotelis"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Aristotelis, Halkidiki (2026), from €120,000"
+  },
+  "5349": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "5462": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "5477": {
+   "to": [
+    "aristotelis"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Aristotelis, Halkidiki (2026), from €120,000"
+  },
+  "5599": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "5652": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "5785": {
+   "to": [
+    "aristotelis"
+   ],
+   "clicks": 1.0,
+   "backlinks": 8.0,
+   "old_title": "Hotel for sale in Aristotelis, Halkidiki, Greece | #5785"
+  },
+  "6020": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "6462": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "6468": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Hotel for sale in Sithonia, Halkidiki, Greece | #6468"
+  },
+  "6483": {
+   "to": [
+    "sithonia",
+    "homes"
+   ],
+   "clicks": 3.0,
+   "backlinks": 22.0,
+   "old_title": "Detached house for sale in Sithonia, Halkidiki, Greece | #6483"
+  },
+  "7102": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 0.0,
+   "backlinks": 1.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "7117": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "7170": {
+   "to": [
+    "propontida"
+   ],
+   "clicks": 2.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Nea Propontida, Halkidiki (2026), from €105,000"
+  },
+  "7229": {
+   "to": [
+    "aristotelis"
+   ],
+   "clicks": 3.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Aristotelis, Halkidiki (2026), from €120,000"
+  },
+  "7388": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "7517": {
+   "to": [
+    "propontida"
+   ],
+   "clicks": 2.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Nea Propontida, Halkidiki (2026), from €105,000"
+  },
+  "7552": {
+   "to": [
+    "propontida"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Nea Propontida, Halkidiki (2026), from €105,000"
+  },
+  "7601": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 2.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "7620": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "7621": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "7750": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "7752": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "7779": {
+   "to": [],
+   "clicks": 2.0,
+   "backlinks": 0.0,
+   "old_title": "Properties for sale in Halkidiki, Greece"
+  },
+  "7782": {
+   "to": [
+    "aristotelis"
+   ],
+   "clicks": 3.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Aristotelis, Halkidiki (2026), from €120,000"
+  },
+  "7817": {
+   "to": [
+    "propontida"
+   ],
+   "clicks": 2.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Nea Propontida, Halkidiki (2026), from €105,000"
+  },
+  "7840": {
+   "to": [
+    "propontida"
+   ],
+   "clicks": 2.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Nea Propontida, Halkidiki (2026), from €105,000"
+  },
+  "7950": {
+   "to": [
+    "aristotelis"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Aristotelis, Halkidiki (2026), from €120,000"
+  },
+  "7974": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 2.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "7984": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "8013": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "8020": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "8050": {
+   "to": [
+    "propontida"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Nea Propontida, Halkidiki (2026), from €105,000"
+  },
+  "8052": {
+   "to": [
+    "propontida"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Nea Propontida, Halkidiki (2026), from €105,000"
+  },
+  "8054": {
+   "to": [
+    "propontida"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Nea Propontida, Halkidiki (2026), from €105,000"
+  },
+  "8069": {
+   "to": [
+    "propontida"
+   ],
+   "clicks": 2.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Nea Propontida, Halkidiki (2026), from €105,000"
+  },
+  "8110": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "8125": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "8133": {
+   "to": [
+    "propontida"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Nea Propontida, Halkidiki (2026), from €105,000"
+  },
+  "8150": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "8167": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 2.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "8189": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "8191": {
+   "to": [
+    "sithonia",
+    "homes"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Not available: Apartment for sale in Sithonia, Halkidiki, Greece | #8191"
+  },
+  "8230": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "8265": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "8276": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 4.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "8294": {
+   "to": [
+    "sithonia",
+    "homes"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Not available: Detached house for sale in Sithonia, Halkidiki, Greece | #8294"
+  },
+  "8322": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 0.0,
+   "backlinks": 2.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "8330": {
+   "to": [
+    "aristotelis"
+   ],
+   "clicks": 4.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Aristotelis, Halkidiki (2026), from €120,000"
+  },
+  "8333": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "8337": {
+   "to": [
+    "aristotelis"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Detached house for sale in Aristotelis, Halkidiki, Greece | #8337"
+  },
+  "8354": {
+   "to": [
+    "sithonia",
+    "homes"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Detached house for sale in Sithonia, Halkidiki, Greece | #8354"
+  },
+  "8356": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 83.0,
+   "old_title": "Not available: Maisonette for sale in Kassandra, Halkidiki, Greece | #8356"
+  },
+  "8400": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 5.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "8414": {
+   "to": [
+    "sithonia",
+    "homes"
+   ],
+   "clicks": 2.0,
+   "backlinks": 0.0,
+   "old_title": "Detached house for sale in Sithonia, Halkidiki, Greece | #8414"
+  },
+  "8423": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  },
+  "8432": {
+   "to": [
+    "aristotelis"
+   ],
+   "clicks": 0.0,
+   "backlinks": 2.0,
+   "old_title": "Property for Sale in Aristotelis, Halkidiki (2026), from €120,000"
+  },
+  "8445": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 0.0,
+   "backlinks": 14.0,
+   "old_title": "Detached house for sale in Kassandra, Halkidiki, Greece | #8445"
+  },
+  "8473": {
+   "to": [
+    "sithonia"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Sithonia, Halkidiki (2026), from €135,000"
+  },
+  "8547": {
+   "to": [
+    "aristotelis"
+   ],
+   "clicks": 1.0,
+   "backlinks": 4.0,
+   "old_title": "Field for sale in Aristotelis, Halkidiki, Greece | #8547"
+  },
+  "8609": {
+   "to": [
+    "kassandra"
+   ],
+   "clicks": 1.0,
+   "backlinks": 0.0,
+   "old_title": "Property for Sale in Kassandra, Halkidiki (2026), from €100,000"
+  }
+ }
+}

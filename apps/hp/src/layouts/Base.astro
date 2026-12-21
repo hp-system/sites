@@ -46,6 +46,8 @@ interface Props {
   noindex?: boolean;
   /** An error page (404/410): no canonical, no hreflang, no og:url — it must not point Google at other URLs (D-20261221-SS-1 §5.1). */
   errorPage?: boolean;
+  /** preload Mont 400 too (guide pages: their intro is 400 above the fold) */
+  font400?: boolean;
   /** B-16: languages that have this page's own text (hreflang lists only these; needs `pathFor`). */
   langs?: Lang[];
   /** B-16: canonical points to this language's URL (a fallback page → its English original). */
@@ -61,7 +63,7 @@ interface Props {
 }
 const {
   lang, title, description, path = '/',
-  ogImage: ogOwn, ogImageW: ogOwnW, ogImageH: ogOwnH, ogImageAlt: ogOwnAlt, pathFor, noindex = false, errorPage = false, jsonLd = [],
+  ogImage: ogOwn, ogImageW: ogOwnW, ogImageH: ogOwnH, ogImageAlt: ogOwnAlt, pathFor, noindex = false, errorPage = false, font400 = false, jsonLd = [],
   langs, canonicalLang, embed = false, ogTitle, query = '',
 } = Astro.props;
 // The cache headers (Cache-Control by member cookie, Vary) are set by the page, not here: lib/page-cache.ts
@@ -141,6 +143,8 @@ const tf = typeface();   // 'mont' | 'fallback' — μία ρύθμιση, δε�
       Μόνο τα δύο βάρη που εμφανίζονται πάνω από τη γραμμή. */}
   <link rel="preload" as="font" type="font/woff2" href="/fonts/mont-300.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/mont-600.woff2" crossorigin />
+  {/* Guide pages set their intro in 400 above the fold: without the preload the swap moved the page (CLS 0.21) */}
+  {font400 && <link rel="preload" as="font" type="font/woff2" href="/fonts/mont-400.woff2" crossorigin />}
   {/* Οι εικόνες έρχονται από άλλο host — ανοίγουμε τη σύνδεση νωρίς. */}
   <link rel="preconnect" href={brand.web.mediaOrigin} crossorigin />
 

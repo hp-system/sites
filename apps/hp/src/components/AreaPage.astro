@@ -146,7 +146,7 @@ if (cards.length) {
         {cards.length ? (
           <>
             <ul class="grid">
-              {cards.map((p, i) => <li><PropertyCard p={p} lang={lang} viewer={viewer} eager={i < 3} /></li>)}
+              {cards.map((p, i) => <li><PropertyCard p={p} lang={lang} viewer={viewer} eager={i < 3} priority={i === 0} /></li>)}
             </ul>
             <p class="a-row"><a class="btn" href={showAll} data-ev="area:show_all">Show properties</a></p>
           </>

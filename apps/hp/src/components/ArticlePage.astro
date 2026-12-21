@@ -14,6 +14,7 @@
 import ReadPage from './ReadPage.astro';
 import FaqSearch from './FaqSearch.astro';
 import { render } from 'astro:content';
+import { specOf } from '../lib/seo-pages';
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import MobileMenu from './MobileMenu.astro';
@@ -25,7 +26,7 @@ import { contentUrl, pageExists } from '../lib/pages';
 import { brand } from '../brand/index';
 import { waHref } from '../lib/contact';
 import {
-  articleUrl, articlesRoot, categoryName, categoryUrl, relatedTo, dateText,
+  articleUrl, articlesRoot, categoryName, categoryUrl, relatedTo, dateText, guideOf,
   excerptOf, type Article,
 } from '../lib/articles';
 import { authorOf } from '../content/articles/authors';
@@ -48,6 +49,8 @@ const bodyHasSources = /^#{2,3}\s.*sources/im.test(body);
 const author = authorOf(a.author);
 const updated = dateText(a.updated || a.published);
 const related = await relatedTo(article, 3);
+// D-20261221-SS-1 §5.6: the article's guide (George's spec page), linked from the side
+const guideSpec = specOf(guideOf(article), 'en');
 const areas = AREA_PAGES.filter((p) => p.kind === 'municipality');
 // #152: links point at the final address — the area pages moved to the spec pages (D1); a
 // category the redirect table folds into a guide drops out of the breadcrumb (D-20261109-SS-2).
@@ -166,6 +169,12 @@ if (a.has_calculator) {
       </div>
 
       <div slot="side" class="art-side">
+        {guideSpec && (
+          <div class="side-box">
+            <p class="t-label">Guide</p>
+            <ul><li><a href={guideSpec.path}>{guideSpec.h1}</a></li></ul>
+          </div>
+        )}
         {related.length > 0 && (
           <div class="side-box">
             <p class="t-label">Related articles</p>

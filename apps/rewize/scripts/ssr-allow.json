@@ -1,5 +1,5 @@
 {
-  "about": "Allowed differences between the server render and the client baseline (scripts/test-ssr.mjs, sites #575). entries: test (T-SSR-n), optional type/key/field/country/viewport, and the reason; an entry with `absent` (T-SSR-1 only) allows nothing but those exact runs of lines to be missing from the server's text (the rest of the page is still compared line by line); an entry without `absent` allows the whole field. slow: matrix keys whose render runs past RW_SSR_TIMEOUT_MS, so they are served as today's page (a fallback, never worse than flags off); each with its measurement. An entry without a reason is a bug.",
+  "about": "Allowed differences between the server render and the client baseline (scripts/test-ssr.mjs, sites #575). entries: test (T-SSR-n), optional type/key/field/country/viewport, and the reason; an entry with `absent` (T-SSR-1 only) allows nothing but those exact runs of lines to be missing from the server's text (the rest of the page is still compared line by line); an entry without `absent` allows the whole field. slow: matrix keys whose render can run past RW_SSR_TIMEOUT_MS: then the render stops, the failure is cached for the key and the page is today's page (a fallback, never worse than flags off, checked byte for byte); when it finishes in time (the smaller Greek set often does) it is server-rendered and compared like any page; each with its measurement. An entry without a reason is a bug.",
   "entries": [
     {
       "test": "T-SSR-1",
@@ -75,7 +75,7 @@
   "slow": [
     {
       "key": "seo|en|polisi/ellada",
-      "reason": "Theo's i18n.js needs about 5 s of script to translate this page (797 listings, every card through his pattern list): measured 5.07 s ScriptDuration in Chrome on the client page and 5.6 s in jsdom (2026-12-22). Over the 2.5 s budget, so it is served as today's page; the browser translates it as before."
+      "reason": "Theo's i18n.js needs about 5 s of script to translate this page (797 listings, every card through his pattern list): measured 5.07 s ScriptDuration in Chrome on the client page and 5.6 s in jsdom (2026-12-22). Over the 2.5 s budget for the full set, so it is today's page there (the browser translates it as before)."
     },
     {
       "key": "seo|en|polisi/thessaloniki",

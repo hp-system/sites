@@ -19,8 +19,11 @@ import { LIVE } from '../live';
 import { renderPage, RenderError } from './renderer.ts';
 import { RenderCache, cacheKey, QueueFull, Deadline } from './cache.ts';
 
+// Not black-friday: black-friday.js removes the «recent» sort <option> (data without dates) and, run again on its own
+// result in the browser, throws on the option already gone (a page error; full matrix 2026-12-22). It stays today's
+// page until that script checks first or a later phase handles removed template nodes.
 export const SSR_CAPABLE = ['mix', 'list', 'property', 'seo', 'area', 'areas', 'article', 'blog', 'prices', 'company',
-  'contact', 'sell', 'list-property', 'black-friday'] as const;
+  'contact', 'sell', 'list-property'] as const;
 
 const env = process.env;
 export const SSR_ON = env.RW_SSR === '1';

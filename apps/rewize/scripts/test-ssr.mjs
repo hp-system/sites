@@ -157,7 +157,12 @@ try {
   const hz = await (await get(ssr.base, '/healthz')).json();
   // served as today's page: not-found states (phase 3), panel pages (never rendered), listings a Greek visitor does not
   // get (Theo's not-found page for them), and the pages listed as slow in ssr-allow.json (a fallback by timeout)
-  const isToday = (e, country) => isTodayType(e) || SLOW.has(e.key) || (country === 'gr' && e.type === 'property' && GR_HIDDEN.has(Number(e.key.split('|')[2])));
+  // A slow page (ssr-allow.json) is what its render gave: past the budget the render stops and the failure is cached
+  // for its key (ssr.ts), so the page stays today's page; within it (the Greek set is smaller and often makes it) it
+  // is server-rendered and cached. The browser runs get what the raw request got; each is judged by what it is.
+  const slowToday = new Set();
+  for (const [k, html] of raw) if (SLOW.has(k.slice(k.indexOf('|') + 1)) && !html.includes('data-rw-ssr')) slowToday.add(k);
+  const isToday = (e, country) => isTodayType(e) || slowToday.has(`${country}|${e.key}`) || (country === 'gr' && e.type === 'property' && GR_HIDDEN.has(Number(e.key.split('|')[2])));
   const fallbacks = () => ssr.log.join('').split('\n').filter((l) => l.includes('[rewize-site] ssr fallback'));
   const unexpected = () => fallbacks().filter((l) => !matrix.some((e) => SLOW.has(e.key) && l.includes(`ssr fallback ${e.url.slice(1)} `)));
   check('T-SSR-6', 'no fallback while rendering the matrix sequentially, but the pages listed as slow', unexpected().length === 0, unexpected().slice(0, 3).join(' ').slice(0, 400));
@@ -180,7 +185,8 @@ try {
       ['toast', /class="[^"]*\btoast\b/g], ['dialog', /<dialog[\s>]/g], ['data-rw-t', /data-rw-t\b/g]]) {
       check('T-SSR-4', `${k} no added ${name}`, count(re, html) <= count(re, tpl), `${count(re, html)} vs ${count(re, tpl)} in the template`);
     }
-    const order = (s) => [...s.matchAll(/<script\b([^>]*)>/gi)].map((m) => m[1]).filter((a) => !/application\/ld\+json/.test(a))
+    // ours, not Theo's: the bridge, and the title restore after <title> (renderer.ts, data-rw-ssr="title")
+    const order = (s) => [...s.matchAll(/<script\b([^>]*)>/gi)].map((m) => m[1]).filter((a) => !/application\/ld\+json/.test(a) && !/data-rw-ssr="title"/.test(a))
       .map((a) => /src="([^"]+)"/.exec(a)?.[1] ?? 'inline').filter((s) => s !== '/_rw/bridge.js');
     check('T-SSR-4', `${k} script tags = template's`, JSON.stringify(order(html)) === JSON.stringify(order(tpl)), `${order(html).join(',')} vs ${order(tpl).join(',')}`);
     check('T-SSR-5', `${k} no RWLive in a demo-mode page`, !html.includes('window.RWLive'));
@@ -260,7 +266,7 @@ try {
           if (cd) grDiff.client++;
           if (sd) grDiff.ssr++;
           const cs = differs(C.get(e.key)?.textStatic, CO.get(e.key)?.textStatic);
-          check('T-SSR-1', `${vp} ${e.key} GR ≠ other exactly where the client's differ`, isToday(e, 'gr') || cs === sd || !!allowed('T-SSR-1', e, 'text', 'gr', vp));
+          check('T-SSR-1', `${vp} ${e.key} GR ≠ other exactly where the client's differ`, isToday(e, 'gr') || isToday(e, 'other') || cs === sd || !!allowed('T-SSR-1', e, 'text', 'gr', vp));
           check('T-SSR-2', `${vp} ${e.key} GR ≠ other (hydrated) exactly where the client's differ`, isToday(e, 'gr') || isToday(e, 'other') || cd === jd);
         }
       }
@@ -334,7 +340,8 @@ async function memberTest() {
     }
   } finally { crm.close(); }
 }
-function isTodayType(e) { return e.type === 'panel' || (e.type === 'notfound' && /^(property|area|seo-kind|seo-place|article)$/.test(e.key.split('|')[2])); }
+// served as today's page: the panel pages and black-friday (not in SSR_CAPABLE, src/lib/ssr/ssr.ts), Theo's not-found pages
+function isTodayType(e) { return e.type === 'panel' || e.key.endsWith('|black-friday') || (e.type === 'notfound' && /^(property|area|seo-kind|seo-place|article)$/.test(e.key.split('|')[2])); }
 
 async function unit() {
   const T = 'unit';
@@ -390,6 +397,14 @@ async function unit() {
   check(T, 'render: a normal page is not flagged', a.notFound === false && a.robots === null);
   const lst = await r('list.html', '?mode=rent');
   check(T, 'render: list page with cards', (lst.html.match(/href="(property\.html\?id=|https:\/\/rewize\.com\/akinito\/)\d+/g) || []).length >= 10);
+  // page 2: list.js builds the title from the page's starting title; the browser must add « · σελίδα 2» once
+  const pg2 = await r('list.html', '?page=2');
+  const t2 = /<title>([^<]*)<\/title>/.exec(pg2.html)?.[1] ?? '';
+  check(T, 'render: page-2 title once, and restored for the browser', (t2.match(/σελίδα 2/g) || []).length === 1 && /<\/title>\s*<script data-rw-ssr="title">document\.title=/.test(pg2.html), t2);
+  check(T, 'render: no title restore where the title is idempotent', !a.html.includes('data-rw-ssr="title"'));
+  // black-friday.js throws inside a .then when run on its own result: an unhandled rejection fails the render
+  let rej = ''; try { await r('black-friday.html'); } catch (e) { rej = e instanceof RenderError && e.reason === 'error' ? e.message : ''; }
+  check(T, 'render: an unhandled rejection of his is an error', /unhandled rejection/.test(rej), rej.slice(0, 160));
   let to = false; try { await r('list.html', '', { timeoutMs: 1 }); } catch (e) { to = e instanceof RenderError && e.reason === 'timeout'; }
   check(T, 'render: timeout → RenderError timeout', to);
   console.log(`unit: ${results.unit?.ok ?? 0} ok, ${results.unit?.bad ?? 0} failed (property ${a.ms} ms, list ${lst.ms} ms)`);

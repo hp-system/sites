@@ -108,6 +108,23 @@ export async function renderPage(o: RenderOpts): Promise<RenderResult> {
       const html = el.outerHTML;
       for (const c of p.children) if (c !== el && c.hasAttribute(MARK) && strip(c.outerHTML) === html) twice.add(Number(c.getAttribute(MARK)));
     }
+    // A title his scripts build from the page's starting title (list.js LIST_TITLE, blog.js TITLE + « · σελίδα N»)
+    // would get its suffix twice when the browser starts from the server's title: the rehearsal shows it (its title
+    // differs from the first pass's). Then a marked inline script right after <title> puts the template's title back
+    // as the parser reads it, so his scripts start where they start in the client; crawlers without JS keep the full one.
+    if (two.doc.title !== one.doc.title) {
+      const m = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(o.template);
+      const title = one.doc.head.querySelector('title');
+      if (m && title) {
+        const tmp = one.doc.createElement('textarea');
+        tmp.innerHTML = m[1];
+        const fix = one.doc.createElement('script');
+        fix.setAttribute('data-rw-ssr', 'title');
+        fix.textContent = `document.title=${JSON.stringify(tmp.value).replace(/</g, '\\u003c')}`;
+        title.after(fix);
+        warnings.push('title built from the starting title: restored for the browser');
+      }
+    }
     for (const i of twice) els[i]?.remove();
     for (const el of els) el.removeAttribute(MARK);
     if (twice.size) warnings.push(`appended again in the browser, left to it: ${twice.size}`);
@@ -137,7 +154,15 @@ async function pass(o: RenderOpts, source: string, deadline: number, warnings: s
   const w = dom.window as any;
   const doc = w.document as Document;
   let tracker: ReturnType<typeof installShims> | null = null;
-  const close = () => { tracker?.stop(); w.close(); };
+  // A promise of his that rejects unhandled (a throw inside a .then) is a page error in the browser too (Chrome's
+  // pageerror), so it fails the render like a thrown error. Only this window's promises are taken; any other
+  // rejection keeps Node's default (uncaught), as if the listener were not there.
+  const onRejection = (reason: any, promise: Promise<unknown>) => {
+    if (promise instanceof w.Promise) { errors.push(`unhandled rejection: ${String(reason?.message || reason).split('\n')[0]}`); return; }
+    if (process.listenerCount('unhandledRejection') === 1) process.nextTick(() => { throw reason; });
+  };
+  process.on('unhandledRejection', onRejection);
+  const close = () => { process.off('unhandledRejection', onRejection); tracker?.stop(); w.close(); };
   try {
     // jsdom's own load events for the empty document come first, so they never reach Theo's listeners
     if (doc.readyState !== 'complete') await new Promise((ok) => w.addEventListener('load', ok, { once: true }));

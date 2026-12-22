@@ -42,7 +42,13 @@ Off by default; production behaviour is unchanged until `RW_SSR=1`.
   `ssr.ts` runs a full collection when the render queue is idle. Load check against the image in a 512 MB container,
   every matrix URL for GR and the rest, one at a time: `scripts/ssr-load.mjs` (its header has the commands).
 - Pages served as today's page in this phase: not-found pages (still HTTP 200), listings hidden from Greek visitors
-  (Theo's not-found page for the Greek set), and the slow pages in `ssr-allow.json`; each is cached as such.
+  (Theo's not-found page for the Greek set), black-friday (its script cannot run on its own result), and a slow page
+  in `ssr-allow.json` whose render ran past the budget (the failure is cached for its key).
+- The renderer fails a render (→ today's page) on any error of his scripts, unhandled promise rejections included,
+  in either pass. A title his scripts build from the starting title (list, blog page N) gets an inline
+  `<script data-rw-ssr="title">` that puts the template's title back as the parser reads it.
+- `bridge/bridge.js` on server-rendered pages only: JSON-LD de-duplication, and on a phone the app bar's 56 px held
+  at the top until his app.js draws the bar (else the drawn content jumps down: CLS).
 
 ## Deploy on rw-front-web (Sergei's team)
 The ReWize site is deployed by us, never by George's side ([[D-20261211-SS-1]]). George's side prepares what it needs

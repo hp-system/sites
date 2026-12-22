@@ -1,0 +1,153 @@
+{
+  "id": "P39",
+  "lang": "sr",
+  "buildOrder": "",
+  "priority": "",
+  "name": "Construction services",
+  "pageType": "service",
+  "path": "/sr/usluge/gradevinske-usluge",
+  "keyword": "građevinske usluge Halkidiki",
+  "titleFocus": "Gradnja ili renoviranje: od studije do ključeva",
+  "title": "Građevinske usluge na Halkidikiju",
+  "meta": "Gradite ili renovirate na Halkidikiju: studije i dozvola, procena troškova, kuća i instalacije, bazeni, nadzor uživo i garancija od 10 godina na radove.",
+  "h1": "Građevinske usluge na Halkidikiju",
+  "h2": [
+    "Studije i građevinska dozvola",
+    "Koliko će koštati",
+    "Izgradnja vaše kuće",
+    "Energija i udobnost",
+    "Bazeni i bašta",
+    "Renoviranje",
+    "Nadzor, video uživo i garancija od deset godina"
+  ],
+  "faqQuestions": [
+    "Možete li da izgradite kuću na mom placu na Halkidikiju?",
+    "Da li se bavite građevinskom dozvolom?",
+    "Mogu li da pratim gradnju iz inostranstva?",
+    "Kakvu garanciju dajete?",
+    "Koliko košta izgradnja kuće?"
+  ],
+  "faq": [
+    {
+      "q": "Možete li da izgradite kuću na mom placu na Halkidikiju?",
+      "a": "Da. Naši inženjeri vode projekat od studija i građevinske dozvole do izgradnje, instalacija i predaje."
+    },
+    {
+      "q": "Da li se bavite građevinskom dozvolom?",
+      "a": "Da. Pripremamo studije i u potpunosti vas zastupamo pred javnim službama dok se dozvola ne izda."
+    },
+    {
+      "q": "Mogu li da pratim gradnju iz inostranstva?",
+      "a": "Da. CCTV kamere na gradilištu omogućavaju vam da radove pratite uživo, gde god da ste."
+    },
+    {
+      "q": "Kakvu garanciju dajete?",
+      "a": "Garanciju od 10 godina na radove izvedene pod našom odgovornošću."
+    },
+    {
+      "q": "Koliko košta izgradnja kuće?",
+      "a": "To zavisi od placa, površine, materijala i instalacija. Potpunu procenu troškova vašeg projekta izrađujemo pre ugovora."
+    }
+  ],
+  "intro": "<p>Najprivatnije kuće na Halkidikiju izgradili smo mi, na mestima za koja malo ko zna.<br>Bilo da imate ideju ili san, naše građevinske usluge na Halkidikiju vode ih od prve studije do ključeva.<br>Ostajemo uz vas i posle primopredaje.</p>",
+  "body": "<h2>Studije i građevinska dozvola</h2><p>Svaki projekat počinje na papiru. Naši inženjeri pripremaju kompletne građevinske studije i elektromašinske studije: grejanje, klimatizaciju i ventilaciju, vodovod i kanalizaciju, liftove i sve električne instalacije. Gde to zakon zahteva (Zakon 4014/2011 o ekološkom licenciranju projekata), pripremaju studiju uticaja na životnu sredinu. Za građevinsku dozvolu u potpunosti vas zastupamo pred javnim službama, bilo da je reč o privatnoj kući, hotelu ili poslovnom prostoru.</p><h2>Koliko će koštati</h2><p>Pre prvog kamena morate da znate trošak. Naši stručnjaci izrađuju potpunu analizu i procenu troškova svakog projekta: studija, izgradnje, materijala i instalacija. Odluku donosite sa brojkama pred sobom.</p><h2>Izgradnja vaše kuće</h2><p>Projektujemo i gradimo u materijalu koji odgovara mestu i vašim planovima: čvrstu kuću od betona ili cigle, kamenu kuću u tradicionalnom naselju, montažnu kuću od panela ili metalnu konstrukciju, koja se brže završava. Projektovanje i izgradnju preuzimamo u celini. Radovi počinju čišćenjem placa, uklanjanjem površinskog sloja zemlje, iskopom i temeljima. Za najmanje energetske potrebe gradimo bioklimatske pasivne kuće.</p><h2>Energija i udobnost</h2><p>Instalacije određuju kako se u kući živi i koliko košta njeno održavanje:</p><ul><li><strong>Izolacija:</strong> studije i ugradnja toplotne izolacije, u novogradnji ili pri rekonstrukciji.</li><li><strong>Grejanje i hlađenje:</strong> podno grejanje i hlađenje, koje toplotu ravnomerno raspoređuje po prostoriji, individualni sistemi i hibridni sistemi, najekonomičniji način proizvodnje energije za kuću.</li><li><strong>Instalacije:</strong> studije i izvođenje električnih i vodovodnih instalacija preko kvalifikovanih partnera, biološki sistemi za prečišćavanje otpadnih voda i sistemi za daljinski nadzor kuće.</li><li><strong>Obnovljiva energija:</strong> fotonaponski sistemi, koji u sunčanoj zemlji pokrivaju veliki deo potreba za strujom, i primena geotermalne energije.</li></ul><h2>Bazeni i bašta</h2><p>Gradimo bazene od torkret-betona ili betona, obložene oblucima, mozaikom ili malterom, sa hlorom ili kiseonikom, i sa prelivnom tehnologijom, vodopadom ili skimerom. Arhitekte specijalizovane za pejzažno uređenje projektuju baštu i okolni prostor, tako da kuća i njen plac funkcionišu zajedno.</p><h2>Renoviranje</h2><p>Starija kuća na dobroj lokaciji može postati dom kakav želite. Nudimo kompletna rešenja za građevinsko renoviranje bilo koje nekretnine, od stana do velike zgrade: studiju, dozvolu gde je potrebna, radove i nove instalacije.</p><h2>Nadzor, video uživo i garancija od deset godina</h2><p>Uz CCTV kamere na gradilištu radove pratite uživo odakle god da ste i uvek znate u kakvom je stanju projekat. Posle predaje ostajemo uz vas: radovi izvedeni pod našom odgovornošću imaju garanciju od 10 godina. Kada je kuća gotova, možemo i da brinemo o njoj za vas.</p>",
+  "listingFilter": "",
+  "indexing": "index",
+  "canonical": "/sr/usluge/gradevinske-usluge",
+  "hreflang": [
+    "sr"
+  ],
+  "schema": [
+    "Service",
+    "BreadcrumbList",
+    "FAQPage"
+  ],
+  "breadcrumb": [
+    "Početna",
+    "Usluge",
+    "Građevinske usluge"
+  ],
+  "heroAlt": "Moderna kamena kuća sa drvenom terasom i bazenom na Halkidikiju",
+  "galleryAltPattern": "",
+  "ogTitle": "Građevinske usluge na Halkidikiju – od studije do ključeva",
+  "anchor": "građevinske usluge",
+  "anchorVariants": [],
+  "linksOut": [
+    {
+      "anchor": "placevi u Grčkoj na prodaju",
+      "href": "/sr/nekretnina/zemljiste"
+    },
+    {
+      "anchor": "potpuno upravljanje nekretninom",
+      "href": "/sr/usluge/usluge-kupca/potpuno-upravljanje-imovinom"
+    },
+    {
+      "anchor": "usluge za nekretnine na Halkidikiju",
+      "href": "/sr/usluge"
+    }
+  ],
+  "linkedFrom": [
+    "P35 Services hub (construction panel)",
+    "P38 Investor services",
+    "P40 Property management (Related)"
+  ],
+  "cta": "Imam plac",
+  "ctaHref": "/sr/kontakt",
+  "oldUrls": [
+    "/en/services/construction-services"
+  ],
+  "words": 420,
+  "editorialLine": "Ažurirano: decembar 2026",
+  "lawyerCheck": "No new legal lines: the environmental impact study and the licence representation are George's.",
+  "source": "B4 translation of P39/en.json (sites#587)",
+  "photoThemes": [
+    {
+      "after": "Studije i građevinska dozvola",
+      "tags": [
+        "land_aerial"
+      ],
+      "category": "land"
+    },
+    {
+      "after": "Koliko će koštati",
+      "tags": [
+        "exterior_facade"
+      ]
+    },
+    {
+      "after": "Izgradnja vaše kuće",
+      "tags": [
+        "exterior_terrace"
+      ]
+    },
+    {
+      "after": "Energija i udobnost",
+      "tags": [
+        "exterior_garden"
+      ]
+    },
+    {
+      "after": "Bazeni i bašta",
+      "tags": [
+        "exterior_pool"
+      ]
+    },
+    {
+      "after": "Renoviranje",
+      "tags": [
+        "exterior_facade"
+      ]
+    },
+    {
+      "after": "Nadzor, video uživo i garancija od deset godina",
+      "tags": [
+        "view_sea",
+        "view_panoramic"
+      ]
+    }
+  ],
+  "standout": [],
+  "postPhotos": [],
+  "questionMarks": [],
+  "review": "translated by us 2026-12-22, native review pending"
+}

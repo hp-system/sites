@@ -34,8 +34,8 @@
     {
       "from": "/sr/uslovi-usluga",
       "to": null,
-      "status": "pending",
-      "reason": "D7: legal → P62 Terms in Serbian; page not built in sr yet (stage 5)"
+      "status": "keep",
+      "reason": "B4 (sites#587): legal page in the same language — the Serbian terms page exists at its old URL (was pending until the page existed; translated by us 2026-12-22, native review pending)"
     },
     {
       "from": "/de/leistungsbedingungen",
@@ -597,13 +597,13 @@
     },
     {
       "from": "/sr/projekti",
-      "to": "/sr/services/developers",
+      "to": "/sr/usluge/gradevinske-usluge",
       "status": 301,
       "reason": "#340 (Sergei 2026-11-23): construction projects merged into construction services (one page; the address with the search history: GSC 9,453 impressions, P39 brief); «Our latest projects» removed"
     },
     {
       "from": "/sr/projects",
-      "to": "/sr/services/developers",
+      "to": "/sr/usluge/gradevinske-usluge",
       "status": 301,
       "reason": "#340 (Sergei 2026-11-23): construction projects merged into construction services (one page; the address with the search history: GSC 9,453 impressions, P39 brief); «Our latest projects» removed"
     },
@@ -678,6 +678,318 @@
       "to": "/sr/nekretnina",
       "status": 301,
       "reason": "D-20261221-SS-1 §5.3 (audit S11): an old property-search page goes to the same-language list (Greece hub in de), not to a home page (soft 404)"
+    },
+    {
+      "from": "/sr/sell",
+      "to": "/sr/prodati",
+      "status": 301,
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/sr/contact",
+      "to": "/sr/kontakt",
+      "status": 301,
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/sr/services",
+      "to": "/sr/usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/sr/services/buyers",
+      "to": "/sr/usluge/usluge-kupca",
+      "status": 301,
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/sr/services/owners",
+      "to": "/sr/usluge/usluge-prodavca",
+      "status": 301,
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/sr/services/investors",
+      "to": "/sr/usluge/usluge-za-investitore",
+      "status": 301,
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/sr/services/developers",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/sr/partners",
+      "to": "/sr/nasi-partneri",
+      "status": 301,
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/bioklimatske-pasivne-rezidencije",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/biološki-sistem-za-prečišćavanje-kanalizacije",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/dozvola-za-gradnju",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/elektricne-i-vodovodne-instalacije",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/elektro-mehanička-ispitivanja",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/hibridni-sistemi-za-samostalne-stambene-jedinice",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/individualni-sistem-za-grejanje-i-rashladjivanje",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/instalacija-fotonaponskih-sistema",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/iskopavanje-i-postavljanje-temelja",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/ispitivanje-i-instalacija-toplotne-izolacije",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/izveštaj-o-finansijskoj-održivosti-i-izvodljivosti",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/kompletna-rešenja-za-strukturnu-obnovu",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/kompletne-građevinske-studije",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/metalne-građevinske-konstrukcije",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/nadgledanje-i-video-izveštavanje-uživo",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/podni-sistemi-za-grejanje-i-hlađenje",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/primene-geotermalne-energije",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/procena-troškova-i-analiza-za-građevinu",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/sigurnost-i-bezbednost-nekretnine",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/studije-uticaja-na-životnu-okolinu",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/gradevinske-usluge/uređenje-i-uravljanje-okoline-baštenska-arhitektura",
+      "to": "/sr/usluge/gradevinske-usluge",
+      "status": 301,
+      "reason": "B4 (sites#587): old construction-services subpage → the Serbian construction services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-kupca/arhitektonske-usluge-i-studije-3d-dizajni",
+      "to": "/sr/usluge/usluge-kupca",
+      "status": 301,
+      "reason": "B4 (sites#587): old buyer-services subpage → the Serbian buyer services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-kupca/finansijska-proučavanja-i-biznis-planovi",
+      "to": "/sr/usluge/usluge-kupca",
+      "status": 301,
+      "reason": "B4 (sites#587): old buyer-services subpage → the Serbian buyer services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-kupca/osnivanje-i-upravljanje-kompanijom",
+      "to": "/sr/usluge/usluge-kupca",
+      "status": 301,
+      "reason": "B4 (sites#587): old buyer-services subpage → the Serbian buyer services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-kupca/posredovanje-i-pregovaranje-o-nekretnini",
+      "to": "/sr/usluge/usluge-kupca",
+      "status": 301,
+      "reason": "B4 (sites#587): old buyer-services subpage → the Serbian buyer services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-kupca/prevodi-i-sudska-tumacenja",
+      "to": "/sr/usluge/usluge-kupca",
+      "status": 301,
+      "reason": "B4 (sites#587): old buyer-services subpage → the Serbian buyer services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-kupca/procena-pravna-i-računovodstvena-revizija",
+      "to": "/sr/usluge/usluge-kupca",
+      "status": 301,
+      "reason": "B4 (sites#587): old buyer-services subpage → the Serbian buyer services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-kupca/puna-podrška-za-sve-pravne-i-finansijske-usluge",
+      "to": "/sr/usluge/usluge-kupca",
+      "status": 301,
+      "reason": "B4 (sites#587): old buyer-services subpage → the Serbian buyer services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-kupca/sprovođenje-celokupne-kupovine",
+      "to": "/sr/usluge/usluge-kupca",
+      "status": 301,
+      "reason": "B4 (sites#587): old buyer-services subpage → the Serbian buyer services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-kupca/upit-obilazak-i-pregled-nekretnine,-izbor-nekretnine",
+      "to": "/sr/usluge/usluge-kupca",
+      "status": 301,
+      "reason": "B4 (sites#587): old buyer-services subpage → the Serbian buyer services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-kupca/vazdušni-vodeni-i-drumski-transport",
+      "to": "/sr/usluge/usluge-kupca",
+      "status": 301,
+      "reason": "B4 (sites#587): old buyer-services subpage → the Serbian buyer services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-kupca/vip-concierge-ekskluzivne-usluge-partnera",
+      "to": "/sr/usluge/usluge-kupca",
+      "status": 301,
+      "reason": "B4 (sites#587): old buyer-services subpage → the Serbian buyer services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-prodavca/delegiranje-upravljanjem-nekretnina",
+      "to": "/sr/usluge/usluge-prodavca",
+      "status": 301,
+      "reason": "B4 (sites#587): old seller-services subpage → the Serbian seller services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-prodavca/fotografije-i-video-vazduha",
+      "to": "/sr/usluge/usluge-prodavca",
+      "status": 301,
+      "reason": "B4 (sites#587): old seller-services subpage → the Serbian seller services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-prodavca/fotorealizam-i-360-pogled",
+      "to": "/sr/usluge/usluge-prodavca",
+      "status": 301,
+      "reason": "B4 (sites#587): old seller-services subpage → the Serbian seller services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-prodavca/oglasni-paketi-za-portale",
+      "to": "/sr/usluge/usluge-prodavca",
+      "status": 301,
+      "reason": "B4 (sites#587): old seller-services subpage → the Serbian seller services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-prodavca/online-delegiranje-i-izbor-reklamnog-paketa",
+      "to": "/sr/usluge/usluge-prodavca",
+      "status": 301,
+      "reason": "B4 (sites#587): old seller-services subpage → the Serbian seller services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-prodavca/profesionalne-fotografije-i-video",
+      "to": "/sr/usluge/usluge-prodavca",
+      "status": 301,
+      "reason": "B4 (sites#587): old seller-services subpage → the Serbian seller services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-prodavca/sertifikati-o-energetskoj-efikasnosti-pea",
+      "to": "/sr/usluge/usluge-prodavca",
+      "status": 301,
+      "reason": "B4 (sites#587): old seller-services subpage → the Serbian seller services page (same subject)"
+    },
+    {
+      "from": "/sr/usluge/usluge-za-investitore/dizajn-marina-luka",
+      "to": "/sr/usluge/usluge-za-investitore",
+      "status": 301,
+      "reason": "B4 (sites#587): old investor-services subpage → the Serbian investor services page (was the property list)"
+    },
+    {
+      "from": "/sr/usluge/usluge-za-investitore/tenderi-helenskog-republickog-fonda-za-razvoj-imovine",
+      "to": "/sr/usluge/usluge-za-investitore",
+      "status": 301,
+      "reason": "B4 (sites#587): old investor-services subpage → the Serbian investor services page (was the property list)"
+    },
+    {
+      "from": "/sr/zasto-se-registrovati/kupac",
+      "to": "/sr/zasto-se-registrovati",
+      "status": 301,
+      "reason": "B4 (sites#587): the Serbian why-register page exists (was → home); buyer/owner sub pages are English only"
+    },
+    {
+      "from": "/sr/zasto-se-registrovati/vlasnik",
+      "to": "/sr/zasto-se-registrovati",
+      "status": 301,
+      "reason": "B4 (sites#587): the Serbian why-register page exists (was → home); buyer/owner sub pages are English only"
+    },
+    {
+      "from": "/sr/vodici/prodaja-nekretnine-u-grckoj-agent-ili-sami",
+      "to": "/sr/prodati",
+      "status": 301,
+      "reason": "B4 (sites#587): the old Serbian selling guide → the Serbian Sell page (was → home)"
     }
   ],
   "moves": [],

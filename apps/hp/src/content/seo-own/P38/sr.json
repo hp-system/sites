@@ -1,0 +1,153 @@
+{
+  "id": "P38",
+  "lang": "sr",
+  "buildOrder": "",
+  "priority": "",
+  "name": "Investor services",
+  "pageType": "service",
+  "path": "/sr/usluge/usluge-za-investitore",
+  "keyword": "tenderi HRADF",
+  "titleFocus": "Investitor: državna imovina, hoteli, luke i marine",
+  "title": "Usluge za investitore u nekretnine u Grčkoj",
+  "meta": "Usluge za investitore u Grčkoj: tenderi HRADF-a za državnu imovinu, projektovanje, izgradnja i provera hotela, studije izvodljivosti, luke i marine.",
+  "h1": "Usluge za investitore u Grčkoj",
+  "h2": [
+    "Tenderi HRADF-a za državnu imovinu",
+    "Kako vas podržavamo na tenderu",
+    "Hoteli: projektovanje, izgradnja i upravljanje",
+    "Kupovina postojećeg hotela",
+    "Studije izvodljivosti i biznis planovi",
+    "Luke i marine"
+  ],
+  "faqQuestions": [
+    "Šta je HRADF?",
+    "Kako pomažete na tenderu HRADF-a?",
+    "Da li projektujete i gradite hotele?",
+    "Možete li da proverite hotel pre nego što ga kupim?",
+    "Da li projektujete luke i marine?",
+    "Koliko koštaju vaše usluge za investitore?"
+  ],
+  "faq": [
+    {
+      "q": "Šta je HRADF?",
+      "a": "Fond za razvoj imovine Helenske Republike (HRADF), koji putem javnih tendera prodaje i daje u zakup državnu imovinu u Grčkoj."
+    },
+    {
+      "q": "Kako pomažete na tenderu HRADF-a?",
+      "a": "Prikupljamo, vodimo i podnosimo dokumentaciju koju tender zahteva, sprovodimo dubinsku analizu i pružamo pravnu podršku, od prvog upita do konačnog sticanja. Vodimo vas kroz svaki korak pravnog i administrativnog postupka."
+    },
+    {
+      "q": "Da li projektujete i gradite hotele?",
+      "a": "Da. Preuzimamo studiju, projektovanje, izgradnju, nadzor i razvoj hotelskih objekata, sve do potpunog upravljanja njima."
+    },
+    {
+      "q": "Možete li da proverite hotel pre nego što ga kupim?",
+      "a": "Da. Sprovodimo pravne kontrole i revizije postojećih hotelskih objekata i firmi koje su na prodaju."
+    },
+    {
+      "q": "Da li projektujete luke i marine?",
+      "a": "Da. Preuzimamo studije, projektovanje i nadzor trgovačkih i putničkih luka, marina i turističkih lučica, i delujemo kao tehnički konsultant i rukovodilac infrastrukturnih projekata."
+    },
+    {
+      "q": "Koliko koštaju vaše usluge za investitore?",
+      "a": "To zavisi od projekta. Obim i uslovi se sa vama dogovaraju pisanim putem pre nego što počnemo. Opišite nam projekat i poslaćemo vam ponudu."
+    }
+  ],
+  "intro": "<p>Neke investicije nisu dom, već izvor stabilnog prihoda: državna imovina, hotel, luka. Naše usluge za investitore podržavaju vas kroz ovakve projekte u Grčkoj, od prve studije i tenderske dokumentacije do projektovanja, izgradnje i upravljanja.</p>",
+  "body": "<h2>Tenderi HRADF-a za državnu imovinu</h2><p>Fond za razvoj imovine Helenske Republike (HRADF) prodaje i daje u zakup državnu imovinu putem javnih tendera. Za investitora su ovi tenderi prilika, ali i zahtevan pravni i administrativni postupak, sa strogim dokumentima i rokovima. Naše iskustvo u upravljanju nekretninama i njihovom razvoju, kao i poznavanje pravnih i administrativnih postupaka, čine nas korisnim partnerom za one koji učestvuju.</p><h2>Kako vas podržavamo na tenderu</h2><p>Zainteresovane investitore podržavamo kroz ceo postupak, od prvog upita do konačnog sticanja:</p><ul><li><strong>Dokumentacija:</strong> prikupljanje, vođenje i podnošenje dokumentacije koju tender zahteva.</li><li><strong>Dubinska analiza i pravna podrška:</strong> provere nekretnine i postupaka tendera.</li><li><strong>Posle tendera:</strong> upravljanje nekretninom i nadzor izgradnje, kada se nekretnina razvija.</li></ul><p>Svaki investitor ima drugačije potrebe, pa se podrška prilagođava vašem projektu i nekretnini koja vas zanima.</p><h2>Hoteli: projektovanje, izgradnja i upravljanje</h2><p>Naše kancelarije preuzimaju studiju, projektovanje, izgradnju, nadzor i razvoj hotelskih objekata, od izgradnje do potpunog upravljanja njima. Naši inženjeri unose isto iskustvo koje koriste za kuće: dozvole, građevinske i elektromašinske studije, procenu troškova i nadzor na terenu. Pružamo i konsultantske usluge svim sektorima turističkih investicija.</p><h2>Kupovina postojećeg hotela</h2><p>Kada kupujete hotel koji već radi, firma iza njega jednako je važna kao i zgrada. Sprovodimo pravne kontrole i revizije postojećih objekata i firmi koje su na prodaju, tako da znate šta kupujete pre nego što potpišete.</p><h2>Studije izvodljivosti i biznis planovi</h2><p>Da biste bili sigurni u efikasnost investicije, neophodna je studija održivosti i izvodljivosti. Pripremamo je zajedno sa biznis planom koji traže investitor, kontrolor ili stariji partner, a koji prikazuje plan rada firme za narednih nekoliko godina, obično pet do deset, i potpunu procenu troškova projekta.</p><h2>Luke i marine</h2><p>Preuzimamo i studije, projektovanje i nadzor lučkih projekata: trgovačkih i putničkih luka, marina, ribarskih i turističkih lučica. Delujemo kao tehnički konsultant i rukovodilac infrastrukturnih projekata i dajemo stručna mišljenja o tehničkim i ekološkim pitanjima. Naši inženjeri koriste računarske modele za simulaciju ponašanja obale, kao što su talasi, tokovi vode i pronos nanosa, i uticaja luke ili marine na životnu sredinu, kao što su širenje zagađivača i nivo buke.</p>",
+  "listingFilter": "",
+  "indexing": "index",
+  "canonical": "/sr/usluge/usluge-za-investitore",
+  "hreflang": [
+    "sr"
+  ],
+  "schema": [
+    "Service",
+    "BreadcrumbList",
+    "FAQPage"
+  ],
+  "breadcrumb": [
+    "Početna",
+    "Usluge",
+    "Usluge za investitore"
+  ],
+  "heroAlt": "Peščana plaža i zemljište sa pogledom na more na Halkidikiju, Grčka",
+  "galleryAltPattern": "",
+  "ogTitle": "Usluge za investitore u Grčkoj – HRADF, hoteli, marine",
+  "anchor": "usluge za investitore",
+  "anchorVariants": [],
+  "linksOut": [
+    {
+      "anchor": "građevinske usluge",
+      "href": "/sr/usluge/gradevinske-usluge"
+    },
+    {
+      "anchor": "nekretnine na Halkidikiju – prodaja",
+      "href": "/sr/nekretnina"
+    },
+    {
+      "anchor": "usluge za nekretnine na Halkidikiju",
+      "href": "/sr/usluge"
+    },
+    {
+      "anchor": "razgovarajte sa savetnikom",
+      "href": "/sr/kontakt"
+    }
+  ],
+  "linkedFrom": [
+    "P35 Services hub (investors panel)"
+  ],
+  "cta": "Razgovarajte sa savetnikom",
+  "ctaHref": "/sr/kontakt",
+  "oldUrls": [
+    "/en/services/investor-services"
+  ],
+  "words": 371,
+  "editorialLine": "Ažurirano: decembar 2026",
+  "lawyerCheck": "No new legal lines: the HRADF description is George's.",
+  "source": "B4 translation of P38/en.json (sites#587)",
+  "photoThemes": [
+    {
+      "after": "Tenderi HRADF-a za državnu imovinu",
+      "tags": [
+        "exterior_aerial"
+      ]
+    },
+    {
+      "after": "Kako vas podržavamo na tenderu",
+      "tags": [
+        "land_aerial"
+      ],
+      "category": "land"
+    },
+    {
+      "after": "Hoteli: projektovanje, izgradnja i upravljanje",
+      "tags": [
+        "exterior_pool"
+      ]
+    },
+    {
+      "after": "Kupovina postojećeg hotela",
+      "tags": [
+        "view_sea"
+      ]
+    },
+    {
+      "after": "Studije izvodljivosti i biznis planovi",
+      "tags": [
+        "exterior_facade"
+      ]
+    },
+    {
+      "after": "Luke i marine",
+      "tags": [
+        "view_beach",
+        "view_panoramic"
+      ]
+    }
+  ],
+  "standout": [],
+  "postPhotos": [],
+  "questionMarks": [],
+  "review": "translated by us 2026-12-22, native review pending"
+}

@@ -49,6 +49,23 @@ try {
   // P01 instead of P03 in Serbian
   const srPath = g(en, /hreflang="sr" href="([^"]+)"/).replace(/^https?:\/\/[^/]+/, '');
   const sr = await get(decodeURI(srPath));
+  // S9 (sites#598): RealEstateListing + Offer, the residence as mainEntity; never Product; every block parses.
+  const ld = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => { try { return JSON.parse(m[1]); } catch { return null; } });
+  const flat = (xs) => xs.flatMap((x) => (Array.isArray(x) ? x : [x]));
+  const plot = await get('/en/property/10012');
+  for (const [pid, html, res] of [['10014', en, 'Apartment'], ['10012', plot, 'Place']]) {
+    const blocks = ld(html);
+    check(`${pid} every JSON-LD block parses`, blocks.length > 0 && blocks.every(Boolean), `${blocks.filter(Boolean).length}/${blocks.length}`);
+    const all = flat(blocks.filter(Boolean));
+    const rel = all.find((b) => b['@type'] === 'RealEstateListing');
+    check(`${pid} RealEstateListing`, !!rel, all.map((b) => JSON.stringify(b['@type'])).join(' '));
+    check(`${pid} no Product anywhere`, !/"Product"/.test(JSON.stringify(all)), 'types');
+    const o = rel?.offers;
+    check(`${pid} Offer with price, currency, availability`, o?.['@type'] === 'Offer' && o.price > 0 && /^[A-Z]{3}$/.test(o.priceCurrency ?? '') && /schema\.org\/InStock$/.test(o.availability ?? ''), JSON.stringify(o));
+    check(`${pid} mainEntity is the ${res}`, rel?.mainEntity?.['@type'] === res && !!rel.mainEntity.address?.addressRegion, JSON.stringify(rel?.mainEntity?.['@type']));
+    check(`${pid} no street or point in the schema (R-006)`, !/streetAddress|latitude|longitude|"geo"/.test(JSON.stringify(rel ?? {})), 'municipality only');
+  }
+  check('10014 floor size on the apartment', ld(en).filter(Boolean).flatMap((x) => (Array.isArray(x) ? x : [x])).find((b) => b['@type'] === 'RealEstateListing')?.mainEntity?.floorSize?.value === 64, 'floorSize 64');
   const p01 = spec('P01', 'sr');
   check('10014 sr link → P01 (no P03 in sr) with its exact anchor', anchors(sr).some(([h, t]) => h === decodeURI(p01.path) && t === p01.anchor), p01.anchor);
 } finally {

@@ -86,8 +86,14 @@ const setSmall = photo ? cleanSrcSetSmall(photo.url) : '';
         Το σχόλιο μένει ΕΞΩ από το `{cond && ()}` — μέσα σπάει το build. */}
     {wall && wallImg && <img class="hero__still" src={wallImg} alt="" width="1920" height="1080" fetchpriority="high" decoding="async" />}
     {winter && <canvas class="hero__gl" data-winter aria-hidden="true"></canvas>}
+    {/* #592: the poster is the video's own first frame (taken in Chrome, WebP), so the hero paints before the video
+        arrives — it is the LCP element of the home. The preload starts it early, at high priority (home only: the Hero
+        is only on the home page). Same filter and blend as the video, so nothing changes on screen. */}
     {wall && !wallImg && !winter && (
-      <video class="hero__wall" src={night ? '/media/hero/wall-shutters.mp4' : '/media/hero/wall-shutters-wide.mp4'} muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+      <>
+        <link rel="preload" as="image" type="image/webp" href={night ? '/media/hero/wall-shutters-poster.webp' : '/media/hero/wall-shutters-wide-poster.webp'} fetchpriority="high" />
+        <video class="hero__wall" src={night ? '/media/hero/wall-shutters.mp4' : '/media/hero/wall-shutters-wide.mp4'} poster={night ? '/media/hero/wall-shutters-poster.webp' : '/media/hero/wall-shutters-wide-poster.webp'} muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+      </>
     )}
     {src && !plain && !video && !wall && (
       <picture>

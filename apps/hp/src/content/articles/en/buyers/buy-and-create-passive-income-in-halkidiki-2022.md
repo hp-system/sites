@@ -62,7 +62,7 @@ Location decides most of the result. [Kassandra](/en/properties/kassandra) has t
 
 ## What it costs to own
 
-- **Buying:** about 6 % on top of the price: 3.09 % transfer tax, notary and lawyer about 1 % each plus VAT, land registry about 0.5 %. The [cost calculator](/en/articles/business-news/taxes-foreigners-properties-greece#property-tax-calculator) gives the exact figure.
+- **Buying:** about 6 % on top of the price: 3.09 % transfer tax, notary about 0.7 % (official scale) and lawyer about 1 %, each plus VAT, land registry about 0.5 %. The [cost calculator](/en/articles/business-news/taxes-foreigners-properties-greece#property-tax-calculator) gives the exact figure.
 - **ENFIA every year:** a 100 m² house in a coastal village is typically €400–700, and 20 % less if it is insured against earthquake, fire and flood for the full year.
 - **Municipal fee (TAP):** usually a few euros a month, charged through the electricity bill.
 - **Swimming pool:** a pool adds the luxury living tax, about €3,000 a year for a 100 m² outdoor pool.

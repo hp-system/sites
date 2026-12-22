@@ -17,7 +17,7 @@ seo:
   impressions_12m: 605
 faq:
 - q: What does a vacation home in Greece cost on top of the price?
-  a: 'About 6 %: transfer tax 3.09 %, notary and lawyer about 1 % each plus VAT, land registry about 0.5 %. Example: €21,245 for a €350,000 resale home.'
+  a: 'About 6 %: transfer tax 3.09 %, notary about 0.7 % (official scale) and lawyer about 1 %, each plus VAT, land registry about 0.5 %. Example: €20,092 for a €350,000 resale home.'
 - q: What are the yearly costs of a holiday home in Greece?
   a: The ENFIA property tax (a 100 m² house in a coastal Halkidiki village is typically €400–700 a year, 20 % less if insured), a small municipal fee through the electricity bill, an accountant (about €150–250) and the upkeep of the house.
 - q: Can I rent out my vacation home in Greece?
@@ -69,7 +69,7 @@ Private individuals pay no capital gains tax when they sell until 31 December 20
 
 These costs are not exorbitant, but they add up if you do not plan for them:
 
-- **When you buy:** transfer tax 3.09 % of the price or the official value, whichever is higher, plus notary and lawyer (about 1 % each plus VAT) and land registry (about 0.5 %). Example: €21,245 for a €350,000 resale home.
+- **When you buy:** transfer tax 3.09 % of the price or the official value, whichever is higher, plus notary (about 0.7 %, official scale) and lawyer (about 1 %), each plus VAT, and land registry (about 0.5 %). Example: €20,092 for a €350,000 resale home.
 - **Every year:** ENFIA, the property tax, charged per square metre by zone. In Halkidiki most holiday homes fall between €2.5 and €10 per m²: a 100 m² coastal house is typically €400–700 a year, 20 % less if insured for the full year against earthquake, fire and flood.
 - **Municipal fee (TAP):** usually a few euros a month through the electricity bill.
 - **A swimming pool** adds the luxury living tax, about €3,000 a year for a 100 m² outdoor pool, and a deemed minimum income that matters only if your real Greek income is lower.

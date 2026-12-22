@@ -58,7 +58,7 @@ Halkidiki is outside the €800,000 zones, so the same permit costs half as much
 
 ## 2. Taxes: what you pay and what you save
 
-**When you buy:** transfer tax of 3.09 % of the price or the official value, whichever is higher, plus notary and lawyer (about 1 % each plus VAT) and land registry (about 0.5 %): about 6 % in total. New builds sold under the VAT suspension until 31 December 2026 pay the same 3.09 % instead of 24 % VAT.
+**When you buy:** transfer tax of 3.09 % of the price or the official value, whichever is higher, plus notary (about 0.7 %, official scale) and lawyer (about 1 %), each plus VAT, and land registry (about 0.5 %): about 6 % in total. New builds sold under the VAT suspension until 31 December 2026 pay the same 3.09 % instead of 24 % VAT.
 
 **Every year:** ENFIA, the unified property tax, charged per square metre by zone. In Halkidiki most holiday homes fall between €2.5 and €10 per m²; a 100 m² house in a coastal village is typically €400–700 a year. Discounts in 2026: 20 % for homes insured against earthquake, fire and flood for the full year, and 50 % for a primary residence in a village of up to 1,500 inhabitants (value up to €400,000). A small municipal fee (TAP) is charged through the electricity bill.
 

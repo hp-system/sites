@@ -78,7 +78,7 @@ Seasonal letting of a well-located house near the beach typically brings a gross
 
 ## Taxes for investors in 2026
 
-- **Buying:** transfer tax 3.09 % (new builds under the VAT suspension until 31 December 2026 pay the same), notary and lawyer about 1 % each plus VAT, land registry about 0.5 %.
+- **Buying:** transfer tax 3.09 % (new builds under the VAT suspension until 31 December 2026 pay the same), notary about 0.7 % (official scale) and lawyer about 1 %, each plus VAT, land registry about 0.5 %.
 - **Holding:** ΕΝΦΙΑ, usually €2.5–10 per m² in Halkidiki, 20 % less if the home is insured; a small municipal fee.
 - **Letting:** rental income taxed at 15 % up to €12,000, 25 % to €24,000, 35 % to €35,000, 45 % above, after a 5 % deduction. Short-term lets need a registration number.
 - **Selling:** no capital gains tax for private individuals until 31 December 2026.

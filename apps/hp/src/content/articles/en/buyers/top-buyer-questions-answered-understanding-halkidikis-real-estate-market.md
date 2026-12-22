@@ -19,7 +19,7 @@ faq:
 - q: Do foreigners need a permit to buy property in Halkidiki?
   a: No. Halkidiki is not a restricted border zone, so EU and non-EU citizens buy freely without any special permit. You need a Greek tax number (ΑΦΜ), issued in one day.
 - q: How much does buying cost on top of the price?
-  a: About 6 %. Transfer tax 3.09 %, notary about 1 % plus VAT, lawyer about 1 % plus VAT and land registry about 0.5 %. For a €250,000 house that is about €15,175.
+  a: About 6 %. Transfer tax 3.09 %, notary about 0.7 % (official scale) plus VAT, lawyer about 1 % plus VAT and land registry about 0.5 %. For a €250,000 house that is about €14,394.
 - q: How long does a purchase take?
   a: Usually four to eight weeks from the pre-contract to registration at the land registry, provided the seller's documents are complete.
 - q: What is the minimum budget for a home in Halkidiki?
@@ -86,7 +86,7 @@ Your budget depends on your goals, your finances and what you plan to do with th
 | Plots and land | €100,000 |
 | Seafront villas | €600,000 |
 
-Then add **about 6 %** for taxes and fees: transfer tax 3.09 %, notary and lawyer about 1 % each plus VAT, land registry about 0.5 %. Keep a reserve for furniture, small works, insurance and utilities. Every year you pay the ENFIA property tax (a 100 m² house in a coastal village is typically €400–700) and an accountant for your annual return (about €150–250). Our [calculator](/en/articles/business-news/taxes-foreigners-properties-greece#property-tax-calculator) gives the exact figure for any price.
+Then add **about 6 %** for taxes and fees: transfer tax 3.09 %, notary about 0.7 % (official scale) and lawyer about 1 %, each plus VAT, land registry about 0.5 %. Keep a reserve for furniture, small works, insurance and utilities. Every year you pay the ENFIA property tax (a 100 m² house in a coastal village is typically €400–700) and an accountant for your annual return (about €150–250). Our [calculator](/en/articles/business-news/taxes-foreigners-properties-greece#property-tax-calculator) gives the exact figure for any price.
 
 If you are not an EU or EEA citizen, note that a 15 % transfer tax on homes has been announced for 1 July 2027. It is not law yet; the details are in our article on the [2027 transfer tax for non-EU buyers](/en/articles/buyers/greece-property-transfer-tax-non-eu-buyers-2027).
 

@@ -1,0 +1,91 @@
+{
+  "id": "P56",
+  "lang": "ro",
+  "buildOrder": "",
+  "priority": "",
+  "name": "Contact",
+  "pageType": "contact",
+  "path": "/ro/contact",
+  "keyword": "contact Halkidiki Properties",
+  "titleFocus": "Contact: telefon, e-mail, mesaj, birou",
+  "title": "Contactați agenții noștri imobiliari",
+  "meta": "Contactați Halkidiki Properties: sunați, scrieți un e-mail sau trimiteți un mesaj. Vă îndrumăm dacă cumpărați sau vindeți o proprietate în Halkidiki.",
+  "h1": "Contactați Halkidiki Properties",
+  "h2": [
+    "Cum ne contactați",
+    "Vizitați biroul nostru",
+    "Ce să ne trimiteți"
+  ],
+  "faqQuestions": [
+    "Ce limbi vorbiți?",
+    "Când vă pot suna?",
+    "Cât de repede răspundeți?",
+    "Unde este biroul dumneavoastră?",
+    "Pot vorbi cu dumneavoastră fără să vin în Grecia?"
+  ],
+  "faq": [
+    {
+      "q": "Ce limbi vorbiți?",
+      "a": "Greacă, engleză, germană, rusă, bulgară și sârbă. Scrieți-ne sau sunați-ne în limba dumneavoastră și vă răspunde un consultant care o vorbește."
+    },
+    {
+      "q": "Când vă pot suna?",
+      "a": "De luni până vineri între 09:30 și 19:00 și sâmbăta între 10:00 și 14:00, ora Greciei. Mesajele pe e-mail, WhatsApp și Viber sunt binevenite oricând."
+    },
+    {
+      "q": "Cât de repede răspundeți?",
+      "a": "Răspundem în două ore în zilele lucrătoare."
+    },
+    {
+      "q": "Unde este biroul dumneavoastră?",
+      "a": "În Neo Rysio, lângă aeroportul „Macedonia” din Salonic, pe drumul spre peninsulele din Halkidiki. Spuneți-ne când plănuiți să veniți, ca să vă aștepte consultantul potrivit."
+    },
+    {
+      "q": "Pot vorbi cu dumneavoastră fără să vin în Grecia?",
+      "a": "Da. Programați o întâlnire online și vedeți proprietățile live, prin apel video, sau cereți să vă sunăm."
+    }
+  ],
+  "intro": "<p>Suntem pregătiți să vă îndrumăm în orice demers, fie că vă interesează cumpărarea sau vânzarea unei proprietăți, fie că vă căutați un consultant imobiliar în Halkidiki.</p>",
+  "body": "<h2>Cum ne contactați</h2><p>Sunați la biroul nostru la numărul de telefon de mai sus, în timpul programului, de luni până vineri între 09:30 și 19:00 și sâmbăta între 10:00 și 14:00, sau trimiteți-ne un e-mail oricând. Dacă preferați un mesaj, scrieți-ne pe WhatsApp sau Viber: vă răspunde un consultant în limba dumneavoastră — vorbim greacă, engleză, germană, rusă, bulgară și sârbă.</p><h2>Vizitați biroul nostru</h2><p>Biroul nostru este în Neo Rysio, lângă aeroportul „Macedonia” din Salonic, pe drumul spre peninsulele din Halkidiki. Toate serviciile legate de o proprietate sunt într-un singur loc: consultanții de vânzări, sprijinul nostru juridic și contabil, precum și departamentul de inginerie și arhitectură. Folosiți linkul spre hartă de mai sus pentru indicații și spuneți-ne când plănuiți să veniți, ca să vă aștepte consultantul potrivit.</p><h2>Ce să ne trimiteți</h2><p>Cu cât știm mai multe, cu atât vă putem ajuta mai repede:</p><ul><li><strong>Cumpărare:</strong> zona care vă place (<a href=\"/ro/proprietati/kassandra\">Kassandra</a>, <a href=\"/ro/proprietati/sithonia\">Sithonia</a>, <a href=\"/ro/proprietati/aristotelis\">Aristotelis</a>, <a href=\"/ro/proprietati/nea-propontida\">Nea Propontida</a>), tipul de proprietate, bugetul și când ați dori să cumpărați. Puteți să vă uitați mai întâi la <a href=\"/ro/proprietati\">toate proprietățile de vânzare</a>.</li><li><strong>Vânzare:</strong> locul în care se află proprietatea, suprafața ei și câteva fotografii. Citiți cum vă <a href=\"/ro/vanzare\">vindem proprietatea</a> și cum o promovăm în toată lumea.</li><li><strong>Construcție sau renovare:</strong> ce aveți în minte și unde. Vedeți <a href=\"/ro/servicii/servicii-de-constructii\">serviciile noastre de construcții</a>.</li></ul><p>Un consultant vă răspunde cu o selecție de proprietăți sau cu pașii următori și poate organiza o vizionare la fața locului sau prin apel video.</p>",
+  "listingFilter": "",
+  "indexing": "index",
+  "canonical": "/ro/contact",
+  "hreflang": [
+    "ro"
+  ],
+  "schema": [
+    "ContactPage",
+    "BreadcrumbList",
+    "FAQPage"
+  ],
+  "breadcrumb": [
+    "Acasă",
+    "Companie",
+    "Contact"
+  ],
+  "heroAlt": "",
+  "galleryAltPattern": "",
+  "ogTitle": "Contactați Halkidiki Properties — consultanți în limba dumneavoastră",
+  "anchor": "contactați-ne",
+  "anchorVariants": [],
+  "linksOut": [],
+  "linkedFrom": [
+    "footer",
+    "menu Contact",
+    "P57 Online meeting"
+  ],
+  "cta": "",
+  "ctaHref": "",
+  "oldUrls": [
+    "/en/contact"
+  ],
+  "words": 402,
+  "editorialLine": "Actualizat în decembrie 2026",
+  "lawyerCheck": "No legal lines. Facts from the page itself and the site (hours, languages, office; «we reply within 2 hours on business days» is the property page's form note).",
+  "source": "B4 translation of P56/en.json",
+  "photoThemes": [],
+  "standout": [],
+  "postPhotos": [],
+  "questionMarks": [],
+  "review": "translated by us 2026-12-22, native review pending"
+}

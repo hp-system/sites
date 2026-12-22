@@ -621,15 +621,63 @@
     },
     {
       "from": "/ro/proiecte",
-      "to": "/ro/services/developers",
+      "to": "/ro/servicii/servicii-de-constructii",
       "status": 301,
       "reason": "#340 (Sergei 2026-11-23): construction projects merged into construction services (one page; the address with the search history: GSC 9,453 impressions, P39 brief); «Our latest projects» removed"
     },
     {
       "from": "/ro/projects",
-      "to": "/ro/services/developers",
+      "to": "/ro/servicii/servicii-de-constructii",
       "status": 301,
       "reason": "#340 (Sergei 2026-11-23): construction projects merged into construction services (one page; the address with the search history: GSC 9,453 impressions, P39 brief); «Our latest projects» removed"
+    },
+    {
+      "from": "/ro/sell",
+      "to": "/ro/vanzare",
+      "status": 301,
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/ro/services",
+      "to": "/ro/servicii",
+      "status": 301,
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/ro/services/buyers",
+      "to": "/ro/servicii/pentru-cumparatori",
+      "status": 301,
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/ro/services/owners",
+      "to": "/ro/servicii/pentru-vanzatori",
+      "status": 301,
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/ro/services/investors",
+      "to": "/ro/servicii/pentru-investitori",
+      "status": 301,
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/ro/services/developers",
+      "to": "/ro/servicii/servicii-de-constructii",
+      "status": 301,
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/ro/partners",
+      "to": "/ro/parteneri",
+      "status": 301,
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/ro/about",
+      "to": "/ro/despre-noi",
+      "status": 301,
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
     },
     {
       "from": "/tr/projeler",

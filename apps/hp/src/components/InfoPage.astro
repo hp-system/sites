@@ -524,7 +524,8 @@ if (hub) {
       n: c.title, h: sub?.h1 || c.title, href: c.href,
       lead: sub?.lead || c.text, what: sub?.lead ? c.text : '',
       img, srcset: /_1920w\.jpg$/.test(img) ? `${img.replace(/_1920w\.jpg$/, '_800w.jpg')} 800w, ${img} 1920w` : '',
-      alt: (sub?.image ? sub.image_alt : c.image_alt) || c.title,
+      // B4: a card that links a page not yet in this language keeps its own (translated) alt for the same photo
+      alt: (sub?.image && sub.lang === lang ? sub.image_alt : c.image_alt) || c.title,
       source: sub?.form?.source || `Services: ${c.title}`,
     });
   }

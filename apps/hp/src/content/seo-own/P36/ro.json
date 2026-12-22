@@ -1,0 +1,160 @@
+{
+  "id": "P36",
+  "lang": "ro",
+  "buildOrder": "",
+  "priority": "",
+  "name": "Buyer services",
+  "pageType": "service",
+  "path": "/ro/servicii/pentru-cumparatori",
+  "keyword": "servicii pentru cumpărători Halkidiki",
+  "titleFocus": "Sprijin pentru cumpărători: de la căutare până la chei",
+  "title": "Servicii pentru cumpărătorii din Halkidiki",
+  "meta": "Cumpărați o proprietate în Halkidiki cu o singură echipă: selecție și vizionări, negociere, verificări, cumpărarea până la notar, acte și după aceea.",
+  "h1": "Servicii pentru cumpărători în Halkidiki",
+  "h2": [
+    "Spuneți-ne ce căutați",
+    "Vizionări și selecția proprietății",
+    "Negocierea cu vânzătorul",
+    "Verificări înainte să cumpărați",
+    "De la avans la notar",
+    "Traduceri, o firmă și alte acte",
+    "După cumpărare"
+  ],
+  "faqQuestions": [
+    "Pot cumpăra o proprietate în Halkidiki fără să călătoresc în Grecia?",
+    "Am nevoie de propriul avocat?",
+    "Cum decurge o călătorie de vizionare?",
+    "Puteți înființa o firmă grecească pentru achiziția mea?",
+    "Cât costă serviciile pentru cumpărători?"
+  ],
+  "faq": [
+    {
+      "q": "Pot cumpăra o proprietate în Halkidiki fără să călătoresc în Grecia?",
+      "a": "Da, pentru cei mai mulți pași. Puteți vedea proprietățile prin apel video, iar cu o procură avocatul dumneavoastră poate solicita codul fiscal, se poate ocupa de bancă și poate semna pentru dumneavoastră contractul final."
+    },
+    {
+      "q": "Am nevoie de propriul avocat?",
+      "a": "Da. Un avocat grec independent verifică titlul, autorizațiile și eventualele datorii înainte să plătiți și vă reprezintă la notar."
+    },
+    {
+      "q": "Cum decurge o călătorie de vizionare?",
+      "a": "Vă trimitem o listă de proprietăți care corespund criteriilor dumneavoastră, planificăm împreună vizionările și vă însoțim la fiecare proprietate. Le puteți vedea mai întâi și prin apel video."
+    },
+    {
+      "q": "Puteți înființa o firmă grecească pentru achiziția mea?",
+      "a": "Da. Ne ocupăm de toată procedura de înființare a firmei și vă reprezentăm la instituțiile publice până la emiterea autorizației de funcționare."
+    },
+    {
+      "q": "Cât costă serviciile pentru cumpărători?",
+      "a": "Depinde de serviciile de care aveți nevoie. Condițiile se convin cu dumneavoastră în scris înainte să începem."
+    }
+  ],
+  "intro": "<p>Cumpărarea unei locuințe în altă țară ridică multe întrebări deodată: ce zonă, ce proprietate, ce acte, ce costuri. Serviciile noastre pentru cumpărători din Halkidiki le răspund cu o singură echipă, de la prima solicitare până la chei și după aceea: căutarea, vizionările, negocierea, verificările, cumpărarea la notar și actele din jurul ei.</p>",
+  "body": "<h2>Spuneți-ne ce căutați</h2><p>Dați-ne câteva informații despre tipul de proprietate pe care îl doriți, criteriile dumneavoastră și suma pe care plănuiți să o investiți. Vă pregătim o listă cu cele mai bune proprietăți care au aceste caracteristici și o vedeți înainte de a planifica vreo călătorie.</p><h2>Vizionări și selecția proprietății</h2><p>Când lista este gata, planificăm vizionările împreună. Puteți vedea proprietățile la fața locului, într-o călătorie de vizionare, cu un consultant care vă însoțește și cunoaște fiecare casă, sau live, prin apel video, de acasă. Puteți începe cu un apel video și să călătoriți doar pentru proprietățile care v-au plăcut.</p><h2>Negocierea cu vânzătorul</h2><p>După ce ați ales, negociem în numele dumneavoastră prețul și condițiile cu vânzătorul. Cunoaștem piața locală și vânzările recente, așa că oferta este realistă, iar comunicarea și actele negocierii le gestionăm noi, ca să ajungeți la un preț corect fără stres.</p><h2>Verificări înainte să cumpărați</h2><p>Înainte să plătiți ceva, proprietatea este verificată:</p><ul><li><strong>Evaluare:</strong> o estimare a valorii reale a proprietății.</li><li><strong>Audit juridic:</strong> un avocat independent verifică titlul la registrul funciar, ipotecile sau alte sarcini, autorizația de construire și certificatul energetic.</li><li><strong>Audit contabil:</strong> taxele și costurile care vin odată cu cumpărarea.</li></ul><h2>De la avans la notar</h2><p>Conducem împreună cu dumneavoastră întreaga cumpărare. Aveți nevoie de un cod fiscal grecesc (AFM), emis într-o zi la administrația fiscală din Polygyros, pe baza pașaportului; vă însoțim noi sau avocatul dumneavoastră îl obține cu o procură. Se semnează un antecontract cu un avans de aproximativ 10 %, taxa de transfer se plătește înainte de contractul final, contractul final se semnează în fața unui notar, iar proprietatea se înregistrează la registrul funciar.</p><h2>Traduceri, o firmă și alte acte</h2><p>Când nu sunteți grec, actele se înmulțesc. Ne ocupăm de traducerea documentelor oficiale, de apostilă și de interpreți în toate limbile. Dacă cumpărați prin intermediul unei firme, ne ocupăm de toată procedura de înființare și de administrare a ei și vă reprezentăm la instituțiile publice până la emiterea autorizației de funcționare.</p><h2>După cumpărare</h2><p>Munca noastră nu se oprește la chei. Putem avea grijă de casă cât timp lipsiți, putem găsi chiriași și îi putem plăti facturile. Pentru clienții care au nevoie de o atenție specială, un partener de servicii dedicat vă poate însoți și poate acționa în numele dumneavoastră pe durata șederii. Iar dacă doriți să schimbați casa, inginerii noștri pregătesc planurile de arhitectură și imaginile 3D.</p>",
+  "listingFilter": "",
+  "indexing": "index",
+  "canonical": "/ro/servicii/pentru-cumparatori",
+  "hreflang": [
+    "ro"
+  ],
+  "schema": [
+    "Service",
+    "BreadcrumbList",
+    "FAQPage"
+  ],
+  "breadcrumb": [
+    "Acasă",
+    "Servicii",
+    "Servicii pentru cumpărători"
+  ],
+  "heroAlt": "Golf turcoaz și coastă acoperită de pini în Halkidiki, Grecia",
+  "galleryAltPattern": "",
+  "ogTitle": "Servicii pentru cumpărători în Halkidiki – de la căutare la chei",
+  "anchor": "servicii pentru cumpărători",
+  "anchorVariants": [],
+  "linksOut": [
+    {
+      "anchor": "imobiliare Halkidiki",
+      "href": "/ro/proprietati"
+    },
+    {
+      "anchor": "programați o întâlnire online",
+      "href": "/en/book-an-online-appointment"
+    },
+    {
+      "anchor": "cumpărare casă în Grecia",
+      "href": "/ro/cumparare-casa-in-grecia"
+    },
+    {
+      "anchor": "administrarea completă a proprietății",
+      "href": "/en/services/buyer-services/full-property-management"
+    },
+    {
+      "anchor": "servicii imobiliare în Halkidiki",
+      "href": "/ro/servicii"
+    }
+  ],
+  "linkedFrom": [
+    "P35 Services hub (buyers panel)",
+    "P40 Property management"
+  ],
+  "cta": "Spuneți-ne ce căutați",
+  "ctaHref": "/ro/contact",
+  "oldUrls": [
+    "/en/services/buyer-services"
+  ],
+  "words": 612,
+  "editorialLine": "Actualizat în decembrie 2026",
+  "lawyerCheck": "No new legal lines: the purchase steps are George's (P19 and the buyer guides).",
+  "source": "B4 translation of P36/en.json",
+  "photoThemes": [
+    {
+      "after": "Spuneți-ne ce căutați",
+      "tags": [
+        "view_sea",
+        "view_panoramic"
+      ]
+    },
+    {
+      "after": "Vizionări și selecția proprietății",
+      "tags": [
+        "exterior_facade"
+      ]
+    },
+    {
+      "after": "Negocierea cu vânzătorul",
+      "tags": [
+        "exterior_terrace"
+      ]
+    },
+    {
+      "after": "Verificări înainte să cumpărați",
+      "tags": [
+        "exterior_garden"
+      ]
+    },
+    {
+      "after": "De la avans la notar",
+      "tags": [
+        "view_beach",
+        "view_sea"
+      ]
+    },
+    {
+      "after": "Traduceri, o firmă și alte acte",
+      "tags": [
+        "exterior_facade"
+      ]
+    },
+    {
+      "after": "După cumpărare",
+      "tags": [
+        "exterior_pool"
+      ]
+    }
+  ],
+  "standout": [],
+  "postPhotos": [],
+  "questionMarks": [],
+  "review": "translated by us 2026-12-22, native review pending"
+}

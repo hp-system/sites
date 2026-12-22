@@ -59,6 +59,7 @@ import SectionCards from './SectionCards.astro';
 import { specByPath, specTitle, specSections, linksBySection } from '../lib/seo-pages';
 import { cleanSrcSet, photosOf, isPhotoOpen, clean, altOf, focalStyle, shareImage, SHARE_W, SHARE_H } from '../lib/photos';
 import type { MosaicPhoto } from './SpecMosaic.astro';
+import { altIn } from '../lib/alt-l10n';
 
 interface Props { page: InfoPage }
 const { page } = Astro.props;
@@ -323,13 +324,13 @@ const PAGE_PH: Record<string, { dir: string; list: PostPh[] }> = {
   ] },
 };
 const pagePh = PAGE_PH[d.key];
-const ownPh: (MosaicPhoto | null)[] = pagePh ? pagePh.list.map((p: any) => !p ? null : p.src ? ({ src: p.src, srcset: '', alt: p.alt[lang] ?? p.alt.en, style: '' }) : ({
+const ownPh: (MosaicPhoto | null)[] = pagePh ? pagePh.list.map((p: any) => !p ? null : p.src ? ({ src: p.src, srcset: '', alt: altIn(p.alt, lang), style: '' }) : ({
   src: `${pagePh.dir}${p.f}_960w.webp`, srcset: [640, 960].map((w) => `${pagePh.dir}${p.f}_${w}w.webp ${w}w`).join(', '),
-  alt: (p.alt as any)[lang] ?? p.alt.en, style: '' })) : [];
+  alt: altIn(p.alt as any, lang), style: '' })) : [];
 const conPhotos: (MosaicPhoto | null)[] = Array.from({ length: Math.max(ownPh.length, secImgs.length) }, (_, i) => ownPh[i] ?? secImgs[i] ?? null);
 const prtPhotos: (MosaicPhoto | null)[] = prtFirst ? PRT_PH.map((p) => ({
   src: `${PRT_DIR}${p.f}_960w.webp`, srcset: p.w.map((w) => `${PRT_DIR}${p.f}_${w}w.webp ${w}w`).join(', '),
-  alt: (p.alt as any)[lang] ?? p.alt.en, style: '' })) : [];
+  alt: altIn(p.alt as any, lang), style: '' })) : [];
 
 const url = d.path;
 // A page with an approved new text (own page P22+, D-20261106-SS-2) keeps this design (Sergei
@@ -353,7 +354,7 @@ const image = d.image || HERO_SHOTS[0]?.url || '';
 // The share image when the page has none of its own: the hero shot at 800 × 533 with its size (as the home
 // page), never the full original (684 KB: messengers drop the preview). SEO audit 2026-11-10.
 const ogFallback = !d.image && HERO_SHOTS[0] ? shareImage({ url: HERO_SHOTS[0].url, tag: 'hero' } as any) : undefined;
-const imageAlt = d.image_alt || (d.image ? d.h1 : HERO_SHOTS[0]?.alt.en ?? d.h1);
+const imageAlt = d.image_alt || (d.image ? d.h1 : (HERO_SHOTS[0] ? HERO_SHOTS[0].alt[lang] ?? HERO_SHOTS[0].alt.en : d.h1));
 // Our watermarked media come in _800w and _1920w (3:2): a hero from there gets a srcset.
 const heroSrcset = /_1920w\.jpg$/.test(d.image)
   ? `${d.image.replace(/_1920w\.jpg$/, '_800w.jpg')} 800w, ${d.image} 1920w` : '';
@@ -369,10 +370,41 @@ const muniLinks = lang === 'en'
 const co = await company();
 const addrLatin = brand.addressLatin ?? { street: brand.address.street, city: brand.address.city, country: brand.address.country };
 // #262: the Greek page writes the address in Greek (the brand's own address); every other language in Latin script
+// B4: the contact card in bg/sr/de/ro/tr/he (translated by us 2026-12-22, native review pending)
+const ADDR_L: Partial<Record<Lang, { street: string; city: string; country: string }>> = {
+  bg: { street: 'Нео Рисио', city: 'Солун', country: 'Гърция' },
+  sr: { street: 'Neo Risio', city: 'Solun', country: 'Grčka' },
+  de: { street: 'Neo Rysio', city: 'Thessaloniki', country: 'Griechenland' },
+  ro: { street: 'Neo Rysio', city: 'Salonic', country: 'Grecia' },
+  tr: { street: 'Neo Rysio', city: 'Selanik', country: 'Yunanistan' },
+  he: { street: 'ניאו ריסיו', city: 'סלוניקי', country: 'יוון' },
+};
+type Card = { office: string; phone: string; mail: string; map: string; reach: string; hours: string; write: string; mapShort: string; days: string[][] };
+const CARD_L: Partial<Record<Lang, Card>> = {
+  bg: { office: 'Офис', phone: 'Телефон', mail: 'Имейл', map: 'Как да стигнете до офиса ни: Google Maps',
+    reach: 'Обадете се или пишете', hours: 'Работно време', write: 'Изпратете ни съобщение', mapShort: 'Упътвания',
+    days: [['Понеделник – петък', '09:30 – 19:00'], ['Събота', '10:00 – 14:00'], ['Неделя', 'Почивен ден']] },
+  sr: { office: 'Kancelarija', phone: 'Telefon', mail: 'E-pošta', map: 'Kako do naše kancelarije: Google Maps',
+    reach: 'Pozovite ili pišite', hours: 'Radno vreme', write: 'Pošaljite nam poruku', mapShort: 'Uputstva',
+    days: [['Ponedeljak – petak', '09:30 – 19:00'], ['Subota', '10:00 – 14:00'], ['Nedelja', 'Zatvoreno']] },
+  de: { office: 'Büro', phone: 'Telefon', mail: 'E-Mail', map: 'Route zu unserem Büro in Google Maps',
+    reach: 'Anrufen oder schreiben', hours: 'Öffnungszeiten', write: 'Schreiben Sie uns', mapShort: 'Route planen',
+    days: [['Montag – Freitag', '09:30 – 19:00'], ['Samstag', '10:00 – 14:00'], ['Sonntag', 'Geschlossen']] },
+  ro: { office: 'Birou', phone: 'Telefon', mail: 'E-mail', map: 'Cum ajungeți la biroul nostru: Google Maps',
+    reach: 'Sunați sau scrieți-ne', hours: 'Program', write: 'Trimiteți-ne un mesaj', mapShort: 'Indicații',
+    days: [['Luni – vineri', '09:30 – 19:00'], ['Sâmbătă', '10:00 – 14:00'], ['Duminică', 'Închis']] },
+  tr: { office: 'Ofis', phone: 'Telefon', mail: 'E-posta', map: 'Ofisimize yol tarifi: Google Maps',
+    reach: 'Arayın veya yazın', hours: 'Çalışma saatleri', write: 'Bize mesaj gönderin', mapShort: 'Yol tarifi',
+    days: [['Pazartesi – Cuma', '09:30 – 19:00'], ['Cumartesi', '10:00 – 14:00'], ['Pazar', 'Kapalı']] },
+  he: { office: 'משרד', phone: 'טלפון', mail: 'דוא״ל', map: 'הוראות הגעה למשרד שלנו ב-Google Maps',
+    reach: 'התקשרו או כתבו', hours: 'שעות פעילות', write: 'שלחו לנו הודעה', mapShort: 'הוראות הגעה',
+    days: [['שני – שישי', '09:30 – 19:00'], ['שבת', '10:00 – 14:00'], ['ראשון', 'סגור']] },
+};
 const addr = lang === 'el' ? { street: brand.address.street, city: brand.address.city, country: 'Ελλάδα' }
   : lang === 'ru' ? { street: 'Нео-Рисио', city: 'Салоники', country: 'Греция' }   // #265
-  : addrLatin;
-const CARD = lang === 'ru'
+  : ADDR_L[lang] ?? addrLatin;
+const CARD = CARD_L[lang] ? CARD_L[lang]!
+  : lang === 'ru'
   ? { office: 'Офис', phone: 'Телефон', mail: 'E-mail', map: 'Как добраться до нашего офиса: Google Maps',
       reach: 'Позвонить или написать', hours: 'Часы работы', write: 'Написать нам', mapShort: 'Проложить маршрут',
       days: [['Понедельник – пятница', '09:30 – 19:00'], ['Суббота', '10:00 – 14:00'], ['Воскресенье', 'Выходной']] }

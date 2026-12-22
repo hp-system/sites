@@ -26,7 +26,7 @@ interface Props {
 const { lang, solid = false, pathFor } = Astro.props;
 const p = prefix(lang);
 // English: the old site's URL /en/about-us (the info page); other languages keep /about.
-const aboutHref = lang === 'en' ? '/en/about-us' : `${p}/about`;
+const aboutHref = lang === 'en' ? '/en/about-us' : contentUrl('about', lang);
 const co = await company();
 // Sergei 08/11 — portion 4, English first (plan: languages one by one): the 7-section menu of the
 // page registry (Buy · Sell · Halkidiki · Services · About us · Exclusive · Contact), each section a
@@ -110,7 +110,7 @@ const has = (k: string) => pageExists(k as any);
   <nav class="navlinks" aria-label={t(lang, 'a11y.nav')}>
     {/* languages whose new pages have no URL yet: the same five, as far as their pages exist */}
     <a href={listUrl(lang)}>{t(lang, 'nav.buy')}</a>
-    {has('sell') && <a href={`${p}/sell`}>{t(lang, 'nav.sell')}</a>}
+    {has('sell') && <a href={contentUrl('sell', lang)}>{t(lang, 'nav.sell')}</a>}
     {has('services/developers') && <a href={contentUrl('services/developers', lang)}>{t(lang, 'nav.build')}</a>}
     {has('contact') && <a href={contentUrl('contact', lang)}>{t(lang, 'nav.contact')}</a>}
   </nav>

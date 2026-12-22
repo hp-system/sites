@@ -56,11 +56,40 @@ const SEED_RANDOM = () => {
   };
 };
 
+// Layout shifts (CLS, as Theo's audit tool measures it: shifts without recent input), from the first paint on.
+const WATCH_CLS = () => {
+  window.__rwCls = 0;
+  try {
+    new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__rwCls += e.value; })
+      .observe({ type: 'layout-shift', buffered: true });
+  } catch { /* not supported */ }
+};
+
 // Runs in the page: the facts the oracle compares.
-const COLLECT = () => {
+//   textStatic: the text without what only a browser can draw: the direct children of <body> that are not in the
+//   page's HTML as served (app bar, tabs, toasts, sheets: created at run time) and the inside of Leaflet maps. This is
+//   what a server render can hold (scripts/test-ssr.mjs T-SSR-1 compares the no-JS server render with it).
+const COLLECT = async () => {
   const norm = (s) => String(s ?? '').normalize('NFC');
-  const text = norm(document.body?.innerText).split('\n')
+  const clean = (t) => norm(t).split('\n')
     .map((l) => l.replace(/[\s ​]+/g, ' ').trim()).filter(Boolean).join('\n');
+  const text = clean(document.body?.innerText);
+  let textStatic = null;
+  try {
+    const served = new DOMParser().parseFromString(await (await fetch(location.href, { credentials: 'same-origin' })).text(), 'text/html');
+    const want = [...served.body.children].map((c) => ({ tag: c.tagName, id: c.id, cls: c.classList[0] || '' }));
+    const hide = [];
+    let j = 0;
+    for (const c of [...document.body.children]) {
+      const k = want.findIndex((w, i) => i >= j && w.tag === c.tagName && w.id === c.id && (!w.cls || c.classList.contains(w.cls)));
+      if (k < 0) hide.push(c); else j = k + 1;
+    }
+    hide.push(...document.querySelectorAll('.leaflet-container > *'));
+    const was = hide.map((el) => el.style.getPropertyValue('display'));
+    hide.forEach((el) => el.style.setProperty('display', 'none', 'important'));
+    textStatic = clean(document.body.innerText);
+    hide.forEach((el, i) => (was[i] ? el.style.setProperty('display', was[i]) : el.style.removeProperty('display')));
+  } catch { /* stays null */ }
   const all = (s) => [...document.querySelectorAll(s)];
   const attr = (s, a) => document.querySelector(s)?.getAttribute(a) ?? null;
   const metas = (sel, key) => {
@@ -77,6 +106,7 @@ const COLLECT = () => {
   for (const l of all('link[rel="alternate"][hreflang]')) (hreflang[l.getAttribute('hreflang')] ??= []).push(l.getAttribute('href'));
   return {
     text,
+    textStatic,
     head: {
       lang: document.documentElement.getAttribute('lang'),
       title: norm(document.title),
@@ -90,24 +120,27 @@ const COLLECT = () => {
     },
     links: all('a[href]').map((a) => a.getAttribute('href')),
     images: all('img').map((i) => [i.getAttribute('src'), i.getAttribute('alt')]),
+    cls: typeof window.__rwCls === 'number' ? Math.round(window.__rwCls * 10000) / 10000 : null,
   };
 };
 
 /**
  * Open `base + path` in a fresh context (no storage carried between pages) and return the visible facts.
- * opts: viewport ('phone' | 'desktop'), headers (e.g. { 'cf-ipcountry': 'GR' }), timeoutMs.
+ * opts: viewport ('phone' | 'desktop'), headers (e.g. { 'cf-ipcountry': 'GR' }), timeoutMs,
+ * js: false → JavaScript off (the server render as a crawler without scripts reads it, scripts/test-ssr.mjs T-SSR-1).
  */
-export async function visibleText(browser, base, path, { viewport = 'desktop', headers = {}, timeoutMs = 30000 } = {}) {
+export async function visibleText(browser, base, path, { viewport = 'desktop', headers = {}, timeoutMs = 30000, js = true } = {}) {
   const origin = new URL(base).origin;
   const ctx = await browser.newContext({
     ...VIEWPORTS[viewport], deviceScaleFactor: 1, locale: 'el-GR', timezoneId: 'Europe/Athens',
-    extraHTTPHeaders: headers, serviceWorkers: 'block',
+    extraHTTPHeaders: headers, serviceWorkers: 'block', javaScriptEnabled: js,
   });
   const errors = [];
   const strip = (s) => String(s).split(origin).join('').slice(0, 300);
   try {
     await ctx.clock.setFixedTime(new Date(FIXED_TIME));
     await ctx.addInitScript(SEED_RANDOM);
+    await ctx.addInitScript(WATCH_CLS);
     const day = FIXED_TIME.slice(0, 10);
     let domReady;
     const dcl = new Promise((r) => { domReady = r; });

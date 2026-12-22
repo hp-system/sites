@@ -29,6 +29,11 @@ ENV HOST=0.0.0.0
 # bind it (sysctl net.ipv4.ip_unprivileged_port_start=0); no root in the container.
 ENV PORT=80
 ENV THEO_DIR=/app/theo
+# V8 flags for the 512 MB container (sites #575). The server render (RW_SSR) makes and drops two jsdom windows per
+# page: a small young generation and a full collection after each render (--expose-gc: lib/ssr/ssr.ts calls gc() when
+# the render queue is idle) keep the process near its floor instead of letting the heap grow to V8's defaults.
+# Measured on 600–6,000 renders: see the PR of sites #575. scripts/test-ssr.mjs runs its servers with this same line.
+ENV NODE_OPTIONS="--expose-gc --max-semi-space-size=4 --max-old-space-size=320"
 EXPOSE 80
 # the last public sets, on a volume (site standard, sites #532), like apps/hp
 RUN mkdir -p /data/last && chmod 700 /data/last && chown -R node:node /data

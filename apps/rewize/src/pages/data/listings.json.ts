@@ -1,9 +1,7 @@
 import type { APIRoute } from 'astro';
-import { docs, listingsJson } from '../../lib/catalog';
-import { json, demoFile, country } from '../../lib/dataroute';
+import { dataAnswer, toResponse } from '../../lib/data-local';
+import { country } from '../../lib/dataroute';
 
 // Theo's list data (list, home, areas, prices, panel cards): the CRM listings in his shape, or his demo file.
-export const GET: APIRoute = async ({ request }) => {
-  const ds = await docs(country(request));
-  return ds ? json(listingsJson(ds).listings, true) : demoFile('listings.json');
-};
+// The same function feeds the server render (lib/data-local.ts).
+export const GET: APIRoute = async ({ request }) => toResponse(await dataAnswer('listings.json', { country: country(request) }));

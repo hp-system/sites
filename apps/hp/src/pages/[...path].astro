@@ -47,6 +47,7 @@ import { PAGE_KEYS, TRANSLATED_SLUG, pageContent, pageExists, pageLangs, content
 import { memberOf, type Member } from '../lib/member';
 import { PUBLISHED, DEFAULT_LANG, SLUG, prefix, type Lang } from '../lib/i18n';
 import { setPageCacheHeaders } from '../lib/page-cache';
+import { safeNext } from '../lib/safe-next';
 import { facetBySlug, facetUrl, PAIRS, type Facet } from '../lib/listing';
 import gone301 from '../data/gone-301.json';
 import { allProperties, api, hasViewerSet, isNotFound, isRealProperty, visitorCountry, refOf, REF_RE, type SiteProperty } from '../lib/api';
@@ -292,7 +293,7 @@ if (!isHome && !isLogin && !isPanel && !info && !pageKey && !area && !article &&
 let me: Member | null = null;
 // Already signed in and opening the login page → where they were going, or the panel (#73).
 if (isLogin && memberToken && (await memberOf(memberToken))) {
-  const to = /^\/(?!\/)/.test(nextParam) ? nextParam : `${prefix(lang)}/panel`;
+  const to = safeNext(nextParam, Astro.url.origin) ?? `${prefix(lang)}/panel`;   // same origin only, encoded (lib/safe-next)
   return Astro.redirect(to, 302);
 }
 if (isPanel) {
@@ -344,6 +345,18 @@ const ownPage = atPath && Number(atPath.id.slice(1)) > 21 && atPath.lang === lan
 const guideSpec = notFound ? atPath : undefined;
 const guide = ownPage ?? (guideSpec && GUIDE_IDS.has(guideSpec.id) && guideSpec.lang === lang ? guideSpec : undefined);
 if (guide) notFound = false;
+
+// A property list with NO data (the CRM or the public DB down, or the ~2 s cold start) answers 503 + Retry-After, like
+// the property page (#88). It rendered 0 items with 200, and the «too few listings» rule then sent `noindex, follow`
+// cached for 5 min (+1 day stale) — Google dropping list pages for an outage. Checked here because a status set
+// inside ListingPage is too late (page-cache.ts). The same call as ListingPage's, so its own call hits the memory.
+// A list that is really empty (the data came, nothing matches) keeps 200 and its own noindex rule.
+const isList = !guide && !notFound && !info && !pageKey && !isPanel && !area && !article && !articleList && !isLogin && !isHome && !property;
+if (isList) {
+  const byId = (Astro.url.searchParams.get('id') ?? '').replace(/\D+/g, '');
+  try { await allProperties(memberToken, byId ? undefined : visitorCountry(Astro.request)); }
+  catch { crmDown = true; }
+}
 
 if (notFound) Astro.response.status = propertyGone ? 410 : 404;
 if (crmDown) { Astro.response.status = 503; Astro.response.headers.set('Retry-After', '120'); }

@@ -2,6 +2,9 @@
 // rewize.com, so the whole site can run on CRM-shaped data before the CRM is live: FIXTURE_DOCS=<file> pnpm preview.
 // Ids become references from 20001 up (the shared counter starts at 10001; distinct ranges keep them apart).
 // Output: fixtures/crm-docs.json (git-ignored; rebuild any time).
+// --gr (test only, sites #575): also fixtures/crm-docs-gr.json, the same docs with `_gr_visible: false` on every listing
+// without an energy class, the public DB's energy-certificate rule (publicdb.ts `gr_visible`). With it as FIXTURE_DOCS,
+// catalog.ts gives Greek visitors the subset, so the GR and non-GR renders differ as they will on the mirror.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const d = JSON.parse(readFileSync('theo/data/listings.json', 'utf8'));
@@ -34,3 +37,8 @@ const docs = d.listings.map((l, i) => {
 mkdirSync('fixtures', { recursive: true });
 writeFileSync('fixtures/crm-docs.json', JSON.stringify(docs));
 console.log(`fixtures/crm-docs.json: ${docs.length} CRM-shaped docs`);
+if (process.argv.includes('--gr')) {
+  const gr = docs.map((x) => (x.attributes.energy_class ? x : { ...x, _gr_visible: false }));
+  writeFileSync('fixtures/crm-docs-gr.json', JSON.stringify(gr));
+  console.log(`fixtures/crm-docs-gr.json: ${gr.filter((x) => x._gr_visible !== false).length} of ${gr.length} visible from Greece`);
+}

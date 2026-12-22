@@ -44,7 +44,7 @@ import { specOf, MUNI_SPEC } from '../lib/seo-pages';
 import {
   conditionOf, plotSqmOf,
   descriptionOf, descriptionLangOf, featuresOf, featureIcon, spacesOf, distancesOf,
-  energyOf, oldPriceOf, floorName, pui, subName, poiName, seaDistanceText, schemaTypesOf, isLand, landFactsOf,
+  energyOf, oldPriceOf, floorName, pui, subName, poiName, seaDistanceText, schemaTypeOf, isLand, landFactsOf,
   isBusiness, homeFactsOf, businessFactsOf, bizSqmOf, hasPool,
   CIRCLE_M, mapViewOf, videosOf, embedOf, documentsOf, priceHistoryOf, addressOf,
 } from '../lib/property';
@@ -197,8 +197,8 @@ const facts = land ? landFactsOf(a, lang) : biz ? businessFactsOf(a, lang) : hom
 // Sergei 2026-11-24: the facts drawn as the Features (icon + text); the icon is matched on the English label
 const factsEn = land ? landFactsOf(a, 'en') : biz ? businessFactsOf(a, 'en') : homeFactsOf(a, 'en');
 
-const types = schemaTypesOf(a);
-const isAccommodation = types.length > 1;          // η γη μένει σκέτο Product
+const resType = schemaTypeOf(a);
+const isAccommodation = resType !== 'Place';       // land is a Place: no floor, no bedrooms (S9)
 
 // 🍞 ΤΟ BREADCRUMB ΕΛΕΙΠΕ ΕΝΤΕΛΩΣ από τα δομημένα δεδομένα, ενώ υπάρχει **ορατό**
 //    στη σελίδα. Είναι αυτό που δίνει στη Google τη γραμμή διαδρομής κάτω από τον
@@ -220,24 +220,18 @@ const jsonLd = [
       ...(c.url ? { item: abs(c.url) } : {}),
     })),
   },
+  // S9 (sites#598): the page is the listing (RealEstateListing, with the Offer); the property itself is its
+  // mainEntity. Never Product: that is a merchant listing to Google (shipping, returns). Municipality only (R-006).
   {
     '@context': 'https://schema.org',
-    '@type': types,
+    '@type': 'RealEstateListing',
     '@id': `${abs(here)}#listing`,
     name: title,
     description: metaDesc,
     url: abs(here),
-    sku: id,
+    identifier: id,
     ...(share ? { image: share } : {}),
-    address: { '@type': 'PostalAddress', addressRegion: muni, addressCountry: brand.address.country },
-    ...(sqmN > 0
-      ? (isAccommodation
-        ? { floorSize: { '@type': 'QuantitativeValue', value: sqmN, unitCode: 'MTK' } }
-        : { additionalProperty: { '@type': 'PropertyValue', name: 'Plot area', value: sqmN, unitCode: 'MTK' } })
-      : {}),
-    ...(isAccommodation && Number(a.bedrooms) > 0
-      ? { numberOfBedrooms: Number(a.bedrooms), numberOfRooms: Number(a.bedrooms) }
-      : {}),
+    ...(/^\d{4}-\d{2}-\d{2}/.test(item.createdAt ?? '') ? { datePosted: String(item.createdAt).slice(0, 10) } : {}),
     ...(priceOk && price > 0 ? {
       offers: {
         '@type': 'Offer', price, priceCurrency: brand.market.currency,
@@ -245,6 +239,19 @@ const jsonLd = [
         seller: { '@type': 'RealEstateAgent', name: brand.name },
       },
     } : {}),
+    mainEntity: {
+      '@type': resType,
+      name: title,
+      address: { '@type': 'PostalAddress', addressRegion: muni, addressCountry: brand.address.country },
+      ...(sqmN > 0
+        ? (isAccommodation
+          ? { floorSize: { '@type': 'QuantitativeValue', value: sqmN, unitCode: 'MTK' } }
+          : { additionalProperty: { '@type': 'PropertyValue', name: 'Plot area', value: sqmN, unitCode: 'MTK' } })
+        : {}),
+      ...(isAccommodation && Number(a.bedrooms) > 0
+        ? { numberOfBedrooms: Number(a.bedrooms), numberOfRooms: Number(a.bedrooms) }
+        : {}),
+    },
   },
 ];
 

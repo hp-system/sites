@@ -4,7 +4,8 @@
 // pick the listing set from `cf-ipcountry`), and writes the facts to test-results/ssr-baseline/<run>/ (git-ignored).
 //
 //   node scripts/ssr-baseline.mjs [--quick] [--out <name>] [--workers 6] [--port 4471] [--base <url>]
-//                                 [--countries gr,other] [--viewports phone,desktop] [--types property,seo]
+//                                 [--countries gr,other] [--viewports phone,desktop] [--types property,seo] [--js off]
+//   --base: an already running server (scripts/test-ssr.mjs runs the server render so); --js off: JavaScript disabled
 //   node scripts/ssr-baseline.mjs --compare [<runA> <runB>]   (default: the two newest runs) → exit 1 on any difference
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -31,6 +32,7 @@ async function baseline() {
   const viewports = list('viewports', 'phone,desktop');
   const types = opt('types', '') ? new Set(list('types', '')) : null;
   const workers = Number(opt('workers', 6));
+  const js = opt('js', 'on') !== 'off';
   for (const c of countries) if (!COUNTRIES[c]) throw new Error(`unknown country variant ${c}`);
   for (const v of viewports) if (!VIEWPORTS[v]) throw new Error(`unknown viewport ${v}`);
   const fixture = process.env.FIXTURE_DOCS || 'fixtures/crm-docs.json';
@@ -75,7 +77,7 @@ async function baseline() {
             const t = Date.now();
             let r;
             for (let attempt = 0; attempt < 3; attempt++) {
-              r = await visibleText(browser, base, e.url, { viewport: vp, headers: COUNTRIES[country] });
+              r = await visibleText(browser, base, e.url, { viewport: vp, headers: COUNTRIES[country], js });
               // a navigation timeout or a harness failure (reset socket) is not the page's fault: run the page again
               if (!r.errors.some((x) => /^(goto|harness):/.test(x))) break;
             }
@@ -97,7 +99,7 @@ async function baseline() {
   }
   const pct = (xs, p) => { const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
   const meta = {
-    run, quick, countries, viewports, fixture, fixedTime: FIXED_TIME, settleMs: SETTLE_MS,
+    run, quick, countries, viewports, fixture, js, base: opt('base', '') || null, fixedTime: FIXED_TIME, settleMs: SETTLE_MS,
     theoCommit: readFileSync(join(APP, 'THEO_COMMIT'), 'utf8').trim(),
     matrix: counts(matrix), urls: matrix.length, pages: matrix.length * viewports.length * countries.length,
     seconds: Math.round((Date.now() - t0) / 1000), workers,

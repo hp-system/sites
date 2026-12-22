@@ -39,6 +39,7 @@ export const POST: APIRoute = async ({ request, url, cookies, clientAddress }) =
   const isForm = ct.includes('application/x-www-form-urlencoded') || ct.includes('multipart/form-data');
   let b: Record<string, unknown> = {};
   try { b = isForm ? Object.fromEntries((await request.formData()).entries()) : await request.json(); } catch { /* κενό σώμα → κόβεται παρακάτω */ }
+  if (!b || typeof b !== 'object') b = {};   // a JSON `null` (or a number) → the normal 400 checks, not a crash
 
   // a plain form (no JavaScript) goes back to the page it came from, on our own site only
   const backTo = () => {

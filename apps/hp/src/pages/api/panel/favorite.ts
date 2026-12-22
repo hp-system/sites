@@ -18,6 +18,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   if (!token || !me || me.blocked) return json({ ok: false, code: 'expired' });
   let b: Record<string, unknown> = {};
   try { b = await request.json(); } catch { /* empty */ }
+  if (!b || typeof b !== 'object') b = {};   // a JSON `null` (or a number) → the normal 400 checks, not a crash
   const ref = String(b.ref ?? '').trim().slice(0, 64);
   if (!REF_RE.test(ref)) return json({ ok: false, code: 'ref' });
   try {

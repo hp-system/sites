@@ -26,6 +26,7 @@ const clean = (v: unknown, n: number) => String(v ?? '').replace(/\s+/g, ' ').tr
 export const POST: APIRoute = async ({ request, url, cookies, clientAddress }) => {
   let b: Record<string, unknown> = {};
   try { b = await request.json(); } catch { /* empty → rejected below */ }
+  if (!b || typeof b !== 'object') b = {};   // a JSON `null` (or a number) → the normal 400 checks, not a crash
 
   const opened = Number(b.t ?? 0);
   if (clean(b.website, 10) || !Number.isFinite(opened) || Date.now() - opened < 3000) return json({ ok: true });

@@ -19,4 +19,7 @@ cpSync(join(root, 'theo'), pub, {
   },
 });
 cpSync(join(root, 'bridge'), join(pub, '_rw'), { recursive: true });
+// extra/: our own files for paths Theo's pages name but his folder lacks (e.g. assets/img/og-rewize.jpg, plan §7 Q11).
+// Never over a file of his: a file in theo/ always wins (force: false).
+cpSync(join(root, 'extra'), pub, { recursive: true, force: false, errorOnExist: false });
 console.log(`public/ ready: ${readdirSync(pub).length} entries from theo/ + bridge/`);

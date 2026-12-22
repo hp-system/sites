@@ -1201,12 +1201,12 @@
   },
   {
    "from": "/de/arbeiten-sie-exklusiv-mit-uns",
-   "to": null,
-   "status": "pending",
+   "to": "/de/verkaufen",
+   "status": 301,
    "lang": "de",
    "src": "override",
    "clicks": 0,
-   "note": "D7: service page → P25 Exclusive assignment in German; URL waits for Q-20261106-SS-1"
+   "note": "B4 (sites#588): P25 exclusive assignment folded into Sell (D-20261109-SS-5); the German Sell page now exists"
   },
   {
    "from": "/de/artikel",
@@ -1300,7 +1300,7 @@
   },
   {
    "from": "/de/artikel/konstrukteursnachrichten/villla-natalia",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1318,7 +1318,7 @@
   },
   {
    "from": "/de/assignment-order",
-   "to": "/de/sell",
+   "to": "/de/verkaufen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1327,7 +1327,7 @@
   },
   {
    "from": "/de/collaboration-order",
-   "to": "/de/sell",
+   "to": "/de/verkaufen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1335,17 +1335,8 @@
    "note": "content page"
   },
   {
-   "from": "/de/dienstleistungen/bauleistungen",
-   "to": "/de/services/developers",
-   "status": 301,
-   "lang": "de",
-   "src": "spec",
-   "clicks": 1,
-   "note": "content page"
-  },
-  {
    "from": "/de/dienstleistungen/bauleistungen/anlagen-für-photovoltaikanlagen",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1354,7 +1345,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/anwendungen-der-geothermie",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1363,7 +1354,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/ausgrabung-und-gründung",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1372,7 +1363,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/baugarantie",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1381,7 +1372,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/baugenehmigungen",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1399,7 +1390,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/biologische-kläranlagen",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1408,7 +1399,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/eigentumssicherung-und-bewachung",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1417,7 +1408,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/elektro-mechanische-studien-und-statische-untersuchungen-von-gebäuden",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1426,7 +1417,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/elektro-und-sanitarinstallationen",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1435,7 +1426,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/finanzierbarkeits-und-durchführbarkeitsberichte",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1444,7 +1435,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/fußbodenheizung-kuhlsysteme",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1462,7 +1453,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/individuelle-heiz-kθhlsysteme",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1471,7 +1462,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/komplette-lösungen-für-die-strukturelle-sanierung",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1480,7 +1471,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/konstruktionen-aus-beton-stein-ziegel-platten",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1507,7 +1498,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/metallbaukonstruktionen",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1516,7 +1507,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/schwimmbadbau",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1525,7 +1516,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/überwachung-und-live-video-berichterstattung",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1534,7 +1525,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/umweltverträglichkeitsstudien",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1543,7 +1534,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/untersuchungen-und-anlagen-zur-wärmedämmung",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1552,7 +1543,7 @@
   },
   {
    "from": "/de/dienstleistungen/bauleistungen/vollständige-strukturuntersuchungen",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1597,192 +1588,192 @@
   },
   {
    "from": "/de/dienstleistungen/kundendienst",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/kaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old buyer-service page → the German buyer services page"
   },
   {
    "from": "/de/dienstleistungen/kundendienst/anfrage-besichtigungstour-und-auswahl-der-immobilie",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/kaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old buyer-service page → the German buyer services page"
   },
   {
    "from": "/de/dienstleistungen/kundendienst/architektonische-dienstleistungen-und-studien-3d-entwürfe",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/kaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old buyer-service page → the German buyer services page"
   },
   {
    "from": "/de/dienstleistungen/kundendienst/dedizierte-servicepartner-vip-concierge",
-   "to": "/de/sell",
+   "to": "/de/dienstleistungen/kaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old buyer-service page → the German buyer services page"
   },
   {
    "from": "/de/dienstleistungen/kundendienst/delegation-der-vermögensverwaltung",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/kaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old buyer-service page → the German buyer services page"
   },
   {
    "from": "/de/dienstleistungen/kundendienst/financial-studies-and-business-plans",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/kaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old buyer-service page → the German buyer services page"
   },
   {
    "from": "/de/dienstleistungen/kundendienst/gesamte-kaufabwicklung",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/kaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old buyer-service page → the German buyer services page"
   },
   {
    "from": "/de/dienstleistungen/kundendienst/geschäftsbeurteilungen-rechts-und-rechnungsprüfung",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/kaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old buyer-service page → the German buyer services page"
   },
   {
    "from": "/de/dienstleistungen/kundendienst/helikopter-und-lear-jet-vermietungen",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/kaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old buyer-service page → the German buyer services page"
   },
   {
    "from": "/de/dienstleistungen/kundendienst/ubersetzungen-und-interpretationen",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/kaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old buyer-service page → the German buyer services page"
   },
   {
    "from": "/de/dienstleistungen/kundendienst/unternehmensgrundung-und-leitung",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/kaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old buyer-service page → the German buyer services page"
   },
   {
    "from": "/de/dienstleistungen/kundendienst/volle-unterstützung-für-alle-rechts-und-finanzdienstleistungen",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/kaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old buyer-service page → the German buyer services page"
   },
   {
    "from": "/de/dienstleistungen/kundendienst/vollständige-hausverwaltung",
-   "to": "/de/immobilien/haeuser",
+   "to": "/de/dienstleistungen/kaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "type"
+   "note": "B4 (sites#588): old buyer-service page → the German buyer services page"
   },
   {
    "from": "/de/dienstleistungen/verkauferdienste",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/verkaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old seller-service page → the German seller services page"
   },
   {
    "from": "/de/dienstleistungen/verkauferdienste/airfotos-und-airvideos",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/verkaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old seller-service page → the German seller services page"
   },
   {
    "from": "/de/dienstleistungen/verkauferdienste/delegation-der-vermögensverwaltung",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/verkaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old seller-service page → the German seller services page"
   },
   {
    "from": "/de/dienstleistungen/verkauferdienste/energieeffizienzzertifikat-energieinspektionen",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/verkaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 1,
-   "note": "content page"
+   "note": "B4 (sites#588): old seller-service page → the German seller services page"
   },
   {
    "from": "/de/dienstleistungen/verkauferdienste/fotorealistisch-und-360-ansicht",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/verkaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old seller-service page → the German seller services page"
   },
   {
    "from": "/de/dienstleistungen/verkauferdienste/online-delegation-und-auswahl-von-ad-paketen",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/verkaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old seller-service page → the German seller services page"
   },
   {
    "from": "/de/dienstleistungen/verkauferdienste/professionelle-fotografie-und-videos",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/verkaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old seller-service page → the German seller services page"
   },
   {
    "from": "/de/dienstleistungen/verkauferdienste/werbepakete-für-die-portale",
-   "to": "/de/services",
+   "to": "/de/dienstleistungen/verkaeufer",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "content page"
+   "note": "B4 (sites#588): old seller-service page → the German seller services page"
   },
   {
    "from": "/de/faq",
@@ -1795,7 +1786,7 @@
   },
   {
    "from": "/de/fugen-sie-ihre-immobilie-hinzu",
-   "to": "/de/sell",
+   "to": "/de/verkaufen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1957,7 +1948,7 @@
   },
   {
    "from": "/de/indication-order",
-   "to": "/de/sell",
+   "to": "/de/verkaufen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1975,16 +1966,16 @@
   },
   {
    "from": "/de/konstruktion",
-   "to": null,
-   "status": "pending",
+   "to": "/de/dienstleistungen/bauleistungen",
+   "status": 301,
    "lang": "de",
    "src": "override",
    "clicks": 0,
-   "note": "D7: service page → P41 Construction in German; URL waits for Q-20261106-SS-1"
+   "note": "B4 (sites#588): P41 construction merged into P39 construction services (#340); the German page now exists"
   },
   {
    "from": "/de/kontact",
-   "to": "/de/contact",
+   "to": "/de/kontakt",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -1993,16 +1984,16 @@
   },
   {
    "from": "/de/leistungsbedingungen",
-   "to": null,
-   "status": "pending",
+   "to": "/de/nutzungsbedingungen",
+   "status": 301,
    "lang": "de",
    "src": "override",
    "clicks": 0,
-   "note": "D7: legal → P62 Terms in German; page not built in de yet (stage 5)"
+   "note": "B4 (sites#588): legal → P62 Terms in German, now built"
   },
   {
    "from": "/de/online-termin-buchen",
-   "to": "/de/contact",
+   "to": "/de/kontakt",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -2128,7 +2119,7 @@
   },
   {
    "from": "/de/real-estate-agent",
-   "to": "/de/sell",
+   "to": "/de/verkaufen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -2190,26 +2181,8 @@
    "note": "static→team"
   },
   {
-   "from": "/de/unsere-partner",
-   "to": "/de/partners",
-   "status": 301,
-   "lang": "de",
-   "src": "spec",
-   "clicks": 0,
-   "note": "content page"
-  },
-  {
-   "from": "/de/verkaufen",
-   "to": "/de/sell",
-   "status": 301,
-   "lang": "de",
-   "src": "spec",
-   "clicks": 0,
-   "note": "content page"
-  },
-  {
    "from": "/de/verkaufen/arbeiten-sie-exklusiv-mit-uns",
-   "to": "/de/sell",
+   "to": "/de/verkaufen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -2218,7 +2191,7 @@
   },
   {
    "from": "/de/verkaufen/bewerben-sie-portalen",
-   "to": "/de/sell",
+   "to": "/de/verkaufen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -2227,7 +2200,7 @@
   },
   {
    "from": "/de/verkaufen/die-zukunft-der-immobilien",
-   "to": "/de/sell",
+   "to": "/de/verkaufen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -2236,7 +2209,7 @@
   },
   {
    "from": "/de/verkaufen/echtzeit-besuche",
-   "to": "/de/sell",
+   "to": "/de/verkaufen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -2245,7 +2218,7 @@
   },
   {
    "from": "/de/verkaufen/einkaufen-einfach",
-   "to": "/de/sell",
+   "to": "/de/verkaufen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -2254,7 +2227,7 @@
   },
   {
    "from": "/de/verkaufen/secret-portfolio",
-   "to": "/de/sell",
+   "to": "/de/verkaufen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -2263,7 +2236,7 @@
   },
   {
    "from": "/de/verkaufen/warum-halkidiki-properties",
-   "to": "/de/sell",
+   "to": "/de/verkaufen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -2272,7 +2245,7 @@
   },
   {
    "from": "/de/verkaufen/zuweisen-halkidiki-properties",
-   "to": "/de/sell",
+   "to": "/de/verkaufen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -2281,7 +2254,7 @@
   },
   {
    "from": "/de/vip",
-   "to": "/de/sell",
+   "to": "/de/verkaufen",
    "status": 301,
    "lang": "de",
    "src": "spec",
@@ -2298,31 +2271,22 @@
    "note": "off-market list"
   },
   {
-   "from": "/de/warum-registrieren",
-   "to": "/de",
-   "status": 301,
-   "lang": "de",
-   "src": "spec",
-   "clicks": 0,
-   "note": "register pages → home (new site uses login)"
-  },
-  {
    "from": "/de/warum-registrieren/immobilienbesitzer",
-   "to": "/de",
+   "to": "/de/warum-registrieren",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "register pages → home (new site uses login)"
+   "note": "B4 (sites#588): register pages → the German Why register page (was the home page)"
   },
   {
    "from": "/de/warum-registrieren/käufer-in",
-   "to": "/de",
+   "to": "/de/warum-registrieren",
    "status": 301,
    "lang": "de",
-   "src": "spec",
+   "src": "override",
    "clicks": 0,
-   "note": "register pages → home (new site uses login)"
+   "note": "B4 (sites#588): register pages → the German Why register page (was the home page)"
   },
   {
    "from": "/el",
@@ -6331,7 +6295,7 @@
   },
   {
    "from": "/de/projekte",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "override",
@@ -6340,12 +6304,84 @@
   },
   {
    "from": "/de/projects",
-   "to": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
    "status": 301,
    "lang": "de",
    "src": "override",
    "clicks": 0,
    "note": "#340 (Sergei 2026-11-23): construction projects merged into construction services (one page; the address with the search history: GSC 9,453 impressions, P39 brief); «Our latest projects» removed"
+  },
+  {
+   "from": "/de/sell",
+   "to": "/de/verkaufen",
+   "status": 301,
+   "lang": "de",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/de/contact",
+   "to": "/de/kontakt",
+   "status": 301,
+   "lang": "de",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/de/services",
+   "to": "/de/dienstleistungen",
+   "status": 301,
+   "lang": "de",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/de/services/buyers",
+   "to": "/de/dienstleistungen/kaeufer",
+   "status": 301,
+   "lang": "de",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/de/services/owners",
+   "to": "/de/dienstleistungen/verkaeufer",
+   "status": 301,
+   "lang": "de",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/de/services/investors",
+   "to": "/de/dienstleistungen/investoren",
+   "status": 301,
+   "lang": "de",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/de/services/developers",
+   "to": "/de/dienstleistungen/bauleistungen",
+   "status": 301,
+   "lang": "de",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/de/partners",
+   "to": "/de/unsere-partner",
+   "status": 301,
+   "lang": "de",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
   },
   {
    "from": "/ro/proiecte",

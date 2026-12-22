@@ -39,21 +39,21 @@
     },
     {
       "from": "/de/leistungsbedingungen",
-      "to": null,
-      "status": "pending",
-      "reason": "D7: legal → P62 Terms in German; page not built in de yet (stage 5)"
+      "to": "/de/nutzungsbedingungen",
+      "status": 301,
+      "reason": "B4 (sites#588): legal → P62 Terms in German, now built"
     },
     {
       "from": "/de/arbeiten-sie-exklusiv-mit-uns",
-      "to": null,
-      "status": "pending",
-      "reason": "D7: service page → P25 Exclusive assignment in German; URL waits for Q-20261106-SS-1"
+      "to": "/de/verkaufen",
+      "status": 301,
+      "reason": "B4 (sites#588): P25 exclusive assignment folded into Sell (D-20261109-SS-5); the German Sell page now exists"
     },
     {
       "from": "/de/konstruktion",
-      "to": null,
-      "status": "pending",
-      "reason": "D7: service page → P41 Construction in German; URL waits for Q-20261106-SS-1"
+      "to": "/de/dienstleistungen/bauleistungen",
+      "status": 301,
+      "reason": "B4 (sites#588): P41 construction merged into P39 construction services (#340); the German page now exists"
     },
     {
       "from": "/bg/добавете-своя-имот",
@@ -609,15 +609,201 @@
     },
     {
       "from": "/de/projekte",
-      "to": "/de/services/developers",
+      "to": "/de/dienstleistungen/bauleistungen",
       "status": 301,
       "reason": "#340 (Sergei 2026-11-23): construction projects merged into construction services (one page; the address with the search history: GSC 9,453 impressions, P39 brief); «Our latest projects» removed"
     },
     {
       "from": "/de/projects",
-      "to": "/de/services/developers",
+      "to": "/de/dienstleistungen/bauleistungen",
       "status": 301,
       "reason": "#340 (Sergei 2026-11-23): construction projects merged into construction services (one page; the address with the search history: GSC 9,453 impressions, P39 brief); «Our latest projects» removed"
+    },
+    {
+      "from": "/de/sell",
+      "to": "/de/verkaufen",
+      "status": 301,
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/de/contact",
+      "to": "/de/kontakt",
+      "status": 301,
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/de/services",
+      "to": "/de/dienstleistungen",
+      "status": 301,
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/de/services/buyers",
+      "to": "/de/dienstleistungen/kaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/de/services/owners",
+      "to": "/de/dienstleistungen/verkaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/de/services/investors",
+      "to": "/de/dienstleistungen/investoren",
+      "status": 301,
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/de/services/developers",
+      "to": "/de/dienstleistungen/bauleistungen",
+      "status": 301,
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/de/partners",
+      "to": "/de/unsere-partner",
+      "status": 301,
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/de/warum-registrieren/immobilienbesitzer",
+      "to": "/de/warum-registrieren",
+      "status": 301,
+      "reason": "B4 (sites#588): register pages → the German Why register page (was the home page)"
+    },
+    {
+      "from": "/de/warum-registrieren/käufer-in",
+      "to": "/de/warum-registrieren",
+      "status": 301,
+      "reason": "B4 (sites#588): register pages → the German Why register page (was the home page)"
+    },
+    {
+      "from": "/de/dienstleistungen/kundendienst",
+      "to": "/de/dienstleistungen/kaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old buyer-service page → the German buyer services page"
+    },
+    {
+      "from": "/de/dienstleistungen/kundendienst/anfrage-besichtigungstour-und-auswahl-der-immobilie",
+      "to": "/de/dienstleistungen/kaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old buyer-service page → the German buyer services page"
+    },
+    {
+      "from": "/de/dienstleistungen/kundendienst/architektonische-dienstleistungen-und-studien-3d-entwürfe",
+      "to": "/de/dienstleistungen/kaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old buyer-service page → the German buyer services page"
+    },
+    {
+      "from": "/de/dienstleistungen/kundendienst/dedizierte-servicepartner-vip-concierge",
+      "to": "/de/dienstleistungen/kaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old buyer-service page → the German buyer services page"
+    },
+    {
+      "from": "/de/dienstleistungen/kundendienst/delegation-der-vermögensverwaltung",
+      "to": "/de/dienstleistungen/kaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old buyer-service page → the German buyer services page"
+    },
+    {
+      "from": "/de/dienstleistungen/kundendienst/financial-studies-and-business-plans",
+      "to": "/de/dienstleistungen/kaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old buyer-service page → the German buyer services page"
+    },
+    {
+      "from": "/de/dienstleistungen/kundendienst/gesamte-kaufabwicklung",
+      "to": "/de/dienstleistungen/kaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old buyer-service page → the German buyer services page"
+    },
+    {
+      "from": "/de/dienstleistungen/kundendienst/geschäftsbeurteilungen-rechts-und-rechnungsprüfung",
+      "to": "/de/dienstleistungen/kaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old buyer-service page → the German buyer services page"
+    },
+    {
+      "from": "/de/dienstleistungen/kundendienst/helikopter-und-lear-jet-vermietungen",
+      "to": "/de/dienstleistungen/kaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old buyer-service page → the German buyer services page"
+    },
+    {
+      "from": "/de/dienstleistungen/kundendienst/ubersetzungen-und-interpretationen",
+      "to": "/de/dienstleistungen/kaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old buyer-service page → the German buyer services page"
+    },
+    {
+      "from": "/de/dienstleistungen/kundendienst/unternehmensgrundung-und-leitung",
+      "to": "/de/dienstleistungen/kaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old buyer-service page → the German buyer services page"
+    },
+    {
+      "from": "/de/dienstleistungen/kundendienst/volle-unterstützung-für-alle-rechts-und-finanzdienstleistungen",
+      "to": "/de/dienstleistungen/kaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old buyer-service page → the German buyer services page"
+    },
+    {
+      "from": "/de/dienstleistungen/kundendienst/vollständige-hausverwaltung",
+      "to": "/de/dienstleistungen/kaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old buyer-service page → the German buyer services page"
+    },
+    {
+      "from": "/de/dienstleistungen/verkauferdienste",
+      "to": "/de/dienstleistungen/verkaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old seller-service page → the German seller services page"
+    },
+    {
+      "from": "/de/dienstleistungen/verkauferdienste/airfotos-und-airvideos",
+      "to": "/de/dienstleistungen/verkaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old seller-service page → the German seller services page"
+    },
+    {
+      "from": "/de/dienstleistungen/verkauferdienste/delegation-der-vermögensverwaltung",
+      "to": "/de/dienstleistungen/verkaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old seller-service page → the German seller services page"
+    },
+    {
+      "from": "/de/dienstleistungen/verkauferdienste/energieeffizienzzertifikat-energieinspektionen",
+      "to": "/de/dienstleistungen/verkaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old seller-service page → the German seller services page"
+    },
+    {
+      "from": "/de/dienstleistungen/verkauferdienste/fotorealistisch-und-360-ansicht",
+      "to": "/de/dienstleistungen/verkaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old seller-service page → the German seller services page"
+    },
+    {
+      "from": "/de/dienstleistungen/verkauferdienste/online-delegation-und-auswahl-von-ad-paketen",
+      "to": "/de/dienstleistungen/verkaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old seller-service page → the German seller services page"
+    },
+    {
+      "from": "/de/dienstleistungen/verkauferdienste/professionelle-fotografie-und-videos",
+      "to": "/de/dienstleistungen/verkaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old seller-service page → the German seller services page"
+    },
+    {
+      "from": "/de/dienstleistungen/verkauferdienste/werbepakete-für-die-portale",
+      "to": "/de/dienstleistungen/verkaeufer",
+      "status": 301,
+      "reason": "B4 (sites#588): old seller-service page → the German seller services page"
     },
     {
       "from": "/ro/proiecte",

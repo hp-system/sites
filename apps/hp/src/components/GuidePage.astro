@@ -57,7 +57,7 @@ const image = old?.data.image || HERO_SHOTS[0]?.url || '';
 // photo sizes 2026-11-11: the hero took the full 1920 file on every desktop; it is half the page wide
 const heroSet = /_1920w\.jpg$/.test(image) ? `${image.replace(/_1920w\.jpg$/, '_800w.jpg')} 800w, ${image} 1920w`
   : image === HERO_SHOTS[0]?.url ? cleanSrcSet(image) : image;
-const imageAlt = page.heroAlt || HERO_SHOTS[0]?.alt.en || page.h1;
+const imageAlt = page.heroAlt || (HERO_SHOTS[0] ? HERO_SHOTS[0].alt[lang] ?? HERO_SHOTS[0].alt.en : '') || page.h1;
 const kidsReg = (registry as { pages: { id: string; parent?: string; status: string; paths?: Record<string, string> }[] }).pages
   .filter((r) => r.parent === page.id && r.status === 'live' && r.paths?.[lang]);
 const kids = (await Promise.all(kidsReg.map(async (r) => {

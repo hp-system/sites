@@ -40,6 +40,7 @@ import Header from './Header.astro';
 import { prefix, t, T, type Lang } from '../lib/i18n';
 import { company } from '../lib/company';
 import { brand } from '../brand/index';
+import { safeNext as ownPath } from '../lib/safe-next';
 
 interface Props { lang: Lang; next?: string }
 const { lang, next = '/' } = Astro.props;
@@ -48,7 +49,7 @@ const co = await company();
 // 🛡️ Ο προορισμός επιστροφής δεν φεύγει ΠΟΤΕ από το site μας. Χωρίς αυτό, ένα
 //    `/login?next=https://κακό.gr` θα έστελνε τον μόλις συνδεδεμένο πελάτη — με το
 //    εισιτήριό του φρέσκο — σε ξένη σελίδα. Κλασική ανοιχτή ανακατεύθυνση.
-const safeNext = /^\/(?!\/)/.test(next) ? next : `${prefix(lang)}/`;
+const safeNext = ownPath(next, Astro.url.origin) ?? `${prefix(lang)}/`;   // same origin only (lib/safe-next)
 // Inside the sign-in popup (q05): no header. Only our own pages may frame it — set in middleware.ts.
 const embed = Astro.url.searchParams.get('embed') === '1';
 

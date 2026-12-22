@@ -47,6 +47,7 @@ import { PAGE_KEYS, TRANSLATED_SLUG, pageContent, pageExists, pageLangs, content
 import { memberOf, type Member } from '../lib/member';
 import { PUBLISHED, DEFAULT_LANG, SLUG, prefix, type Lang } from '../lib/i18n';
 import { setPageCacheHeaders } from '../lib/page-cache';
+import { safeNext } from '../lib/safe-next';
 import { facetBySlug, facetUrl, PAIRS, type Facet } from '../lib/listing';
 import gone301 from '../data/gone-301.json';
 import { allProperties, api, hasViewerSet, visitorCountry, refOf, REF_RE, type SiteProperty } from '../lib/api';
@@ -281,7 +282,7 @@ if (!isHome && !isLogin && !isPanel && !info && !pageKey && !area && !article &&
 let me: Member | null = null;
 // Already signed in and opening the login page → where they were going, or the panel (#73).
 if (isLogin && memberToken && (await memberOf(memberToken))) {
-  const to = /^\/(?!\/)/.test(nextParam) ? nextParam : `${prefix(lang)}/panel`;
+  const to = safeNext(nextParam, Astro.url.origin) ?? `${prefix(lang)}/panel`;   // same origin only, encoded (lib/safe-next)
   return Astro.redirect(to, 302);
 }
 if (isPanel) {

@@ -335,9 +335,24 @@ const guideSpec = notFound ? atPath : undefined;
 const guide = ownPage ?? (guideSpec && GUIDE_IDS.has(guideSpec.id) && guideSpec.lang === lang ? guideSpec : undefined);
 if (guide) notFound = false;
 
+// A property list with NO data (the CRM or the public DB down, or the ~2 s cold start) answers 503 + Retry-After, like
+// the property page (#88). It rendered 0 items with 200, and the «too few listings» rule then sent `noindex, follow`
+// cached for 5 min (+1 day stale) — Google dropping list pages for an outage. Checked here because a status set
+// inside ListingPage is too late (page-cache.ts). The same call as ListingPage's, so its own call hits the memory.
+// A list that is really empty (the data came, nothing matches) keeps 200 and its own noindex rule.
+const isList = !guide && !notFound && !info && !pageKey && !isPanel && !area && !article && !articleList && !isLogin && !isHome && !property;
+if (isList) {
+  const byId = (Astro.url.searchParams.get('id') ?? '').replace(/\D+/g, '');
+  try { await allProperties(memberToken, byId ? undefined : visitorCountry(Astro.request)); }
+  catch { crmDown = true; }
+}
+
 if (notFound) Astro.response.status = propertyGone ? 410 : 404;
 if (crmDown) { Astro.response.status = 503; Astro.response.headers.set('Retry-After', '120'); }
 setPageCacheHeaders(Astro.response.headers, Astro.cookies); // sites #539: page level, not in the layout
+// A 503 is never cached: the edge would serve the outage page for 5 min (+1 day stale) after the CRM is back.
+// The 410 keeps the public cache (a removed property stays removed).
+if (crmDown) Astro.response.headers.set('Cache-Control', 'no-store');
 ---
 {guide ? <GuidePage page={guide} />
   : notFound ? <NotFoundPage lang={lang} />

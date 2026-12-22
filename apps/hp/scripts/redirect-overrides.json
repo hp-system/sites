@@ -57,9 +57,9 @@
     },
     {
       "from": "/bg/добавете-своя-имот",
-      "to": null,
-      "status": "pending",
-      "reason": "D7: → P26 Add your property in Bulgarian; URL waits for Q-20261106-SS-1"
+      "to": "/bg/prodazhba",
+      "status": 301,
+      "reason": "B4 (sites#586): Add your property is folded into Sell (Sergei 2026-11-30), now in Bulgarian (was pending)"
     },
     {
       "from": "/el/υπησιευ/υπησιευ-κασκευαστευ/εγκατασταση-φωτοβολταικων-συστιματων",
@@ -585,13 +585,13 @@
     },
     {
       "from": "/bg/проекти",
-      "to": "/bg/services/developers",
+      "to": "/bg/uslugi/stroitelni-uslugi",
       "status": 301,
       "reason": "#340 (Sergei 2026-11-23): construction projects merged into construction services (one page; the address with the search history: GSC 9,453 impressions, P39 brief); «Our latest projects» removed"
     },
     {
       "from": "/bg/projects",
-      "to": "/bg/services/developers",
+      "to": "/bg/uslugi/stroitelni-uslugi",
       "status": 301,
       "reason": "#340 (Sergei 2026-11-23): construction projects merged into construction services (one page; the address with the search history: GSC 9,453 impressions, P39 brief); «Our latest projects» removed"
     },
@@ -672,6 +672,78 @@
       "to": "/bg/Имоти",
       "status": 301,
       "reason": "D-20261221-SS-1 §5.3 (audit S11): an old property-search page goes to the same-language list (Greece hub in de), not to a home page (soft 404)"
+    },
+    {
+      "from": "/bg/sell",
+      "to": "/bg/prodazhba",
+      "status": 301,
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/bg/contact",
+      "to": "/bg/kontakti",
+      "status": 301,
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/bg/services",
+      "to": "/bg/uslugi",
+      "status": 301,
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/bg/services/buyers",
+      "to": "/bg/uslugi/za-kupuvachi",
+      "status": 301,
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/bg/services/owners",
+      "to": "/bg/uslugi/za-prodavachi",
+      "status": 301,
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/bg/services/investors",
+      "to": "/bg/uslugi/za-investitori",
+      "status": 301,
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/bg/services/developers",
+      "to": "/bg/uslugi/stroitelni-uslugi",
+      "status": 301,
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/bg/partners",
+      "to": "/bg/partnyori",
+      "status": 301,
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+    },
+    {
+      "from": "/bg/защо-да-се-регистрирате",
+      "to": "/bg/zashto-da-se-registrirate",
+      "status": 301,
+      "reason": "B4 (sites#586): the Bulgarian «Why register» page exists (was → home)"
+    },
+    {
+      "from": "/bg/защо-да-се-регистрирате/купувач",
+      "to": "/bg/zashto-da-se-registrirate",
+      "status": 301,
+      "reason": "B4 (sites#586): the buyer part is on the Bulgarian «Why register» page (was → home)"
+    },
+    {
+      "from": "/bg/защо-да-се-регистрирате/собственик",
+      "to": "/bg/zashto-da-se-registrirate",
+      "status": 301,
+      "reason": "B4 (sites#586): the owner part is on the Bulgarian «Why register» page (was → home)"
+    },
+    {
+      "from": "/bg/услуги/buyer-services/цялостно-управление-на-недвижими-имоти",
+      "to": "/bg/uslugi/za-kupuvachi/upravlenie-na-imoti",
+      "status": 301,
+      "reason": "B4 (sites#586): the Bulgarian property management page exists (was → the buyer services fallback)"
     },
     {
       "from": "/sr/nekretnine-u-grckoj",

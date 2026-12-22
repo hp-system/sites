@@ -47,6 +47,20 @@
   .k-gild { transition: color .9s ease-in-out; }
   .k-gild:hover, .k-gild:focus-visible { --gilda: 315deg; }
 }
+/* #626 phones: for the length of a lap only, the same edge drawn once and turned on the compositor (lib/gild-touch.ts
+   builds the layer only on phones and without reduced motion). <hp-gld> = the border box cut to its 1 px ring;
+   <hp-gsq> = the square of the gradient, turned by rotate() — 0→360deg is the --gilda 315→675 lap. */
+@media (max-width: 759px) {
+  hp-gld {
+    position: absolute; display: block; box-sizing: border-box; pointer-events: none; container-type: size;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  hp-gsq {
+    position: absolute; display: block; width: 150cqmax; height: 150cqmax;
+    left: calc(50% - 75cqmax); top: calc(50% - 75cqmax);
+  }
+}
 
 /* ── Carousel dashes (home rows #101): short square marks, the current one long; the change slides;
    hovering the group makes them taller. Each dash has a 24 px target (touch). ─────────────────────── */

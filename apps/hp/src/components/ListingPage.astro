@@ -441,12 +441,21 @@ const tilePhoto = (() => {
       the breadcrumb and the H1 on it. On phones this box is just George's column. */}
   {/* Sergei 2026-11-30: the top is the home's light wall with the sun through shutters, so home → list reads as one move */}
   <div class="ltop ltop--winter ltop--night" data-lswap="top">
-  <video class="ltop__night" src="/media/hero/wall-shutters.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+  {/* #594: the video is shown only from 1024 px (`.ltop__night` is display:none below), but with a src in the HTML
+      phones downloaded its 235 KB too, competing with the first card photos (LCP). It gets its src only on desktop. */}
+  <video class="ltop__night" data-src="/media/hero/wall-shutters.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
   <script is:inline>
     (function () {
       var v = document.currentScript && document.currentScript.previousElementSibling; if (!v) return;
       if ((navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
-      var t = Number(document.documentElement.dataset.lfVt); if (t > 0) { try { v.currentTime = t; } catch (e) {} }
+      var desk = matchMedia('(min-width: 1024px)');
+      var load = function () {
+        if (v.getAttribute('src') || !desk.matches) return;
+        v.src = v.dataset.src;
+        var t = Number(document.documentElement.dataset.lfVt); if (t > 0) { try { v.currentTime = t; } catch (e) {} }
+      };
+      load();
+      if (!v.getAttribute('src') && desk.addEventListener) desk.addEventListener('change', load);
     })();
   </script>
   <div class="wrap ltop__in">
@@ -1924,6 +1933,12 @@ const tilePhoto = (() => {
     for (const k of ['top', 'bar', 'list', 'spec']) {
       const a = document.querySelector(`[data-lswap="${k}"]`), b = doc.querySelector(`[data-lswap="${k}"]`);
       if (a && b) a.replaceWith(document.importNode(b, true));
+    }
+    // #594: the new top's video has only data-src (its inline script does not run in a swap): load it as before, desktop only
+    const nv = document.querySelector<HTMLVideoElement>('[data-lswap="top"] video.ltop__night[data-src]:not([src])');
+    if (nv && matchMedia('(min-width: 1024px)').matches) {
+      if ((navigator as any).connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) nv.removeAttribute('autoplay');
+      nv.src = nv.dataset.src!;
     }
     document.dispatchEvent(new Event('hp:swap'));   // the spec posts, side menu and FAQ start on the new parts (#193)
     // the language links follow the page (a «More filters» search can change the path)

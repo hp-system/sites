@@ -1,7 +1,7 @@
 // sites#488 (D-20261207-SS-2 point 3): the site keeps showing its last guest sets when the public DB is down —
 // from memory while it runs, from the copy on disk after a restart — and goes back to the database when it returns.
 // Needs Docker and openssl on the machine (a throw-away postgres:17-alpine with TLS on 127.0.0.1:55432) and the BUILT
-// site (`pnpm build`). Not in `pnpm test` (CI has no Docker here); run by hand from apps/hp:
+// site (`pnpm build`). Not in `pnpm test` (it needs Docker); CI runs it as its own step (S8, sites#606). From apps/hp:
 //   node scripts/test-last-data.mjs
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, copyFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { startStub } from './stub-api.mjs';
 
-const PG = 'hp-test-lastdata-pg', PGPORT = 55432, PORT = 4344, SITE = `http://127.0.0.1:${PORT}`;
+const PG = 'hp-test-lastdata-pg', PGPORT = 55432, PORT = Number(process.env.HP_TEST_SITE_PORT || 4344), SITE = `http://127.0.0.1:${PORT}`;
 const dir = mkdtempSync(join(tmpdir(), 'hp-last-'));
 const LAST = join(dir, 'last', 'sets.json');
 const sh = (cmd, args, o = {}) => execFileSync(cmd, args, { stdio: ['pipe', 'pipe', 'pipe'], ...o }).toString();
@@ -34,7 +34,7 @@ const pgReady = async () => {
 };
 const psql = (sql) => sh('docker', ['exec', '-i', PG, 'psql', '-q', '-U', 'postgres', '-d', 'pubdb', '-v', 'ON_ERROR_STOP=1'], { input: sql });
 
-const stub = await startStub({ port: 4345, n: 30, variety: true });
+const stub = await startStub({ port: Number(process.env.HP_TEST_STUB_PORT || 4345), n: 30, variety: true });
 let site;
 const startSite = async () => {
   site = spawn(process.execPath, ['dist/server/entry.mjs'], {

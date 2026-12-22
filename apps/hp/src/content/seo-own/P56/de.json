@@ -1,0 +1,89 @@
+{
+  "id": "P56",
+  "lang": "de",
+  "buildOrder": "",
+  "priority": "",
+  "name": "Contact",
+  "pageType": "contact",
+  "path": "/de/kontakt",
+  "keyword": "Halkidiki Properties Kontakt",
+  "titleFocus": "Anrufen, schreiben oder vorbeikommen — ein Berater in Ihrer Sprache",
+  "title": "Kontakt zu unseren Immobilienmaklern",
+  "meta": "Kontakt zu Halkidiki Properties per Telefon, E-Mail oder Nachricht. Wir begleiten Sie beim Kauf oder Verkauf einer Immobilie auf Chalkidiki.",
+  "h1": "Kontakt zu Halkidiki Properties",
+  "h2": [
+    "So erreichen Sie uns",
+    "Besuchen Sie unser Büro",
+    "Was Sie uns schicken sollten"
+  ],
+  "faqQuestions": [
+    "Welche Sprachen sprechen Sie?",
+    "Wann kann ich Sie anrufen?",
+    "Wie schnell antworten Sie?",
+    "Wo ist Ihr Büro?",
+    "Kann ich mit Ihnen sprechen, ohne nach Griechenland zu kommen?"
+  ],
+  "faq": [
+    {
+      "q": "Welche Sprachen sprechen Sie?",
+      "a": "Griechisch, Englisch, Deutsch, Russisch, Bulgarisch und Serbisch. Schreiben oder rufen Sie in Ihrer Sprache an, und ein Berater, der sie spricht, antwortet Ihnen."
+    },
+    {
+      "q": "Wann kann ich Sie anrufen?",
+      "a": "Montag bis Freitag von 09:30 bis 19:00 Uhr und Samstag von 10:00 bis 14:00 Uhr, griechischer Zeit. E-Mails sowie Nachrichten über WhatsApp und Viber sind jederzeit willkommen."
+    },
+    {
+      "q": "Wie schnell antworten Sie?",
+      "a": "Wir antworten an Werktagen innerhalb von zwei Stunden."
+    },
+    {
+      "q": "Wo ist Ihr Büro?",
+      "a": "In Neo Rysio, neben dem Flughafen Thessaloniki «Makedonia», auf dem Weg zu den Halbinseln von Chalkidiki. Sagen Sie uns, wann Sie kommen möchten, damit der passende Berater für Sie da ist."
+    },
+    {
+      "q": "Kann ich mit Ihnen sprechen, ohne nach Griechenland zu kommen?",
+      "a": "Ja. Buchen Sie einen Online-Termin und sehen Sie die Immobilien live per Videoanruf, oder bitten Sie um einen Rückruf."
+    }
+  ],
+  "intro": "<p>Wir begleiten Sie gerne bei jedem Schritt, ob Sie eine Immobilie kaufen oder verkaufen möchten oder einen Immobilienberater auf Chalkidiki suchen.</p>",
+  "body": "<h2>So erreichen Sie uns</h2><p>Rufen Sie unser Büro während der Öffnungszeiten unter der oben angegebenen Telefonnummer an, von Montag bis Freitag von 09:30 bis 19:00 Uhr und am Samstag von 10:00 bis 14:00 Uhr, oder schreiben Sie uns jederzeit eine E-Mail. Wenn Sie lieber eine Nachricht schicken, schreiben Sie uns über WhatsApp oder Viber: Ein Berater antwortet Ihnen in Ihrer Sprache — wir sprechen Griechisch, Englisch, Deutsch, Russisch, Bulgarisch und Serbisch.</p><h2>Besuchen Sie unser Büro</h2><p>Unser Büro liegt in Neo Rysio, neben dem Flughafen Thessaloniki „Makedonia“, auf dem Weg zu den Halbinseln von Chalkidiki. Alle Leistungen rund um eine Immobilie finden Sie an einem Ort: die Verkaufsberater, unsere rechtliche und steuerliche Unterstützung sowie die Abteilung für Ingenieurwesen und Architektur. Über den Kartenlink oben finden Sie die Wegbeschreibung; sagen Sie uns, wann Sie kommen möchten, damit der passende Berater für Sie da ist.</p><h2>Was Sie uns schicken sollten</h2><p>Je mehr wir wissen, desto schneller können wir helfen:</p><ul><li><strong>Kaufen:</strong> die Gegend, die Ihnen gefällt (<a href=\"/de/immobilien/kassandra\">Kassandra</a>, <a href=\"/de/immobilien/sithonia\">Sithonia</a>, <a href=\"/de/immobilien/aristotelis\">Aristotelis</a>, <a href=\"/de/immobilien/nea-propontida\">Nea Propontida</a>), die Art der Immobilie, Ihr Budget und wann Sie kaufen möchten. Sie können sich auch zuerst <a href=\"/de/immobilien\">alle Immobilien zum Verkauf</a> ansehen.</li><li><strong>Verkaufen:</strong> die Lage Ihrer Immobilie, ihre Größe und ein paar Fotos. Lesen Sie, wie wir <a href=\"/de/verkaufen\">Ihre Immobilie verkaufen</a> und weltweit bewerben.</li><li><strong>Bauen oder Renovieren:</strong> was Sie vorhaben und wo. Sehen Sie sich unsere <a href=\"/de/dienstleistungen/bauleistungen\">Bauleistungen</a> an.</li></ul><p>Ein Berater antwortet mit einer Auswahl oder den nächsten Schritten und kann eine Besichtigung vor Ort oder per Videoanruf vereinbaren.</p>",
+  "listingFilter": "",
+  "indexing": "index",
+  "canonical": "/de/kontakt",
+  "hreflang": [
+    "de"
+  ],
+  "schema": [
+    "ContactPage",
+    "BreadcrumbList",
+    "FAQPage"
+  ],
+  "breadcrumb": [
+    "Startseite",
+    "Unternehmen",
+    "Kontakt"
+  ],
+  "heroAlt": "",
+  "galleryAltPattern": "",
+  "ogTitle": "Kontakt zu Halkidiki Properties — Berater in Ihrer Sprache",
+  "anchor": "Kontakt",
+  "anchorVariants": [],
+  "linksOut": [],
+  "linkedFrom": [
+    "footer",
+    "menu Contact",
+    "P57 Online meeting"
+  ],
+  "cta": "",
+  "ctaHref": "",
+  "oldUrls": [],
+  "words": 269,
+  "editorialLine": "Aktualisiert im Dezember 2026",
+  "lawyerCheck": "No legal lines. Facts from the page itself and the site (hours, languages, office; «we reply within 2 hours on business days» is the property page's form note).",
+  "source": "B4 translation of P56/en.json (sites#588)",
+  "photoThemes": [],
+  "standout": [],
+  "postPhotos": [],
+  "questionMarks": [],
+  "review": "translated by us 2026-12-22, native review pending"
+}

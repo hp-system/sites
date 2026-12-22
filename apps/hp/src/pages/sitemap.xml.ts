@@ -25,12 +25,13 @@ import type { APIRoute } from 'astro';
 import { hreflangs, hreflangsBy, propertyUrl, type Lang } from '../lib/i18n';
 import { allProperties, refOf } from '../lib/api';
 import { facetUrl, FACETS, PAIRS, matches, minLive, type Query } from '../lib/listing';
-import { PAGE_KEYS, pageExists, pageLangs, contentUrl } from '../lib/pages';
+import { PAGE_KEYS, pageExists, pageLangs, contentUrl, TAKEN_OVER } from '../lib/pages';
 import { isProd, ORIGIN, BUILD_DAY } from '../lib/seo';
 import { AREA_PAGES, areaPath } from '../content/areas/en';
 import { CATEGORIES, allArticles, articleUrl, categoryUrl, inCategory } from '../lib/articles';
 import { allInfoPages, infoLastmod } from '../lib/infopages';
 import { servedSpecGroups } from '../lib/seo-pages';
+import { sitemapProperties } from '../lib/sitemap-last';
 
 export const prerender = false;
 
@@ -83,7 +84,7 @@ async function contentPages(): Promise<Page[]> {
   // same-path pages contact/sell/services): the cluster keeps its English member, and that
   // info page is not listed a second time on its own.
   // #262: the Greek info page at George's Greek URL is the Greek member of that cluster too (contentUrl(k, 'el'))
-  const covered = new Set(keys.flatMap((k) => (['en', 'el', 'ru'] as Lang[]).map((l) => contentUrl(k, l))));   // #265: + Russian
+  const covered = new Set(keys.flatMap((k) => (Object.keys(TAKEN_OVER) as Lang[]).map((l) => contentUrl(k, l))));   // #265: + Russian; B4: every language with own info pages
   const old: Page[] = keys.map((k) => ({ pathFor: (l: Lang) => contentUrl(k, l), langs: pageLangs(k), lastmod: BUILD_DAY }));
   // #94: translations of one info page (same `key`) are one entry with their alternates.
   const own: Page[] = [];
@@ -127,20 +128,15 @@ async function articlePages(): Promise<Page[]> {
  *    ελάττωμα που περιγράφει η κορυφή αυτού του αρχείου: η Google μαθαίνει να μην την
  *    εμπιστεύεται και σταματά να ξαναπερνά όταν αλλάζει κάτι στ' αλήθεια.
  */
-async function propertyPages(): Promise<Page[]> {
-  try {
-    const items = await allProperties();
-    return items.map((it) => {
-      const id = refOf(it);
-      const upd = it.updatedAt ?? it.createdAt ?? '';
-      const day = /^\d{4}-\d{2}-\d{2}/.test(upd) ? upd.slice(0, 10) : BUILD_DAY;
-      return { pathFor: (l: Lang) => propertyUrl(l, id), lastmod: day };
-    });
-  } catch {
-    // Το API κάτω ⇒ sitemap ΧΩΡΙΣ ακίνητα, όχι sitemap με σφάλμα. Οι στατικές
-    // σελίδες είναι πάντα σωστές· η επόμενη ανάκτηση θα τις ξαναφέρει.
-    return [];
-  }
+async function propertyPages(): Promise<{ pages: Page[]; live: boolean } | null> {
+  // B3 (sites#578): a failed or cold pull no longer empties this part — the last good list is used
+  // (memory, then the file on the volume); with none, null, and the route answers 503.
+  const got = await sitemapProperties(async () => (await allProperties()).map((it) => {
+    const upd = it.updatedAt ?? it.createdAt ?? '';
+    return { ref: refOf(it), lastmod: /^\d{4}-\d{2}-\d{2}/.test(upd) ? upd.slice(0, 10) : BUILD_DAY };
+  }));
+  if (!got) return null;
+  return { pages: got.items.map((p) => ({ pathFor: (l: Lang) => propertyUrl(l, p.ref), lastmod: p.lastmod })), live: got.source === 'live' };
 }
 
 /** Τα URL περιέχουν ελληνικά/κυριλλικά slugs — χωρίς αυτό βγαίνει άκυρο XML. */
@@ -193,8 +189,10 @@ async function liveFacets(pages: Page[]): Promise<Page[]> {
  * that no other list has. SEO crawl 2026-11-11: /en/buying-property-in-greece and /en/property-in-greece
  * are linked from every page and answered 200 + index, but were not here (34 URLs in 9 languages).
  */
-async function allPages(): Promise<Page[]> {
-  const pages = [...(await liveFacets(PAGES)), ...(await contentPages()), ...(await articlePages()), ...(await propertyPages())].filter(stays);
+async function allPages(): Promise<{ pages: Page[]; live: boolean } | null> {
+  const props = await propertyPages();
+  if (!props) return null;
+  const pages = [...(await liveFacets(PAGES)), ...(await contentPages()), ...(await articlePages()), ...props.pages].filter(stays);
   const have = new Set<string>();
   for (const p of pages) for (const a of p.pathFor ? hreflangsBy(p.pathFor, p.langs) : hreflangs(p.path ?? '/')) have.add(decodeURI(a.href));
   for (const g of servedSpecGroups()) {
@@ -202,23 +200,33 @@ async function allPages(): Promise<Page[]> {
     const page: Page = { pathFor: (l: Lang) => g.at.get(l) ?? [...g.at.values()][0], langs: [...g.at.keys()], lastmod: BUILD_DAY };
     if (stays(page)) pages.push(page);
   }
-  return pages;
+  return { pages, live: props.live };
 }
 
 export const GET: APIRoute = async ({ request, url }) => {
   // Σε προεπισκόπηση δεν υπάρχει sitemap — όχι κρυμμένο, ανύπαρκτο.
   if (!isProd(request, url)) return new Response(null, { status: 404 });
 
+  const all = await allPages();
+  // B3: no property list at all (CRM down since start, no last good copy) — never a 200 with 0 properties,
+  // and never cacheable (Cloudflare would keep it); a crawler retries after Retry-After.
+  if (!all) {
+    return new Response('The sitemap is temporarily unavailable.\n', {
+      status: 503,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'Retry-After': '120' },
+    });
+  }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${(await allPages()).map(urlBlock).join('\n')}
+${all.pages.map(urlBlock).join('\n')}
 </urlset>
 `;
 
   return new Response(xml, {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400',
+      // the last good copy (CRM down) is kept at the edge 5 min only, so the live list returns soon after the CRM
+      'Cache-Control': all.live ? 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400' : 'public, max-age=0, s-maxage=300',
     },
   });
 };

@@ -9,7 +9,7 @@ import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import SpecText from './SpecText.astro';
-import { specOf, specTitle, crumbPath, type SpecPage } from '../lib/seo-pages';
+import { specOf, specTitle, crumbPath, editorialDate, type SpecPage } from '../lib/seo-pages';
 import { prefix, t, type Lang } from '../lib/i18n';
 import { brand } from '../brand/index';
 import InfoForm from './InfoForm.astro';
@@ -19,7 +19,7 @@ import { cleanSrcSet, clean, cleanSrcSetSmall, altOf, type Photo } from '../lib/
 import { COLL_PHOTO, photoOf, tilePhoto } from '../lib/tile-photos';
 import { tileGradeFor } from '../lib/tile-grade';
 import { pickCover } from '../lib/area-tiles';
-import { privacyPath } from '../lib/legal';
+import { privacyPath, termsPath } from '../lib/legal';
 import registry from '../data/page-registry.json';
 import SpecPosts from './SpecPosts.astro';
 import PageBlocks from './PageBlocks.astro';
@@ -57,7 +57,7 @@ const image = old?.data.image || HERO_SHOTS[0]?.url || '';
 // photo sizes 2026-11-11: the hero took the full 1920 file on every desktop; it is half the page wide
 const heroSet = /_1920w\.jpg$/.test(image) ? `${image.replace(/_1920w\.jpg$/, '_800w.jpg')} 800w, ${image} 1920w`
   : image === HERO_SHOTS[0]?.url ? cleanSrcSet(image) : image;
-const imageAlt = page.heroAlt || HERO_SHOTS[0]?.alt.en || page.h1;
+const imageAlt = page.heroAlt || (HERO_SHOTS[0] ? HERO_SHOTS[0].alt[lang] ?? HERO_SHOTS[0].alt.en : '') || page.h1;
 const kidsReg = (registry as { pages: { id: string; parent?: string; status: string; paths?: Record<string, string> }[] }).pages
   .filter((r) => r.parent === page.id && r.status === 'live' && r.paths?.[lang]);
 const kids = (await Promise.all(kidsReg.map(async (r) => {
@@ -152,9 +152,11 @@ const stepH: [string, string] = stepSrc
 const postsPage = stepSrc ? { ...page, body: page.body.replace(stepSrc.cut, '') } : page;
 const crumbs = page.breadcrumb.map((name, i, a) => ({ name, url: i === 0 ? (prefix(lang) || '/') : i === a.length - 1 ? page.path : crumbPath(name, lang) }));
 
+// sites #576: George's «Updated …» line, machine-readable (text unchanged)
+const edDate = page.editorialLine ? editorialDate(page.editorialLine) : undefined;
 const jsonLd: unknown[] = [
   ...(page.schema.includes('CollectionPage') ? [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: page.h1, url: abs(page.path), inLanguage: lang }] : []),
-  { '@context': 'https://schema.org', '@type': 'Article', headline: page.h1, inLanguage: lang, url: abs(page.path),
+  { '@context': 'https://schema.org', '@type': 'Article', headline: page.h1, inLanguage: lang, url: abs(page.path), ...(edDate ? { dateModified: edDate.iso } : {}),
     author: { '@type': 'Organization', name: brand.name, url: siteRoot }, publisher: { '@type': 'Organization', name: brand.name } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(c.url ? { item: abs(c.url) } : {}) })) },
@@ -164,7 +166,7 @@ const jsonLd: unknown[] = [
 // D-20261221-SS-1 §5.6: the English guide lists its articles (articles exist in English only)
 const guideArticles = lang === 'en' ? await articlesOfGuide(page.id, 8) : [];
 ---
-<Base lang={lang} title={specTitle(page.title, brand.name)} description={page.meta} pathFor={pathFor} langs={own}
+<Base font400 lang={lang} title={specTitle(page.title, brand.name)} description={page.meta} pathFor={pathFor} langs={own}
       ogTitle={page.ogTitle} jsonLd={jsonLd} ogImage={image ? (image.startsWith('/') ? siteRoot + image : image) : undefined} ogImageAlt={imageAlt}>
   <Header lang={lang} solid pathFor={pathFor} />
   <main id="main" class:list={['gp', lux && 'gp--lux']}>
@@ -178,7 +180,7 @@ const guideArticles = lang === 'en' ? await articlesOfGuide(page.id, 8) : [];
         {luxH1 ? <h1 class="t-display gp__h1 gp__h1--split"><span class="gp__h1k">{luxH1[0]}</span><span class="sr-only">: </span><span class="gp__h1m">{luxH1[1]}</span></h1>
                : guideH1 ? <h1 class="t-display gp__h1 gp__h1--two">{guideH1[0]}:{' '}<br />{guideH1[1]}</h1>
                : <h1 class="t-display gp__h1">{page.h1}</h1>}
-        {page.editorialLine && <p class="gp__ed">{page.editorialLine}</p>}
+        {page.editorialLine && <p class="gp__ed">{edDate ? <><time datetime={edDate.iso}>{edDate.text}</time>{edDate.rest ? ' ' + edDate.rest : ''}</> : page.editorialLine}</p>}
         <SpecText page={page} part="intro" lang={lang} />
         {/* existing event names only (B-11, lib/track.ts): the club page is a sign-in call, the sell pages a seller call */}
         {cta && <p class="gp__cta"><a class:list={['k-act', cta.gild && 'k-gild', lux && 'k-gild--dk']} href={cta.href} data-ev={cta.ev === 'register:info' ? 'register:info' : 'content:sell'}>{cta.text}</a></p>}
@@ -266,7 +268,7 @@ const guideArticles = lang === 'en' ? await articlesOfGuide(page.id, 8) : [];
     )}
     {form && (
       <section class="wrap gp__form" id="gp-form">
-        <InfoForm source={form.source} title={form.title || undefined} message={form.message} terms="/en/terms-of-services" privacy={privacyPath(lang)} />
+        <InfoForm source={form.source} title={form.title || undefined} message={form.message} terms={termsPath(lang)} privacy={privacyPath(lang)} />
       </section>
     )}
     {/* #275: the areas block moved above the text (PageBlocks) */}

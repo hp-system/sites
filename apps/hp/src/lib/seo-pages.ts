@@ -171,3 +171,31 @@ export function isListLink(href: string): boolean {
   const n = Number((specByPath(path)?.id ?? '').slice(1));
   return n === 2 || (n >= 4 && n <= 18) || n === 58 || /\/property-for-sale\//.test(path);
 }
+
+// ── «Updated <month> <year>» in George's editorialLine → ISO month (sites #576) ─────────────────────────
+// The line stays verbatim; only its date part is marked up (<time>) and given to the Article as dateModified.
+// Month stems per language, January…December; matched case-insensitively at a word start.
+const MONTHS: string[][] = [
+  ['jan', 'януар', 'ιαν', 'ינואר', 'ian', 'ocak', 'январ', 'јан'],
+  ['feb', 'феб', 'φεβ', 'פברואר', 'şubat', 'феврал'],
+  ['mar', 'март', 'μάρτ', 'μαρτ', 'מרץ', 'mart'],
+  ['apr', 'април', 'απρ', 'אפריל', 'nisan', 'апрел'],
+  ['mai', 'may', 'maj', 'май', 'μάι', 'μαΐ', 'μαι', 'מאי', 'mayıs'],
+  ['jun', 'юни', 'ιούν', 'ιουν', 'יוני', 'iun', 'haziran', 'июн'],
+  ['jul', 'юли', 'ιούλ', 'ιουλ', 'יולי', 'iul', 'temmuz', 'июл'],
+  ['aug', 'avg', 'август', 'αύγ', 'αυγ', 'אוגוסט', 'ağustos'],
+  ['sep', 'септ', 'σεπ', 'ספטמבר', 'eylül', 'сентябр'],
+  ['oct', 'okt', 'окт', 'οκτ', 'אוקטובר', 'ekim'],
+  ['nov', 'ноем', 'νοέ', 'νοε', 'נובמבר', 'noi', 'kasım', 'ноябр'],
+  ['dec', 'dez', 'дек', 'δεκ', 'דצמבר', 'aralık', 'декабр'],
+];
+/** The date part of an editorial line (before «·») and its ISO month, or undefined when no month and year are found. */
+export function editorialDate(line: string): { text: string; rest: string; iso: string } | undefined {
+  const [text, ...more] = line.split('·');
+  const year = text.match(/\b(20\d\d)\b/)?.[1];
+  if (!year) return undefined;
+  const words = text.toLocaleLowerCase().split(/[\s:,.()]+/).map((w) => w.replace(/^ב/, ''));
+  const m = MONTHS.findIndex((stems) => words.some((w) => stems.some((s) => w.startsWith(s))));
+  if (m < 0) return undefined;
+  return { text: text.trim(), rest: more.length ? '·' + more.join('·') : '', iso: `${year}-${String(m + 1).padStart(2, '0')}` };
+}

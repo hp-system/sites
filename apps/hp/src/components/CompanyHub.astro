@@ -21,6 +21,7 @@ import LogoMarquee from './LogoMarquee.astro';
 import { brand } from '../brand/index';
 import { findInfoPage, allInfoPages, type InfoPage } from '../lib/infopages';
 import { prefix, t, type Lang } from '../lib/i18n';
+import { altIn } from '../lib/alt-l10n';
 
 interface Props { lang: Lang; page: InfoPage; contact: string }
 const { lang, page, contact } = Astro.props;
@@ -38,7 +39,8 @@ const careersPg = await sub('careers');
 
 // Markdown → plain text (links keep their words, emphasis marks go).
 const plain = (s: string) => s.replace(/<!--[\s\S]*?-->/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*|__/g, '').replace(/\s+/g, ' ').trim();
-const sentences = (s: string) => s.split(/(?<=[.!?])\s+(?=[A-ZΑ-ΩА-Я"«“])/);
+// a new sentence starts with a capital, or (Hebrew has no capitals: sites#609) with a Hebrew letter
+const sentences = (s: string) => s.split(/(?<=[.!?])\s+(?=[A-ZΑ-ΩА-Я"«“\u05D0-\u05EA])/);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const linkTo = (href: string) => d.related.find((r) => r.href === href)?.label;
 
@@ -82,6 +84,8 @@ const ERA_ALT_RU = ['Покупатель смотрит объект на пр�
   `Офис ${brand.name}, история с 2007 года`, 'Villa Natalia в Ситонии на закате: гостиная и бассейн',
   'Сеть профилей покупателей: технология подбирает объекты под покупателей'];
 if (lang === 'ru') ERA_IMG.forEach((x, i) => { x.alt = ERA_ALT_RU[i] ?? x.alt; });
+// B4: the other languages from src/content/info-alts/<lang>.json (English alt → alt)
+if (!['en', 'el', 'ru'].includes(lang)) ERA_IMG.forEach((x) => { x.alt = altIn({ en: x.alt }, lang); });
 const sBody = storyPg?.body ?? '';
 const eras = [...sBody.matchAll(/^##\s+(.+)\n+([\s\S]*?)(?=\n##\s|(?![\s\S]))/gm)].map((m, i) => {
   const [y, k = ''] = m[1].split(/:\s*/);

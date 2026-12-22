@@ -1,0 +1,91 @@
+{
+  "id": "P56",
+  "lang": "sr",
+  "buildOrder": "",
+  "priority": "",
+  "name": "Contact",
+  "pageType": "contact",
+  "path": "/sr/kontakt",
+  "keyword": "kontakt Halkidiki Properties",
+  "titleFocus": "Pozovite, pišite ili dođite — savetnik na vašem jeziku",
+  "title": "Kontaktirajte naše agente za nekretnine",
+  "meta": "Kontaktirajte Halkidiki Properties: pozovite nas, pišite nam ili pošaljite poruku. Vodimo vas pri kupovini ili prodaji nekretnine na Halkidikiju.",
+  "h1": "Kontaktirajte Halkidiki Properties",
+  "h2": [
+    "Kako da nas kontaktirate",
+    "Posetite našu kancelariju",
+    "Šta da nam pošaljete"
+  ],
+  "faqQuestions": [
+    "Koje jezike govorite?",
+    "Kada mogu da vas pozovem?",
+    "Koliko brzo odgovarate?",
+    "Gde je vaša kancelarija?",
+    "Mogu li da razgovaram sa vama bez dolaska u Grčku?"
+  ],
+  "faq": [
+    {
+      "q": "Koje jezike govorite?",
+      "a": "Grčki, engleski, nemački, ruski, bugarski i srpski. Pišite ili pozovite na svom jeziku i odgovoriće vam savetnik koji ga govori."
+    },
+    {
+      "q": "Kada mogu da vas pozovem?",
+      "a": "Od ponedeljka do petka od 09:30 do 19:00 i subotom od 10:00 do 14:00, po grčkom vremenu. Poruke e-poštom, preko WhatsAppa i Vibera možete da šaljete u bilo koje doba."
+    },
+    {
+      "q": "Koliko brzo odgovarate?",
+      "a": "Odgovaramo u roku od dva sata radnim danima."
+    },
+    {
+      "q": "Gde je vaša kancelarija?",
+      "a": "U mestu Neo Risio, pored solunskog aerodroma „Makedonija“, na putu ka poluostrvima Halkidikija. Javite nam kada planirate da dođete, da bi vas čekao pravi savetnik."
+    },
+    {
+      "q": "Mogu li da razgovaram sa vama bez dolaska u Grčku?",
+      "a": "Da. Zakažite onlajn sastanak i pogledajte nekretnine uživo video-pozivom ili zatražite telefonski poziv."
+    }
+  ],
+  "intro": "<p>Spremni smo da vas vodimo kroz svaki postupak, bilo da vas zanima kupovina ili prodaja nekretnine, ili tražite savetnika za nekretnine na Halkidikiju.</p>",
+  "body": "<h2>Kako da nas kontaktirate</h2><p>Pozovite našu kancelariju na gornji broj telefona u radno vreme, od ponedeljka do petka od 09:30 do 19:00 i subotom od 10:00 do 14:00, ili nam pošaljite e-poruku u bilo koje doba. Ako vam više odgovara poruka, pišite nam na WhatsApp ili Viber: savetnik vam odgovara na vašem jeziku — govorimo grčki, engleski, nemački, ruski, bugarski i srpski.</p><h2>Posetite našu kancelariju</h2><p>Naša kancelarija je u mestu Neo Risio, pored solunskog aerodroma „Makedonija“, na putu ka poluostrvima Halkidikija. Sve usluge oko nekretnine su na jednom mestu: savetnici za prodaju, naša pravna i računovodstvena podrška i odeljenje za inženjering i arhitekturu. Uputstva za dolazak dobićete preko gornjeg linka ka mapi, a javite nam kada planirate da dođete, da bi vas čekao pravi savetnik.</p><h2>Šta da nam pošaljete</h2><p>Što više znamo, brže možemo da pomognemo:</p><ul><li><strong>Kupovina:</strong> oblast koja vam se dopada (<a href=\"/sr/nekretnina/kasandra\">Kasandra</a>, <a href=\"/sr/nekretnina/sitonija\">Sitonija</a>, <a href=\"/sr/nekretnina/aristotelis\">Aristotelis</a>, <a href=\"/sr/nekretnina/nea-propontida\">Nea Propontida</a>), vrsta nekretnine, vaš budžet i kada biste želeli da kupite. Možete prvo da pregledate i <a href=\"/sr/nekretnina\">sve nekretnine na prodaju</a>.</li><li><strong>Prodaja:</strong> lokacija nekretnine, njena površina i nekoliko fotografija. Pročitajte kako <a href=\"/sr/prodati\">prodajemo vašu nekretninu</a> i oglašavamo je širom sveta.</li><li><strong>Gradnja ili renoviranje:</strong> šta imate na umu i gde. Pogledajte naše <a href=\"/sr/usluge/gradevinske-usluge\">građevinske usluge</a>.</li></ul><p>Savetnik vam odgovara sa užim izborom ili sledećim koracima i može da organizuje razgledanje uživo ili video-pozivom.</p>",
+  "listingFilter": "",
+  "indexing": "index",
+  "canonical": "/sr/kontakt",
+  "hreflang": [
+    "sr"
+  ],
+  "schema": [
+    "ContactPage",
+    "BreadcrumbList",
+    "FAQPage"
+  ],
+  "breadcrumb": [
+    "Početna",
+    "Kompanija",
+    "Kontakt"
+  ],
+  "heroAlt": "",
+  "galleryAltPattern": "",
+  "ogTitle": "Kontaktirajte Halkidiki Properties — savetnici na vašem jeziku",
+  "anchor": "kontaktirajte nas",
+  "anchorVariants": [],
+  "linksOut": [],
+  "linkedFrom": [
+    "footer",
+    "menu Contact",
+    "P57 Online meeting"
+  ],
+  "cta": "",
+  "ctaHref": "",
+  "oldUrls": [
+    "/en/contact"
+  ],
+  "words": 244,
+  "editorialLine": "Ažurirano: decembar 2026",
+  "lawyerCheck": "No legal lines. Facts from the page itself and the site (hours, languages, office; «we reply within 2 hours on business days» is the property page's form note).",
+  "source": "B4 translation of P56/en.json (sites#587)",
+  "photoThemes": [],
+  "standout": [],
+  "postPhotos": [],
+  "questionMarks": [],
+  "review": "translated by us 2026-12-22, native review pending"
+}

@@ -30,7 +30,12 @@ function start() {
   });
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
-else start();
+// #607: after the page has loaded, when the main thread is idle. A --gilda turn cannot run on the compositor: it
+// repaints every frame on the main thread, and at DOMContentLoaded it ran (on the header's PRO button, in view on
+// every page) while the page was still parsing and laying out — most of the list's and property page's motion cost.
+// The scan for edges (getComputedStyle on every link and button) moves out of the load too. Same edges, same turn.
+const later = () => ('requestIdleCallback' in window ? requestIdleCallback(() => start(), { timeout: 1000 }) : setTimeout(start, 200));
+if (document.readyState === 'complete') later();
+else window.addEventListener('load', later, { once: true });
 
 export {};   // a module: its names stay its own

@@ -24,7 +24,7 @@ import InfoForm from './InfoForm.astro';
 import WaLink from './WaLink.astro';
 import { brand } from '../brand/index';
 import { viberHref } from '../lib/contact';
-import { findInfoPage } from '../lib/infopages';
+import { findInfoPage, allInfoPages } from '../lib/infopages';
 import { pui } from '../lib/property';
 import { prefix, t, type Lang } from '../lib/i18n';
 
@@ -42,7 +42,9 @@ const posts = Astro.slots.has('posts');
 const tt = (k: string, v?: Record<string, string | number>) => t(lang, k, v);
 
 // The pages behind the doors: in this language if it has them, else the English ones.
-const pageIn = async (slug: string) => (await findInfoPage(`${prefix(lang)}/${slug}`))?.data.path ?? `/en/${slug}`;
+// B4 (sites#609): the page in this language — found by its `key` (= the EN slug) as translations live at their own URL — else English
+const pageIn = async (slug: string) => (await allInfoPages()).find((x) => x.data.key === slug && x.data.lang === lang)?.data.path
+  ?? (await findInfoPage(`${prefix(lang)}/${slug}`))?.data.path ?? `/en/${slug}`;
 const bookUrl = await pageIn('book-an-online-appointment');
 const addUrl = await pageIn('sell');   // Add your property folded into Sell (Sergei 2026-11-30)
 const pmUrl = await pageIn('services/buyer-services/full-property-management');

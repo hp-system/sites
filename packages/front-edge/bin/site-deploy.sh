@@ -178,5 +178,17 @@ if checks; then
   # Retention (ops-site-standard: 3 rollback images per site). Only after the checks pass, so a failed deploy keeps
   # every rollback point. The build cache is capped at 4 GB (it had grown to 11 GB, disk 83 %, 2026-12-22).
   ssh "$HOST" "docker images --format '{{.Tag}} {{.CreatedAt}}' $IMAGE | grep '^pre-' | sort -k2 -r | tail -n +4 | cut -d' ' -f1 | while read -r t; do docker rmi $IMAGE:\$t >/dev/null && echo \"  removed old rollback image $IMAGE:\$t\"; done; docker builder prune -f --keep-storage 4GB >/dev/null 2>&1 || true" || true
+  # HP's dark production container (/opt/hp-site-prod, no public hostname, plan-domain-readiness B1) runs the same
+  # image: move it to the new one too, and check it says «index» with the production canonical.
+  if [ "$SITE" = hp ]; then
+    ssh "$HOST" 'set -e; [ -f /opt/hp-site-prod/docker-compose.yml ] || exit 0
+      cd /opt/hp-site-prod && docker compose up -d 2>&1 | tail -1; sleep 15
+      IP=$(docker inspect -f "{{(index .NetworkSettings.Networks \"edge_hp\").IPAddress}}" hp-site-prod-hp-site-prod-1)
+      H=$(curl -s -H "Host: www.halkidikiproperties.com" "http://$IP:4331/en")
+      echo "$H" | grep -q "content=\"index, follow" && echo "$H" | grep -q "rel=\"canonical\" href=\"https://www.halkidikiproperties.com/en\"" \
+        && echo "  ok   production container (dark): /en index, production canonical" \
+        || { echo "  FAIL production container (dark): /en is not indexable with the production canonical"; exit 1; }' \
+      || { echo "Production container check FAILED (the preview is fine). Fix it before the domain move."; exit 1; }
+  fi
   echo "Done: $SITE $LABEL is live and to the standard."; else
   echo "Checks FAILED. Roll back with: packages/front-edge/bin/site-deploy.sh $SITE --rollback --yes"; exit 1; fi

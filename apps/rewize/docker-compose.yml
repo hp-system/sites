@@ -15,6 +15,10 @@ services:
       # Live sign-in and forms: 1 only after the CRM issued the ReWize site key into site.env (REQ-012 P3 c).
       # Without SITE_KEY live mode stays off by itself (src/lib/live.ts): the CRM would answer as HP.
       RW_LIVE: ${RW_LIVE:-0}
+      # Server rendering (sites #575): off until Sergei's yes for a release with it (plan phase 8). Rollback = 0 + up -d.
+      RW_SSR: ${RW_SSR:-0}
+      RW_SSR_PAGES: ${RW_SSR_PAGES:-}
+      RW_SSR_TIMEOUT_MS: ${RW_SSR_TIMEOUT_MS:-2500}
       # The ReWize mirror (pubdb_rewize on `public-db`), reached on pubnet_rewize by the name in the server cert's SAN.
       PUBLIC_DB_HOST: public-db
       PUBLIC_DB_CA: /run/pki/public-db-ca.crt

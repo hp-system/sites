@@ -4,6 +4,27 @@
 // only what is left out here (photo, agentPhoto), and it writes the member's state into the localStorage keys his
 // scripts read (rw-session, rw-favourites, rw-searches) before they run. Every call goes to our server (/rw-api/*),
 // which holds the CRM ticket in an HttpOnly cookie; nothing here sees a token or the site key.
+// Server-rendered pages (RW_SSR, src/lib/ssr: <html data-rw-ssr>): a JSON-LD block the server added carries data-rw-ssr. When one of
+// Theo's scripts appends the same block again (property.js, area.js, seo.js… append theirs without a key), the
+// server's copy is removed, so the page never carries a block twice (plan readiness-20261218-plan-rewize-ssr §4.7);
+// and on a phone the app bar's place is held until his app.js draws it.
+(() => {
+  if (!document.documentElement.hasAttribute('data-rw-ssr')) return;
+  // On a phone his app.js (deferred) prepends the app bar, 56 px in the flow, to <body>. A server-rendered page is
+  // drawn before that, so its content would jump down when the bar arrives (T-SSR-9, CLS 0.066 on lists). The same
+  // height is held at the top until the bar is there, then the bar takes it. Not in the iOS app: --app-bar is 0 there.
+  const hold = document.createElement('style');
+  hold.textContent = '@media (max-width: 760px) { html[data-rw-ssr] body:not(:has(> .app-bar))::before { content: ""; display: block; height: var(--app-bar, 56px); } }';
+  document.head.append(hold);
+  const LD = 'script[type="application/ld+json"]';
+  new MutationObserver((list) => {
+    for (const m of list) for (const n of m.addedNodes) {
+      if (n.nodeType !== 1 || !n.matches(LD) || n.hasAttribute('data-rw-ssr')) continue;
+      for (const s of document.querySelectorAll(`${LD}[data-rw-ssr]`)) if (s !== n && s.textContent === n.textContent) s.remove();
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+
 (() => {
   window.RWBridge = { stage: 4, live: !!(window.RWLive && window.RWLive.on) };
   const L = window.RWLive;

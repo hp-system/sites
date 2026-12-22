@@ -19,6 +19,13 @@ export function fixtureIds(file = process.env.FIXTURE_DOCS || 'fixtures/crm-docs
   return readJson(abs).map((d) => Number(String(d.reference ?? '').replace(/^\D+/, ''))).filter((n) => Number.isInteger(n) && n > 0);
 }
 
+/** Listing ids hidden from Greek visitors in a GR fixture (make-fixture.mjs --gr: `_gr_visible: false`). */
+export function grHiddenIds(file = process.env.FIXTURE_DOCS || 'fixtures/crm-docs.json') {
+  const abs = resolve(APP, file);
+  if (!existsSync(abs)) return [];
+  return readJson(abs).filter((d) => d._gr_visible === false).map((d) => Number(String(d.reference ?? '').replace(/^\D+/, ''))).filter((n) => n > 0);
+}
+
 /** Top-level keys of `const NAME = { … };` in Theo's seo.js (the object literal is read, not executed). */
 function objectKeys(src, name) {
   const m = new RegExp(`\\nconst ${name} = \\{\\n([\\s\\S]*?)\\n\\};`).exec(src);
@@ -30,9 +37,10 @@ const withLang = (u, lang) => (lang === 'en' ? u + (u.includes('?') ? '&' : '?')
 
 /**
  * Every entry: { key, type, lang, url }. `key` is stable across runs and unique; `url` is a path on the site.
- * quick: one URL per type × language (the first of each), about 40.
+ * quick: one URL per type × language (the first of each), about 40, plus the first listing hidden from Greek visitors
+ * when the fixture has one (the GR and non-GR renders must differ there as the client's do).
  */
-export function buildMatrix({ quick = false, ids = fixtureIds() } = {}) {
+export function buildMatrix({ quick = false, ids = fixtureIds(), grHidden = grHiddenIds() } = {}) {
   const out = [];
   const add = (type, lang, name, url) => out.push({ key: `${type}|${lang}|${name}`, type, lang, url: '/' + withLang(url, lang) });
   const blog = { el: readJson(join(THEO, 'data/blog.json')), en: readJson(join(THEO, 'data/en/blog.json')) };
@@ -74,7 +82,9 @@ export function buildMatrix({ quick = false, ids = fixtureIds() } = {}) {
   if (!quick) return out;
   // --quick: the first URL of each type × language, plus the first of each not-found case.
   const seen = new Set();
+  const hidden = grHidden.find((id) => ids.includes(id));
   return out.filter((e) => {
+    if (hidden && e.type === 'property' && e.key.endsWith(`|${hidden}`)) return true;
     const g = e.type === 'notfound' ? e.key : `${e.type}|${e.lang}`;
     if (seen.has(g)) return false;
     seen.add(g);

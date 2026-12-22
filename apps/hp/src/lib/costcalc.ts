@@ -2,7 +2,8 @@
 // PROPERTY COST CALCULATOR — Greece 2026 (the tax article).
 // Same rates and rules as the old site's calculator (read from its script and
 // ported unchanged in the approved mockup, George 20/10/2026). Default example:
-// €350,000 resale → €21,245 on top (6.07 %).
+// €350,000 resale → €20,092 on top (5.74 %): the notary by the official scale (notaryFee). The texts of both tax
+// pages quote this example; scripts/test-tax-example.mjs keeps them equal to compute(DEFAULTS).
 //
 // One module, two uses: the server renders the calculator WITH the default
 // results (readable without JavaScript and by Google), the browser recomputes on

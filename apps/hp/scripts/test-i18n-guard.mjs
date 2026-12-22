@@ -17,7 +17,7 @@ const CASES = [
   ['LAND_TEXT: Russian orientation removed', 'src/lib/property.ts', ", he: 'פנורמי', ru: 'Панорамная' }", ", he: 'פנורמי' }", I18N],
   ['LAND_TEXT: Turkish yes emptied', 'src/lib/property.ts', "tr: 'Evet'", "tr: ''", I18N],
   ['CONTENT: English text emptied', 'src/lib/pages-content.ts', null, null, I18N], // filled below
-  ['EVENTS: unknown data-ev', 'src/components/PropertyPage.astro', 'data-ev="register:unlock_area"', 'data-ev="register:map"', EV],
+  ['EVENTS: unknown data-ev', 'src/components/PropertyPage.astro', 'data-ev="register:property_block"', 'data-ev="register:map"', EV],
   ['EVENTS: name never placed', 'src/lib/track.ts', "  CALL_404: 'call:404',", "  CALL_404: 'call:404',\n  NEVER_USED: 'x:never',", EV],
   ['EVENTS: computed name', 'src/components/ContentPage.astro', 'data-ev={CTA_EV[page.cta.to]}', 'data-ev={`content:${page.cta.to}`}', EV],
   ['EVENTS: missing EVENTS key', 'src/components/ContentPage.astro', 'list: EVENTS.CONTENT_LIST', 'list: EVENTS.CONTENT_LIZT', EV],

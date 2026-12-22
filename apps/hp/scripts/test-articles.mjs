@@ -13,6 +13,7 @@
 import { spawn } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { startStub } from './stub-api.mjs';
 import { movedTo } from './retired.mjs';
 
@@ -22,7 +23,7 @@ let fails = 0;
 const check = (name, ok, detail) => { if (!ok) fails++; console.log(`${ok ? 'OK  ' : 'FAIL'} ${name} — ${detail}`); };
 
 // The expected articles come from the content files themselves.
-const ROOT = new URL('../src/content/articles/en/', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('../src/content/articles/en/', import.meta.url));   // not .pathname: C:\C:\… on Windows
 const files = readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory())
   .flatMap((d) => readdirSync(join(ROOT, d.name)).filter((f) => f.endsWith('.md')).map((f) => join(ROOT, d.name, f)));
 const field = (fm, k) => (fm.match(new RegExp(`^${k}: *'?([^'\\n]*)'?$`, 'm')) ?? [])[1] ?? '';
@@ -47,7 +48,7 @@ const arts = files.map((f) => {
 const livePaths = new Set(arts.map((a) => `/en/articles/${a.cat}/${a.slug}`));
 
 // The retired near-duplicates (kept as files, never built: the content glob reads src/content only).
-const ARCH = new URL('../archive/articles-merged-20261021/', import.meta.url).pathname;
+const ARCH = fileURLToPath(new URL('../archive/articles-merged-20261021/', import.meta.url));
 const archived = readdirSync(ARCH, { withFileTypes: true }).filter((d) => d.isDirectory())
   .flatMap((d) => readdirSync(join(ARCH, d.name)).filter((f) => f.endsWith('.md')).map((f) => join(ARCH, d.name, f)))
   .map((f) => { const fm = readFileSync(f, 'utf8').split('\n---\n')[0]; return { clean: field(fm, 'clean_url'), old: field(fm, 'old_url') }; });

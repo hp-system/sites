@@ -18,6 +18,10 @@ jobs:
       - run: pnpm run check
       - run: pnpm run build
       - run: pnpm run test
+      # S8 (sites#606): the last-data test needs Docker (a throw-away postgres with TLS); the runner has it.
+      - name: public-DB outage test (Docker)
+        working-directory: apps/hp
+        run: node scripts/test-last-data.mjs
       # Every page, 9 languages, at 390 and 1280 px against the rules in ssot (fe-rules-index): the built site + the
       # test CRM. Chrome is on the runner (playwright-core, no browser download). The report goes to the run summary.
       - name: rule check (every page)

@@ -174,5 +174,9 @@ ssh "$HOST" "tail -3 /tmp/site-deploy-build.log; cd $DIR && docker compose up -d
 
 echo "== checks"
 sleep 10
-if checks; then echo "Done: $SITE $LABEL is live and to the standard."; else
+if checks; then
+  # Retention (ops-site-standard: 3 rollback images per site). Only after the checks pass, so a failed deploy keeps
+  # every rollback point. The build cache is capped at 4 GB (it had grown to 11 GB, disk 83 %, 2026-12-22).
+  ssh "$HOST" "docker images --format '{{.Tag}} {{.CreatedAt}}' $IMAGE | grep '^pre-' | sort -k2 -r | tail -n +4 | cut -d' ' -f1 | while read -r t; do docker rmi $IMAGE:\$t >/dev/null && echo \"  removed old rollback image $IMAGE:\$t\"; done; docker builder prune -f --keep-storage 4GB >/dev/null 2>&1 || true" || true
+  echo "Done: $SITE $LABEL is live and to the standard."; else
   echo "Checks FAILED. Roll back with: packages/front-edge/bin/site-deploy.sh $SITE --rollback --yes"; exit 1; fi

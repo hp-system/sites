@@ -1404,6 +1404,48 @@
       "to": "/sr/prodati",
       "status": 301,
       "reason": "B4 (sites#587): the old Serbian selling guide → the Serbian Sell page (was → home)"
+    },
+    {
+      "from": "/en/property-for-sale/land",
+      "to": "/en/properties/land-for-sale",
+      "status": 301,
+      "reason": "D-20261106-SS-1 D1 (readiness audit 2026-12-18 S2): the old EN category page competed with the spec facet; 301 to the facet of the same type — same set (category land)"
+    },
+    {
+      "from": "/en/property-for-sale/plots",
+      "to": "/en/properties/land-for-sale",
+      "status": 301,
+      "reason": "D-20261106-SS-1 D1 (readiness audit 2026-12-18 S2): the old EN category page competed with the spec facet; 301 to the facet of the same type — plots are land; the spec has one land facet"
+    },
+    {
+      "from": "/en/property-for-sale/villas",
+      "to": "/en/properties/villas-for-sale",
+      "status": 301,
+      "reason": "D-20261106-SS-1 D1 (readiness audit 2026-12-18 S2): the old EN category page competed with the spec facet; 301 to the facet of the same type — villas"
+    },
+    {
+      "from": "/en/property-for-sale/apartments",
+      "to": "/en/properties/apartments-for-sale",
+      "status": 301,
+      "reason": "D-20261106-SS-1 D1 (readiness audit 2026-12-18 S2): the old EN category page competed with the spec facet; 301 to the facet of the same type — apartments"
+    },
+    {
+      "from": "/en/property-for-sale/maisonettes",
+      "to": "/en/properties/maisonettes",
+      "status": 301,
+      "reason": "D-20261106-SS-1 D1 (readiness audit 2026-12-18 S2): the old EN category page competed with the spec facet; 301 to the facet of the same type — maisonettes"
+    },
+    {
+      "from": "/en/property-for-sale/houses",
+      "to": "/en/properties/homes-for-sale",
+      "status": 301,
+      "reason": "D-20261106-SS-1 D1 (readiness audit 2026-12-18 S2): the old EN category page competed with the spec facet; 301 to the facet of the same type — same set (every home, category residency)"
+    },
+    {
+      "from": "/en/property-for-sale/hotels",
+      "to": "/en/properties/hotels-for-sale",
+      "status": 301,
+      "reason": "D-20261106-SS-1 D1 (readiness audit 2026-12-18 S2): the old EN category page competed with the spec facet; 301 to the facet of the same type — hotels and commercial"
     }
   ],
   "moves": [],

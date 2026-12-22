@@ -4,14 +4,15 @@
 import { spawn } from 'node:child_process';
 import { startStub } from './stub-api.mjs';
 
-const SITE = 'http://127.0.0.1:4331';
+const PORT = process.env.HP_TEST_SITE_PORT || '4331', STUB = Number(process.env.HP_TEST_STUB_PORT || 4339);
+const SITE = `http://127.0.0.1:${PORT}`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let fails = 0;
 const check = (name, ok, detail) => { if (!ok) fails++; console.log(`${ok ? 'OK  ' : 'FAIL'} ${name} — ${detail}`); };
-const stub = await startStub({ port: 4339, n: 30 });
+const stub = await startStub({ port: STUB, n: 30 });
 
 async function withSite(env, fn) {
-  const e = { ...process.env, HOST: '127.0.0.1', PORT: '4331', EALIDA_API: stub.base, SITE_ENV: 'preview', ...env };
+  const e = { ...process.env, HOST: '127.0.0.1', PORT, EALIDA_API: stub.base, SITE_ENV: 'preview', ...env };
   for (const [k, v] of Object.entries(env)) if (v === null) delete e[k];
   const site = spawn(process.execPath, ['dist/server/entry.mjs'], { env: e });
   for (let i = 0; i < 40; i++) { try { await fetch(SITE + '/robots.txt'); break; } catch { await sleep(250); } }
@@ -72,6 +73,27 @@ await withSite({ PUBLIC_ORIGIN: null }, async () => {
   check('B-05 no Secure on plain local http', c.includes('member_token=') && !/;\s*Secure/i.test(c), c);
   const c2 = (await verify({ 'x-forwarded-proto': 'https' })).headers.get('set-cookie') ?? '';
   check('B-05 Secure when the proxy says https', /;\s*Secure/i.test(c2), c2);
+});
+// B8 (sites#582): the security headers come from the site, on pages, redirects, 404s and API answers alike.
+await withSite({ SITE_ENV: 'production', PUBLIC_ORIGIN: 'https://www.halkidikiproperties.com' }, async () => {
+  const want = {
+    'strict-transport-security': /^max-age=31536000; includeSubDomains$/,
+    'x-content-type-options': /^nosniff$/,
+    'referrer-policy': /^strict-origin-when-cross-origin$/,
+    'permissions-policy': /camera=\(\).*microphone=\(\).*geolocation=\(\)/,
+    'x-frame-options': /^SAMEORIGIN$/,
+    'content-security-policy': /^frame-ancestors 'self'$/,
+  };
+  for (const p of ['/en', '/en/properties', '/en/property/10001', '/en/login', '/robots.txt', '/api/count', '/zz-no-such-page', '/en/']) {
+    const r = await fetch(SITE + p, { redirect: 'manual' });
+    const miss = Object.entries(want).filter(([k, re]) => !re.test(r.headers.get(k) ?? '')).map(([k]) => `${k}=${r.headers.get(k)}`);
+    check(`B8 security headers on ${p} (${r.status})`, miss.length === 0, miss.join(' · ') || 'all six');
+  }
+  const home = await fetch(SITE + '/en');
+  const csps = [home.headers.get('content-security-policy'), home.headers.get('content-security-policy-report-only')].join(' ');
+  check('B8 no script-src CSP (GTM and Consent Mode untouched)', !/script-src|default-src/.test(csps), csps);
+  const vo = await fetch(SITE + '/viewing-order/zz');
+  check('B8 a page with its own CSP keeps it', /frame-ancestors 'none'/.test(vo.headers.get('content-security-policy') ?? ''), vo.headers.get('content-security-policy'));
 });
 stub.server.close();
 console.log(fails ? `${fails} FAIL` : 'ALL OK');

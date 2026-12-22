@@ -82,7 +82,7 @@ export async function startStub({ port = 4339, n = 1200, content = { t: {}, medi
   if (junk) items.push({ id: 'fce9d938-0000-4000-8000-000000000000', reference: '', title: '10', attributes: { category: '1', subcategory: '10' } });
   const captured = [];
   const favs = new Set();   // #59: the member's favourites, toggled like the CRM does
-  await assertSitePortFree();
+  await assertSitePortFree(Number(process.env.HP_TEST_SITE_PORT || 4331));   // the port the test starts its site on
 
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, `http://127.0.0.1:${port}`);

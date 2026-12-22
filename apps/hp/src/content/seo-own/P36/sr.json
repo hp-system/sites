@@ -1,0 +1,160 @@
+{
+  "id": "P36",
+  "lang": "sr",
+  "buildOrder": "",
+  "priority": "",
+  "name": "Buyer services",
+  "pageType": "service",
+  "path": "/sr/usluge/usluge-kupca",
+  "keyword": "usluge za kupce nekretnina Halkidiki",
+  "titleFocus": "Kupac: jedan tim od pretrage do ključeva",
+  "title": "Usluge za kupce nekretnina na Halkidikiju",
+  "meta": "Kupovina nekretnine na Halkidikiju uz jedan tim: izbor i razgledanje, pregovori, provere pre kupovine, kupovina do notara, papiri i podrška posle toga.",
+  "h1": "Usluge za kupce na Halkidikiju",
+  "h2": [
+    "Recite nam šta tražite",
+    "Razgledanje i izbor nekretnine",
+    "Pregovori sa prodavcem",
+    "Provere pre kupovine",
+    "Od kapare do notara",
+    "Prevodi, firma i ostali papiri",
+    "Posle kupovine"
+  ],
+  "faqQuestions": [
+    "Mogu li da kupim nekretninu na Halkidikiju bez putovanja u Grčku?",
+    "Da li mi je potreban sopstveni advokat?",
+    "Kako izgleda razgledanje nekretnina?",
+    "Možete li da osnujete grčku firmu za moju kupovinu?",
+    "Koliko koštaju vaše usluge za kupce?"
+  ],
+  "faq": [
+    {
+      "q": "Mogu li da kupim nekretninu na Halkidikiju bez putovanja u Grčku?",
+      "a": "Da, za većinu koraka. Nekretnine možete da vidite video-pozivom, a uz punomoćje vaš advokat može umesto vas da zatraži poreski broj, obavi poslove sa bankom i potpiše konačni ugovor."
+    },
+    {
+      "q": "Da li mi je potreban sopstveni advokat?",
+      "a": "Da. Nezavisni grčki advokat proverava vlasništvo, dozvole i eventualne dugove pre nego što platite i zastupa vas kod notara."
+    },
+    {
+      "q": "Kako izgleda razgledanje nekretnina?",
+      "a": "Šaljemo vam spisak nekretnina koje odgovaraju vašim kriterijumima, sa vama planiramo razgledanja i pratimo vas do svake nekretnine. Možete ih prvo pogledati i video-pozivom."
+    },
+    {
+      "q": "Možete li da osnujete grčku firmu za moju kupovinu?",
+      "a": "Da. Sprovodimo ceo postupak osnivanja firme i zastupamo vas pred javnim službama dok se ne izda dozvola za rad."
+    },
+    {
+      "q": "Koliko koštaju vaše usluge za kupce?",
+      "a": "To zavisi od usluga koje su vam potrebne. Uslovi se sa vama dogovaraju pisanim putem pre nego što počnemo."
+    }
+  ],
+  "intro": "<p>Kupovina kuće u drugoj zemlji otvara mnogo pitanja odjednom: koja oblast, koja nekretnina, koji papiri, koji troškovi. Naše usluge za kupce na Halkidikiju odgovaraju na njih jednim timom, od prvog upita do ključeva i posle toga: pretraga, razgledanja, pregovori, provere, kupovina kod notara i papiri koji je prate.</p>",
+  "body": "<h2>Recite nam šta tražite</h2><p>Dajte nam nekoliko informacija o vrsti nekretnine koju želite, svojim kriterijumima i iznosu koji planirate da uložite. Pravimo vam spisak najboljih nekretnina sa tim osobinama i vi ga vidite pre nego što se isplanira bilo kakvo putovanje.</p><h2>Razgledanje i izbor nekretnine</h2><p>Kada je spisak spreman, sa vama planiramo razgledanja. Nekretnine možete da vidite uživo, tokom razgledanja na licu mesta, uz savetnika koji vas prati i poznaje svaku kuću, ili uživo video-pozivom od kuće. Možete da počnete video-pozivom i da otputujete samo zbog nekretnina koje su vam se dopale.</p><h2>Pregovori sa prodavcem</h2><p>Kada izaberete, u vaše ime pregovaramo sa prodavcem o ceni i uslovima. Poznajemo lokalno tržište i nedavne prodaje, pa je ponuda realna, a mi vodimo komunikaciju i papirologiju pregovora, tako da do poštene cene stignete bez stresa.</p><h2>Provere pre kupovine</h2><p>Pre nego što bilo šta platite, nekretnina se proverava:</p><ul><li><strong>Procena:</strong> procena stvarne vrednosti nekretnine.</li><li><strong>Pravna provera:</strong> nezavisni advokat proverava vlasništvo u zemljišnim knjigama, hipoteke ili druge terete, građevinsku dozvolu i energetski sertifikat.</li><li><strong>Računovodstvena provera:</strong> porezi i troškovi koji prate kupovinu.</li></ul><h2>Od kapare do notara</h2><p>Celu kupovinu sprovodimo sa vama. Potreban vam je grčki poreski broj (AFM), koji se izdaje za jedan dan u poreskoj upravi u Poligirosu uz vaš pasoš; mi vas pratimo ili ga vaš advokat pribavlja uz punomoćje. Predugovor se potpisuje uz kaparu od oko 10 %, porez na prenos plaća se pre ugovora, konačni ugovor potpisuje se pred notarom, a nekretnina se upisuje u zemljišne knjige.</p><h2>Prevodi, firma i ostali papiri</h2><p>Kada niste grčki državljanin, papira je sve više. Organizujemo prevod zvaničnih dokumenata, apostil i tumače za sve jezike. Ako kupujete preko firme, sprovodimo ceo postupak njenog osnivanja i upravljanja i zastupamo vas pred javnim službama dok se ne izda dozvola za rad.</p><h2>Posle kupovine</h2><p>Naš posao se ne završava ključevima. Možemo da brinemo o kući dok ste odsutni, da nađemo zakupce i plaćamo njene račune. Za klijente kojima je potrebna posebna pažnja, posvećeni partner za usluge može da vas prati i postupa u vaše ime tokom vašeg boravka. A ako želite da promenite kuću, naši inženjeri pripremaju arhitektonske nacrte i 3D prikaze.</p>",
+  "listingFilter": "",
+  "indexing": "index",
+  "canonical": "/sr/usluge/usluge-kupca",
+  "hreflang": [
+    "sr"
+  ],
+  "schema": [
+    "Service",
+    "BreadcrumbList",
+    "FAQPage"
+  ],
+  "breadcrumb": [
+    "Početna",
+    "Usluge",
+    "Usluge za kupce"
+  ],
+  "heroAlt": "Tirkizni zaliv i obala pod borovima na Halkidikiju, Grčka",
+  "galleryAltPattern": "",
+  "ogTitle": "Usluge za kupce na Halkidikiju – od pretrage do ključeva",
+  "anchor": "usluge za kupce",
+  "anchorVariants": [],
+  "linksOut": [
+    {
+      "anchor": "nekretnine na Halkidikiju – prodaja",
+      "href": "/sr/nekretnina"
+    },
+    {
+      "anchor": "zakažite onlajn sastanak",
+      "href": "/en/book-an-online-appointment"
+    },
+    {
+      "anchor": "kupovina nekretnine u Grčkoj",
+      "href": "/sr/kupovina-nekretnine-u-grckoj"
+    },
+    {
+      "anchor": "potpuno upravljanje nekretninom",
+      "href": "/sr/usluge/usluge-kupca/potpuno-upravljanje-imovinom"
+    },
+    {
+      "anchor": "usluge za nekretnine na Halkidikiju",
+      "href": "/sr/usluge"
+    }
+  ],
+  "linkedFrom": [
+    "P35 Services hub (buyers panel)",
+    "P40 Property management"
+  ],
+  "cta": "Recite nam šta tražite",
+  "ctaHref": "/sr/kontakt",
+  "oldUrls": [
+    "/en/services/buyer-services"
+  ],
+  "words": 399,
+  "editorialLine": "Ažurirano: decembar 2026",
+  "lawyerCheck": "No new legal lines: the purchase steps are George's (P19 and the buyer guides).",
+  "source": "B4 translation of P36/en.json (sites#587)",
+  "photoThemes": [
+    {
+      "after": "Recite nam šta tražite",
+      "tags": [
+        "view_sea",
+        "view_panoramic"
+      ]
+    },
+    {
+      "after": "Razgledanje i izbor nekretnine",
+      "tags": [
+        "exterior_facade"
+      ]
+    },
+    {
+      "after": "Pregovori sa prodavcem",
+      "tags": [
+        "exterior_terrace"
+      ]
+    },
+    {
+      "after": "Provere pre kupovine",
+      "tags": [
+        "exterior_garden"
+      ]
+    },
+    {
+      "after": "Od kapare do notara",
+      "tags": [
+        "view_beach",
+        "view_sea"
+      ]
+    },
+    {
+      "after": "Prevodi, firma i ostali papiri",
+      "tags": [
+        "exterior_facade"
+      ]
+    },
+    {
+      "after": "Posle kupovine",
+      "tags": [
+        "exterior_pool"
+      ]
+    }
+  ],
+  "standout": [],
+  "postPhotos": [],
+  "questionMarks": [],
+  "review": "translated by us 2026-12-22, native review pending"
+}

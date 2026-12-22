@@ -30,7 +30,7 @@
 // ═══════════════════════════════════════════════════════════════════════════
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
-import { privacyPath } from '../lib/legal';
+import { privacyPath, termsPath } from '../lib/legal';
 import { t, T, prefix, type Lang } from '../lib/i18n';
 import { company } from '../lib/company';
 import { brand } from '../brand/index';
@@ -56,7 +56,7 @@ const dial = DIAL.map((d) => ({ ...d, name: regionName(d.cc), flag: flag(d.cc) }
 const raw = (k: string): string => T[lang]?.[k] ?? T.el[k] ?? k;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const agree = t(lang, 'auth.agree', {
-  terms: `<a href="/en/terms-of-services" target="_blank">${esc(t(lang, 'auth.terms_link'))}</a>`,
+  terms: `<a href="${termsPath(lang)}" target="_blank">${esc(t(lang, 'auth.terms_link'))}</a>`,
   privacy: `<a href="${privacyPath(lang)}" target="_blank">${esc(t(lang, 'auth.privacy_link'))}</a>`,
 });
 const un = [1, 2, 3].map((i) => t(lang, `auth.un${i}`, { b: `<b>${esc(t(lang, `auth.un${i}_b`))}</b>` }));

@@ -1,0 +1,89 @@
+{
+  "id": "P56",
+  "lang": "tr",
+  "buildOrder": "",
+  "priority": "",
+  "name": "Contact",
+  "pageType": "contact",
+  "path": "/tr/iletisim",
+  "keyword": "Halkidiki Properties iletişim",
+  "titleFocus": "Arayın, yazın ya da ziyaret edin — dilinizde bir danışman",
+  "title": "Emlak Danışmanlarımızla İletişime Geçin",
+  "meta": "Halkidiki Properties ile iletişim: arayın, e-posta ya da mesaj gönderin. Halkidiki'de mülk alırken, satarken veya danışman ararken size yol gösteririz.",
+  "h1": "Halkidiki Properties ile iletişim",
+  "h2": [
+    "Bize nasıl ulaşırsınız",
+    "Ofisimizi ziyaret edin",
+    "Bize ne göndermelisiniz"
+  ],
+  "faqQuestions": [
+    "Hangi dilleri konuşuyorsunuz?",
+    "Sizi ne zaman arayabilirim?",
+    "Ne kadar hızlı yanıt veriyorsunuz?",
+    "Ofisiniz nerede?",
+    "Yunanistan'a gelmeden sizinle görüşebilir miyim?"
+  ],
+  "faq": [
+    {
+      "q": "Hangi dilleri konuşuyorsunuz?",
+      "a": "Yunanca, İngilizce, Almanca, Rusça, Bulgarca ve Sırpça. Kendi dilinizde yazın ya da arayın; o dili konuşan bir danışman size yanıt versin."
+    },
+    {
+      "q": "Sizi ne zaman arayabilirim?",
+      "a": "Yunanistan saatiyle pazartesiden cumaya 09:30–19:00 ve cumartesi 10:00–14:00 arasında. E-posta, WhatsApp ve Viber mesajlarınızı her zaman bekleriz."
+    },
+    {
+      "q": "Ne kadar hızlı yanıt veriyorsunuz?",
+      "a": "İş günlerinde iki saat içinde yanıt veririz."
+    },
+    {
+      "q": "Ofisiniz nerede?",
+      "a": "Halkidiki yarımadalarına giden yol üzerinde, Selanik «Makedonya» Havalimanı'nın yanında, Neo Rysio'da. Doğru danışmanın sizi karşılaması için ne zaman geleceğinizi bize bildirin."
+    },
+    {
+      "q": "Yunanistan'a gelmeden sizinle görüşebilir miyim?",
+      "a": "Evet. Online bir görüşme ayarlayın ve mülkleri görüntülü görüşmeyle canlı görün ya da bir telefon görüşmesi isteyin."
+    }
+  ],
+  "intro": "<p>İster mülk almak ya da satmak isteyin, ister Halkidiki'de bir emlak danışmanı arayın, her süreçte size yol göstermeye hazırız.</p>",
+  "body": "<h2>Bize nasıl ulaşırsınız</h2><p>Çalışma saatlerinde, pazartesiden cumaya 09:30–19:00 ve cumartesi 10:00–14:00 arasında yukarıdaki telefon numarasından ofisimizi arayın ya da dilediğiniz zaman e-posta gönderin. Mesajı tercih ederseniz WhatsApp veya Viber'den yazın: bir danışman sizin dilinizde yanıt verir — Yunanca, İngilizce, Almanca, Rusça, Bulgarca ve Sırpça konuşuyoruz.</p><h2>Ofisimizi ziyaret edin</h2><p>Ofisimiz, Halkidiki yarımadalarına giden yol üzerinde, Selanik \"Makedonya\" Havalimanı'nın yanında, Neo Rysio'dadır. Bir mülkle ilgili her hizmet tek bir yerde: satış danışmanları, hukuk ve muhasebe desteğimiz, mühendislik ve mimarlık bölümümüz. Yol tarifi için yukarıdaki harita bağlantısını kullanın ve doğru danışmanın sizi karşılaması için ne zaman geleceğinizi bize bildirin.</p><h2>Bize ne göndermelisiniz</h2><p>Ne kadar çok bilirsek o kadar hızlı yardımcı olabiliriz:</p><ul><li><strong>Satın alma:</strong> beğendiğiniz bölge (<a href=\"/tr/emlak/kassandra\">Kassandra</a>, <a href=\"/tr/emlak/sithonia\">Sithonia</a>, <a href=\"/tr/emlak/aristotelis\">Aristotelis</a>, <a href=\"/tr/emlak/nea-propontida\">Nea Propontida</a>), mülk tipi, bütçeniz ve ne zaman satın almak istediğiniz. Önce <a href=\"/tr/emlak\">satılık tüm mülklere</a> de göz atabilirsiniz.</li><li><strong>Satış:</strong> mülkünüzün konumu, büyüklüğü ve birkaç fotoğraf. <a href=\"/tr/satis\">Mülkünüzü nasıl sattığımızı</a> ve dünya çapında nasıl ilan ettiğimizi okuyun.</li><li><strong>İnşaat veya tadilat:</strong> aklınızdakini ve yerini. <a href=\"/tr/hizmetler/insaat-hizmetleri\">İnşaat hizmetlerimize</a> göz atın.</li></ul><p>Bir danışman size bir seçki ya da sonraki adımlarla yanıt verir ve yerinde ya da görüntülü görüşmeyle bir gezi ayarlayabilir.</p>",
+  "listingFilter": "",
+  "indexing": "index",
+  "canonical": "/tr/iletisim",
+  "hreflang": [
+    "tr"
+  ],
+  "schema": [
+    "ContactPage",
+    "BreadcrumbList",
+    "FAQPage"
+  ],
+  "breadcrumb": [
+    "Ana sayfa",
+    "Şirket",
+    "İletişim"
+  ],
+  "heroAlt": "",
+  "galleryAltPattern": "",
+  "ogTitle": "Halkidiki Properties ile İletişim — Dilinizde Danışmanlar",
+  "anchor": "bize ulaşın",
+  "anchorVariants": [],
+  "linksOut": [],
+  "linkedFrom": [
+    "footer",
+    "menu Contact",
+    "P57 Online meeting"
+  ],
+  "cta": "",
+  "ctaHref": "",
+  "oldUrls": [],
+  "words": 402,
+  "editorialLine": "Aralık 2026'da güncellendi",
+  "lawyerCheck": "No legal lines. Facts from the page itself and the site (hours, languages, office; «we reply within 2 hours on business days» is the property page's form note).",
+  "source": "B4 translation of P56/en.json (sites#590)",
+  "photoThemes": [],
+  "standout": [],
+  "postPhotos": [],
+  "questionMarks": [],
+  "review": "translated by us 2026-12-22, native review pending"
+}

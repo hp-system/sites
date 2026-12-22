@@ -25,7 +25,7 @@ import type { APIRoute } from 'astro';
 import { hreflangs, hreflangsBy, propertyUrl, type Lang } from '../lib/i18n';
 import { allProperties, refOf } from '../lib/api';
 import { facetUrl, FACETS, PAIRS, matches, minLive, type Query } from '../lib/listing';
-import { PAGE_KEYS, pageExists, pageLangs, contentUrl } from '../lib/pages';
+import { PAGE_KEYS, pageExists, pageLangs, contentUrl, TAKEN_OVER } from '../lib/pages';
 import { isProd, ORIGIN, BUILD_DAY } from '../lib/seo';
 import { AREA_PAGES, areaPath } from '../content/areas/en';
 import { CATEGORIES, allArticles, articleUrl, categoryUrl, inCategory } from '../lib/articles';
@@ -84,7 +84,7 @@ async function contentPages(): Promise<Page[]> {
   // same-path pages contact/sell/services): the cluster keeps its English member, and that
   // info page is not listed a second time on its own.
   // #262: the Greek info page at George's Greek URL is the Greek member of that cluster too (contentUrl(k, 'el'))
-  const covered = new Set(keys.flatMap((k) => (['en', 'el', 'ru'] as Lang[]).map((l) => contentUrl(k, l))));   // #265: + Russian
+  const covered = new Set(keys.flatMap((k) => (Object.keys(TAKEN_OVER) as Lang[]).map((l) => contentUrl(k, l))));   // #265: + Russian; B4: every language with own info pages
   const old: Page[] = keys.map((k) => ({ pathFor: (l: Lang) => contentUrl(k, l), langs: pageLangs(k), lastmod: BUILD_DAY }));
   // #94: translations of one info page (same `key`) are one entry with their alternates.
   const own: Page[] = [];

@@ -3,6 +3,7 @@
 // cookie banner, forms, call-me panels, login — goes through `privacyPath`, so a visitor reads
 // the policy in the language of the page. scripts/test-legal-pages.mjs checks each path serves.
 import type { Lang } from './i18n';
+import registry from '../data/page-registry.json' with { type: 'json' };
 
 export const PRIVACY_PATH: Record<Lang, string> = {
   en: '/en/privacy-policy',
@@ -18,3 +19,8 @@ export const PRIVACY_PATH: Record<Lang, string> = {
 
 /** The policy in the page language, percent-encoded so it is safe in any href. */
 export const privacyPath = (lang: Lang) => encodeURI(PRIVACY_PATH[lang] ?? PRIVACY_PATH.en);
+
+/** B4 (sites#609): the terms of services in the page language where the page registry has them (P62), else English;
+ *  percent-encoded so it is safe in any href. Every form and sign-in terms link goes through it. */
+const TERMS_AT = (registry.pages as { id: string; paths?: Record<string, string> }[]).find((p) => p.id === 'P62')?.paths ?? {};
+export const termsPath = (lang: Lang) => encodeURI(TERMS_AT[lang] ?? TERMS_AT.en ?? '/en/terms-of-services');

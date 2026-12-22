@@ -1,0 +1,280 @@
+// One server render of one Theo page in jsdom (plan readiness-20261218-plan-rewize-ssr §4.1, sites #575).
+// His own scripts draw the page, as in a browser; nothing of his is copied or edited.
+//
+// How a render goes:
+//  1. The page's source is what a guest's browser gets (theo.ts stitch: RWLive of a guest in live mode, the bridge),
+//     without the robots guard. It is parsed by the render's own window (DOMParser: no script runs there).
+//  2. An empty jsdom window (no script runs by itself, nothing is fetched) gets the shims (shims.ts).
+//  3. The parser is replayed: the source's nodes are appended one by one in document order, and every classic
+//     script runs when the parser reaches it, so a script sees only what is above it, as in a browser.
+//     `document.write` inserts after the running script (i18n.js writes its dictionary scripts so). `defer` scripts
+//     run after the last node, then DOMContentLoaded, then load. Scripts a page inserts itself (auth.js, chat.js,
+//     bf-window.js) run after DOMContentLoaded, in the order inserted: the oracle's order too (visible-text.mjs holds
+//     auth.js until DOMContentLoaded, so i18n.js translates before auth.js reads the header).
+//  4. Settle: done when no shimmed fetch is in flight and no timer ≤ 200 ms is pending over two turns; past the
+//     timeout → error. An uncaught exception in his scripts → error (the server then serves today's page).
+//  5. The rendered document goes to transplant.ts.
+//  6. Rehearsal: the result is run once more in a second window, as the browser will run Theo's scripts on top of it.
+//     An uncaught exception there → error (the browser would meet it too: e.g. a not-found branch that removed an
+//     element his boot code needs). An element his scripts append again into a container that already holds an equal
+//     server-drawn copy (property.js paintDemo: the demo's sample switcher) would show twice in the browser: the
+//     server's copy is left out, the browser draws it. Idempotent appends (bf-window.js checks first) stay.
+//  7. Both windows are closed. One render at a time (cache.ts queue).
+import { JSDOM, VirtualConsole } from 'jsdom';
+import vm from 'node:vm';
+import { readFileSync, existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { installShims, type DataFn } from './shims.ts';
+import { transplant, serialize, type Transplanted } from './transplant.ts';
+
+export const ORIGIN = 'https://rewize.com';
+
+export interface RenderOpts {
+  /** Theo's file, e.g. 'property.html' */
+  page: string;
+  /** the query as the visitor sent it, with '?' or empty */
+  search: string;
+  /** the page's source: theo.ts stitch() of his template for a guest (no robots guard) */
+  source: string;
+  /** his template as he wrote it (transplant.ts keeps its scripts) */
+  template: string;
+  /** data/<rel> answers (lib/data-local.ts) */
+  data: DataFn;
+  timeoutMs: number;
+  /** fixed clock (tests only) */
+  now?: Date;
+}
+export interface RenderResult extends Transplanted { ms: number; warnings: string[]; notFound: boolean; dropped: number }
+
+const THEO = resolve(process.env.THEO_DIR || 'theo');
+/** the bridge: bridge/ in the repo, dist/client/_rw/ in the image */
+function bridgeFile(): string {
+  const c = [process.env.RW_BRIDGE_FILE, 'bridge/bridge.js', 'dist/client/_rw/bridge.js'].filter(Boolean) as string[];
+  const f = c.map((p) => resolve(p)).find((p) => existsSync(p));
+  if (!f) throw new Error('bridge.js not found');
+  return f;
+}
+
+// Compiled scripts, by path: compiled once, run in every window (a vm.Script is not bound to a context).
+const compiled = new Map<string, vm.Script | null>();
+function script(path: string): vm.Script | null {
+  if (compiled.has(path)) return compiled.get(path)!;
+  let file: string | null = null;
+  if (path === '/_rw/bridge.js') file = bridgeFile();
+  else if (/^\/[\w./-]+\.js$/.test(path) && !path.includes('..')) file = join(THEO, path);
+  let s: vm.Script | null = null;
+  if (file && existsSync(file)) s = new vm.Script(readFileSync(file, 'utf8'), { filename: path });
+  compiled.set(path, s);
+  return s;
+}
+
+const isClassic = (el: Element) => {
+  const t = (el.getAttribute('type') || '').trim().toLowerCase();
+  return !t || t === 'text/javascript' || t === 'application/javascript';
+};
+
+export class RenderError extends Error {
+  reason: 'timeout' | 'error';
+  constructor(reason: 'timeout' | 'error', message: string) { super(message); this.reason = reason; }
+}
+
+const MARK = 'data-rw-i';
+
+export async function renderPage(o: RenderOpts): Promise<RenderResult> {
+  const t0 = performance.now();
+  const deadline = t0 + o.timeoutMs;
+  const warnings: string[] = [];
+  const one = await pass(o, o.source, deadline, warnings);
+  let two: Pass | null = null;
+  try {
+    if (one.errors.length) throw new RenderError('error', one.errors.slice(0, 3).join(' | '));
+    const t = transplant(o.template, one.doc, one.templateNodes);
+    if (one.notFound) return { ...t, notFound: true, dropped: 0, ms: Math.round(performance.now() - t0), warnings };
+    // the rehearsal's source: the result, each body element numbered, with the same per-request tags as o.source
+    const els = [...one.doc.body.querySelectorAll('*')];
+    els.forEach((el, i) => el.setAttribute(MARK, String(i)));
+    const tagsAt = o.template.indexOf('>', o.template.search(/<head[^>]*>/i)) + 1;
+    const tags = o.source.slice(tagsAt, tagsAt + o.source.length - o.template.length);
+    const marked = serialize(o.template, one.doc);
+    const at = marked.indexOf('>', marked.search(/<head[^>]*>/i)) + 1;
+    two = await pass(o, marked.slice(0, at) + tags + marked.slice(at), deadline, warnings);
+    if (two.errors.length) throw new RenderError('error', `on its own result (the browser would meet it too): ${two.errors.slice(0, 3).join(' | ')}`);
+    // appends that would show twice: a runtime element whose parent is a server-drawn element holding an equal copy
+    const strip = (h: string) => h.replace(/ data-rw-i="\d+"/g, '');
+    const twice = new Set<number>();
+    for (const el of two.doc.body.querySelectorAll('*')) {
+      const p = el.parentElement;
+      if (!p || el.hasAttribute(MARK) || !p.hasAttribute(MARK)) continue;
+      const html = el.outerHTML;
+      for (const c of p.children) if (c !== el && c.hasAttribute(MARK) && strip(c.outerHTML) === html) twice.add(Number(c.getAttribute(MARK)));
+    }
+    for (const i of twice) els[i]?.remove();
+    for (const el of els) el.removeAttribute(MARK);
+    if (twice.size) warnings.push(`appended again in the browser, left to it: ${twice.size}`);
+    return { ...t, html: serialize(o.template, one.doc), notFound: one.notFound, dropped: twice.size, ms: Math.round(performance.now() - t0), warnings };
+  } finally {
+    one.close();
+    two?.close();
+  }
+}
+
+interface Pass { doc: Document; templateNodes: WeakSet<Node>; errors: string[]; notFound: boolean; close(): void }
+
+async function pass(o: RenderOpts, source: string, deadline: number, warnings: string[]): Promise<Pass> {
+  const errors: string[] = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', (e: any) => {
+    const msg = String(e?.message || e).split('\n')[0];
+    if (e?.type === 'not-implemented' || /^Not implemented/.test(msg)) warnings.push(msg);
+    else if (/Could not parse CSS stylesheet/.test(msg)) warnings.push(msg);
+    else errors.push(`${msg}${e?.cause?.stack ? ' ' + String(e.cause.stack).split('\n').slice(0, 2).join(' ') : ''}`);
+  });
+  vc.on('error', (...a: unknown[]) => warnings.push('console.error: ' + a.map(String).join(' ').slice(0, 200)));
+
+  const dom = new JSDOM('<!DOCTYPE html><html><head></head><body></body></html>', {
+    url: ORIGIN + '/' + o.page + o.search, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc,
+  });
+  const w = dom.window as any;
+  const doc = w.document as Document;
+  let tracker: ReturnType<typeof installShims> | null = null;
+  const close = () => { tracker?.stop(); w.close(); };
+  try {
+    // jsdom's own load events for the empty document come first, so they never reach Theo's listeners
+    if (doc.readyState !== 'complete') await new Promise((ok) => w.addEventListener('load', ok, { once: true }));
+    tracker = installShims(dom.window, { data: o.data, now: o.now });
+    const tr = tracker;
+    const ctx = dom.getInternalVMContext();
+    let state: DocumentReadyState = 'loading';
+    Object.defineProperty(doc, 'readyState', { configurable: true, get: () => state });
+
+    const templateNodes = new WeakSet<Node>();
+    // Theo's own not-found signal (rw-seo.js RWSeo.notFound): such a page is not served from the server in phase 2;
+    // phase 3 renders it with HTTP 404.
+    let notFound = false;
+    const watchNotFound = () => {
+      const seo = w.RWSeo;
+      if (!seo || typeof seo.notFound !== 'function' || seo.notFound.__rw) return;
+      const orig = seo.notFound;
+      seo.notFound = Object.assign(function (this: unknown, ...a: unknown[]) { notFound = true; return orig.apply(this, a); }, { __rw: true });
+    };
+    const run = (el: HTMLScriptElement | null, s: vm.Script | null, label: string) => {
+      if (!s) { errors.push(`script not found: ${label}`); return; }
+      Object.defineProperty(doc, 'currentScript', { configurable: true, get: () => el });
+      try { s.runInContext(ctx); } catch (e) { errors.push(`${label}: ${(e as Error)?.message ?? e}`); }
+      watchNotFound();
+      Object.defineProperty(doc, 'currentScript', { configurable: true, get: () => null });
+    };
+    const runInline = (el: HTMLScriptElement, label: string) => {
+      let s: vm.Script | null = null;
+      try { s = new vm.Script(el.textContent || '', { filename: label }); } catch (e) { errors.push(`${label}: ${(e as Error).message}`); return; }
+      run(el, s, label);
+    };
+    const srcPath = (el: Element) => {
+      const u = new URL(el.getAttribute('src') || '', w.location.href);
+      return u.origin === ORIGIN ? u.pathname : null;   // other hosts (Leaflet on cdnjs): not run, `L` is the shim
+    };
+
+    // Scripts the page inserts itself: held, run after DOMContentLoaded in the order inserted.
+    const dynamic: HTMLScriptElement[] = [];
+    const seen = new WeakSet<Node>();
+    // (observed from the first node on: rw-header.js inserts auth.js while the body is parsed)
+    const mo = new w.MutationObserver((list: MutationRecord[]) => {
+      for (const m of list) for (const n of m.addedNodes) {
+        if (n.nodeName !== 'SCRIPT' || templateNodes.has(n) || seen.has(n)) continue;
+        seen.add(n);
+        const el = n as HTMLScriptElement;
+        if (isClassic(el) && el.hasAttribute('src')) dynamic.push(el);
+      }
+    });
+    mo.observe(doc, { childList: true, subtree: true });
+
+    // document.write while a script runs: parsed and inserted right after that script; written scripts run next.
+    let writes: string[] | null = null;
+    doc.write = (...h: string[]) => { if (writes) writes.push(h.join('')); else warnings.push('document.write after load ignored'); };
+    doc.writeln = (...h: string[]) => doc.write(h.join('') + '\n');
+
+    const deferred: Element[] = [];
+    const execute = (el: HTMLScriptElement) => {
+      if (!isClassic(el)) return;
+      if (el.hasAttribute('src')) {
+        if (el.hasAttribute('defer') || el.hasAttribute('async')) { deferred.push(el); return; }
+        const p = srcPath(el);
+        if (p) runWritten(el, () => run(el, script(p), p));
+      } else runWritten(el, () => runInline(el, `${o.page} inline script`));
+    };
+    const runWritten = (el: Element, fn: () => void) => {
+      const outer = writes;
+      writes = [];
+      fn();
+      const mine = writes;
+      writes = outer;
+      if (!mine.length) return;
+      const tpl = doc.createElement('template');
+      tpl.innerHTML = mine.join('');
+      let at: Node = el;
+      for (const n of [...tpl.content.childNodes]) {
+        const c = doc.importNode(n, true);
+        seen.add(c);   // run here, in order; not a script the page inserts later
+        at.parentNode!.insertBefore(c, at.nextSibling);
+        at = c;
+        if (c.nodeName === 'SCRIPT') execute(c as HTMLScriptElement);
+      }
+    };
+
+    // The parser, replayed: each node appended to its parent's copy, each script run when reached.
+    const src = new w.DOMParser().parseFromString(source, 'text/html') as Document;
+    const html = doc.documentElement;
+    for (const a of [...src.documentElement.attributes]) html.setAttribute(a.name, a.value);
+    while (html.firstChild) html.removeChild(html.firstChild);
+    const replay = (from: Node, to: Node) => {
+      for (const n of [...from.childNodes]) {
+        const deep = n.nodeName === 'SCRIPT' || n.nodeName === 'TEMPLATE' || n.nodeName === 'STYLE' || n.nodeName === 'NOSCRIPT';
+        const c = doc.importNode(n, deep);
+        templateNodes.add(c);
+        to.appendChild(c);
+        if (c.nodeName === 'SCRIPT') execute(c as HTMLScriptElement);
+        else if (!deep && n.childNodes.length) replay(n, c);
+      }
+    };
+    for (const part of [...src.documentElement.childNodes]) {
+      const c = doc.importNode(part, false);
+      html.appendChild(c);
+      if (part.nodeName === 'HEAD' || part.nodeName === 'BODY') replay(part, c);
+    }
+
+    state = 'interactive';
+    for (const el of deferred) { const p = srcPath(el); if (p) run(el as HTMLScriptElement, script(p), p); }
+    doc.dispatchEvent(new w.Event('DOMContentLoaded', { bubbles: true }));
+
+    const turn = () => new Promise<void>((ok) => setImmediate(ok));
+    const pump = async () => {
+      await turn();
+      for (let el = dynamic.shift(); el; el = dynamic.shift()) {
+        const p = srcPath(el);
+        if (!p) continue;
+        run(el, script(p), p);
+        el.dispatchEvent(new w.Event('load'));
+        await turn();
+      }
+    };
+    await pump();
+    state = 'complete';
+    w.dispatchEvent(new w.Event('load'));
+
+    // settle: no fetch in flight and no short timer pending, twice in a row
+    let quiet = 0;
+    while (quiet < 2) {
+      if (performance.now() > deadline) throw new RenderError('timeout', `timeout after ${o.timeoutMs} ms (fetches ${tr.inflight}, timers ${tr.timers})`);
+      await pump();
+      await new Promise((ok) => setTimeout(ok, tr.timers ? 1 : 0));
+      quiet = tr.inflight === 0 && tr.timers === 0 && dynamic.length === 0 ? quiet + 1 : 0;
+    }
+    mo.disconnect();
+    tr.stop();
+    if (tr.refused.length) warnings.push(`fetch refused: ${[...new Set(tr.refused)].join(', ')}`);
+    return { doc, templateNodes, errors, notFound, close };
+  } catch (e) {
+    close();
+    throw e;
+  }
+}

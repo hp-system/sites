@@ -23,6 +23,27 @@ Pages by their file names (`/list.html`, `/property.html?id=…`), never indexab
 - Tests: `pnpm test` = hashes, adapter (Theo's own filters on CRM data), server (demo + CRM-shaped data), live (fake CRM).
   `KEEP=1 node scripts/test-live.mjs` leaves the live site and fake CRM running for a browser check (code `123456`).
 
+## Server rendering (SSR, phase 2 of plan `readiness-20261218-plan-rewize-ssr`, sites #575)
+Off by default; production behaviour is unchanged until `RW_SSR=1`.
+- `src/lib/ssr/`: `renderer.ts` runs Theo's own scripts in jsdom (parser replayed in document order, then a rehearsal
+  run on its own result), `shims.ts` (in-process `fetch` through `src/lib/data-local.ts`, empty storage, desktop
+  `matchMedia`, Leaflet no-op), `transplant.ts` (rendered DOM → HTML with his template's scripts), `cache.ts` (LRU,
+  one render per key, queue of one), `ssr.ts` (flags, cache key, fallback, `/healthz` counters).
+- Flags: `RW_SSR=0|1`; `RW_SSR_PAGES=property,list,…` (public pages only; the panel pages are never rendered:
+  member-only, robots-disallowed, ~13 s p95 in a browser); `RW_SSR_TIMEOUT_MS=2500`. Test only:
+  `RW_SSR_TEST_FIXED_TIME` (the oracle's clock), `RW_SSR_DEBUG=1` (log renderer warnings).
+- The listing set is the visitor's (`cf-ipcountry` GR → the Greek set), and the cache keeps GR and the rest apart.
+- Tests: `pnpm test` runs `scripts/test-ssr.mjs --quick` (unit tests + T-SSR-1…9 on ~40 URLs, a few minutes, needs
+  Chrome/Edge or `CHROME_PATH`). The full matrix (3,089 URLs × 2 viewports × 2 countries, several hours):
+  `pnpm build && pnpm test:ssr` (options `--types property,list`, `--workers 6`, `--reuse <tag>` to compare saved runs).
+  Results and a JSON report go to `test-results/ssr-baseline/` (git-ignored). Allowed differences, each with its
+  reason: `scripts/ssr-allow.json`. GR data: `node scripts/make-fixture.mjs --gr` (`fixtures/crm-docs-gr.json`).
+- Memory: the image sets `NODE_OPTIONS="--expose-gc --max-semi-space-size=4 --max-old-space-size=320"` (Dockerfile);
+  `ssr.ts` runs a full collection when the render queue is idle. Load check against the image in a 512 MB container,
+  every matrix URL for GR and the rest, one at a time: `scripts/ssr-load.mjs` (its header has the commands).
+- Pages served as today's page in this phase: not-found pages (still HTTP 200), listings hidden from Greek visitors
+  (Theo's not-found page for the Greek set), and the slow pages in `ssr-allow.json`; each is cached as such.
+
 ## Deploy on rw-front-web (Sergei's team)
 The ReWize site is deployed by us, never by George's side ([[D-20261211-SS-1]]). George's side prepares what it needs
 (REQ-012 P11): `site.env` with the ReWize key, `public-db.env` from `new-site.sh`, the networks `edge_rewize` (with

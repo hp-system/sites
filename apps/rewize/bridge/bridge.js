@@ -4,6 +4,20 @@
 // only what is left out here (photo, agentPhoto), and it writes the member's state into the localStorage keys his
 // scripts read (rw-session, rw-favourites, rw-searches) before they run. Every call goes to our server (/rw-api/*),
 // which holds the CRM ticket in an HttpOnly cookie; nothing here sees a token or the site key.
+// Server-rendered pages (RW_SSR, src/lib/ssr: <html data-rw-ssr>): a JSON-LD block the server added carries data-rw-ssr. When one of
+// Theo's scripts appends the same block again (property.js, area.js, seo.js… append theirs without a key), the
+// server's copy is removed, so the page never carries a block twice (plan readiness-20261218-plan-rewize-ssr §4.7).
+(() => {
+  if (!document.documentElement.hasAttribute('data-rw-ssr')) return;
+  const LD = 'script[type="application/ld+json"]';
+  new MutationObserver((list) => {
+    for (const m of list) for (const n of m.addedNodes) {
+      if (n.nodeType !== 1 || !n.matches(LD) || n.hasAttribute('data-rw-ssr')) continue;
+      for (const s of document.querySelectorAll(`${LD}[data-rw-ssr]`)) if (s !== n && s.textContent === n.textContent) s.remove();
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+
 (() => {
   window.RWBridge = { stage: 4, live: !!(window.RWLive && window.RWLive.on) };
   const L = window.RWLive;

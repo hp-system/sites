@@ -73,10 +73,17 @@ function start() {
 
 /** The docs a visitor may see (Greek visitors: the energy-certificate set). Null = no public DB (demo data). */
 // Local preview on CRM-shaped data (scripts/make-fixture.mjs) — only when no public DB is configured.
-const FIXTURE = !publicDbOn && process.env.FIXTURE_DOCS ? (JSON.parse(readFileSync(process.env.FIXTURE_DOCS, 'utf8')) as CrmDoc[]) : null;
+// A doc with `_gr_visible: false` (test only: make-fixture.mjs --gr) is left out of the Greek set, as the public DB's
+// gr_visible column does; the flag itself never reaches a page.
+const FIXTURE = (() => {
+  if (publicDbOn || !process.env.FIXTURE_DOCS) return null;
+  const raw = JSON.parse(readFileSync(process.env.FIXTURE_DOCS, 'utf8')) as (CrmDoc & { _gr_visible?: boolean })[];
+  const all = raw.map(({ _gr_visible, ...d }) => d as CrmDoc);
+  return { all, gr: all.filter((_, i) => raw[i]._gr_visible !== false) };
+})();
 
 export async function docs(country?: string | null): Promise<CrmDoc[] | null> {
-  if (FIXTURE) return FIXTURE;
+  if (FIXTURE) return country === 'GR' ? FIXTURE.gr : FIXTURE.all;
   if (!publicDbOn) return null;
   start();
   if (!cat) await load();
@@ -84,8 +91,19 @@ export async function docs(country?: string | null): Promise<CrmDoc[] | null> {
   return country === 'GR' ? cat.sets.gr : cat.sets.all;
 }
 
-/** `data/listings.json` in Theo's shape, plus `data/est.json` (his map estimates: [lat, lng, radius m, kind]). */
-export function listingsJson(ds: CrmDoc[]) {
+/**
+ * The version of the data a page is drawn from, for the server-render cache (lib/ssr/cache.ts): the public DB's
+ * `changedAt` (its load time when it has none), else the fixture or Theo's demo files, which never change while running.
+ */
+export function dataVersion(): string {
+  if (FIXTURE) return 'fixture';
+  if (!publicDbOn) return 'demo';
+  return cat ? (cat.changedAt ?? `at-${cat.at}`) : 'none';
+}
+
+/** `data/listings.json` in Theo's shape, plus `data/est.json` (his map estimates: [lat, lng, radius m, kind]).
+ *  `now`: the day stamped as `snapshot` (the server render passes its own clock, lib/data-local.ts). */
+export function listingsJson(ds: CrmDoc[], now: Date = new Date()) {
   const listings: any[] = [];
   const est: Record<string, [number, number, number, string]> = {};
   for (const d of ds) {
@@ -101,7 +119,7 @@ export function listingsJson(ds: CrmDoc[]) {
   }
   // Theo's feature names, plus the CRM's label for an id he does not have (crm-options.ts `extras`)
   const features: Record<string, string> = { ...CRM_OPTIONS.extras, ...demo.features };
-  return { listings: { snapshot: new Date().toISOString().slice(0, 10), count: listings.length, listings, features }, est };
+  return { listings: { snapshot: now.toISOString().slice(0, 10), count: listings.length, listings, features }, est };
 }
 
 /** `data/property/<id>.json`: the doc, with up to 6 similar listings (same kind of deal and type, nearest price). */

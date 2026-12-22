@@ -6385,12 +6385,93 @@
   },
   {
    "from": "/he/projects",
-   "to": "/he/services/developers",
+   "to": "/he/sherutim/sherutey-bniya",
    "status": 301,
    "lang": "he",
    "src": "override",
    "clicks": 0,
    "note": "#340 (Sergei 2026-11-23): construction projects merged into construction services (one page; the address with the search history: GSC 9,453 impressions, P39 brief); «Our latest projects» removed"
+  },
+  {
+   "from": "/he/sell",
+   "to": "/he/mekhira",
+   "status": 301,
+   "lang": "he",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/he/contact",
+   "to": "/he/tzor-kesher",
+   "status": 301,
+   "lang": "he",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/he/services",
+   "to": "/he/sherutim",
+   "status": 301,
+   "lang": "he",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/he/services/buyers",
+   "to": "/he/sherutim/lekonim",
+   "status": 301,
+   "lang": "he",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/he/services/owners",
+   "to": "/he/sherutim/lemokhrim",
+   "status": 301,
+   "lang": "he",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/he/services/investors",
+   "to": "/he/sherutim/lemashkiim",
+   "status": 301,
+   "lang": "he",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/he/services/developers",
+   "to": "/he/sherutim/sherutey-bniya",
+   "status": 301,
+   "lang": "he",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/he/partners",
+   "to": "/he/shutafim",
+   "status": 301,
+   "lang": "he",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/he/about",
+   "to": "/he/odot",
+   "status": 301,
+   "lang": "he",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
   }
  ],
  "rules": [

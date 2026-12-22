@@ -49,6 +49,18 @@ try {
   paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, '') || '/');
   check('production: the sitemap lists pages of every kind', paths.length > 100 && paths.some((p) => /\/property\//.test(p)) && paths.includes('/en/properties'),
     `${paths.length} URLs`);
+  // S6 / decision D8 (D-20261106-SS-1, «ОК»): page N of an indexable list is indexed with its own canonical; any other
+  // parameter makes the page `noindex, follow` with the canonical of page 1.
+  const robotsOf = async (u) => {
+    const h = await (await fetch(SITE + encodeURI(u), { headers: { 'x-forwarded-host': PROD } })).text();
+    return { robots: (h.match(/<meta name="robots" content="([^"]+)"/) ?? [])[1] ?? '', canon: decodeURI((h.match(/<link rel="canonical" href="([^"]+)"/) ?? [])[1] ?? '') };
+  };
+  for (const u of ['/en/properties?page=2', '/ακινητα?page=2', '/ru/nedvizhimost?page=2']) {
+    const x = await robotsOf(u);
+    check(`production D8: ${u} is index, follow and self-canonical`, /^index, follow/.test(x.robots) && x.canon === ORIGIN + u, `${x.robots} · ${x.canon}`);
+  }
+  const srt = await robotsOf('/en/properties?page=2&sort=price');
+  check('production: page 2 with a sort is noindex, follow, canonical = page 1', srt.robots === 'noindex, follow' && srt.canon === `${ORIGIN}/en/properties`, `${srt.robots} · ${srt.canon}`);
   const p = verify('production');
   check('production: every sitemap URL answers 200, canonical = loc, index, no X-Robots-Tag (verify-seo)', p.ok, p.bad.slice(0, 5).join(' | ') || p.tail);
   await stopSite();

@@ -70,14 +70,21 @@ await withSite('production', async () => {
   // the Halkidiki guide has George's text since 08/11 (P21, GuidePage) and is in the sitemap (SEO crawl 2026-11-11)
   check('guides in the sitemap (P19, P21)', locs.has(ORIGIN + '/en/halkidiki') && locs.has(ORIGIN + '/en/buying-property-in-greece'), 'en/halkidiki, en/buying-property-in-greece');
 
-  // A fallback: `contact` has no text in this language.
-  const fb = PUBLISHED.find((l) => !pageLangs('contact').includes(l));
-  const r = await fetch(SITE + encodeURI(contentUrl('contact', fb)));
-  const html = await r.text();
-  const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-  const hl = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)"/g)].map((m) => m[1]).filter((x) => x !== 'x-default');
-  check(`B-16 fallback /${fb}/contact canonical → original`, r.status === 200 && canon === ORIGIN + encodeURI(contentUrl('contact', 'en')), `status ${r.status}, canonical ${canon}`);
-  check('B-16 fallback hreflang = own languages only', [...hl].sort().join() === [...pageLangs('contact')].sort().join(), `hreflang ${hl}`);
+  // A fallback: a content page with no text in a published language (B4, sites#609: contact now has its own text in
+  // all nine, so the test takes the first page that still falls back; none left = nothing to check).
+  // `projects` is out: merged into construction services (#340), its URLs 301 in every language
+  const fbKey = PAGE_KEYS.filter((k) => pageExists(k) && k !== 'projects').find((k) => PUBLISHED.some((l) => !pageLangs(k).includes(l)));
+  if (!fbKey) {
+    check('B-16 fallback pages: none left, every content page has its own text in every language', true, 'no fallback');
+  } else {
+    const fb = PUBLISHED.find((l) => !pageLangs(fbKey).includes(l));
+    const r = await fetch(SITE + encodeURI(contentUrl(fbKey, fb)));
+    const html = await r.text();
+    const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    const hl = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)"/g)].map((m) => m[1]).filter((x) => x !== 'x-default');
+    check(`B-16 fallback /${fb}/${fbKey} canonical → original`, r.status === 200 && canon === ORIGIN + encodeURI(contentUrl(fbKey, 'en')), `status ${r.status}, canonical ${canon}`);
+    check('B-16 fallback hreflang = own languages only', [...hl].sort().join() === [...pageLangs(fbKey)].sort().join(), `hreflang ${hl}`);
+  }
   const own = await (await fetch(SITE + encodeURI(contentUrl('about', 'de')))).text();
   check('B-16 own-language page keeps its canonical', own.includes(`rel="canonical" href="${ORIGIN}${encodeURI(contentUrl('about', 'de'))}"`), 'about/de self-canonical');
 });

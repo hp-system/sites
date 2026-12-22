@@ -13,3 +13,4 @@ public/
 site.env
 public-db.env
 fixtures/
+test-results/

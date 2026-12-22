@@ -11,11 +11,16 @@
     "build": "node scripts/check-theo.mjs && node scripts/prepare.mjs && astro build",
     "preview": "node ./dist/server/entry.mjs",
     "check:theo": "node scripts/check-theo.mjs",
-    "test": "node scripts/check-theo.mjs && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-adapter.mjs && node scripts/test-server.mjs && node scripts/test-live.mjs"
+    "test": "node scripts/check-theo.mjs && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-adapter.mjs && node scripts/test-server.mjs && node scripts/test-live.mjs",
+    "ssr:baseline": "node scripts/ssr-baseline.mjs",
+    "ssr:compare": "node scripts/ssr-baseline.mjs --compare"
   },
   "dependencies": {
     "@astrojs/node": "11.1.15",
     "astro": "7.4.14",
     "pg": "8.13.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.49.1"
   }
 }

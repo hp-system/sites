@@ -23,7 +23,7 @@ export async function assertSitePortFree(port = 4331) {
   }
 }
 
-export async function startStub({ port = 4339, n = 1200, content = { t: {}, media: {} }, junk = false, variety = false, needs = [] } = {}) {
+export async function startStub({ port = 4339, n = 1200, content = { t: {}, media: {} }, junk = false, variety = false, needs = [], twins = false } = {}) {
   // Pools cycle through "private pool" (3), "no pool" (2) and nothing: 1/3 really have a pool.
   const items = Array.from({ length: n }, (_, i) => ({
     id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`,
@@ -78,6 +78,8 @@ export async function startStub({ port = 4339, n = 1200, content = { t: {}, medi
         hotel_name: 'Stub Bay Hotel', hotel_website: 'https://stub-bay-hotel.example' } : {}),
     },
   }));
+  // `twins` (#254): 19014 is 10014 (same type, municipality and m²) on the sea front, so the two titles need their notes.
+  if (twins) items.push({ ...items[14], id: '00000000-0000-4000-8000-000000019014', attributes: { ...items[14].attributes, onsea_id: '19014', sea_access: '2' } });
   // A CRM record without any public id (B-26): must be invisible everywhere on the site.
   if (junk) items.push({ id: 'fce9d938-0000-4000-8000-000000000000', reference: '', title: '10', attributes: { category: '1', subcategory: '10' } });
   const captured = [];

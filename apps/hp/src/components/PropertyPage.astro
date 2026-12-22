@@ -39,7 +39,7 @@ import { ui, facetUrl, FACETS, PAIRS, catKey, isLuxury, isVilla } from '../lib/l
 import { AREA_PAGES } from '../content/areas/en';
 import { areaBandShot } from '../lib/area-band';
 import { brand } from '../brand/index';
-import { propertySeo, bedsText, twinFeature, twinKey, WITH_POOL } from '../lib/property-seo';
+import { propertySeo, propertyTitle, bedsText, twinFeature, twinKey, WITH_POOL } from '../lib/property-seo';
 import { specOf, MUNI_SPEC } from '../lib/seo-pages';
 import {
   conditionOf, plotSqmOf,
@@ -142,12 +142,13 @@ const seoFeatures = [
   seaLabel(a.sea_access, lang),
   isLand(a) ? (landFactsOf(a, lang)[0]?.value ?? '') : bedsN > 0 ? bedsText(bedsN, lang, t(lang, 'list.bed1'), t(lang, 'list.bedn', { n: '{n}' })) : '',
 ].filter(Boolean);
-const seo = propertySeo({
+const seoIn = {
   lang, type: sub, muniKey: FACETS.find((f) => f.q.municipality === muniKey(a))?.key, muni: muniOwn,
   sqm: sqmN > 0 ? num(Math.round(sqmN), lang) : '', features: seoFeatures,
   price: priceOk && price > 0 ? num(price, lang) : '', priceRequest: t(lang, 'card.price_request'),
   view: seaLabel(a.sea_access, lang),
-});
+};
+const seo = propertySeo(seoIn);
 // without a municipality the patterns cannot be filled: the old-site title (#88) and the description stay
 // #254: properties with the same type, municipality and m² share a title; the first feature that tells
 // this one apart (sea, pool, bedrooms) goes after it. Counted on the anonymous set without the country
@@ -163,7 +164,10 @@ const twins = muniOwn && sqmN > 0
       && twinKey(String(p.attributes?.subcategory ?? ''), muniKey(p.attributes ?? {}), Number(p.attributes?.sqm ?? 0) || bizSqmOf(p.attributes ?? {})) === myTwinKey)
   : [];
 const twinTag = twins.length ? twinFeature(twinFeats(a as any), twins.map((p) => twinFeats((p.attributes ?? {}) as any))) : '';
-const title = muniOwn ? (twinTag ? `${seo.title} · ${twinTag}` : seo.title) : pui(lang, 'seoTitleNoM', { t: sub, id });
+// Sergei 2026-12-22: over 60 characters the <title> and og:title drop the country, then «Halkidiki» (lib/property-seo);
+// the structured data keeps the full name
+const fullName = muniOwn ? (twinTag ? `${seo.title} · ${twinTag}` : seo.title) : pui(lang, 'seoTitleNoM', { t: sub, id });
+const title = muniOwn ? propertyTitle(seoIn, twinTag) : fullName;
 const h1Text = muniOwn ? seo.h1 : heading;
 const coverAlt = muniOwn ? seo.alt : altOf(cover, lang, heading);
 // 🪤 ΤΟ ΙΔΙΟ STRING ΠΑΕΙ ΚΑΙ ΣΤΟ JSON-LD παρακάτω — άρα το κόψιμο πρέπει να είναι
@@ -226,7 +230,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'RealEstateListing',
     '@id': `${abs(here)}#listing`,
-    name: title,
+    name: fullName,
     description: metaDesc,
     url: abs(here),
     identifier: id,

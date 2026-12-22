@@ -16,6 +16,7 @@
 //    είναι χειρότερη από 404: ο επισκέπτης έχασε τον χρόνο του ΚΑΙ δεν έμαθε τίποτα.
 // ═══════════════════════════════════════════════════════════════════════════
 import { prefix, SLUG, type Lang } from './i18n';
+import registry from '../data/page-registry.json' with { type: 'json' };
 
 export type Block =
   | { kind: 'text'; h?: string; p: string[] }
@@ -115,14 +116,29 @@ export const RU_URL: Partial<Record<PageKey, string>> = {
   'services/developers': '/ru/uslugi/stroitelnye-uslugi',
   projects: '/ru/stroitelstvo',
 };
+/** B4 (readiness audit 2026-12-18): the page registry row of each content key. */
+const KEY_ID: Record<PageKey, string> = {
+  about: 'P43', contact: 'P56', partners: 'P48', projects: 'P41', sell: 'P24', services: 'P35',
+  'services/buyers': 'P36', 'services/owners': 'P37', 'services/investors': 'P38', 'services/developers': 'P39',
+  halkidiki: '', team: '',
+};
+/** B4: bg/sr/de/ro/tr/he info pages live at the path the page registry gives them in that language (one PR per
+ *  language adds its paths and its files); a key with no path there keeps the older content page. */
+const REG_LANGS: Lang[] = ['bg', 'sr', 'de', 'ro', 'tr', 'he'];
+const REG_URL: Partial<Record<Lang, Partial<Record<PageKey, string>>>> = {};
+for (const l of REG_LANGS) {
+  for (const [k, id] of Object.entries(KEY_ID) as [PageKey, string][]) {
+    const at = (registry.pages as { id: string; paths?: Record<string, string> }[]).find((r) => r.id === id)?.paths?.[l];
+    if (at) (REG_URL[l] ??= {})[k] = at;
+  }
+}
 /** The languages whose info pages took over a content key (their translations of the EN info page). */
-export const TAKEN_OVER: Partial<Record<Lang, Partial<Record<PageKey, string>>>> = { en: EN_URL, el: EL_URL, ru: RU_URL };
+export const TAKEN_OVER: Partial<Record<Lang, Partial<Record<PageKey, string>>>> = { en: EN_URL, el: EL_URL, ru: RU_URL, ...REG_URL };
 
 /** URL of a content page in a language — one rule for the router, the page head and the sitemap (B-16). */
 export function contentUrl(key: PageKey, l: Lang): string {
-  if (l === 'en' && EN_URL[key]) return EN_URL[key]!;
-  if (l === 'el' && EL_URL[key]) return EL_URL[key]!;
-  if (l === 'ru' && RU_URL[key]) return RU_URL[key]!;
+  const own = TAKEN_OVER[l]?.[key];
+  if (own) return own;
   return `${prefix(l)}/${key === 'projects' ? SLUG[l].projects : key}`;
 }
 

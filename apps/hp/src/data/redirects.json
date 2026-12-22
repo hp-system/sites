@@ -4386,6 +4386,15 @@
    "note": "topic"
   },
   {
+   "from": "/en/property-for-sale/apartments",
+   "to": "/en/properties/apartments-for-sale",
+   "status": 301,
+   "lang": "en",
+   "src": "override",
+   "clicks": 0,
+   "note": "D1 (audit S2): old category page → the spec facet of the same type"
+  },
+  {
    "from": "/en/property-for-sale/aristotelis",
    "to": "/en/properties/aristotelis",
    "status": 301,
@@ -4393,6 +4402,24 @@
    "src": "spec",
    "clicks": 2,
    "note": "region"
+  },
+  {
+   "from": "/en/property-for-sale/hotels",
+   "to": "/en/properties/hotels-for-sale",
+   "status": 301,
+   "lang": "en",
+   "src": "override",
+   "clicks": 0,
+   "note": "D1 (audit S2): old category page → the spec facet of the same type"
+  },
+  {
+   "from": "/en/property-for-sale/houses",
+   "to": "/en/properties/homes-for-sale",
+   "status": 301,
+   "lang": "en",
+   "src": "override",
+   "clicks": 0,
+   "note": "D1 (audit S2): old category page → the spec facet of the same type"
   },
   {
    "from": "/en/property-for-sale/kassandra",
@@ -4404,6 +4431,24 @@
    "note": "region"
   },
   {
+   "from": "/en/property-for-sale/land",
+   "to": "/en/properties/land-for-sale",
+   "status": 301,
+   "lang": "en",
+   "src": "override",
+   "clicks": 0,
+   "note": "D1 (audit S2): old category page → the spec facet of the same type"
+  },
+  {
+   "from": "/en/property-for-sale/maisonettes",
+   "to": "/en/properties/maisonettes",
+   "status": 301,
+   "lang": "en",
+   "src": "override",
+   "clicks": 0,
+   "note": "D1 (audit S2): old category page → the spec facet of the same type"
+  },
+  {
    "from": "/en/property-for-sale/nea-propontida",
    "to": "/en/properties/nea-propontida",
    "status": 301,
@@ -4411,6 +4456,15 @@
    "src": "spec",
    "clicks": 0,
    "note": "region"
+  },
+  {
+   "from": "/en/property-for-sale/plots",
+   "to": "/en/properties/land-for-sale",
+   "status": 301,
+   "lang": "en",
+   "src": "override",
+   "clicks": 0,
+   "note": "D1 (audit S2): old category page → the spec facet of the same type"
   },
   {
    "from": "/en/property-for-sale/polygyros",
@@ -4429,6 +4483,15 @@
    "src": "spec",
    "clicks": 5,
    "note": "region"
+  },
+  {
+   "from": "/en/property-for-sale/villas",
+   "to": "/en/properties/villas-for-sale",
+   "status": 301,
+   "lang": "en",
+   "src": "override",
+   "clicks": 0,
+   "note": "D1 (audit S2): old category page → the spec facet of the same type"
   },
   {
    "from": "/en/search/sithonia",

@@ -6367,7 +6367,7 @@
   },
   {
    "from": "/tr/projeler",
-   "to": "/tr/services/developers",
+   "to": "/tr/hizmetler/insaat-hizmetleri",
    "status": 301,
    "lang": "tr",
    "src": "override",
@@ -6376,12 +6376,93 @@
   },
   {
    "from": "/tr/projects",
-   "to": "/tr/services/developers",
+   "to": "/tr/hizmetler/insaat-hizmetleri",
    "status": 301,
    "lang": "tr",
    "src": "override",
    "clicks": 0,
    "note": "#340 (Sergei 2026-11-23): construction projects merged into construction services (one page; the address with the search history: GSC 9,453 impressions, P39 brief); «Our latest projects» removed"
+  },
+  {
+   "from": "/tr/sell",
+   "to": "/tr/satis",
+   "status": 301,
+   "lang": "tr",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/tr/contact",
+   "to": "/tr/iletisim",
+   "status": 301,
+   "lang": "tr",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/tr/services",
+   "to": "/tr/hizmetler",
+   "status": 301,
+   "lang": "tr",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/tr/services/buyers",
+   "to": "/tr/hizmetler/alicilar-icin",
+   "status": 301,
+   "lang": "tr",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/tr/services/owners",
+   "to": "/tr/hizmetler/saticilar-icin",
+   "status": 301,
+   "lang": "tr",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/tr/services/investors",
+   "to": "/tr/hizmetler/yatirimcilar-icin",
+   "status": 301,
+   "lang": "tr",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/tr/services/developers",
+   "to": "/tr/hizmetler/insaat-hizmetleri",
+   "status": 301,
+   "lang": "tr",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/tr/partners",
+   "to": "/tr/is-ortaklarimiz",
+   "status": 301,
+   "lang": "tr",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+  },
+  {
+   "from": "/tr/about",
+   "to": "/tr/hakkimizda",
+   "status": 301,
+   "lang": "tr",
+   "src": "override",
+   "clicks": 0,
+   "note": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
   },
   {
    "from": "/he/projects",

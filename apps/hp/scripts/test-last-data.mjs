@@ -35,6 +35,9 @@ const pgReady = async () => {
 const psql = (sql) => sh('docker', ['exec', '-i', PG, 'psql', '-q', '-U', 'postgres', '-d', 'pubdb', '-v', 'ON_ERROR_STOP=1'], { input: sql });
 
 const stub = await startStub({ port: Number(process.env.HP_TEST_STUB_PORT || 4345), n: 30, variety: true });
+// The property page asks the CRM for a property missing from the set (sites #618): here the CRM says «not found» to that,
+// so a 200 still means «in the set the site holds» (10005 is in the CRM's list, never in the database's).
+stub.ctl.single = 'none';
 let site;
 const startSite = async () => {
   site = spawn(process.execPath, ['dist/server/entry.mjs'], {

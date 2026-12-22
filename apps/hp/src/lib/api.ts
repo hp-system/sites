@@ -57,7 +57,8 @@ async function get<T>(path: string, memberToken?: string, country?: string): Pro
     console.error(`[hp-site] EALIDA API ${path} → ${(e as Error).name}: ${(e as Error).message}; skipping the API for ${DOWN_MS / 1000} s`);
     throw e;
   }
-  if (!res.ok) throw new Error(`EALIDA API ${path} → HTTP ${res.status}`);
+  // the status rides on the error: the property page tells «the CRM says not found» (410) from «the CRM failed» (503)
+  if (!res.ok) throw Object.assign(new Error(`EALIDA API ${path} → HTTP ${res.status}`), { status: res.status });
   return res.json() as Promise<T>;
 }
 
@@ -132,6 +133,12 @@ export const api = {
  *    αγαπημένα, σύγκριση, sitemap και την ίδια την καρτέλα (άγνωστος κωδικός → 404).
  */
 const STOCK_PHOTO = /unsplash|pexels|pixabay|placeholder\.com|via\.placeholder/i;
+
+/** The API answered and said «no such property» (404/410) — not a failure to answer. */
+export function isNotFound(e: unknown): boolean {
+  const s = (e as { status?: number } | null)?.status;
+  return s === 404 || s === 410;
+}
 
 export function isRealProperty(p: SiteProperty): boolean {
   return !STOCK_PHOTO.test(JSON.stringify(p.attributes ?? {}));

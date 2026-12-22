@@ -4,7 +4,7 @@
 //   2. stub killed, same site → the same list (memory);
 //   3. stub still down, site restarted → the same list (the last good file on the volume);
 //   4. stub down, site restarted, no last good file → 503, Retry-After, Cache-Control: no-store (never 200 + 0).
-//   5. stub back → 200 with every property again (after the 30 s the site skips a down CRM).
+//   5. stub back (site restarted: the stub's own guard wants 4331 free) → 200 with every property again.
 // Ports: HP_TEST_SITE_PORT (4331) and HP_TEST_STUB_PORT (4339). Usage (from apps/hp, after `pnpm build`):
 //   node scripts/test-sitemap-outage.mjs   → exit 1 on any FAIL.
 import { spawn } from 'node:child_process';
@@ -77,9 +77,11 @@ try {
   check('4. 503 is not cacheable', s4.cc === 'no-store', `Cache-Control: ${s4.cc}`);
   check('4. never a 200 with 0 properties', !(s4.status === 200 && s4.ids === 0), `${s4.status}, ${s4.ids}`);
 
-  // the site skips the CRM for 30 s after a network error (lib/api.ts DOWN_MS), so allow ~50 s
+  // startStub refuses to start while a site answers on 4331 (its safety guard), so the site is restarted around it
+  await stopSite();
   stub = await startStub({ port: STUB, n: N });
-  const s5 = await firstFull(100);
+  await startSite();
+  const s5 = await firstFull();
   check('5. stub back: every property again', s5.status === 200 && s5.ids === full, `${s5.status}, ${s5.ids}/${full}`);
   check('5. a full sitemap stays cacheable', /s-maxage=\d+/.test(s5.cc ?? ''), `Cache-Control: ${s5.cc}`);
 } finally {

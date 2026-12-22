@@ -38,6 +38,7 @@ export const POST: APIRoute = async ({ request, url, cookies, clientAddress }) =
 
   let body: Record<string, unknown> = {};
   try { body = await request.json(); } catch { /* κενό → πέφτει στους ελέγχους */ }
+  if (!body || typeof body !== 'object') body = {};   // a JSON `null` (or a number) → the normal 400 checks, not a crash
 
   // Δύο φάσεις στο ίδιο endpoint: «στείλε κωδικό στο νέο στοιχείο» και «να ο κωδικός».
   const step = String(body.step ?? 'send');

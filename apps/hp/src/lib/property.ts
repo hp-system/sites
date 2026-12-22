@@ -750,6 +750,21 @@ export function floorName(lang: Lang, level: number): string {
  *    σκέτο `Product` και το εμβαδόν πάει σε `additionalProperty`. **209 από τα 517**
  *    ακίνητά μας είναι γη· δεν είναι ακραία περίπτωση, είναι το 40%.
  */
+/*
+ * 2026-12-22 (readiness audit S9, sites#598): the page is a `RealEstateListing` with the `Offer`, and this type
+ * is its `mainEntity` (PropertyPage.astro). `Product` is gone: it made Google read each property as a merchant
+ * listing and warn about shipping and returns. Land is a `Place` (it takes `additionalProperty`, no floor or
+ * bedrooms); everything else an `Accommodation` subtype, which takes `floorSize` and `numberOfBedrooms`.
+ */
+export function schemaTypeOf(a: Attrs): 'Place' | 'Apartment' | 'SingleFamilyResidence' | 'Accommodation' {
+  const s = String((a as Record<string, unknown>).subcategory ?? '').toLowerCase();
+  if (/land|field|plot|parcel|agricultur/.test(s)) return 'Place';
+  if (/apartment|penthouse|studio|flat/.test(s)) return 'Apartment';
+  if (/detached|villa|house|maisonette|duplex|bungalow/.test(s)) return 'SingleFamilyResidence';
+  return 'Accommodation';
+}
+
+/** Superseded by `schemaTypeOf` (S9); kept for history. Was: the page's own types, `Product` + a residence. */
 export function schemaTypesOf(a: Attrs): string[] {
   const s = String((a as Record<string, unknown>).subcategory ?? '').toLowerCase();
   if (/land|field|plot|parcel|agricultur/.test(s)) return ['Product'];

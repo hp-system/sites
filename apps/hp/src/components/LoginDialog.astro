@@ -99,7 +99,12 @@ const { lang } = Astro.props;
       if (e.data.type === 'hp-login-ok') { signedIn = true; return; }
       if (e.data.type === 'hp-login-close') { dlg.close(); return; }
       if (e.data.type !== 'hp-login') return;
-      const to = typeof e.data.next === 'string' && /^\/(?!\/)/.test(e.data.next) ? e.data.next : target;
+      // same origin only, as the server's lib/safe-next: `/\evil.com` passed the old `/^\/(?!\/)/`
+      let to = target;
+      try {
+        const n = typeof e.data.next === 'string' && e.data.next.startsWith('/') ? new URL(e.data.next, location.href) : null;
+        if (n && n.origin === location.origin) to = n.pathname + n.search;
+      } catch { /* keep target */ }
       leaving = true;
       dlg.close();
       // Same page → reload so it opens up; another page → go there.

@@ -9,7 +9,7 @@ import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import SpecText from './SpecText.astro';
-import { specOf, specTitle, crumbPath, type SpecPage } from '../lib/seo-pages';
+import { specOf, specTitle, crumbPath, editorialDate, type SpecPage } from '../lib/seo-pages';
 import { prefix, t, type Lang } from '../lib/i18n';
 import { brand } from '../brand/index';
 import InfoForm from './InfoForm.astro';
@@ -152,9 +152,11 @@ const stepH: [string, string] = stepSrc
 const postsPage = stepSrc ? { ...page, body: page.body.replace(stepSrc.cut, '') } : page;
 const crumbs = page.breadcrumb.map((name, i, a) => ({ name, url: i === 0 ? (prefix(lang) || '/') : i === a.length - 1 ? page.path : crumbPath(name, lang) }));
 
+// sites #576: George's «Updated …» line, machine-readable (text unchanged)
+const edDate = page.editorialLine ? editorialDate(page.editorialLine) : undefined;
 const jsonLd: unknown[] = [
   ...(page.schema.includes('CollectionPage') ? [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: page.h1, url: abs(page.path), inLanguage: lang }] : []),
-  { '@context': 'https://schema.org', '@type': 'Article', headline: page.h1, inLanguage: lang, url: abs(page.path),
+  { '@context': 'https://schema.org', '@type': 'Article', headline: page.h1, inLanguage: lang, url: abs(page.path), ...(edDate ? { dateModified: edDate.iso } : {}),
     author: { '@type': 'Organization', name: brand.name, url: siteRoot }, publisher: { '@type': 'Organization', name: brand.name } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(c.url ? { item: abs(c.url) } : {}) })) },
@@ -178,7 +180,7 @@ const guideArticles = lang === 'en' ? await articlesOfGuide(page.id, 8) : [];
         {luxH1 ? <h1 class="t-display gp__h1 gp__h1--split"><span class="gp__h1k">{luxH1[0]}</span><span class="sr-only">: </span><span class="gp__h1m">{luxH1[1]}</span></h1>
                : guideH1 ? <h1 class="t-display gp__h1 gp__h1--two">{guideH1[0]}:{' '}<br />{guideH1[1]}</h1>
                : <h1 class="t-display gp__h1">{page.h1}</h1>}
-        {page.editorialLine && <p class="gp__ed">{page.editorialLine}</p>}
+        {page.editorialLine && <p class="gp__ed">{edDate ? <><time datetime={edDate.iso}>{edDate.text}</time>{edDate.rest ? ' ' + edDate.rest : ''}</> : page.editorialLine}</p>}
         <SpecText page={page} part="intro" lang={lang} />
         {/* existing event names only (B-11, lib/track.ts): the club page is a sign-in call, the sell pages a seller call */}
         {cta && <p class="gp__cta"><a class:list={['k-act', cta.gild && 'k-gild', lux && 'k-gild--dk']} href={cta.href} data-ev={cta.ev === 'register:info' ? 'register:info' : 'content:sell'}>{cta.text}</a></p>}

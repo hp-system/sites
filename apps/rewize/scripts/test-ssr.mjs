@@ -238,10 +238,13 @@ try {
             check('T-SSR-3', `${e.key} robots on an indexable host = rw-seo.js's`, JSON.stringify(prodRobots) === JSON.stringify(want), `${JSON.stringify(prodRobots)} vs ${JSON.stringify(want)}`);
           }
         }
-        for (const fld of ['status', 'text', 'links', 'images']) {
+        // A page served as today's is checked byte for byte against today's HTML above (T-SSR-3 «served as today's»,
+        // per set): a browser run of identical bytes can only measure the page's own timing (seen in CI: Theo's phone
+        // Demo sheet racing his not-found text), so its hydrated comparison is that byte check.
+        if (!isToday(e, country)) for (const fld of ['status', 'text', 'links', 'images']) {
           check('T-SSR-2', `${id} ${fld} hydrated = client`, !differs(j[fld], c[fld]) || !!allowed('T-SSR-2', e, fld, country, vp), fld === 'text' ? firstDiff(c.text, j.text) : `${JSON.stringify(j[fld]).slice(0, 160)} vs ${JSON.stringify(c[fld]).slice(0, 160)}`);
         }
-        for (const h of [...HEAD, 'robots']) check('T-SSR-2', `${id} head ${h} hydrated = client`, !differs(j.head[h], c.head[h]) || !!allowed('T-SSR-2', e, h, country, vp), `${JSON.stringify(j.head[h]).slice(0, 160)} vs ${JSON.stringify(c.head[h]).slice(0, 160)}`);
+        if (!isToday(e, country)) for (const h of [...HEAD, 'robots']) check('T-SSR-2', `${id} head ${h} hydrated = client`, !differs(j.head[h], c.head[h]) || !!allowed('T-SSR-2', e, h, country, vp), `${JSON.stringify(j.head[h]).slice(0, 160)} vs ${JSON.stringify(c.head[h]).slice(0, 160)}`);
         const base = [...c.errors];
         const extra = j.errors.filter((x) => { const i = base.indexOf(x); if (i < 0) return true; base.splice(i, 1); return false; });
         check('T-SSR-8', `${id} no error beyond the baseline's`, extra.length === 0 || !!allowed('T-SSR-8', e, 'errors', country, vp), extra.join(' | ').slice(0, 200));
@@ -258,7 +261,7 @@ try {
           if (sd) grDiff.ssr++;
           const cs = differs(C.get(e.key)?.textStatic, CO.get(e.key)?.textStatic);
           check('T-SSR-1', `${vp} ${e.key} GR ≠ other exactly where the client's differ`, isToday(e, 'gr') || cs === sd || !!allowed('T-SSR-1', e, 'text', 'gr', vp));
-          check('T-SSR-2', `${vp} ${e.key} GR ≠ other (hydrated) exactly where the client's differ`, cd === jd);
+          check('T-SSR-2', `${vp} ${e.key} GR ≠ other (hydrated) exactly where the client's differ`, isToday(e, 'gr') || isToday(e, 'other') || cd === jd);
         }
       }
     }

@@ -39,7 +39,8 @@ const careersPg = await sub('careers');
 
 // Markdown → plain text (links keep their words, emphasis marks go).
 const plain = (s: string) => s.replace(/<!--[\s\S]*?-->/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*|__/g, '').replace(/\s+/g, ' ').trim();
-const sentences = (s: string) => s.split(/(?<=[.!?])\s+(?=[A-ZΑ-ΩА-Я"«“])/);
+// a new sentence starts with a capital, or (Hebrew has no capitals: sites#609) with a Hebrew letter
+const sentences = (s: string) => s.split(/(?<=[.!?])\s+(?=[A-ZΑ-ΩА-Я"«“\u05D0-\u05EA])/);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const linkTo = (href: string) => d.related.find((r) => r.href === href)?.label;
 

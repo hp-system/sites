@@ -19,7 +19,7 @@ import { cleanSrcSet, clean, cleanSrcSetSmall, altOf, type Photo } from '../lib/
 import { COLL_PHOTO, photoOf, tilePhoto } from '../lib/tile-photos';
 import { tileGradeFor } from '../lib/tile-grade';
 import { pickCover } from '../lib/area-tiles';
-import { privacyPath } from '../lib/legal';
+import { privacyPath, termsPath } from '../lib/legal';
 import registry from '../data/page-registry.json';
 import SpecPosts from './SpecPosts.astro';
 import PageBlocks from './PageBlocks.astro';
@@ -268,7 +268,7 @@ const guideArticles = lang === 'en' ? await articlesOfGuide(page.id, 8) : [];
     )}
     {form && (
       <section class="wrap gp__form" id="gp-form">
-        <InfoForm source={form.source} title={form.title || undefined} message={form.message} terms="/en/terms-of-services" privacy={privacyPath(lang)} />
+        <InfoForm source={form.source} title={form.title || undefined} message={form.message} terms={termsPath(lang)} privacy={privacyPath(lang)} />
       </section>
     )}
     {/* #275: the areas block moved above the text (PageBlocks) */}

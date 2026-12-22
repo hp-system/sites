@@ -29,7 +29,7 @@ import { HERO_SHOTS } from '../lib/hero';
 import { company } from '../lib/company';
 import { infoCluster, findInfoPage, allInfoPages, type InfoPage } from '../lib/infopages';
 import { FACETS, facetUrl } from '../lib/listing';
-import { privacyPath } from '../lib/legal';
+import { privacyPath, termsPath } from '../lib/legal';
 import { AREA_PAGES, areaUrl } from '../content/areas/en';
 import { PAGE_KEYS, contentUrl, pageExists, pageLangs } from '../lib/pages';
 import InfoKit from './InfoKit.astro';
@@ -361,7 +361,7 @@ const heroSrcset = /_1920w\.jpg$/.test(d.image)
 // the brand only when the whole title stays within 60 characters (George's rule 6; rules-seo S-03)
 const title = fresh ? specTitle(fresh.title, brand.name) : specTitle(d.title, brand.name);
 const contact = pageExists('contact') && pageLangs('contact').includes(lang) ? contentUrl('contact', lang) : '/en/contact';
-const terms = '/en/terms-of-services';
+const terms = termsPath(lang);   // B4: the terms in the page language where they exist
 const privacy = privacyPath(lang);
 // Area links: the English area guides on English pages, the municipality lists elsewhere.
 const muniLinks = lang === 'en'
@@ -519,12 +519,15 @@ const roles: Role[] = [];
 if (hub) {
   for (const c of d.cards) {
     const sub = (await findInfoPage(c.href))?.data;
+    // B4: a card that links a page not yet in this language (an English page) keeps its own translated name, text and
+    // alt; only the photo comes from that page (its alt through info-alts/<lang>.json when the card has none)
+    const own = sub && sub.lang === lang ? sub : undefined;
     const img = sub?.image || c.image;
     roles.push({
-      n: c.title, h: sub?.h1 || c.title, href: c.href,
-      lead: sub?.lead || c.text, what: sub?.lead ? c.text : '',
+      n: c.title, h: own?.h1 || c.title, href: c.href,
+      lead: own?.lead || c.text, what: own?.lead ? c.text : '',
       img, srcset: /_1920w\.jpg$/.test(img) ? `${img.replace(/_1920w\.jpg$/, '_800w.jpg')} 800w, ${img} 1920w` : '',
-      alt: (sub?.image ? sub.image_alt : c.image_alt) || c.title,
+      alt: (own?.image ? own.image_alt : sub?.image ? c.image_alt || altIn({ en: sub.image_alt }, lang) : c.image_alt) || c.title,
       source: sub?.form?.source || `Services: ${c.title}`,
     });
   }

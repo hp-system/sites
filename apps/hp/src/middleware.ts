@@ -56,7 +56,38 @@ function crossSiteForm(request: Request, url: URL): boolean {
   return !origin || !allowed.has(origin);
 }
 
-export const onRequest: MiddlewareHandler = async (ctx, next) => {
+// ── Security headers, set by the site itself (readiness audit B8, sites#582) ─────────────────────────────
+// Problem: until now they came from the rewize.app Cloudflare zone, so the halkidikiproperties.com zone would have
+// sent none. Solution: every response that passes the middleware carries them, whatever the zone does.
+//   · HSTS one year with includeSubDomains, no preload: the old site already sends includeSubDomains (6 months),
+//     so browsers expect HTTPS on every subdomain anyway; preload is a one-way list, a decision for later.
+//   · frame-ancestors 'self' (+ X-Frame-Options for old browsers): only our own pages frame us (the sign-in popup).
+//     A page that sets its own CSP (viewing order, e-indication: frame-ancestors 'none') keeps it.
+//   · Permissions-Policy: the powerful features the site never uses are off for it and for every frame.
+// Rejected: a script-src CSP — GTM and Consent Mode load scripts from several hosts and inline; a wrong list
+// silently breaks analytics and consent. Static files (/_astro/*, /public) are served by the node adapter
+// before the middleware and get these from the zone if at all; the HTML documents are what browsers act on.
+const SECURITY_HEADERS: [string, string][] = [
+  ['Strict-Transport-Security', 'max-age=31536000; includeSubDomains'],
+  ['X-Content-Type-Options', 'nosniff'],
+  ['Referrer-Policy', 'strict-origin-when-cross-origin'],
+  ['Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), midi=(), serial=(), hid=(), bluetooth=(), display-capture=()'],
+  ['X-Frame-Options', 'SAMEORIGIN'],
+];
+
+function secured(res: Response): Response {
+  let h = res.headers;
+  try { h.set('X-Content-Type-Options', 'nosniff'); }
+  catch { res = new Response(res.body, { status: res.status, statusText: res.statusText, headers: new Headers(res.headers) }); h = res.headers; }
+  for (const [k, v] of SECURITY_HEADERS) if (!h.has(k)) h.set(k, v);
+  const csp = h.get('Content-Security-Policy');
+  if (!csp) h.set('Content-Security-Policy', "frame-ancestors 'self'");
+  return res;
+}
+
+export const onRequest: MiddlewareHandler = async (ctx, next) => secured(await handle(ctx, next));
+
+async function handle(ctx: Parameters<MiddlewareHandler>[0], next: Parameters<MiddlewareHandler>[1]): Promise<Response> {
   if (crossSiteForm(ctx.request, ctx.url)) {
     return new Response(`Cross-site ${ctx.request.method} form submissions are forbidden`, { status: 403 });
   }
@@ -105,4 +136,4 @@ export const onRequest: MiddlewareHandler = async (ctx, next) => {
     res.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
   }
   return res;
-};
+}

@@ -7,7 +7,7 @@
 // Usage (from apps/hp, after `pnpm build`): node scripts/test-brand.mjs — exit 1 on any FAIL.
 import { spawn } from 'node:child_process';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import { startStub } from './stub-api.mjs';
 
 let fails = 0;
@@ -26,7 +26,7 @@ const code = (s) => s.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/\/\*[\s\S]*?
   .replace(/^\s*\/\/.*$/gm, '').replace(/<!--[\s\S]*?-->/g, '');
 const hits = [];
 for (const f of walk('src')) {
-  const rel = relative('.', f);
+  const rel = relative('.', f).split(sep).join('/');   // forward slashes on Windows too, as SKIP is written
   if ([...SKIP].some((s) => rel === s || rel.startsWith(s + '/'))) continue;
   if (!/\.(ts|astro|mjs|js)$/.test(f)) continue;
   const body = code(readFileSync(f, 'utf8'));

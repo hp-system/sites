@@ -2,11 +2,14 @@
 // Greek page /φοροι-ακινητων and the English tax article quote the default case (€350,000 resale) in the summary and
 // in the «Example» line; each figure must equal compute(DEFAULTS) of lib/costcalc (notary by the official scale).
 //   1. the source text of both (the English article is 301 → P19 since the guide merge, so it is checked in its file)
-//   2. the built Greek page: its text against the calculator the server renders on the same page
+//   2. every file under src/content, every language: none keeps the old flat-notary figures (€21,245 / 6.07 %, €15,175 for
+//      €250,000, «notary about 1 %»); the calculator gives €20,092 and €14,394 (Sergei 2026-12-22, «делай»)
+//   3. the built Greek page: its text against the calculator the server renders on the same page
 // Starts the stub API and the BUILT site (ports: info-seo-check). Exit 1 on any FAIL.
 // Usage (from apps/hp, after `pnpm build`):
 //   node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-tax-example.mjs
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { compute, DEFAULTS, outputs } from '../src/lib/costcalc.ts';
 import { start, check, failures, SITE } from './info-seo-check.mjs';
 
@@ -37,7 +40,28 @@ for (const pg of PAGES) {
   compare(`${pg.lang} source`, pg.lang, readFileSync(new URL(pg.file, import.meta.url), 'utf8'), pg, calc);
 }
 
-// 2. the built Greek page against the calculator rendered on it
+// 2. no text keeps the old figures
+const total = (price) => Math.round(compute({ ...DEFAULTS, price }, 'en').total);
+check('calculator: €350,000 default', total(350000) === 20092, `€${total(350000)}`);
+check('calculator: €250,000', total(250000) === 14394, `€${total(250000)}`);
+const ROOT = new URL('../src/content/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const files = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? files(p) : /\.(md|json)$/.test(f) ? [p] : []; });
+const OLD = [
+  [/21[.,\s\u00a0\u202f]245/, '21,245'],
+  [/6[.,]07\s?%/, '6.07 %'],
+  [/15[.,\s\u00a0\u202f]175/, '15,175'],
+  [/notary[^.|]{0,20}(about|≈|~)\s?1\s?%|(about|≈|~)\s?1\s?% notary|\|\s*Notary\s*\|\s*(about|≈)\s?1\s?%/i, 'notary ≈1 %'],
+  [/1\s?% συμβολαιογράφο|Συμβολαιογράφος\s*\|\s*≈\s?0,8–1,2/, 'συμβολαιογράφος ≈1 %'],
+  [/1\s?% нотариус/, 'нотариус ≈1 %'],
+];
+const all = files(ROOT);
+check('content files found', all.length > 100, `${all.length}`);
+for (const [re, what] of OLD) {
+  const hit = all.filter((f) => re.test(readFileSync(f, 'utf8'))).map((f) => f.slice(ROOT.length));
+  check(`no «${what}» left in src/content`, hit.length === 0, hit.join(', ') || 'none');
+}
+
+// 3. the built Greek page against the calculator rendered on it
 const stop = await start();
 try {
   for (const pg of PAGES.filter((p) => p.path)) {

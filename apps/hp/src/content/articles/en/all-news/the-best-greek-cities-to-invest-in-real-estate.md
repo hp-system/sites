@@ -85,7 +85,7 @@ The famous islands attract an international luxury market. Prices for comparable
 
 ## What is the same everywhere
 
-- **Buying costs:** transfer tax 3.09 % of the price or the official value, whichever is higher; notary and lawyer about 1 % each plus VAT; land registry about 0.5 %. About 6 % in total. Our [cost calculator](/en/articles/business-news/taxes-foreigners-properties-greece#property-tax-calculator) gives the exact figure.
+- **Buying costs:** transfer tax 3.09 % of the price or the official value, whichever is higher; notary about 0.7 % (official scale) and lawyer about 1 %, each plus VAT; land registry about 0.5 %. About 6 % in total. Our [cost calculator](/en/articles/business-news/taxes-foreigners-properties-greece#property-tax-calculator) gives the exact figure.
 - **Yearly tax:** ENFIA, charged per square metre by the zone value of the location, so it is higher in expensive areas.
 - **Letting:** short-term lets need a registration number (ΑΜΑ); rental income is taxed from 15 % after a 5 % deduction.
 - **Selling:** no capital gains tax for private individuals until 31 December 2026.

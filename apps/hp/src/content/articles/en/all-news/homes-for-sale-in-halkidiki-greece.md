@@ -23,7 +23,7 @@ faq:
 - q: Can foreigners buy a house in Halkidiki?
   a: Yes, EU and non-EU citizens alike. Halkidiki is not a restricted border zone, so no permit is needed. You need a Greek tax number, issued in one day.
 - q: What are the extra costs when buying?
-  a: 'About 6 % on top of the price: transfer tax 3.09 %, notary and lawyer about 1 % each plus VAT, land registry about 0.5 %. Use our calculator for an exact figure.'
+  a: 'About 6 % on top of the price: transfer tax 3.09 %, notary about 0.7 % (official scale) and lawyer about 1 %, each plus VAT, land registry about 0.5 %. Use our calculator for an exact figure.'
 - q: Are the photos and locations real?
   a: Every listing is photographed by our own team and the paperwork is checked before publication. Exact locations and all photos are visible to registered members, free of charge.
 - q: How long does the purchase take?
@@ -117,7 +117,7 @@ Yes, EU and non-EU citizens alike. Halkidiki is not a restricted border zone, so
 
 What are the extra costs when buying?
 
-About 6 % on top of the price: transfer tax 3.09 %, notary and lawyer about 1 % each plus VAT, land registry about 0.5 %. Use our calculator for an exact figure.
+About 6 % on top of the price: transfer tax 3.09 %, notary about 0.7 % (official scale) and lawyer about 1 %, each plus VAT, land registry about 0.5 %. Use our calculator for an exact figure.
 
 Are the photos and locations real?
 

@@ -23,7 +23,7 @@ faq:
 - q: What happens if the deed is signed after 31 December 2026?
   a: The suspension covers the period set by the law. If your deed will be signed after that date, ask your lawyer before you commit which regime will apply, and plan the timetable with the developer.
 - q: Does the VAT suspension change the other costs of buying?
-  a: 'No. Notary (about 1 % plus VAT), lawyer (about 1 % plus VAT) and land registry (about 0.5 %) are the same as for a resale home: about 6 % on top of the price in total.'
+  a: 'No. Notary (about 0.7 % by the official scale, plus VAT), lawyer (about 1 % plus VAT) and land registry (about 0.5 %) are the same as for a resale home: about 6 % on top of the price in total.'
 has_calculator: false
 sources:
 - title: Independent Authority for Public Revenue (AADE)
@@ -42,7 +42,7 @@ A new home in Greece would normally carry 24 % VAT. Since 2020 the state has sus
 
 ## What the suspension means in euros
 
-The difference is large. Take a new house priced at €300,000. With 24 % VAT the tax alone would be €72,000. Under the suspension the buyer pays the 3.09 % transfer tax: about €9,270. For the full picture of a purchase (tax, notary, lawyer, land registry) use the [cost calculator in our property tax guide](/en/articles/business-news/taxes-foreigners-properties-greece#property-tax-calculator); for a €350,000 home the total on top of the price is €21,245, about 6.07 %.
+The difference is large. Take a new house priced at €300,000. With 24 % VAT the tax alone would be €72,000. Under the suspension the buyer pays the 3.09 % transfer tax: about €9,270. For the full picture of a purchase (tax, notary, lawyer, land registry) use the [cost calculator in our property tax guide](/en/articles/business-news/taxes-foreigners-properties-greece#property-tax-calculator); for a €350,000 home the total on top of the price is €20,092, about 5.74 %.
 
 This is why we always ask a developer, before a viewing, two questions: is the building covered by the suspension, and will the deed be signed within the period of the law?
 

@@ -53,7 +53,7 @@ Prices in Halkidiki are still a fraction of Mykonos or the Athens Riviera for a 
 ## Taxes and costs when buying (2026)
 
 - **Transfer tax:** 3.09 % of the price (resales, and new builds while VAT is suspended until 31 December 2026).
-- **Notary** about 1 % + VAT, **lawyer** about 1 % + VAT, **land registry** about 0.5 %, **agency** 2 % + VAT.
+- **Notary** about 0.7 % (official scale) + VAT, **lawyer** about 1 % + VAT, **land registry** about 0.5 %, **agency** 2 % + VAT.
 - **In total:** about 6 % on top of the price before the agency commission, about 8–9 % with it.
 - **Annual ΕΝΦΙΑ:** a 100 m² house by the sea usually pays €400–700 per year.
 - **Non-EU buyers:** Greece announced on 6 September 2026 a 15 % transfer tax from 1 July 2027. It is not yet law; 3.09 % applies until then.

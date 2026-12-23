@@ -61,7 +61,7 @@ Hotels, guesthouses and other commercial tourism buildings are a business purcha
 
 ## The rules that matter in 2026
 
-**Buying.** Transfer tax is 3.09 % of the price or the official value, whichever is higher. Notary and lawyer cost about 1 % each plus VAT, the land registry about 0.5 %. New builds sold under the VAT suspension until 31 December 2026 pay the same 3.09 % instead of 24 % VAT. The [cost calculator](/en/articles/business-news/taxes-foreigners-properties-greece#property-tax-calculator) gives you the figure for any price.
+**Buying.** Transfer tax is 3.09 % of the price or the official value, whichever is higher. The notary costs about 0.7 % (official scale) and the lawyer about 1 %, each plus VAT, the land registry about 0.5 %. New builds sold under the VAT suspension until 31 December 2026 pay the same 3.09 % instead of 24 % VAT. The [cost calculator](/en/articles/business-news/taxes-foreigners-properties-greece#property-tax-calculator) gives you the figure for any price.
 
 **Short-term letting.** A property let short-term through Airbnb, Booking or similar platforms needs a registration number, the ΑΜΑ. The guest pays the climate resilience fee for every night. Owners of up to two short-term properties pay no VAT on the rent.
 

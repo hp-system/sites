@@ -17,7 +17,7 @@ seo:
   impressions_12m: 11
 faq:
 - q: How much should I add to the price when buying in Greece?
-  a: About 6 %. Transfer tax 3.09 %, notary about 1 % plus VAT, lawyer about 1 % plus VAT and land registry about 0.5 %. Keep a further reserve for furniture and small works.
+  a: About 6 %. Transfer tax 3.09 %, notary about 0.7 % (official scale) plus VAT, lawyer about 1 % plus VAT and land registry about 0.5 %. Keep a further reserve for furniture and small works.
 - q: Can a foreigner get a mortgage in Greece?
   a: Greek banks lend to non-residents case by case, usually up to 50–60 % of the value, with full income documentation. Most of our foreign buyers pay cash or borrow in their home country.
 - q: What are the yearly costs of owning a home in Greece?
@@ -44,11 +44,11 @@ The most common mistake is to budget for the price only. **In Greece, buying cos
 | Item | Rate |
 | --- | --- |
 | Transfer tax | 3.09 % of the price or the official value, whichever is higher |
-| Notary | about 1 % plus 24 % VAT |
+| Notary | about 0.7 % (official scale) plus 24 % VAT |
 | Lawyer (recommended) | about 1 % plus 24 % VAT |
 | Land registry | about 0.5 % |
 
-For a €250,000 house that comes to about €15,175. New builds sold under the VAT suspension, which runs until 31 December 2026, pay the same 3.09 % instead of 24 % VAT. Our free [cost calculator](/en/articles/business-news/taxes-foreigners-properties-greece#property-tax-calculator) gives the exact figure for any price.
+For a €250,000 house that comes to about €14,394. New builds sold under the VAT suspension, which runs until 31 December 2026, pay the same 3.09 % instead of 24 % VAT. Our free [cost calculator](/en/articles/business-news/taxes-foreigners-properties-greece#property-tax-calculator) gives the exact figure for any price.
 
 Then add a reserve for furniture, small works and the first year of running costs. Every year you will pay:
 

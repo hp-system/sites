@@ -58,7 +58,7 @@ faq:
 
     • Termination Clause Registration Certificate'
 - q: What is the amount I have to pay for the extra costs?
-  a: 'Under the 2026 rules a buyer pays about 6 % on top of the price: 3.09 % transfer tax, about 1 % notary and 1 % lawyer plus VAT, and about 0.5 % land-registry fees. Example: about €21,245 for a €350,000 resale home, before the agency commission. Our property cost calculator in the article on property tax in Greece for foreigners works out the figures for your own case.'
+  a: 'Under the 2026 rules a buyer pays about 6 % on top of the price: 3.09 % transfer tax, notary by the official scale (about 0.7 %) and about 1 % lawyer, plus VAT, and about 0.5 % land-registry fees. Example: about €20,092 for a €350,000 resale home, before the agency commission. Our property cost calculator in the article on property tax in Greece for foreigners works out the figures for your own case.'
 - q: What is the down payment I have to pay?
   a: There is no fixed amount or percentage. Each market is different, depending on the situation or desire of the seller and buyer. As a company we suggest the down payment should not be small or large as long as there are no problems. An intermediate solution of about 10% of the market is ideal and safe between buyer and seller.
 - q: What is the amount of a deposit that I need to pay and I am secured about it?

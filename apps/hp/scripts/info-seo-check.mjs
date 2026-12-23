@@ -1,19 +1,22 @@
 // Shared SEO checks for the info pages (legal, sell, company, services) — George 20/10/2026:
 // "full seo optimized". Used by test-legal-pages / test-sell-company-pages / test-services-pages.
-// Starts the stub API (127.0.0.1:4339) and the BUILT site (127.0.0.1:4331).
+// Starts the stub API (127.0.0.1:4339) and the BUILT site (127.0.0.1:4331); HP_TEST_STUB_PORT / HP_TEST_SITE_PORT
+// move them, so a test can run next to a local site on those ports.
 import { spawn } from 'node:child_process';
 import { startStub } from './stub-api.mjs';
 
-export const SITE = 'http://127.0.0.1:4331';
+const SITE_PORT = Number(process.env.HP_TEST_SITE_PORT || 4331), STUB_PORT = Number(process.env.HP_TEST_STUB_PORT || 4339);
+export const SITE = `http://127.0.0.1:${SITE_PORT}`;
 const N = 287;
 let fails = 0;
 export const check = (name, ok, detail) => { if (!ok) fails++; console.log(`${ok ? 'OK  ' : 'FAIL'} ${name} — ${detail}`); };
 export const failures = () => fails;
 
-export async function start() {
-  const stub = await startStub({ port: 4339, n: N, variety: true });
+export async function start(opts = {}) {
+  const stub = await startStub({ port: STUB_PORT, n: N, variety: true, ...opts });
   const site = spawn(process.execPath, ['dist/server/entry.mjs'], {
-    env: { ...process.env, HOST: '127.0.0.1', PORT: '4331', EALIDA_API: stub.base, SITE_ENV: 'preview', PUBLIC_ORIGIN: 'https://hp.rewize.app' },
+    env: { ...process.env, HOST: '127.0.0.1', PORT: String(SITE_PORT), EALIDA_API: stub.base, SITE_ENV: 'preview', PUBLIC_ORIGIN: 'https://hp.rewize.app' },
+    stdio: 'ignore',   // a piped log nobody reads fills up and stalls the site after a few hundred pages
   });
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   for (let i = 0; i < 40; i++) { try { await fetch(SITE + '/robots.txt'); break; } catch { await sleep(250); } }

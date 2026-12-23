@@ -61,6 +61,7 @@ const MAX_AGE = 60 * 60 * 24 * 30;
 export const POST: APIRoute = async ({ request, cookies, url, clientAddress }) => {
   let body: Record<string, unknown> = {};
   try { body = await request.json(); } catch { /* κενό → πέφτει στον έλεγχο */ }
+  if (!body || typeof body !== 'object') body = {};   // a JSON `null` (or a number) → the normal 400 checks, not a crash
 
   const rawId = String(body.identifier ?? body.email ?? '').trim().slice(0, 120);
   const identifier = rawId.includes('@') ? rawId.toLowerCase() : rawId;

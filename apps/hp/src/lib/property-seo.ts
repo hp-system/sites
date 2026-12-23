@@ -113,7 +113,39 @@ export const WITH_POOL: Record<Lang, string> = {
   el: 'με πισίνα', en: 'with pool', de: 'mit Pool', sr: 'sa bazenom', bg: 'с басейн', ro: 'cu piscină', ru: 'с бассейном', tr: 'havuzlu', he: 'עם בריכה',
 };
 
+/**
+ * Sergei 2026-12-22 («Да, без вопроса»): a title over 60 characters drops the country word first, then «Halkidiki».
+ * Cut from the pattern, before it is filled, with the separator in front of the word; the type, the place, the m²
+ * and the twin note always stay. Only the <title> and og:title: the H1 keeps the whole pattern.
+ */
+const COUNTRY: Partial<Record<Lang, RegExp>> = {
+  sr: /,\s*Grčka/, bg: /\s+в Гърция/, ro: /\s+în Grecia/, ru: /\s+в Греции/, tr: /Yunanistan'da\s+/, he: /\s+ביוון/,
+};
+const REGION: Record<Lang, RegExp> = {
+  el: /\s*Χαλκιδική/, en: /,\s*Halkidiki/, de: /,\s*Chalkidiki/, sr: /,\s*Halkidiki/, bg: /,\s*Халкидики/,
+  ro: /,\s*Halkidiki/, ru: /,\s*Халкидики/, tr: /,\s*Halkidiki/, he: /,\s*חלקידיקי/,
+};
+export const TITLE_MAX = 60;
+
+/** The property <title>: George's pattern, the twin note (#254) after « · », shortened to 60 where it can be. */
+export function propertyTitle(x: PropertySeoInput, twinTag = ''): string {
+  const pattern = titlePattern(x.lang);
+  const noCountry = COUNTRY[x.lang] ? pattern.replace(COUNTRY[x.lang]!, '') : pattern;
+  const steps = [pattern, noCountry, noCountry.replace(REGION[x.lang], '')];
+  let out = '';
+  for (const p of steps) {
+    const s = fill(p, x);
+    out = (twinTag ? `${s} · ${twinTag}` : s);
+    out = out.charAt(0).toLocaleUpperCase(x.lang) + out.slice(1);   // tr: «satılık …» once «Yunanistan'da» is gone
+    if ([...out].length <= TITLE_MAX) break;
+  }
+  return out;
+}
+
 export type PropertySeo = { title: string; meta: string; h1: string; alt: string };
+type Row = { lang: string; title: string; meta: string; h1: string; imageAlt: string };
+const titlePattern = (lang: Lang): string =>
+  ((tpl as Row[]).find((r) => r.lang === lang) ?? (tpl as Row[]).find((r) => r.lang === 'en')!).title;
 
 /** The four texts of a property page in its language, from George's patterns. */
 export function propertySeo(x: PropertySeoInput): PropertySeo {

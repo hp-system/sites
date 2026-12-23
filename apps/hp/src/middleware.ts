@@ -120,10 +120,11 @@ async function handle(ctx: Parameters<MiddlewareHandler>[0], next: Parameters<Mi
   // A URL typed with Latin capitals (/EN/properties) that answers 404 301s to its lower-case form. Only Latin letters
   // change: Cyrillic and Greek slugs keep their case (bg «Имоти» is a real slug), so a 404 makes at most one extra hop.
   if (res.status === 404 && (ctx.request.method === 'GET' || ctx.request.method === 'HEAD')) {
-    let raw = ctx.url.pathname;
-    try { raw = decodeURI(raw); } catch { /* keep */ }
-    const low = raw.replace(/[A-Z]/g, (c) => c.toLowerCase());
-    if (low !== raw) return new Response(null, { status: 301, headers: { location: encodeURI(low) + ctx.url.search, 'cache-control': 'public, max-age=3600' } });
+    // The path as the URL keeps it (already percent-encoded, ASCII): only letters outside a %XX escape change, and nothing
+    // is encoded again — decodeURI + encodeURI turned `/x%3F` into `/x%253f` (an escape that decodeURI keeps, encoded twice).
+    const raw = ctx.url.pathname;
+    const low = raw.replace(/%[0-9A-Fa-f]{2}|[A-Z]/g, (m) => (m.length === 3 ? m : m.toLowerCase()));
+    if (low !== raw) return new Response(null, { status: 301, headers: { location: low + ctx.url.search, 'cache-control': 'public, max-age=3600' } });
   }
   // Headings show no colon: the part after it starts a new line, the colon stays for search engines (lib/heading-colon.ts).
   if (ctx.request.method === 'GET' && res.status === 200 && (res.headers.get('content-type') ?? '').startsWith('text/html')) {

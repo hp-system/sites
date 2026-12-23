@@ -2,7 +2,7 @@
 // every article 200 with one H1, a self canonical, Article JSON-LD with the author's name and
 // no author image, FAQPage where the article has questions; list pages 200 with no count
 // ("46 Results" must not exist), pagination, /en/articles → 301 all-news; the tax article
-// carries the calculator with its default total €21,245; the 9 cleaned slugs answer and the old
+// carries the calculator with its default total €20,092; the 9 cleaned slugs answer and the old
 // ":" slugs are 404 until the 301 engine (their old URL stays in each file's `old_url`).
 // Issue #48 (21/10/2026): every author has a role in authors.ts (JSON-LD jobTitle is that role, not
 // the brand fallback); every article body has at least 600 words; the near-duplicates moved to
@@ -104,8 +104,8 @@ try {
     check(`${a.slug}`, ok200 && h1 && canon && author && faqOk,
       `status ${r.status}, H1 ${h1}, canonical ${canon}, author ${!!author}, faq ${faqOk}`);
     if (a.calc) {
-      check(`${a.slug} calculator`, html.includes('data-calc') && html.includes('€21,245') && html.includes('6.07 %'),
-        'calculator markup with the default €21,245 (6.07 %)');
+      check(`${a.slug} calculator`, html.includes('data-calc') && html.includes('€20,092') && html.includes('5.74 %'),
+        'calculator markup with the default €20,092 (5.74 %)');
     }
     if (a.old && a.old !== path && a.old.includes(':')) {
       const o = await fetch(SITE + a.old.replace(/:/g, '%3A'), { redirect: 'manual' });

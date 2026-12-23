@@ -36,6 +36,7 @@ export const POST: APIRoute = async ({ request, url, cookies, clientAddress }) =
   if (!me.email) return json({ ok: false, code: 'need_email' });
   let b: Record<string, unknown> = {};
   try { b = await request.json(); } catch { /* empty */ }
+  if (!b || typeof b !== 'object') b = {};   // a JSON `null` (or a number) → the normal 400 checks, not a crash
   const type = b.type === 'exclusive' ? 'exclusive' : b.type === 'filters' ? 'filters' : b.type === 'prefs' ? 'prefs' : b.type === 'delete' ? 'delete' : 'request';
   // sites#483 (Sergei 2026-12-07, after #480): what reaches an adviser as a lead (a request, Exclusive, a saved search)
   // needs a mobile confirmed by SMS; the page opens the same window (VerifyPhone) and sends again. Preferences and

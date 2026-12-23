@@ -23,7 +23,7 @@ export async function assertSitePortFree(port = 4331) {
   }
 }
 
-export async function startStub({ port = 4339, n = 1200, content = { t: {}, media: {} }, junk = false, variety = false, needs = [] } = {}) {
+export async function startStub({ port = 4339, n = 1200, content = { t: {}, media: {} }, junk = false, variety = false, needs = [], twins = false } = {}) {
   // Pools cycle through "private pool" (3), "no pool" (2) and nothing: 1/3 really have a pool.
   const items = Array.from({ length: n }, (_, i) => ({
     id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`,
@@ -78,11 +78,15 @@ export async function startStub({ port = 4339, n = 1200, content = { t: {}, medi
         hotel_name: 'Stub Bay Hotel', hotel_website: 'https://stub-bay-hotel.example' } : {}),
     },
   }));
+  // `twins` (#254): 19014 is 10014 (same type, municipality and m²) on the sea front, so the two titles need their notes.
+  if (twins) items.push({ ...items[14], id: '00000000-0000-4000-8000-000000019014', attributes: { ...items[14].attributes, onsea_id: '19014', sea_access: '2' } });
   // A CRM record without any public id (B-26): must be invisible everywhere on the site.
   if (junk) items.push({ id: 'fce9d938-0000-4000-8000-000000000000', reference: '', title: '10', attributes: { category: '1', subcategory: '10' } });
   const captured = [];
+  // `ctl.single`: how /site/property/:id answers — 'ok' (as the CRM), 'none' (always 404), 'error' (500). sites #618
+  const ctl = { single: 'ok' };
   const favs = new Set();   // #59: the member's favourites, toggled like the CRM does
-  await assertSitePortFree();
+  await assertSitePortFree(Number(process.env.HP_TEST_SITE_PORT || 4331));   // the port the test starts its site on
 
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, `http://127.0.0.1:${port}`);
@@ -138,6 +142,8 @@ export async function startStub({ port = 4339, n = 1200, content = { t: {}, medi
     }
     const m = url.pathname.match(/^\/api\/site\/property\/(.+)$/);
     if (m) {
+      if (ctl.single === 'error') return send(500, { message: 'stub: failing on purpose' });
+      if (ctl.single === 'none') return send(404, { message: 'not found' });
       const id = decodeURIComponent(m[1]);
       const p = items.find((x) => x.attributes.onsea_id === id || x.reference === id || x.id === id);
       if (!p) return send(404, { message: 'not found' });
@@ -154,7 +160,7 @@ export async function startStub({ port = 4339, n = 1200, content = { t: {}, medi
     }
     return send(404, { message: 'stub: not implemented', path: url.pathname });
   });
-  return await new Promise((resolve) => server.listen(port, '127.0.0.1', () => resolve({ server, items, captured, base: `http://127.0.0.1:${port}/api` })));
+  return await new Promise((resolve) => server.listen(port, '127.0.0.1', () => resolve({ server, items, captured, ctl, base: `http://127.0.0.1:${port}/api` })));
 }
 
 if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}` || import.meta.url === `file://${process.argv[1]}`) {

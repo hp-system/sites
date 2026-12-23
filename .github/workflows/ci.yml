@@ -18,6 +18,8 @@ jobs:
       - run: pnpm run check
       - run: pnpm run build
       - run: pnpm run test
+      # site-deploy.sh: the rollback point and --rollback, with a fake ssh/docker (no server; sites #622)
+      - run: sh packages/front-edge/test/site-deploy.test.sh
       # S8 (sites#606): the last-data test needs Docker (a throw-away postgres with TLS); the runner has it.
       - name: public-DB outage test (Docker)
         working-directory: apps/hp

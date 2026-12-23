@@ -11,7 +11,8 @@
 #
 # Every deploy, every site:
 #   1. preflight (read-only): the server files the site needs (by name and mode only), its networks, free memory;
-#   2. the running image is tagged <image>:pre-<label> (rollback point); the source goes into <dir>.new by git archive;
+#   2. the running image is tagged <image>:pre-<label> (rollback point; a label deployed again keeps its first
+#      rollback point, never re-tagged with itself); the source goes into <dir>.new by git archive;
 #   3. the server files are copied over, the old folder moves to /opt/_archive/<site>-site-<time> (nothing is deleted),
 #      the new folder takes its place;
 #   4. docker compose build --pull, then up -d --no-build; a failed build stops here (the running container is untouched);
@@ -97,13 +98,18 @@ if [ -n "$BACK" ]; then
   echo "== $SITE: rollback to the previous folder and image"
   ssh "$HOST" "cat /opt/site-deploy/$SITE.last 2>/dev/null" | { read -r PREV PREIMG || true; echo "  previous folder: ${PREV:-none}; previous image: ${PREIMG:-none}"; }
   [ -n "$GO" ] || { echo "Plan only. Add --yes to roll back."; exit 0; }
-  ssh "$HOST" "D=$DIR IMG=$IMAGE SITE=$SITE sh -s" <<'BACK'
+  # Everything is checked BEFORE anything moves: a missing folder or image stops here, loudly, with nothing changed.
+  # (Before: a missing image was skipped quietly — the old folder came back with the NEW image and «rolled back» was printed.)
+  ssh "$HOST" "D=$DIR IMG=$IMAGE SITE=$SITE sh -s" <<'BACK' || { echo "ROLLBACK FAILED: nothing changed, the running site is as it was." >&2; exit 1; }
 set -eu
-read -r PREV PREIMG < /opt/site-deploy/$SITE.last
-[ -d "$PREV" ] || { echo "previous folder $PREV missing" >&2; exit 1; }
+L=/opt/site-deploy/$SITE.last
+[ -f "$L" ] || { echo "  no rollback point: $L missing" >&2; exit 1; }
+PREV=; PREIMG=; read -r PREV PREIMG < "$L" || true
+[ -n "$PREV" ] && [ -d "$PREV" ] || { echo "  previous folder ${PREV:-none} missing" >&2; exit 1; }
+[ -n "$PREIMG" ] && docker image inspect "$PREIMG" >/dev/null 2>&1 || { echo "  previous image ${PREIMG:-none} missing" >&2; exit 1; }
 T=$(date +%Y%m%d%H%M%S); mkdir -p /opt/_archive
 mv "$D" "/opt/_archive/$SITE-site-rolled-back-$T"; mv "$PREV" "$D"
-docker image inspect "$PREIMG" >/dev/null 2>&1 && docker tag "$PREIMG" "$IMG:latest"
+docker tag "$PREIMG" "$IMG:latest"
 cd "$D" && docker compose up -d --no-build
 echo "  rolled back; the folder that failed: /opt/_archive/$SITE-site-rolled-back-$T"
 BACK
@@ -140,13 +146,22 @@ PRE
 [ -n "$GO" ] || { echo "Preflight only. Add --yes to deploy."; exit 0; }
 
 echo "== rollback point: running image → $IMAGE:pre-$LABEL"
-ssh "$HOST" "docker image inspect $IMAGE:latest >/dev/null 2>&1 && docker tag $IMAGE:latest $IMAGE:pre-$LABEL && echo '  tagged' || echo '  no running image yet'"
+# The same label deployed again: the running image IS that label, so tagging it would overwrite the real rollback point
+# (the image before the first deploy of the label) with the label itself. An existing pre-<label> is kept.
+POINT=$(ssh "$HOST" "if docker image inspect $IMAGE:pre-$LABEL >/dev/null 2>&1; then echo kept;
+  elif docker image inspect $IMAGE:latest >/dev/null 2>&1; then docker tag $IMAGE:latest $IMAGE:pre-$LABEL && echo tagged;
+  else echo none; fi")
+case "$POINT" in
+  kept) echo "  $IMAGE:pre-$LABEL already exists ($LABEL was deployed before): kept as the rollback point, not re-tagged" ;;
+  tagged) echo "  tagged" ;;
+  *) echo "  no running image yet (no rollback point: --rollback will refuse)" ;;
+esac
 
 echo "== ship the source to $DIR.new"
 git -C "$top" archive --format=tar "$full" "$APP" | ssh "$HOST" "set -e; N=$DIR.new; mkdir -p \$N; test -z \"\$(ls -A \$N)\"; tar -x -C \$N --strip-components=2; test -f \$N/Dockerfile"
 
 echo "== carry the server files, archive the old folder, put the new one in place"
-ssh "$HOST" "D=$DIR FILES='$FILES' SITE=$SITE EARLY='$EARLY' IMG=$IMAGE LABEL=$LABEL sh -s" <<'SWAP'
+ssh "$HOST" "D=$DIR FILES='$FILES' SITE=$SITE EARLY='$EARLY' IMG=$IMAGE LABEL=$LABEL POINT=$POINT sh -s" <<'SWAP'
 set -eu; N=$D.new; T=$(date +%Y%m%d%H%M%S)
 for f in $FILES; do [ -f "$D/$f" ] && cp -p "$D/$f" "$N/$f" || true; done
 if [ "$SITE" = rewize ]; then
@@ -157,20 +172,29 @@ mkdir -p /opt/_archive /opt/site-deploy
 A=/opt/_archive/$SITE-site-$T
 if [ -d "$D" ]; then mv "$D" "$A"; else A=; fi
 mv "$N" "$D"; chmod 700 "$D"
-echo "$A $IMG:pre-$LABEL" > /opt/site-deploy/$SITE.last
-echo "  previous folder: ${A:-none}"
+# a kept rollback point keeps its folder too (the one from before the first deploy of this label), while it is still there
+L=/opt/site-deploy/$SITE.last; P0=; I0=
+[ -f "$L" ] && read -r P0 I0 < "$L" || true
+if [ "$POINT" = kept ] && [ "$I0" = "$IMG:pre-$LABEL" ] && [ -n "$P0" ] && [ -d "$P0" ]; then
+  echo "  previous folder: ${A:-none} (archived); rollback point kept: $P0 + $I0"
+else
+  echo "$A $IMG:pre-$LABEL" > "$L"
+  echo "  previous folder: ${A:-none}"
+fi
 SWAP
 
 echo "== build and start (a few minutes; the other sites are untouched)"
 # --pull: the base image (node:22-bookworm-slim) is fresh, never an old cached one. The build's own exit status decides
 # (a pipe into tail would hide a failure and start the OLD image from the new folder, sites #542).
-if ! ssh "$HOST" "cd $DIR && docker compose build --pull > /tmp/site-deploy-build.log 2>&1"; then
-  ssh "$HOST" "tail -25 /tmp/site-deploy-build.log" || true
+# one log per site: two sites deployed at the same time must not write into one file
+BUILD_LOG=/tmp/site-deploy-build-$SITE.log
+if ! ssh "$HOST" "cd $DIR && docker compose build --pull > $BUILD_LOG 2>&1"; then
+  ssh "$HOST" "tail -25 $BUILD_LOG" || true
   echo "BUILD FAILED: nothing was started; the running container is the old one, untouched." >&2
   echo "The folder $DIR already holds the new code: put the old one back with  $0 $SITE --rollback --yes" >&2
   exit 1
 fi
-ssh "$HOST" "tail -3 /tmp/site-deploy-build.log; cd $DIR && docker compose up -d --no-build 2>&1 | tail -2"
+ssh "$HOST" "tail -3 $BUILD_LOG; cd $DIR && docker compose up -d --no-build 2>&1 | tail -2"
 
 echo "== checks"
 sleep 10

@@ -33,6 +33,7 @@ export const POST: APIRoute = async ({ cookies, request }) => {
   if (!token) return json({ ok: false, code: 'expired' });
   let b: Record<string, unknown> = {};
   try { b = await request.json(); } catch { /* empty */ }
+  if (!b || typeof b !== 'object') b = {};   // a JSON `null` (or a number) → the normal 400 checks, not a crash
   const r = await memberCall(token, 'POST', 'searches', { q: clean(b.q, 1000), label: clean(b.text, 800) });
   if (r.status === 409) return json({ ok: false, code: 'limit' });
   if (r.status !== 200 && r.status !== 201) return json({ ok: false, code: r.status === 404 ? 'noapi' : 'save' });

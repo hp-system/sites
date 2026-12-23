@@ -47,9 +47,10 @@ import { PAGE_KEYS, TRANSLATED_SLUG, pageContent, pageExists, pageLangs, content
 import { memberOf, type Member } from '../lib/member';
 import { PUBLISHED, DEFAULT_LANG, SLUG, prefix, type Lang } from '../lib/i18n';
 import { setPageCacheHeaders } from '../lib/page-cache';
+import { safeNext } from '../lib/safe-next';
 import { facetBySlug, facetUrl, PAIRS, type Facet } from '../lib/listing';
 import gone301 from '../data/gone-301.json';
-import { allProperties, api, hasViewerSet, visitorCountry, refOf, REF_RE, type SiteProperty } from '../lib/api';
+import { allProperties, api, hasViewerSet, isNotFound, isRealProperty, visitorCountry, refOf, REF_RE, type SiteProperty } from '../lib/api';
 
 export const prerender = false;
 
@@ -147,9 +148,20 @@ if (maybeProp) {
     // το ίδιο ακίνητο με το «HP-8564» του συνδέσμου.
     const want = rest[1].toLowerCase();
     property = full.find((p) => refOf(p).toLowerCase() === want) ?? null;
+    // The set in memory is up to 30 s old (240 s without the public DB): a property published since is not in it yet and
+    // answered 410. On a miss the CRM is asked for this one property; only its «not found» is a 410 (below). Any other
+    // failure throws → 503 (catch). Same filters as the set: no stock-photo samples, a public reference.
+    let asked = false;
+    if (!property) {
+      asked = true;
+      try {
+        const one = await api.property(rest[1].toUpperCase(), memberToken);
+        if (one && isRealProperty(one) && REF_RE.test(refOf(one))) property = one;
+      } catch (e) { if (!isNotFound(e)) throw e; }
+    }
     // #171: until a member's own set is in memory, `full` is the guest set — fetch this one
     // property with the member's token so the member-tier fields are there from the first view.
-    if (memberToken && !hasViewerSet(memberToken)) {
+    if (memberToken && !asked && !hasViewerSet(memberToken)) {   // (already asked with the token just above)
       const own = await api.property(property ? refOf(property) : rest[1], memberToken).catch(() => null);
       if (own && REF_RE.test(refOf(own))) property = own;
     }
@@ -281,7 +293,7 @@ if (!isHome && !isLogin && !isPanel && !info && !pageKey && !area && !article &&
 let me: Member | null = null;
 // Already signed in and opening the login page → where they were going, or the panel (#73).
 if (isLogin && memberToken && (await memberOf(memberToken))) {
-  const to = /^\/(?!\/)/.test(nextParam) ? nextParam : `${prefix(lang)}/panel`;
+  const to = safeNext(nextParam, Astro.url.origin) ?? `${prefix(lang)}/panel`;   // same origin only, encoded (lib/safe-next)
   return Astro.redirect(to, 302);
 }
 if (isPanel) {
@@ -334,9 +346,24 @@ const guideSpec = notFound ? atPath : undefined;
 const guide = ownPage ?? (guideSpec && GUIDE_IDS.has(guideSpec.id) && guideSpec.lang === lang ? guideSpec : undefined);
 if (guide) notFound = false;
 
+// A property list with NO data (the CRM or the public DB down, or the ~2 s cold start) answers 503 + Retry-After, like
+// the property page (#88). It rendered 0 items with 200, and the «too few listings» rule then sent `noindex, follow`
+// cached for 5 min (+1 day stale) — Google dropping list pages for an outage. Checked here because a status set
+// inside ListingPage is too late (page-cache.ts). The same call as ListingPage's, so its own call hits the memory.
+// A list that is really empty (the data came, nothing matches) keeps 200 and its own noindex rule.
+const isList = !guide && !notFound && !info && !pageKey && !isPanel && !area && !article && !articleList && !isLogin && !isHome && !property;
+if (isList) {
+  const byId = (Astro.url.searchParams.get('id') ?? '').replace(/\D+/g, '');
+  try { await allProperties(memberToken, byId ? undefined : visitorCountry(Astro.request)); }
+  catch { crmDown = true; }
+}
+
 if (notFound) Astro.response.status = propertyGone ? 410 : 404;
 if (crmDown) { Astro.response.status = 503; Astro.response.headers.set('Retry-After', '120'); }
 setPageCacheHeaders(Astro.response.headers, Astro.cookies); // sites #539: page level, not in the layout
+// A 503 is never cached: the edge would serve the outage page for 5 min (+1 day stale) after the CRM is back.
+// The 410 keeps the public cache (a removed property stays removed).
+if (crmDown) Astro.response.headers.set('Cache-Control', 'no-store');
 ---
 {guide ? <GuidePage page={guide} />
   : notFound ? <NotFoundPage lang={lang} />

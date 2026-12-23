@@ -44,7 +44,7 @@ What you pay once when you buy, what you pay every year, what changes if you ren
 
 > **Short answer**
 >
-> A foreign buyer in Greece pays about **6 % on top of the price**: 3.09 % transfer tax on resale homes (new builds: 24 % VAT, suspended until 31 December 2026), about 1 % notary and 1 % lawyer plus VAT, and about 0.5 % land-registry fees. Example: **€21,245** for a €350,000 resale home, before the agency commission. After buying, you pay the yearly ENFIA property tax. A 15 % transfer tax for non-EU buyers has been announced for 1 July 2027 but is not law yet.
+> A foreign buyer in Greece pays about **6 % on top of the price**: 3.09 % transfer tax on resale homes (new builds: 24 % VAT, suspended until 31 December 2026), notary by the official scale (about 0.7 %) and about 1 % lawyer, plus VAT, and about 0.5 % land-registry fees. Example: **€20,092** for a €350,000 resale home, before the agency commission. After buying, you pay the yearly ENFIA property tax. A 15 % transfer tax for non-EU buyers has been announced for 1 July 2027 but is not law yet.
 
 ## Property cost calculator — Greece 2026
 
@@ -56,11 +56,11 @@ What you pay once when you buy, what you pay every year, what changes if you ren
 | --- | --- | --- |
 | Transfer tax (Φόρος Μεταβίβασης) | 3.09 % of the price or the official value, whichever is higher | Buyer, before the deed |
 | VAT on new builds | 24 %, suspended until 31 December 2026 (Law 5246/2025): 3.09 % transfer tax applies instead; the developer may opt out | Buyer |
-| Notary | ≈ 0.8–1.2 % + 24 % VAT | Buyer |
+| Notary | official scale, 0.8 % down to 0.45 % by band + 24 % VAT | Buyer |
 | Lawyer (recommended) | ≈ 1 % + 24 % VAT | Buyer |
 | Land registry / cadastre | ≈ 0.5 % + small fixed fees | Buyer |
 
-**Example, €350,000 resale:** transfer tax €10,815 + notary €4,340 + lawyer €4,340 + land registry €1,750 = **€21,245 (6.07 %)**.
+**Example, €350,000 resale:** transfer tax €10,815 + notary €3,187 + lawyer €4,340 + land registry €1,750 = **€20,092 (5.74 %)**.
 
 ## 2. Non-EU buyers: the announced 15 % rate
 

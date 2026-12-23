@@ -90,6 +90,7 @@ export const POST: APIRoute = async ({ request, url, cookies, clientAddress }) =
 
   let b: Record<string, unknown> = {};
   try { b = await request.json(); } catch { /* κενό → πέφτει στον έλεγχο περιοχής */ }
+  if (!b || typeof b !== 'object') b = {};   // a JSON `null` (or a number) → the normal 400 checks, not a crash
 
   const area = clean(b.area, 120);
   if (!area) return json({ ok: false, code: 'area' });

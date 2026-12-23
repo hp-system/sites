@@ -88,6 +88,7 @@ function e164(raw: string): string {
 export const POST: APIRoute = async ({ request, url, clientAddress }) => {
   let body: Record<string, unknown> = {};
   try { body = await request.json(); } catch { /* κενό σώμα → πέφτει στους ελέγχους */ }
+  if (!body || typeof body !== 'object') body = {};   // a JSON `null` (or a number) → the normal 400 checks, not a crash
 
   // ΕΝΑ αναγνωριστικό: e-mail Ή κινητό. Ο χρήστης διάλεξε ήδη ποιο, στην πρώτη
   // οθόνη — δεν μαντεύουμε. Το «@» απλώς επιβεβαιώνει ποιο μας έστειλε.

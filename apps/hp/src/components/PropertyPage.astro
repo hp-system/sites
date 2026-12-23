@@ -39,12 +39,12 @@ import { ui, facetUrl, FACETS, PAIRS, catKey, isLuxury, isVilla } from '../lib/l
 import { AREA_PAGES } from '../content/areas/en';
 import { areaBandShot } from '../lib/area-band';
 import { brand } from '../brand/index';
-import { propertySeo, bedsText, twinFeature, twinKey, WITH_POOL } from '../lib/property-seo';
+import { propertySeo, propertyTitle, bedsText, twinFeature, twinKey, WITH_POOL } from '../lib/property-seo';
 import { specOf, MUNI_SPEC } from '../lib/seo-pages';
 import {
   conditionOf, plotSqmOf,
   descriptionOf, descriptionLangOf, featuresOf, featureIcon, spacesOf, distancesOf,
-  energyOf, oldPriceOf, floorName, pui, subName, poiName, seaDistanceText, schemaTypesOf, isLand, landFactsOf,
+  energyOf, oldPriceOf, floorName, pui, subName, poiName, seaDistanceText, schemaTypeOf, isLand, landFactsOf,
   isBusiness, homeFactsOf, businessFactsOf, bizSqmOf, hasPool,
   CIRCLE_M, mapViewOf, videosOf, embedOf, documentsOf, priceHistoryOf, addressOf,
 } from '../lib/property';
@@ -142,12 +142,13 @@ const seoFeatures = [
   seaLabel(a.sea_access, lang),
   isLand(a) ? (landFactsOf(a, lang)[0]?.value ?? '') : bedsN > 0 ? bedsText(bedsN, lang, t(lang, 'list.bed1'), t(lang, 'list.bedn', { n: '{n}' })) : '',
 ].filter(Boolean);
-const seo = propertySeo({
+const seoIn = {
   lang, type: sub, muniKey: FACETS.find((f) => f.q.municipality === muniKey(a))?.key, muni: muniOwn,
   sqm: sqmN > 0 ? num(Math.round(sqmN), lang) : '', features: seoFeatures,
   price: priceOk && price > 0 ? num(price, lang) : '', priceRequest: t(lang, 'card.price_request'),
   view: seaLabel(a.sea_access, lang),
-});
+};
+const seo = propertySeo(seoIn);
 // without a municipality the patterns cannot be filled: the old-site title (#88) and the description stay
 // #254: properties with the same type, municipality and m² share a title; the first feature that tells
 // this one apart (sea, pool, bedrooms) goes after it. Counted on the anonymous set without the country
@@ -163,7 +164,10 @@ const twins = muniOwn && sqmN > 0
       && twinKey(String(p.attributes?.subcategory ?? ''), muniKey(p.attributes ?? {}), Number(p.attributes?.sqm ?? 0) || bizSqmOf(p.attributes ?? {})) === myTwinKey)
   : [];
 const twinTag = twins.length ? twinFeature(twinFeats(a as any), twins.map((p) => twinFeats((p.attributes ?? {}) as any))) : '';
-const title = muniOwn ? (twinTag ? `${seo.title} · ${twinTag}` : seo.title) : pui(lang, 'seoTitleNoM', { t: sub, id });
+// Sergei 2026-12-22: over 60 characters the <title> and og:title drop the country, then «Halkidiki» (lib/property-seo);
+// the structured data keeps the full name
+const fullName = muniOwn ? (twinTag ? `${seo.title} · ${twinTag}` : seo.title) : pui(lang, 'seoTitleNoM', { t: sub, id });
+const title = muniOwn ? propertyTitle(seoIn, twinTag) : fullName;
 const h1Text = muniOwn ? seo.h1 : heading;
 const coverAlt = muniOwn ? seo.alt : altOf(cover, lang, heading);
 // 🪤 ΤΟ ΙΔΙΟ STRING ΠΑΕΙ ΚΑΙ ΣΤΟ JSON-LD παρακάτω — άρα το κόψιμο πρέπει να είναι
@@ -197,8 +201,8 @@ const facts = land ? landFactsOf(a, lang) : biz ? businessFactsOf(a, lang) : hom
 // Sergei 2026-11-24: the facts drawn as the Features (icon + text); the icon is matched on the English label
 const factsEn = land ? landFactsOf(a, 'en') : biz ? businessFactsOf(a, 'en') : homeFactsOf(a, 'en');
 
-const types = schemaTypesOf(a);
-const isAccommodation = types.length > 1;          // η γη μένει σκέτο Product
+const resType = schemaTypeOf(a);
+const isAccommodation = resType !== 'Place';       // land is a Place: no floor, no bedrooms (S9)
 
 // 🍞 ΤΟ BREADCRUMB ΕΛΕΙΠΕ ΕΝΤΕΛΩΣ από τα δομημένα δεδομένα, ενώ υπάρχει **ορατό**
 //    στη σελίδα. Είναι αυτό που δίνει στη Google τη γραμμή διαδρομής κάτω από τον
@@ -220,24 +224,18 @@ const jsonLd = [
       ...(c.url ? { item: abs(c.url) } : {}),
     })),
   },
+  // S9 (sites#598): the page is the listing (RealEstateListing, with the Offer); the property itself is its
+  // mainEntity. Never Product: that is a merchant listing to Google (shipping, returns). Municipality only (R-006).
   {
     '@context': 'https://schema.org',
-    '@type': types,
+    '@type': 'RealEstateListing',
     '@id': `${abs(here)}#listing`,
-    name: title,
+    name: fullName,
     description: metaDesc,
     url: abs(here),
-    sku: id,
+    identifier: id,
     ...(share ? { image: share } : {}),
-    address: { '@type': 'PostalAddress', addressRegion: muni, addressCountry: brand.address.country },
-    ...(sqmN > 0
-      ? (isAccommodation
-        ? { floorSize: { '@type': 'QuantitativeValue', value: sqmN, unitCode: 'MTK' } }
-        : { additionalProperty: { '@type': 'PropertyValue', name: 'Plot area', value: sqmN, unitCode: 'MTK' } })
-      : {}),
-    ...(isAccommodation && Number(a.bedrooms) > 0
-      ? { numberOfBedrooms: Number(a.bedrooms), numberOfRooms: Number(a.bedrooms) }
-      : {}),
+    ...(/^\d{4}-\d{2}-\d{2}/.test(item.createdAt ?? '') ? { datePosted: String(item.createdAt).slice(0, 10) } : {}),
     ...(priceOk && price > 0 ? {
       offers: {
         '@type': 'Offer', price, priceCurrency: brand.market.currency,
@@ -245,6 +243,19 @@ const jsonLd = [
         seller: { '@type': 'RealEstateAgent', name: brand.name },
       },
     } : {}),
+    mainEntity: {
+      '@type': resType,
+      name: title,
+      address: { '@type': 'PostalAddress', addressRegion: muni, addressCountry: brand.address.country },
+      ...(sqmN > 0
+        ? (isAccommodation
+          ? { floorSize: { '@type': 'QuantitativeValue', value: sqmN, unitCode: 'MTK' } }
+          : { additionalProperty: { '@type': 'PropertyValue', name: 'Plot area', value: sqmN, unitCode: 'MTK' } })
+        : {}),
+      ...(isAccommodation && Number(a.bedrooms) > 0
+        ? { numberOfBedrooms: Number(a.bedrooms), numberOfRooms: Number(a.bedrooms) }
+        : {}),
+    },
   },
 ];
 

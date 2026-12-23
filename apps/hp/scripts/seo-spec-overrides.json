@@ -123,6 +123,37 @@
       "_why_faq": "Sergei 2026-11-30 («давай етот сео блок очистим от дубликатов»): FAQ questions that repeated an H2 section of the page are replaced by questions the sections do not cover; the answers use only facts from P19's own body (as of November 2026)."
     },
     "P19/el": {
+      "linksOut": [
+        {
+          "anchor": "ακίνητα προς πώληση στη Χαλκιδική",
+          "href": "/ακινητα"
+        },
+        {
+          "anchor": "ακίνητα στην Ελλάδα",
+          "href": "/ακινητα-ελλαδα"
+        },
+        {
+          "anchor": "Golden Visa στην Ελλάδα",
+          "href": "/golden-visa"
+        },
+        {
+          "anchor": "ζωή στη Χαλκιδική",
+          "href": "/halkidiki"
+        },
+        {
+          "anchor": "φθηνά εξοχικά σπίτια στη Χαλκιδική",
+          "href": "/ακινητα/οικονομικα"
+        },
+        {
+          "anchor": "οικόπεδα στη Χαλκιδική",
+          "href": "/ακινητα/γη"
+        },
+        {
+          "anchor": "Φόροι και έξοδα αγοράς ακινήτου",
+          "href": "/φοροι-ακινητων"
+        }
+      ],
+      "_why_linksOut": "Sergei 2026-12-22 («1 и 2 да»): one link from the buying guide to the Greek tax page /φοροι-ακινητων (taxes, costs and the calculator), its H1 as the anchor; George's six links stay as the spec has them. linksBySection puts it under «Όλα τα έξοδα αγοράς: συμβολαιογράφος, δικηγόρος, μεσιτικά».",
       "bodyAppend": {
         "section": 3,
         "html": "<p>Το εισόδημα από ενοίκια φορολογείται χωριστά από τα υπόλοιπα εισοδήματά σας, με κλίμακα που ξεκινά από 15% και αυξάνεται με το ποσό. Μια ιδιωτική πισίνα προσθέτει ετήσιο φόρο πολυτελούς διαβίωσης ανά τετραγωνικό μέτρο πισίνας και ανεβάζει το ελάχιστο εισόδημα που τεκμαίρει η εφορία. Οι συντελεστές αλλάζουν με τον ετήσιο προϋπολογισμό, γι' αυτό τους ισχύοντες τους επιβεβαιώνει ο λογιστής σας.</p>"
@@ -349,5 +380,7 @@
       "_why": "SEO audit 2026-11-10: the spelling «Chalkidiki» appeared on no EN page while Search Console shows about 3,700 impressions for it (11 queries: «chalkidiki real estate» 782, «real estate in chalkidiki» 636, «real estate chalkidiki» 600 …; seo-spec-text-audit-2026-11 gap 1). One natural mention in the intro, not in the title or H1. George: «делать что нужно» (via Sergei, 2026-11-10)."
     }
   },
-  "allowedLinkTargets": []
+  "allowedLinkTargets": [
+    "/φοροι-ακινητων"
+  ]
 }

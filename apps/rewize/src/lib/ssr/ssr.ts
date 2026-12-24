@@ -5,6 +5,13 @@
 //                        properties, stats, …) are member-only, robots-disallowed and take ~13 s p95 in a browser;
 //                        member state is never drawn on the server.
 //   RW_SSR_TIMEOUT_MS    a render's budget and a request's longest wait (default 2500); past it → today's page
+//   RW_SSR_WORKER=0      render in the server's own thread instead of the render worker (pool.ts; default: the
+//                        worker when dist/server/ssr-worker.mjs is there). RW_SSR_WORKER_HEAP_MB (192),
+//                        RW_SSR_WORKER_RENDERS (300), RW_SSR_WORKER_RECYCLE_MB (140): its ceiling and replacement
+//   RW_SSR_PREWARM=0     no pre-warm (default on with RW_SSR=1): when the data version or the day changes (and at
+//                        start), the hubs are rendered in the background for both sets and both languages: home,
+//                        list pages 1–5, areas and every area, prices, blog, and the search pages last served as
+//                        indexable (plan §5 phase 4)
 //   RW_SSR_TEST_FIXED_TIME  tests only: the oracle's fixed clock (scripts/lib/visible-text.mjs FIXED_TIME) and its
 //                        seeded Math.random, so a server render can be compared with the baseline byte for byte
 // The listing set is the visitor's (cf-ipcountry: GR → the Greek set, else all; D-20261221-SS-1 §2), and the cache
@@ -15,9 +22,10 @@ import { deflateRawSync, inflateRawSync } from 'node:zlib';
 import { stitch, template } from '../theo';
 import { dataAnswer } from '../data-local';
 import { dataVersion, docs } from '../catalog';
-import { LIVE } from '../live';
-import { renderPage, RenderError } from './renderer.ts';
+import { LIVE, PROVIDERS } from '../live';
+import { renderPage, RenderError, type RenderOpts, type RenderResult } from './renderer.ts';
 import { RenderCache, cacheKey, QueueFull, Deadline } from './cache.ts';
+import { RenderPool, workerFile } from './pool.ts';
 import { exists, type Verdict } from './exists.ts';
 import { idOf, type CrmDoc } from '../crm-listing';
 
@@ -62,6 +70,20 @@ type Entry = { html: Buffer; robots: string | null; notFound: boolean; size: num
 const cache = new RenderCache<Entry>();
 const timing = new Map<string, number[]>();   // page → last 500 render ms
 let peakRss = 0;
+const sampleRss = () => { peakRss = Math.max(peakRss, process.memoryUsage().rss); };
+if (SSR_ON) setInterval(sampleRss, 500).unref?.();   // the peak between renders too (the worker's heap is in it)
+
+const WORKER = SSR_ON && env.RW_SSR_WORKER !== '0' ? workerFile() : null;
+const pool = WORKER ? new RenderPool(WORKER, {
+  heapMb: Number(env.RW_SSR_WORKER_HEAP_MB) || undefined, maxRenders: Number(env.RW_SSR_WORKER_RENDERS) || undefined,
+  recycleMb: Number(env.RW_SSR_WORKER_RECYCLE_MB) || undefined,
+}) : null;
+if (SSR_ON) console.error(`[rewize-site] ssr on: ${pool ? `render worker ${WORKER}` : "renders in the server's thread"}`);
+
+/** One render: in the worker when there is one, else here. `tag` names the data the render reads (worker cache). */
+function render(o: RenderOpts, tag: string): Promise<RenderResult> {
+  return pool ? pool.render({ ...o, tag }) : renderPage(o);
+}
 const served = { ssr: 0, notFound: 0, notFoundAsToday: 0, failed: 0, existsMismatch: 0 };
 const mismatchSeen = new Set<string>();
 
@@ -75,6 +97,8 @@ export function ssrStats() {
     ok: served.ssr, fallback: cache.stats.fallback, notFound: served.notFound, notFoundAsToday: served.notFoundAsToday,
     existsMismatch: served.existsMismatch, cacheHits: cache.stats.hits,
     renders: cache.stats.renders, failedRenders: served.failed, queueFull: cache.stats.queueFull, entries: cache.stats.entries, bytes: cache.stats.bytes,
+    stale: cache.stats.stale, backgroundRenders: cache.stats.backgroundRenders, backgroundDropped: cache.stats.backgroundDropped,
+    pending: cache.pending, busy: cache.busy, prewarm: { ...warm }, worker: pool ? { ...pool.stats, heapLimitMb: pool.o.heapMb } : null,
     ms: Object.fromEntries([...timing].map(([k, xs]) => [k, { n: xs.length, p50: pct(xs, 0.5), p95: pct(xs, 0.95) }])),
     peakRssMb: Math.round(peakRss / 1048576), rssMb: Math.round(process.memoryUsage().rss / 1048576), heapUsedMb: Math.round(process.memoryUsage().heapUsed / 1048576),
   };
@@ -125,29 +149,29 @@ export async function ssrPage(page: string, url: URL, opts: { country: string | 
   }
   mismatch(entry.notFound);
   const notFound = entry.notFound || verdict === 'no';
+  if (name === 'seo' && !notFound && entry.robots === null && indexableSeo.size < 1000) indexableSeo.add(page + url.search);
   if (notFound) served.notFound++; else served.ssr++;
   const robots = entry.robots ?? (notFound ? NOINDEX : undefined);
   return { html: stitch(inflateRawSync(entry.html).toString('utf8'), { indexable: opts.indexable, live: opts.live, robots }), status: notFound ? 404 : 200 };
 }
 
 /** The cached entry, or a render; null when the render failed or could not be waited for (a fallback, logged). */
-async function renderEntry(page: string, url: URL, set: 'gr' | 'all', country: 'GR' | null, guest: Guest): Promise<Entry | null> {
+async function renderEntry(page: string, url: URL, set: 'gr' | 'all', country: 'GR' | null, guest: Guest, background = false): Promise<Entry | null> {
   const name = page.replace(/\.html$/, '');
   const now = FIXED ?? new Date();
   let entry: Entry;
   try {
     await docs(country);   // loads the catalogue first, so its version is known
-    const key = cacheKey({
-      page: name, search: url.search, set, version: dataVersion(), day: `${now.toISOString().slice(0, 10)}/${athensDay(now)}`,
-      theo: THEO_COMMIT, mode: LIVE ? 'live' : 'demo',
-    });
+    const version = dataVersion(), day = dayOf(now);
+    const key = cacheKey({ page: name, search: url.search, set, version, day, theo: THEO_COMMIT, mode: LIVE ? 'live' : 'demo' });
+    if (!background) maybeWarm(version, day);
     const guestLive = LIVE ? { on: true, session: null, providers: guest.providers } : undefined;
-    entry = await cache.get(key, async (): Promise<Entry> => {
+    const job = async (): Promise<Entry> => {
       try {
-        const r = await renderPage({
+        const r = await render({
           page, search: url.search, template: template(page), source: stitch(template(page), { indexable: true, live: guestLive }),
           data: (rel) => dataAnswer(rel, { country, now }), timeoutMs: SSR_TIMEOUT_MS, now: FIXED,
-        });
+        }, `${set}|${version}|${day}`);
         const xs = timing.get(name) ?? [];
         xs.push(r.ms); if (xs.length > 500) xs.shift();
         timing.set(name, xs);
@@ -160,15 +184,73 @@ async function renderEntry(page: string, url: URL, set: 'gr' | 'all', country: '
         const reason = e instanceof RenderError ? `${e.reason}: ${e.message}` : `error: ${(e as Error)?.message ?? e}`;
         return { html: null, why: 'failed', reason, size: 64 + reason.length * 2 };
       } finally {
-        peakRss = Math.max(peakRss, process.memoryUsage().rss);
-        // a render leaves two closed jsdom windows behind: with --expose-gc (Dockerfile NODE_OPTIONS) they are
-        // collected right away, once the queue is idle, instead of whenever V8 decides
-        if (typeof (globalThis as any).gc === 'function') setImmediate(() => { if (!cache.busy) (globalThis as any).gc(); });
+        sampleRss();
+        // a render in this thread leaves two closed jsdom windows behind: with --expose-gc (Dockerfile NODE_OPTIONS)
+        // they are collected right away, once the queue is idle (the worker collects its own)
+        if (!pool && typeof (globalThis as any).gc === 'function') setImmediate(() => { if (!cache.busy) (globalThis as any).gc(); });
       }
-    }, SSR_TIMEOUT_MS);
+    };
+    if (background) { cache.background(key, job); return null; }
+    entry = await cache.get(key, job, SSR_TIMEOUT_MS, (v) => v.html !== null || v.why === 'not-found');
   } catch (e) {
     return fallback(page, url.search, e instanceof QueueFull ? 'queue-full' : e instanceof Deadline ? 'deadline' : `error: ${(e as Error)?.message ?? e}`);
   }
   if (entry.html === null && entry.why === 'failed') return fallback(page, url.search, entry.reason);
   return entry;
+}
+
+// ── pre-warm (plan §5 phase 4) ──
+const dayOf = (now: Date) => `${now.toISOString().slice(0, 10)}/${athensDay(now)}`;
+const PREWARM = SSR_ON && env.RW_SSR_PREWARM !== '0';
+const warm = { runs: 0, queued: 0, lastTag: '' };
+let warmedTag = '';
+/** The search pages last served as indexable (200, no robots tag of his): pre-warmed with the hubs. */
+const indexableSeo = new Set<string>();
+
+function theoList(rel: string): any[] {
+  try { return JSON.parse(readFileSync(`${THEO_DIR}/data/${rel}`, 'utf8')); } catch { return []; }
+}
+const THEO_DIR = env.THEO_DIR || 'theo';
+
+/** The hubs, as Theo's file-name URLs (Greek and English). */
+export function hubs(): string[] {
+  const out: string[] = [];
+  for (const lang of ['el', 'en'] as const) {
+    const q = (s: string) => (lang === 'en' ? (s ? `${s}&lang=en` : '?lang=en') : s);
+    out.push(`mix.html${q('')}`);
+    for (let n = 1; n <= 5; n++) out.push(`list.html${q(n === 1 ? '' : `?page=${n}`)}`);
+    out.push(`areas.html${q('')}`);
+    for (const a of theoList(lang === 'en' ? 'en/areas.json' : 'areas.json')) if (a?.slug) out.push(`area.html${q(`?a=${encodeURIComponent(a.slug)}`)}`);
+    out.push(`prices.html${q('')}`, `blog.html${q('')}`);
+  }
+  return out;
+}
+
+// at start and every 30 s: the catalogue is read (catalog.ts checks the public DB), and a new version or day warms
+if (PREWARM) {
+  const tick = async () => {
+    try { await docs(null); await docs('GR'); maybeWarm(dataVersion(), dayOf(FIXED ?? new Date())); }
+    catch (e) { console.error(`[rewize-site] ssr pre-warm: ${(e as Error)?.message ?? e}`); }
+  };
+  setTimeout(tick, 1000).unref?.();
+  setInterval(tick, 30_000).unref?.();
+}
+
+function maybeWarm(version: string, day: string) {
+  const tag = `${version}|${day}`;
+  if (!PREWARM || tag === warmedTag || version === 'none') return;
+  warmedTag = tag;
+  warm.runs++; warm.lastTag = tag;
+  const urls = [...hubs(), ...[...indexableSeo].slice(0, 200)];
+  setImmediate(async () => {
+    for (const set of ['all', 'gr'] as const) {
+      for (const u of urls) {
+        const url = new URL('https://rewize.com/' + u);
+        const page = url.pathname.slice(1);
+        if (!SSR_PAGES.has(page.replace(/\.html$/, ''))) continue;
+        warm.queued++;
+        await renderEntry(page, url, set, set === 'gr' ? 'GR' : null, { providers: PROVIDERS }, true);
+      }
+    }
+  });
 }

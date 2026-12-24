@@ -42,7 +42,7 @@ const FIXTURE = 'fixtures/crm-docs-gr.json';
 const RESULTS = join(APP, 'test-results/ssr-baseline');
 // RW_TEST_PORT_BASE=<n>: run on ports n, n+1, … instead of the defaults (a machine where the defaults are taken)
 const PORT_BASE = Number(process.env.RW_TEST_PORT_BASE) || 0;
-const PORTS = Object.fromEntries(Object.entries({ client: 4473, ssr: 4474, timeout: 4475, prod: 4476, live: 4477, off: 4478, unset: 4479 })
+const PORTS = Object.fromEntries(Object.entries({ client: 4473, ssr: 4474, timeout: 4475, prod: 4476, live: 4477, off: 4478, unset: 4479, warm: 4480 })
   .map(([k, p], i) => [k, PORT_BASE ? PORT_BASE + i : p]));
 
 let ok = 0, bad = 0;
@@ -140,7 +140,7 @@ try {
   // The SSR server; the warm pass renders every URL once per set, sequentially (timing, T-SSR-3 raw, T-SSR-4)
   // TZ=UTC as in the container: the browser baseline runs in Europe/Athens, so a render that depends on the server's
   // time zone shows up as a difference
-  const ssr = await server('ssr', { RW_SSR: '1', RW_SSR_TEST_FIXED_TIME: FIXED_TIME, TZ: 'UTC' });
+  const ssr = await server('ssr', { RW_SSR: '1', RW_SSR_PREWARM: '0', RW_SSR_TEST_FIXED_TIME: FIXED_TIME, TZ: 'UTC' });
   const reqMs = {};   // type → [ms]
   let peakRss = 0;
   const raw = new Map();   // country|key → html
@@ -200,7 +200,7 @@ try {
 
   // T-SSR-3 robots on an indexable host: what rw-seo.js writes, nothing else
   {
-    const prod = await server('prod', { RW_SSR: '1', RW_SSR_TEST_FIXED_TIME: FIXED_TIME, SITE_ENV: 'production' });
+    const prod = await server('prod', { RW_SSR: '1', RW_SSR_PREWARM: '0', RW_SSR_TEST_FIXED_TIME: FIXED_TIME, SITE_ENV: 'production' });
     for (const e of matrix) {
       const r = await get(prod.base, e.url, { 'x-forwarded-host': 'rewize.com', 'cf-ipcountry': 'US' });
       const html = await r.text();
@@ -292,7 +292,7 @@ try {
 
   // T-SSR-6: timeout 1 ms → today's page, 200, counted
   {
-    const to = await server('timeout', { RW_SSR: '1', RW_SSR_TIMEOUT_MS: '1', RW_SSR_TEST_FIXED_TIME: FIXED_TIME });
+    const to = await server('timeout', { RW_SSR: '1', RW_SSR_PREWARM: '0', RW_SSR_TIMEOUT_MS: '1', RW_SSR_TEST_FIXED_TIME: FIXED_TIME });
     const sample = matrix.filter((e) => !isToday(e, 'other')).slice(0, 12);
     for (const e of sample) {
       const r = await get(to.base, e.url);
@@ -305,6 +305,26 @@ try {
 
   // T-SSR-5: live mode with a fake CRM; a signed-in member vs a guest
   await memberTest();
+
+  // Phase 4 (sites #641): the render worker serves the pages above (its counters), and the pre-warm fills the hubs
+  {
+    check('P4', 'the SSR server renders in the worker', !!hzAfter.ssr.worker && hzAfter.ssr.worker.started >= 1, JSON.stringify(hzAfter.ssr.worker));
+    const w = await server('warm', { RW_SSR: '1', RW_SSR_TEST_FIXED_TIME: FIXED_TIME });
+    let h;
+    for (let i = 0; i < 600; i++) {   // ≤ 2 min: about 130 renders
+      h = (await (await get(w.base, '/healthz')).json()).ssr;
+      if (h.prewarm.runs >= 1 && h.pending.background === 0 && !h.busy) break;
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    check('P4', 'pre-warm at start: every hub, both sets, both languages', h.prewarm.runs === 1 && h.backgroundRenders >= 120 && h.prewarm.queued === h.backgroundRenders, JSON.stringify({ prewarm: h.prewarm, bg: h.backgroundRenders }));
+    const renders = h.renders;
+    for (const u of ['/', '/list.html?page=3', '/areas.html?lang=en', '/prices.html']) for (const c of ['GR', 'US']) {
+      const r = await get(w.base, u, { 'cf-ipcountry': c });
+      check('P4', `${u} ${c} served from the pre-warmed cache`, r.status === 200 && (await r.text()).includes('data-rw-ssr'));
+    }
+    const h2 = (await (await get(w.base, '/healthz')).json()).ssr;
+    check('P4', 'no render for a pre-warmed hub', h2.renders === renders && h2.cacheHits - h.cacheHits === 8, `${h2.renders} vs ${renders}, hits +${h2.cacheHits - h.cacheHits}`);
+  }
 
   // Report
   const timing = Object.fromEntries(Object.entries(reqMs).map(([t, xs]) => [t, { n: xs.length, p50: Math.round(pct(xs, 0.5)), p95: Math.round(pct(xs, 0.95)) }]));
@@ -342,7 +362,7 @@ async function memberTest() {
   });
   await new Promise((r) => crm.listen(PORT_BASE ? PORT_BASE + 8 : 0, '127.0.0.1', r));
   try {
-    const live = await server('live', { RW_SSR: '1', RW_SSR_TEST_FIXED_TIME: FIXED_TIME, RW_LIVE: '1', SITE_KEY: 'test-key', EALIDA_API: `http://127.0.0.1:${crm.address().port}/api` });
+    const live = await server('live', { RW_SSR: '1', RW_SSR_PREWARM: '0', RW_SSR_TEST_FIXED_TIME: FIXED_TIME, RW_LIVE: '1', SITE_KEY: 'test-key', EALIDA_API: `http://127.0.0.1:${crm.address().port}/api` });
     const strip = (h) => h.replace(/\n  <script>window\.RWLive=[^\n]*<\/script>/, '');
     const sample = buildMatrix({ quick: true }).filter((e) => !isTodayType(e) && !SLOW.has(e.key));
     for (const e of sample) {
@@ -393,6 +413,32 @@ async function unit() {
   let late = false; try { await d.get('x', slow(9, 80), 10); } catch (e) { late = e instanceof Deadline; }
   await new Promise((r) => setTimeout(r, 120));
   check(T, 'cache: past the deadline → fallback, the render still fills the cache', late && d.peek('x')?.v === 9);
+  // stale-while-revalidate (sites #641): a newer data version serves the older page at once and renders once behind it
+  const sw = new RenderCache();
+  const kv = (version) => cacheKey({ page: 'list', search: '', set: 'all', version, day: 'd', theo: 't', mode: 'demo' });
+  await sw.get(kv('v1'), slow(1, 5), 1000);
+  renders = 0;
+  const [s1, s2] = await Promise.all([sw.get(kv('v2'), slow(2, 40), 1000), sw.get(kv('v2'), slow(3, 40), 1000)]);
+  check(T, 'cache: a new data version answers with the stale page at once', s1.v === 1 && s2.v === 1 && sw.stats.stale === 2);
+  await new Promise((r) => setTimeout(r, 80));
+  check(T, 'cache: … and renders the page once in the background, which replaces the old one', renders === 1 && sw.peek(kv('v2'))?.v === 2 && !sw.peek(kv('v1')) && sw.stats.entries === 1);
+  const dayKey = cacheKey({ page: 'list', search: '', set: 'all', version: 'v2', day: 'e', theo: 't', mode: 'demo' });
+  const nd = await sw.get(dayKey, slow(4, 5), 1000);
+  check(T, 'cache: a new day is never served a stale page (the catalogue date is printed)', nd.v === 4);
+  const failed = new RenderCache();
+  await failed.get(kv('v1'), async () => ({ v: 'failed', size: 1 }), 1000);
+  const fr = await failed.get(kv('v2'), slow(5, 5), 1000, (v) => v.v !== 'failed');
+  check(T, 'cache: a failed entry is not served stale', fr.v === 5);
+  // background renders wait behind requests
+  const pr = new RenderCache();
+  const order = [];
+  const job = (n, ms = 15) => async () => { order.push(n); await new Promise((r) => setTimeout(r, ms)); return { v: n, size: 1 }; };
+  const first = pr.get('a', job('a'), 1000);
+  pr.background('bg1', job('bg1')); pr.background('bg2', job('bg2'));
+  const second = pr.get('b', job('b'), 1000);
+  await Promise.all([first, second]); await new Promise((r) => setTimeout(r, 60));
+  check(T, 'cache: background renders run after the waiting requests', order.join(',') === 'a,b,bg1,bg2', order.join(','));
+  check(T, 'cache: background never renders a key twice', pr.background('bg1', job('x')) === true && pr.stats.backgroundRenders === 2);
 
   // The renderer on Theo's own demo data
   const { readFile } = await import('node:fs/promises');
@@ -446,5 +492,22 @@ async function unit() {
   check(T, 'render: an unhandled rejection of his is an error', /unhandled rejection/.test(rej), rej.slice(0, 160));
   let to = false; try { await r('list.html', '', { timeoutMs: 1 }); } catch (e) { to = e instanceof RenderError && e.reason === 'timeout'; }
   check(T, 'render: timeout → RenderError timeout', to);
+  // the render worker (sites #641): the same page as in this thread, replaced after maxRenders
+  const { RenderPool, workerFile } = await import('../src/lib/ssr/pool.ts');
+  const wf = workerFile();
+  check(T, 'worker: dist/server/ssr-worker.mjs is built', !!wf);
+  if (wf) {
+    const pool = new RenderPool(wf, { maxRenders: 2 });
+    const opts = (page, search = '') => ({ page, search, template: tpl(page), source: src(page), data, timeoutMs: 5000, now, tag: 'demo' });
+    const w1 = await pool.render(opts('property.html', `?id=${demoId}`));
+    check(T, 'worker: renders the same page as the server thread', w1.html === a.html);
+    const w2 = await pool.render(opts('list.html', '?mode=rent'));
+    check(T, 'worker: a second page from the data it kept', w2.html === lst.html);
+    const w3 = await pool.render(opts('property.html', '?id=99999999'));
+    check(T, 'worker: replaced after maxRenders, and the new one works', pool.stats.started === 2 && pool.stats.recycled === 1 && w3.notFound === true);
+    let wt = false; try { await pool.render({ ...opts('list.html'), timeoutMs: 1 }); } catch (e) { wt = e instanceof RenderError && e.reason === 'timeout'; }
+    check(T, 'worker: a render past its budget → RenderError timeout', wt);
+    await pool.close();
+  }
   console.log(`unit: ${results.unit?.ok ?? 0} ok, ${results.unit?.bad ?? 0} failed (property ${a.ms} ms, list ${lst.ms} ms)`);
 }

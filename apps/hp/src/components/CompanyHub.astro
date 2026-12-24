@@ -286,24 +286,13 @@ const partnersL = partnersPg ? linkTo(partnersPg.data.path) || partnersPg.data.h
     .co-ppl__q { margin: 0; font-size: var(--fs-s3); font-weight: 300; line-height: 1.2; letter-spacing: -.016em; color: var(--ink); }
 
     /* ── our story: the years, one open; the picture on the right follows ── */
-    .co-story { background: var(--paper-2); padding: 44px 0; }
-    .co-story__in { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 72px; align-items: center; }
-    .co-story__h { margin: 10px 0 18px; font-size: var(--fs-s3); font-weight: 300; letter-spacing: -.02em; line-height: 1.2; color: var(--ink); }
-    .co-acclist { height: 380px; }
     .co-acc { border-bottom: 1px solid var(--line); }
     .co-acc__h { margin: 0; font: inherit; }
     .co-acb { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; color: var(--ink); }
-    .co-act { font-size: var(--fs-s1); font-weight: 300; letter-spacing: -.012em; line-height: 1.2; }
-    .co-acb:hover .co-act { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
     .co-acb svg { flex: none; width: 18px; height: 18px; color: var(--muted); transition: transform .4s ease; }
     .co-acb[aria-expanded='true'] svg { transform: rotate(180deg); }
     .co-acb:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-    .co-accw { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
-      transition: grid-template-rows .5s cubic-bezier(.4,0,.2,1), opacity .35s ease, visibility 0s linear .5s; }
-    .co-accw.on { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows .5s cubic-bezier(.4,0,.2,1), opacity .35s ease; }
-    .co-accw > div { overflow: hidden; min-height: 0; }
     .co-acp { margin: 0; padding: 0 36px 18px 0; font-size: var(--fs-s0); line-height: 1.6; color: var(--ink-2); }
-    .co-ack { display: block; margin-bottom: 6px; font-size: var(--fs-s-1); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
     .co-accimg { display: grid; overflow: hidden; }
     .co-accimg img { grid-area: 1 / 1; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; opacity: 0; transition: opacity .5s ease; }
     .co-accimg img.on { opacity: 1; }
@@ -332,8 +321,6 @@ const partnersL = partnersPg ? linkTo(partnersPg.data.path) || partnersPg.data.h
     .co-prt__hd { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 14px; }
     .co-prt__h { margin: 6px 0 0; font-size: var(--fs-s2); font-weight: 300; letter-spacing: -.016em; line-height: 1.2; color: var(--ink); }
     .co-prt__p { margin: 6px 0 0; font-size: var(--fs-s0); line-height: 1.6; color: var(--muted); }
-    .co-prt__all { flex: none; font-size: var(--fs-s0); color: var(--muted); text-decoration: none; transition: color .15s ease; }
-    .co-prt__all:hover { color: var(--ink); }
 
     /* ── two doors: the hovered one grows and turns dark; the row's height is fixed (280px) ── */
     .co-doors-s { background: var(--paper-2); padding: 40px 0 48px; }
@@ -354,7 +341,7 @@ const partnersL = partnersPg ? linkTo(partnersPg.data.path) || partnersPg.data.h
     :global([dir='rtl']) .co-ar { transform: scaleX(-1); }
   }
   @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
-    .co-sx, .co-bar span, .co-accw, .co-accimg img, .co-door, .co-door b, .co-dp, .co-ar, .co-acb svg { transition: none; }
+    .co-sx, .co-bar span, .co-accimg img, .co-door, .co-door b, .co-dp, .co-ar, .co-acb svg { transition: none; }
   }
 </style>
 

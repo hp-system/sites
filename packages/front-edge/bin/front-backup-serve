@@ -6,6 +6,7 @@ set -eu
 DIR=/var/backups/front/nightly
 case "${SSH_ORIGINAL_COMMAND:-}" in
   list)
+    date +%s > /var/lib/front-backup/pulled 2>/dev/null || true
     for f in "$DIR"/front-*.tar.gz; do [ -f "$f" ] && printf '%s\t%s\t%s\n' "$(basename "$f")" "$(stat -c %s "$f")" "$(stat -c %Y "$f")"; done; exit 0 ;;
   "get "*)
     n=${SSH_ORIGINAL_COMMAND#get }

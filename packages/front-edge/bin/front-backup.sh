@@ -15,7 +15,7 @@ trap 'rm -rf "$T"' EXIT
 mkdir -p "$OUT" "$T/volumes" "$T/db" "$T/files"
 chmod 750 "$OUT"; chgrp site-backup "$OUT"
 
-for v in hp-site_consent-stats hp-site_lead-outbox; do
+for v in hp-site_consent-stats hp-site_lead-outbox hp-site-prod_consent-stats hp-site-prod_lead-outbox; do
   src=/var/lib/docker/volumes/$v/_data
   [ -d "$src" ] && tar -C "$src" -cf "$T/volumes/$v.tar" .
 done
@@ -27,7 +27,7 @@ done
 
 for f in /opt/ealida/hp-site/.env /opt/ealida/hp-site/site.env /opt/ealida/hp-site/public-db.env \
          /opt/ealida/hp-site/docker-compose.override.yml /opt/rewize-site/.env /opt/rewize-site/site.env \
-         /opt/rewize-site/public-db.env /etc/site-egress.conf /etc/hp-alerts /opt/hp-public-db \
+         /opt/rewize-site/public-db.env /etc/site-egress.conf /etc/hp-alerts /opt/hp-public-db /opt/hp-site-prod /opt/ealida/infra/docker-compose.yml \
          /opt/site-deploy /etc/systemd/system/site-egress.service /etc/systemd/system/site-net-guard.timer; do
   [ -e "$f" ] && cp -a --parents "$f" "$T/files/"
 done
@@ -38,3 +38,4 @@ chmod 640 "$OUT/.front-$DAY.tar.gz.part"; chgrp site-backup "$OUT/.front-$DAY.ta
 mv "$OUT/.front-$DAY.tar.gz.part" "$OUT/front-$DAY.tar.gz"
 ls -1t "$OUT"/front-*.tar.gz | tail -n +8 | xargs -r rm -f
 echo "front-backup: $OUT/front-$DAY.tar.gz $(stat -c %s "$OUT/front-$DAY.tar.gz") bytes"
+echo "$(date -u +%Y-%m-%d_%H:%M:%S) ok front-$DAY.tar.gz $(stat -c %s "$OUT/front-$DAY.tar.gz")" >> /var/log/front-backup.log

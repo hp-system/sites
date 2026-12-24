@@ -256,7 +256,6 @@ const secs = menuSections(lang);
   .mm__list--sub { padding: 0 0 var(--s3); }
   .mm__list--sub a { min-height: 44px; padding: 10px 0; border-bottom: 0; color: var(--muted); }
   .mm__list--sub a:is(:hover, :focus-visible) { color: var(--ink); }
-  .mm__lab--lang { margin-top: var(--s6); }
   @media (prefers-reduced-motion: reduce) { .mm__sh i::before, .mm__sh i::after { transition: none; } }
   .mm__foot { display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start; }
   .mm__body { display: flex; flex-direction: column; scrollbar-gutter: stable; }
@@ -278,7 +277,6 @@ const secs = menuSections(lang);
   @media (min-width: 760px) {
     .mm { width: min(440px, 100%); margin-inline-start: auto; box-shadow: -20px 0 60px rgba(0,0,0,.18); }
   }
-  .mm__tel { font-size: var(--fs-s0); color: var(--muted); }
 
   /* 🔴🔴 ΤΟ ΚΑΤΩΦΛΙ ΠΡΕΠΕΙ ΝΑ ΤΑΥΤΙΖΕΤΑΙ ΜΕ ΤΟΥ BURGER (Header.astro: 1080px).
      ΗΤΑΝ 760 ΚΑΙ ΠΑΓΩΝΕ ΟΛΟΚΛΗΡΗ ΤΗ ΣΕΛΙΔΑ σε κάθε πλάτος 760-1079:

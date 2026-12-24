@@ -18,6 +18,18 @@ import { dataVersion, docs } from '../catalog';
 import { LIVE } from '../live';
 import { renderPage, RenderError } from './renderer.ts';
 import { RenderCache, cacheKey, QueueFull, Deadline } from './cache.ts';
+import { exists, type Verdict } from './exists.ts';
+import { idOf, type CrmDoc } from '../crm-listing';
+
+const idSets = new WeakMap<CrmDoc[], Set<number>>();
+/** The listing ids of the visitor's set (made once per set: catalog.ts replaces a set, never changes it). */
+async function listingIds(country: string | null): Promise<Set<number> | null> {
+  const ds = await docs(country);
+  if (!ds) return null;
+  let s = idSets.get(ds);
+  if (!s) { s = new Set(ds.map(idOf).filter((n): n is number => typeof n === 'number')); idSets.set(ds, s); }
+  return s;
+}
 
 // Not black-friday: black-friday.js removes the «recent» sort <option> (data without dates) and, run again on its own
 // result in the browser, throws on the option already gone (a page error; full matrix 2026-12-22). It stays today's
@@ -40,24 +52,28 @@ try { THEO_COMMIT = readFileSync('THEO_COMMIT', 'utf8').trim(); } catch { /* not
 /** The Google / Apple client ids in a guest's RWLive (public ids; set by the page route). */
 export interface Guest { providers: Record<string, string | undefined> }
 
-// An entry is a page to serve, or a decision to serve today's page for that key: Theo's not-found state (phase 3
-// gives it its own 404), or a render that failed or ran past its budget. A failed key is not rendered again until
+// An entry is a page to serve (with notFound: Theo's not-found state, answered 404), or a decision to serve today's
+// page for that key: a not-found state that cannot run again on its own result (area.js, seo.js: answered 404 too),
+// or a render that failed or ran past its budget. A failed key is not rendered again until
 // its key changes (new data, new day, new THEO_COMMIT): a slow page must not cost a render on every request.
 // The page is kept deflated (about a sixth of its size): the cache budget then holds the whole matrix, and the
 // server stays inside its memory limit (inflating one page takes well under a millisecond).
-type Entry = { html: Buffer; robots: string | null; size: number } | { html: null; why: 'not-found' | 'failed'; reason: string; size: number };
+type Entry = { html: Buffer; robots: string | null; notFound: boolean; size: number } | { html: null; why: 'not-found' | 'failed'; reason: string; size: number };
 const cache = new RenderCache<Entry>();
 const timing = new Map<string, number[]>();   // page → last 500 render ms
 let peakRss = 0;
-const served = { ssr: 0, notFound: 0, failed: 0 };
+const served = { ssr: 0, notFound: 0, notFoundAsToday: 0, failed: 0, existsMismatch: 0 };
+const mismatchSeen = new Set<string>();
 
 export function ssrStats() {
   const pct = (xs: number[], p: number) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : null; };
   return {
     on: SSR_ON, pages: [...SSR_PAGES], timeoutMs: SSR_TIMEOUT_MS,
     // fallback: requests answered with today's page because the render failed, timed out, waited too long or found the
-    // queue full; notFoundAsToday: Theo's not-found pages, served as today's page in phase 2
-    ok: served.ssr, fallback: cache.stats.fallback, notFoundAsToday: served.notFound, cacheHits: cache.stats.hits,
+    // queue full; notFound: 404 answers (server-rendered, or notFoundAsToday: his page where his not-found state cannot
+    // be served from the server); existsMismatch: exists.ts and his RWSeo.notFound disagreed (logged once per page+query)
+    ok: served.ssr, fallback: cache.stats.fallback, notFound: served.notFound, notFoundAsToday: served.notFoundAsToday,
+    existsMismatch: served.existsMismatch, cacheHits: cache.stats.hits,
     renders: cache.stats.renders, failedRenders: served.failed, queueFull: cache.stats.queueFull, entries: cache.stats.entries, bytes: cache.stats.bytes,
     ms: Object.fromEntries([...timing].map(([k, xs]) => [k, { n: xs.length, p50: pct(xs, 0.5), p95: pct(xs, 0.95) }])),
     peakRssMb: Math.round(peakRss / 1048576), rssMb: Math.round(process.memoryUsage().rss / 1048576), heapUsedMb: Math.round(process.memoryUsage().heapUsed / 1048576),
@@ -71,15 +87,52 @@ const fallback = (page: string, search: string, reason: string) => {
   return null;
 };
 
+/** The robots tag of a 404 answer on an indexable host when his scripts wrote none (an unknown blog category). */
+export const NOINDEX = '<meta name="robots" content="noindex, follow">';
+
+export interface Served { html: string; status: number }
+
 /**
- * The server-rendered page, stitched for this request, or null → the caller serves today's page.
- * `page` is Theo's file ('property.html'); `country` the cf-ipcountry value.
+ * The answer with RW_SSR=1: the server-rendered page, stitched for this request, with its status (404 when the page's
+ * subject is not there: exists.ts, or Theo's own not-found state); or null → the caller serves today's page, 200.
+ * `page` is Theo's file ('property.html'); `country` the cf-ipcountry value. With RW_SSR=0 always null.
+ * A page not in RW_SSR_PAGES is not rendered, but a subject exists.ts knows is missing still answers 404 (his page).
  */
-export async function ssrHtml(page: string, url: URL, opts: { country: string | null; indexable: boolean; live?: unknown; guest: Guest }): Promise<string | null> {
+export async function ssrPage(page: string, url: URL, opts: { country: string | null; indexable: boolean; live?: unknown; guest: Guest }): Promise<Served | null> {
   const name = page.replace(/\.html$/, '');
-  if (!SSR_ON || !SSR_PAGES.has(name)) return null;
+  if (!SSR_ON || !(SSR_CAPABLE as readonly string[]).includes(name)) return null;
   const set = opts.country === 'GR' ? 'gr' : 'all';
   const country = set === 'gr' ? 'GR' : null;
+  let verdict: Verdict = 'unknown';
+  try { verdict = await exists(name, url.searchParams, country, listingIds); } catch (e) { console.error(`[rewize-site] ssr exists ${page}${url.search}: ${(e as Error)?.message ?? e}`); }
+  const todays404 = (): Served => {
+    served.notFoundAsToday++;
+    return { html: stitch(template(page), { indexable: opts.indexable, live: opts.live, robots: NOINDEX }), status: 404 };
+  };
+  if (!SSR_PAGES.has(name)) return verdict === 'no' ? todays404() : null;
+  const entry = await renderEntry(page, url, set, country, opts.guest);
+  const mismatch = (theirs: boolean) => {
+    // the blog has no not-found state of its own (an unknown category shows every article): not a disagreement
+    if (name === 'blog' || verdict === 'unknown' || (verdict === 'no') === theirs) return;
+    served.existsMismatch++;
+    const k = `${name}${url.search}`;
+    if (!mismatchSeen.has(k) && mismatchSeen.size < 1000) { mismatchSeen.add(k); console.error(`[rewize-site] ssr exists says ${verdict}, the page says ${theirs ? 'not found' : 'found'}: ${k}`); }
+  };
+  if (entry === null) return verdict === 'no' ? todays404() : null;   // a fallback (counted and logged)
+  if (entry.html === null) {   // his not-found state, not servable from the server
+    mismatch(true);
+    return todays404();
+  }
+  mismatch(entry.notFound);
+  const notFound = entry.notFound || verdict === 'no';
+  if (notFound) served.notFound++; else served.ssr++;
+  const robots = entry.robots ?? (notFound ? NOINDEX : undefined);
+  return { html: stitch(inflateRawSync(entry.html).toString('utf8'), { indexable: opts.indexable, live: opts.live, robots }), status: notFound ? 404 : 200 };
+}
+
+/** The cached entry, or a render; null when the render failed or could not be waited for (a fallback, logged). */
+async function renderEntry(page: string, url: URL, set: 'gr' | 'all', country: 'GR' | null, guest: Guest): Promise<Entry | null> {
+  const name = page.replace(/\.html$/, '');
   const now = FIXED ?? new Date();
   let entry: Entry;
   try {
@@ -88,7 +141,7 @@ export async function ssrHtml(page: string, url: URL, opts: { country: string | 
       page: name, search: url.search, set, version: dataVersion(), day: `${now.toISOString().slice(0, 10)}/${athensDay(now)}`,
       theo: THEO_COMMIT, mode: LIVE ? 'live' : 'demo',
     });
-    const guestLive = LIVE ? { on: true, session: null, providers: opts.guest.providers } : undefined;
+    const guestLive = LIVE ? { on: true, session: null, providers: guest.providers } : undefined;
     entry = await cache.get(key, async (): Promise<Entry> => {
       try {
         const r = await renderPage({
@@ -99,9 +152,9 @@ export async function ssrHtml(page: string, url: URL, opts: { country: string | 
         xs.push(r.ms); if (xs.length > 500) xs.shift();
         timing.set(name, xs);
         if (r.warnings.length && env.RW_SSR_DEBUG === '1') console.error(`[rewize-site] ssr warnings ${page}${url.search}: ${r.warnings.slice(0, 5).join(' | ')}`);
-        if (r.notFound) return { html: null, why: 'not-found', reason: '', size: 64 };
+        if (r.asToday) return { html: null, why: 'not-found', reason: '', size: 64 };
         const z = deflateRawSync(r.html);
-        return { html: z, robots: r.robots, size: z.length + 256 };
+        return { html: z, robots: r.robots, notFound: r.notFound, size: z.length + 256 };
       } catch (e) {
         served.failed++;
         const reason = e instanceof RenderError ? `${e.reason}: ${e.message}` : `error: ${(e as Error)?.message ?? e}`;
@@ -116,10 +169,6 @@ export async function ssrHtml(page: string, url: URL, opts: { country: string | 
   } catch (e) {
     return fallback(page, url.search, e instanceof QueueFull ? 'queue-full' : e instanceof Deadline ? 'deadline' : `error: ${(e as Error)?.message ?? e}`);
   }
-  if (entry.html === null) {
-    if (entry.why === 'not-found') { served.notFound++; return null; }   // Theo's not-found state: today's page (phase 3: 404)
-    return fallback(page, url.search, entry.reason);
-  }
-  served.ssr++;
-  return stitch(inflateRawSync(entry.html).toString('utf8'), { indexable: opts.indexable, live: opts.live, robots: entry.robots ?? undefined });
+  if (entry.html === null && entry.why === 'failed') return fallback(page, url.search, entry.reason);
+  return entry;
 }

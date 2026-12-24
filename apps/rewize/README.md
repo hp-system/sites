@@ -23,7 +23,7 @@ Pages by their file names (`/list.html`, `/property.html?id=…`), never indexab
 - Tests: `pnpm test` = hashes, adapter (Theo's own filters on CRM data), server (demo + CRM-shaped data), live (fake CRM).
   `KEEP=1 node scripts/test-live.mjs` leaves the live site and fake CRM running for a browser check (code `123456`).
 
-## Server rendering (SSR, phase 2 of plan `readiness-20261218-plan-rewize-ssr`, sites #575)
+## Server rendering (SSR, plan `readiness-20261218-plan-rewize-ssr`: phase 2 sites #575, phase 3 #640)
 Off by default; production behaviour is unchanged until `RW_SSR=1`.
 - `src/lib/ssr/`: `renderer.ts` runs Theo's own scripts in jsdom (parser replayed in document order, then a rehearsal
   run on its own result), `shims.ts` (in-process `fetch` through `src/lib/data-local.ts`, empty storage, desktop
@@ -41,9 +41,15 @@ Off by default; production behaviour is unchanged until `RW_SSR=1`.
 - Memory: the image sets `NODE_OPTIONS="--expose-gc --max-semi-space-size=4 --max-old-space-size=320"` (Dockerfile);
   `ssr.ts` runs a full collection when the render queue is idle. Load check against the image in a 512 MB container,
   every matrix URL for GR and the rest, one at a time: `scripts/ssr-load.mjs` (its header has the commands).
-- Pages served as today's page in this phase: not-found pages (still HTTP 200), listings hidden from Greek visitors
-  (Theo's not-found page for the Greek set), black-friday (its script cannot run on its own result), and a slow page
-  in `ssr-allow.json` whose render ran past the budget (the failure is cached for its key).
+- Status codes (phase 3, sites #640): with `RW_SSR=1` a listing (not in the visitor's set), area, article or blog
+  category that is not there answers **404** with `noindex` (`src/lib/ssr/exists.ts` from the data; Theo's
+  `RWSeo.notFound` where his script resolves the subject itself, the seo pages). Listing and article not-found states
+  are server-rendered; area and seo ones cannot run again on their own result, so his page is served, with 404.
+  `/healthz` `ssr.notFound`, `notFoundAsToday`, `existsMismatch`. Unknown paths keep the plain 404.
+- Pages served as today's page: black-friday (its script cannot run on its own result), and a slow page in
+  `ssr-allow.json` whose render ran past the budget (the failure is cached for its key).
+- `test-ssr.mjs --raw-only`: no browser; status, head and script checks on every matrix URL (minutes, not hours).
+  `RW_TEST_PORT_BASE=<n>` runs every test server on ports n, n+1, … (a machine where the defaults are taken).
 - The renderer fails a render (→ today's page) on any error of his scripts, unhandled promise rejections included,
   in either pass. A title his scripts build from the starting title (list, blog page N) gets an inline
   `<script data-rw-ssr="title">` that puts the template's title back as the parser reads it.

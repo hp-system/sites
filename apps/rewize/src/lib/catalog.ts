@@ -95,6 +95,9 @@ export async function docs(country?: string | null): Promise<CrmDoc[] | null> {
  * The version of the data a page is drawn from, for the server-render cache (lib/ssr/cache.ts): the public DB's
  * `changedAt` (its load time when it has none), else the fixture or Theo's demo files, which never change while running.
  */
+/** When the public DB's listings last changed (its `changedAt`), or null (fixture, demo data, not loaded yet). */
+export function changedAt(): string | null { return FIXTURE || !publicDbOn ? null : cat?.changedAt ?? null; }
+
 export function dataVersion(): string {
   if (FIXTURE) return 'fixture';
   if (!publicDbOn) return 'demo';

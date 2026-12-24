@@ -91,6 +91,18 @@ Off by default: with it off every page keeps its file-name address (`/property.h
   the mapping of every matrix page both ways and the 301 forms. On the server it checks the status and tag order of
   each address, then every internal link of every server-rendered page (200 or 404, never a redirect). In a browser
   it checks the same visible text and head at the clean and the file-name address, on desktop and phone.
+- Sitemaps (phase 6, sites #643; only with `RW_CLEAN_URLS=1`, else 404 as today): `/sitemap.xml` is the index of
+  `sitemap-pages`, `-listings`, `-areas`, `-search`, `-blog`. `/sitemap-categories.xml`, the name in Theo's robots.txt,
+  serves the same addresses as `-search` (`src/lib/sitemaps.ts`). Each address carries its el/en/x-default pair where
+  one exists, and a real `lastmod`: a listing's `updatedAt`, an article's `updated` or `date`, the catalogue's
+  `changedAt` day for the hubs. The pages his scripts can mark noindex are left out when his server render says
+  noindex or 404: search pages under three listings, blog categories under three articles, thin English guides
+  (`ssr.ts probe`). The pre-warm renders those pages after each data change; a page past the request budget gets one
+  render with a longer budget, for its head only. robots.txt stays his file on production and closed elsewhere.
+  llms.txt stays his static file (see the PR of #643).
+- Test: `node --experimental-strip-types scripts/test-sitemaps.mjs [--sample N]`. It checks valid XML, then that every
+  address answers 200, is indexable and has itself as canonical, that the pairs go both ways, that each search page
+  or category left out is noindex or 404, and robots.txt's `Sitemap:` lines.
 
 ## Deploy on rw-front-web (Sergei's team)
 The ReWize site is deployed by us, never by George's side ([[D-20261211-SS-1]]). George's side prepares what it needs

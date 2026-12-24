@@ -47,10 +47,15 @@ export class RenderCache<V extends { size: number }> {
   readonly stats: Stats = { hits: 0, stale: 0, misses: 0, renders: 0, backgroundRenders: 0, fallback: 0, failed: 0, queueFull: 0, backgroundDropped: 0, entries: 0, bytes: 0 };
 
   constructor(o: CacheOpts = {}) {
-    this.max = { entries: o.entries ?? 3000, bytes: o.bytes ?? 96 * 1024 * 1024, queue: o.queue ?? 20, background: o.background ?? 400 };
+    this.max = { entries: o.entries ?? 3000, bytes: o.bytes ?? 96 * 1024 * 1024, queue: o.queue ?? 20, background: o.background ?? 2000 };
   }
 
   peek(key: string): V | undefined { return this.map.get(key); }
+  /** The entry of the key, else the newest entry of the same page (an older data version), without counting it. */
+  peekLatest(key: string): V | undefined {
+    const l = this.latest.get(baseOf(key));
+    return this.map.get(key) ?? (l ? this.map.get(l) : undefined);
+  }
   has(key: string): boolean { return this.map.has(key) || this.flights.has(key); }
   /** requests waiting for a render, and background renders waiting */
   get pending() { return { requests: this.waiting.length, background: this.later.length }; }

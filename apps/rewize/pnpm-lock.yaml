@@ -179,6 +179,9 @@ importers:
         specifier: 8.13.1
         version: 8.13.1
     devDependencies:
+      esbuild:
+        specifier: 0.27.7
+        version: 0.27.7
       playwright-core:
         specifier: 1.49.1
         version: 1.49.1
@@ -3128,7 +3131,6 @@ snapshots:
       '@esbuild/win32-arm64': 0.27.7
       '@esbuild/win32-ia32': 0.27.7
       '@esbuild/win32-x64': 0.27.7
-    optional: true
 
   escape-html@1.0.3: {}
 

@@ -23,7 +23,7 @@ Pages by their file names (`/list.html`, `/property.html?id=…`), never indexab
 - Tests: `pnpm test` = hashes, adapter (Theo's own filters on CRM data), server (demo + CRM-shaped data), live (fake CRM).
   `KEEP=1 node scripts/test-live.mjs` leaves the live site and fake CRM running for a browser check (code `123456`).
 
-## Server rendering (SSR, plan `readiness-20261218-plan-rewize-ssr`: phase 2 sites #575, phase 3 #640)
+## Server rendering (SSR, plan `readiness-20261218-plan-rewize-ssr`: phase 2 sites #575, phase 3 #640, phase 4 #641)
 Off by default; production behaviour is unchanged until `RW_SSR=1`.
 - `src/lib/ssr/`: `renderer.ts` runs Theo's own scripts in jsdom (parser replayed in document order, then a rehearsal
   run on its own result), `shims.ts` (in-process `fetch` through `src/lib/data-local.ts`, empty storage, desktop
@@ -53,6 +53,19 @@ Off by default; production behaviour is unchanged until `RW_SSR=1`.
 - The renderer fails a render (→ today's page) on any error of his scripts, unhandled promise rejections included,
   in either pass. A title his scripts build from the starting title (list, blog page N) gets an inline
   `<script data-rw-ssr="title">` that puts the template's title back as the parser reads it.
+- Render worker (phase 4, sites #641): renders run in a `worker_threads` worker (`src/lib/ssr/worker.ts`, bundled to
+  `dist/server/ssr-worker.mjs` by `scripts/build-worker.mjs`; `pool.ts`) with its own heap ceiling
+  (`RW_SSR_WORKER_HEAP_MB`, 192). It is replaced after `RW_SSR_WORKER_RENDERS` (300) renders, or when its heap after a
+  render is above `RW_SSR_WORKER_RECYCLE_MB` (140), and stopped when a script runs past the budget. The server's event
+  loop stays free. `RW_SSR_WORKER=0` renders in the server's thread (as in phase 2). `/healthz` `ssr.worker`.
+- Stale-while-revalidate: when the data version changes, a page's older render is served at once and rendered again
+  once, in the background, after the waiting requests. A new day is never served stale, and a failed render never is.
+  `/healthz` `ssr.stale`, `backgroundRenders`, `backgroundDropped`, `pending`.
+- Pre-warm (`RW_SSR_PREWARM=0` turns it off): at start and on every new data version or day, for both sets and both
+  languages, the server renders in the background the home, list pages 1–5, areas and every area, prices, blog, and
+  the search pages last served as indexable. `/healthz` `ssr.prewarm`.
+- Load at a fixed rate against the image: `scripts/ssr-rps.mjs --rps 20 --seconds 300 [--warm] [--container <name>]`
+  (status counts, p50/p95/p99, fallbacks, peak RSS, docker stats).
 - `bridge/bridge.js` on server-rendered pages only: JSON-LD de-duplication, and on a phone the app bar's 56 px held
   at the top until his app.js draws the bar (else the drawn content jumps down: CLS).
 

@@ -8,7 +8,7 @@
   "scripts": {
     "prepare-public": "node scripts/prepare.mjs",
     "dev": "node scripts/prepare.mjs && astro dev --port 4340 --host",
-    "build": "node scripts/check-theo.mjs && node scripts/prepare.mjs && astro build",
+    "build": "node scripts/check-theo.mjs && node scripts/prepare.mjs && astro build && node scripts/build-worker.mjs",
     "preview": "node ./dist/server/entry.mjs",
     "check:theo": "node scripts/check-theo.mjs",
     "test": "node scripts/check-theo.mjs && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-adapter.mjs && node scripts/test-server.mjs && node scripts/test-live.mjs && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-ssr.mjs --quick",
@@ -23,6 +23,7 @@
     "pg": "8.13.1"
   },
   "devDependencies": {
+    "esbuild": "0.27.7",
     "playwright-core": "1.49.1"
   }
 }

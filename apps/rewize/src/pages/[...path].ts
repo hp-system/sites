@@ -1,15 +1,9 @@
 import type { APIRoute } from 'astro';
 import { pageFor, render } from '../lib/theo';
 import { indexable } from '../lib/site';
-import { LIVE, COOKIE, meOf, sessionOf, searchesOf, itemsOf } from '../lib/live';
+import { LIVE, COOKIE, PROVIDERS, meOf, sessionOf, searchesOf, itemsOf } from '../lib/live';
 import { country } from '../lib/dataroute';
 import { ssrPage } from '../lib/ssr/ssr';
-
-// Google / Apple sign-in (REQ-013 C9): the public client ids of the sites' own apps; no id → the buttons answer «not available».
-const PROVIDERS = {
-  google: (process.env.RW_GOOGLE_CLIENT_ID || '').trim() || undefined,
-  apple: (process.env.RW_APPLE_CLIENT_ID || '').trim() || undefined,
-};
 
 // Every Theo page by its file name (/list.html?…, /property.html?id=…), and / = his home.
 // Real rewize.com addresses (/akinita, /akinito/<id>) come with stage 6 through his RWRoute seam.

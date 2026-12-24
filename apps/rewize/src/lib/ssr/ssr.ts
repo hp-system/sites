@@ -80,9 +80,18 @@ const pool = WORKER ? new RenderPool(WORKER, {
 }) : null;
 if (SSR_ON) console.error(`[rewize-site] ssr on: ${pool ? `render worker ${WORKER}` : "renders in the server's thread"}`);
 
-/** One render: in the worker when there is one, else here. `tag` names the data the render reads (worker cache). */
+/**
+ * One render: in the worker when there is one and it is ready, else here (while a new worker loads jsdom, about a
+ * second after a start or a replacement, which must not fall on a request's budget). `tag` names the data the render
+ * reads (worker cache).
+ */
+let inThread = 0;
+let renderedHere = false;   // a render ran in this thread: collect its windows (below)
 function render(o: RenderOpts, tag: string): Promise<RenderResult> {
-  return pool ? pool.render({ ...o, tag }) : renderPage(o);
+  if (pool?.ready) return pool.render({ ...o, tag });
+  if (pool) inThread++;
+  renderedHere = true;
+  return renderPage(o);
 }
 const served = { ssr: 0, notFound: 0, notFoundAsToday: 0, failed: 0, existsMismatch: 0 };
 const mismatchSeen = new Set<string>();
@@ -98,7 +107,7 @@ export function ssrStats() {
     existsMismatch: served.existsMismatch, cacheHits: cache.stats.hits,
     renders: cache.stats.renders, failedRenders: served.failed, queueFull: cache.stats.queueFull, entries: cache.stats.entries, bytes: cache.stats.bytes,
     stale: cache.stats.stale, backgroundRenders: cache.stats.backgroundRenders, backgroundDropped: cache.stats.backgroundDropped,
-    pending: cache.pending, busy: cache.busy, prewarm: { ...warm }, worker: pool ? { ...pool.stats, heapLimitMb: pool.o.heapMb } : null,
+    pending: cache.pending, busy: cache.busy, prewarm: { ...warm }, worker: pool ? { ...pool.stats, heapLimitMb: pool.o.heapMb, inThread } : null,
     ms: Object.fromEntries([...timing].map(([k, xs]) => [k, { n: xs.length, p50: pct(xs, 0.5), p95: pct(xs, 0.95) }])),
     peakRssMb: Math.round(peakRss / 1048576), rssMb: Math.round(process.memoryUsage().rss / 1048576), heapUsedMb: Math.round(process.memoryUsage().heapUsed / 1048576),
   };
@@ -187,7 +196,7 @@ async function renderEntry(page: string, url: URL, set: 'gr' | 'all', country: '
         sampleRss();
         // a render in this thread leaves two closed jsdom windows behind: with --expose-gc (Dockerfile NODE_OPTIONS)
         // they are collected right away, once the queue is idle (the worker collects its own)
-        if (!pool && typeof (globalThis as any).gc === 'function') setImmediate(() => { if (!cache.busy) (globalThis as any).gc(); });
+        if (renderedHere && typeof (globalThis as any).gc === 'function') { renderedHere = false; setImmediate(() => { if (!cache.busy) (globalThis as any).gc(); }); }
       }
     };
     if (background) { cache.background(key, job); return null; }

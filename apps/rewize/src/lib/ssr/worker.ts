@@ -7,6 +7,7 @@
 //   worker → main   { t: 'data', id, rel }                       one data/<rel> request of Theo's scripts
 //   main → worker   { t: 'data', id, a }                         its answer (data-local.ts)
 //   worker → main   { t: 'done', id, r, heapMb } | { t: 'fail', id, reason, message, heapMb }
+//   worker → main   { t: 'ready' }                               once, when jsdom is loaded (pool.ts ready)
 //
 // The data a page set shares (listings.json, est.json, Theo's own files) is kept here per `tag` (set | data version |
 // day): the second page of the same set reads it from memory instead of a copy from the main thread. A listing's
@@ -64,3 +65,4 @@ port.on('message', async (m: any) => {
   // the two closed jsdom windows of this render: collected now (--expose-gc), between renders
   if (gc) setImmediate(gc);
 });
+port.postMessage({ t: 'ready' });

@@ -47,12 +47,17 @@ export class RenderPool {
     this.w = this.start();
   }
 
+  /** The worker has loaded jsdom (about a second after a start): until then ssr.ts renders in its own thread. */
+  ready = false;
+
   private start(): Worker {
+    this.ready = false;
     const w = new Worker(this.file, { resourceLimits: { maxOldGenerationSizeMb: this.o.heapMb, maxYoungGenerationSizeMb: this.o.youngMb } });
     this.stats.started++;
     this.renders = 0;
     w.unref();
     w.on('message', (m: any) => {
+      if (m?.t === 'ready') { if (this.w === w) this.ready = true; return; }
       const b = this.busy;
       if (!b || m?.id === undefined) return;
       if (m.t === 'data') {
@@ -73,10 +78,11 @@ export class RenderPool {
       const b = this.busy;
       this.finish();
       this.w = null;
+      this.ready = false;
       b?.no(new RenderError('error', `render worker: ${(e as Error)?.message ?? e}`));
     });
     w.on('exit', () => {
-      if (this.w === w) this.w = null;
+      if (this.w === w) { this.w = null; this.ready = false; }
       const b = this.busy;
       if (b) { this.finish(); b.no(new RenderError('error', 'render worker exited')); }
     });
@@ -88,6 +94,7 @@ export class RenderPool {
   private drop(why: 'recycled' | 'killed') {
     const w = this.w;
     this.w = null;
+    this.ready = false;
     if (!w) return;
     this.stats[why]++;
     w.removeAllListeners('exit');

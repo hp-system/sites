@@ -49,6 +49,17 @@ export class RenderPool {
 
   /** The worker has loaded jsdom (about a second after a start): until then ssr.ts renders in its own thread. */
   ready = false;
+  private waiters: ((ok: boolean) => void)[] = [];
+  /** True once the worker is ready, false when `ms` pass first. */
+  whenReady(ms: number): Promise<boolean> {
+    if (this.ready) return Promise.resolve(true);
+    if (ms <= 0) return Promise.resolve(false);
+    return new Promise((ok) => {
+      const f = (v: boolean) => { clearTimeout(t); ok(v); };
+      const t = setTimeout(() => { this.waiters = this.waiters.filter((x) => x !== f); ok(false); }, ms);
+      this.waiters.push(f);
+    });
+  }
 
   private start(): Worker {
     this.ready = false;
@@ -57,7 +68,7 @@ export class RenderPool {
     this.renders = 0;
     w.unref();
     w.on('message', (m: any) => {
-      if (m?.t === 'ready') { if (this.w === w) this.ready = true; return; }
+      if (m?.t === 'ready') { if (this.w === w) { this.ready = true; for (const f of this.waiters.splice(0)) f(true); } return; }
       const b = this.busy;
       if (!b || m?.id === undefined) return;
       if (m.t === 'data') {

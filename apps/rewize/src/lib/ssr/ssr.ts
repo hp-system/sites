@@ -81,14 +81,14 @@ const pool = WORKER ? new RenderPool(WORKER, {
 if (SSR_ON) console.error(`[rewize-site] ssr on: ${pool ? `render worker ${WORKER}` : "renders in the server's thread"}`);
 
 /**
- * One render: in the worker when there is one and it is ready, else here (while a new worker loads jsdom, about a
- * second after a start or a replacement, which must not fall on a request's budget). `tag` names the data the render
- * reads (worker cache).
+ * One render: in the worker when there is one. A new worker loads jsdom for about a second after a start or a
+ * replacement: the render waits for it while that leaves enough of the budget, else runs here (each render in this
+ * thread adds to the server's own heap, so only when needed). `tag` names the data the render reads (worker cache).
  */
 let inThread = 0;
 let renderedHere = false;   // a render ran in this thread: collect its windows (below)
-function render(o: RenderOpts, tag: string): Promise<RenderResult> {
-  if (pool?.ready) return pool.render({ ...o, tag });
+async function render(o: RenderOpts, tag: string): Promise<RenderResult> {
+  if (pool && (pool.ready || await pool.whenReady(o.timeoutMs - 1500))) return pool.render({ ...o, tag });
   if (pool) inThread++;
   renderedHere = true;
   return renderPage(o);

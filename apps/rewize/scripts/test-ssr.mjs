@@ -505,8 +505,7 @@ async function unit() {
     check(T, 'worker: a second page from the data it kept', w2.html === lst.html);
     const w3 = await pool.render(opts('property.html', '?id=99999999'));
     check(T, 'worker: replaced after maxRenders, and the new one works', pool.stats.started === 2 && pool.stats.recycled === 1 && w3.notFound === true);
-    for (let i = 0; i < 100 && !pool.ready; i++) await new Promise((r) => setTimeout(r, 100));
-    check(T, 'worker: the replacement says it is ready (ssr.ts renders in its own thread until then)', pool.ready === true);
+    check(T, 'worker: the replacement says it is ready (ssr.ts waits for it while the budget allows)', (await pool.whenReady(10000)) === true && pool.ready === true);
     let wt = false; try { await pool.render({ ...opts('list.html'), timeoutMs: 1 }); } catch (e) { wt = e instanceof RenderError && e.reason === 'timeout'; }
     check(T, 'worker: a render past its budget → RenderError timeout', wt);
     await pool.close();

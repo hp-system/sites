@@ -1,6 +1,6 @@
 // sites#488 (D-20261207-SS-2 point 3): the site keeps showing its last guest sets when the public DB is down —
 // from memory while it runs, from the copy on disk after a restart — and goes back to the database when it returns.
-// Needs Docker and openssl on the machine (a throw-away postgres:17-alpine with TLS on 127.0.0.1:55432) and the BUILT
+// Needs Docker and openssl on the machine (a throw-away postgres:17-alpine with TLS on 127.0.0.1:25432) and the BUILT
 // site (`pnpm build`). Not in `pnpm test` (it needs Docker); CI runs it as its own step (S8, sites#606). From apps/hp:
 //   node scripts/test-last-data.mjs
 import { spawn, execFileSync } from 'node:child_process';
@@ -9,7 +9,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { startStub } from './stub-api.mjs';
 
-const PG = 'hp-test-lastdata-pg', PGPORT = 55432, PORT = Number(process.env.HP_TEST_SITE_PORT || 4344), SITE = `http://127.0.0.1:${PORT}`;
+// The database port must lie outside Linux's ephemeral range (32768–60999). The tests before this one open thousands of
+// local connections, and any of them can leave the port in TIME_WAIT, so Docker cannot bind it (sites #638).
+const PG = 'hp-test-lastdata-pg', PGPORT = Number(process.env.HP_TEST_PG_PORT || 25432), PORT = Number(process.env.HP_TEST_SITE_PORT || 4344), SITE = `http://127.0.0.1:${PORT}`;
 const dir = mkdtempSync(join(tmpdir(), 'hp-last-'));
 const LAST = join(dir, 'last', 'sets.json');
 const sh = (cmd, args, o = {}) => execFileSync(cmd, args, { stdio: ['pipe', 'pipe', 'pipe'], ...o }).toString();

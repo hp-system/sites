@@ -78,8 +78,12 @@ Off by default: with it off every page keeps its file-name address (`/property.h
   in `legal.js`/`order.js`); the member pages are `/panel/<name>` and `/en/panel/<name>` (his robots.txt).
 - A clean address serves his page with `<base href="/">`, `window.RWRouteInit` and `/_rw/routes.js` before the bridge.
   The bridge defines `window.RWRoute`, his own seam in `rw-route.js`, so his scripts read the parameters from the path
-  and `setParams` writes the clean address. It also rewrites every link of his to its clean address, at load and for
-  each link his scripts draw. The server render runs at the clean address too, so the HTML carries clean links.
+  and `setParams` writes the clean address. His links keep his own href in the page, because his scripts find and
+  read links by it (`bf-window.js`, `doc.js`, `rw-seo.js`, `app.js`, `panel.js`); a link takes its clean address when
+  it is used (mousedown, touch, focus), so it is followed or copied at that address with no redirect. The server render
+  writes the clean address in each href of the HTML for crawlers (`routes.ts` `cleanLinks`) and keeps his in
+  `data-rw-href`; the bridge puts his back as the page is parsed, before his scripts run (C-4 found the first design,
+  which rewrote every href at load, broke his Black Friday menu link and his breadcrumbs).
 - `src/middleware.ts` answers the old forms with one 301 to the final address, the query kept (REDIRECTS.md §2): `www`,
   a trailing slash, upper case, `/el/…`, `/property/<id>`, `/blog`, `*.html?…`, `?lang=`, the list's `limit`/`order`,
   an article under another category. `/index.html` and `/index.php` answer 404.

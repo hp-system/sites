@@ -94,6 +94,25 @@ export function links(): Links {
 /** /_rw/routes.js: links.js and its tables, for the browser (before bridge.js) and for a server render. */
 export function routesScript(): string { links(); return SCRIPT; }
 
+/**
+ * A server-rendered page's links at their clean addresses, for crawlers (bridge.js puts his own back in the browser,
+ * from data-rw-href, before his scripts run: they find and read links by his hrefs). `ctx`: the page the links are on.
+ */
+export function cleanLinks(html: string, ctx: { page: string; params: URLSearchParams; lang: 'el' | 'en'; path: string; search: string }): string {
+  const l = links();
+  const unesc = (v: string) => v.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  return html.replace(/<a\b[^>]*>/gi, (tag) => {
+    if (/\sdata-rw-href=/i.test(tag)) return tag;
+    const m = /\shref="([^"]*)"/i.exec(tag);
+    if (!m) return tag;
+    const raw = unesc(m[1]);
+    const to = l.href(raw, { origin: 'https://rewize.com', ...ctx });
+    if (!to || to === raw) return tag;
+    return tag.slice(0, m.index) + ` href="${esc(to)}" data-rw-href="${esc(raw)}"` + tag.slice(m.index + m[0].length);
+  });
+}
+
 /** Theo's pages that have no clean address and are not member pages (must be empty). */
 export function unmapped(): string[] {
   const l = links();

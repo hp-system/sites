@@ -12,8 +12,12 @@
 //   - RWRoute before his rw-route.js: the page and its parameters come from the address through /_rw/routes.js
 //     (RWLinks, the mapping the server uses), so the path decides the language; setParams writes the clean address
 //     of the new parameters (a category, a page number, filters as a query);
-//   - every a[href] of his design (list.html?…, property.html?id=…, #section) becomes its clean address, once at
-//     DOMContentLoaded and then for every link his scripts draw: no internal link answers with a redirect.
+//   - his links keep his own href in the page, because his scripts find and read links by it (bf-window.js
+//     a[href="list.html"], doc.js and legal.js '#id', rw-seo.js breadcrumbs, app.js and panel.js on click). A link
+//     becomes its clean address when it is used (mousedown, touch, keyboard focus), so it is followed, opened in a new
+//     tab or copied at that address. A '#section' link stays on the page (<base href="/"> would send it to /#…).
+//     The server render writes the clean address in each href for crawlers and keeps his in data-rw-href
+//     (src/lib/routes.ts cleanLinks); here his own is put back as each link is parsed, before his scripts run.
 (() => {
   const I = window.RWRouteInit;
   if (!I || !window.RWLinks || !window.RWLinks.tables) return;
@@ -41,14 +45,31 @@
     const to = RL.href(raw, { origin: location.origin, page: I.page, params: r.params, lang: I.lang, path: location.pathname, search: location.search });
     if (to && to !== raw) a.setAttribute('href', to);
   };
-  const all = (root) => { if (root.matches && root.matches('a[href]')) fix(root); root.querySelectorAll && root.querySelectorAll('a[href]').forEach(fix); };
-  document.addEventListener('DOMContentLoaded', () => all(document), { once: true });
-  new MutationObserver((list) => {
-    for (const m of list) {
-      if (m.type === 'attributes') { if (m.target.matches('a[href]')) fix(m.target); continue; }
-      for (const n of m.addedNodes) if (n.nodeType === 1) all(n);
-    }
-  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+  // the server render's links: his own href back (as each is parsed; the rest at DOMContentLoaded at the latest)
+  const restore = (a) => { const d = a.getAttribute('data-rw-href'); if (d !== null) { a.setAttribute('href', d); a.removeAttribute('data-rw-href'); } };
+  const back = (n) => { if (n.nodeType !== 1) return; if (n.hasAttribute('data-rw-href')) restore(n); n.querySelectorAll('a[data-rw-href]').forEach(restore); };
+  const parsed = new MutationObserver((list) => { for (const m of list) m.addedNodes.forEach(back); });
+  parsed.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', () => { parsed.takeRecords(); back(document.documentElement); parsed.disconnect(); }, { once: true });
+  // a link in use: its clean address (not inside the iOS app, whose own click handler reads his hrefs; not on the
+  // member pages, where panel.js adds its demo parameter to his hrefs on click)
+  const member = new Set(window.RWLinks.tables.panel || []);
+  const use = (e) => {
+    if ((window.RWApp && window.RWApp.on) || member.has(I.page)) return;
+    const a = e.target && e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const raw = a.getAttribute('href');
+    if (raw && raw[0] !== '#') fix(a);
+  };
+  for (const t of ['mousedown', 'touchstart', 'focusin']) document.addEventListener(t, use, { capture: true, passive: true });
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();   // his own handlers (doc.js anchors) prevent it first; any other '#…' link stays here
+    const h = a.getAttribute('href');
+    if (h.length > 1) location.hash = h.slice(1);
+  });
 })();
 
 (() => {

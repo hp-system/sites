@@ -189,17 +189,27 @@ try {
         for (const e of sample) {
           const c = cleanOf.get(e.key);
           if (!c) continue;
-          const [a, b] = await Promise.all([
-            visibleText(browser, FILE.base, e.url, { viewport: vp, headers: { 'cf-ipcountry': 'US' } }),
-            visibleText(browser, CLEAN.base, c, { viewport: vp, headers: { 'cf-ipcountry': 'US' } }),
-          ]);
+          // a harness failure (a reset socket, no buffer space on Windows) is not the page's: run it again
+          const seen = async (base, p) => { let r; for (let i = 0; i < 3; i++) { r = await visibleText(browser, base, p, { viewport: vp, headers: { 'cf-ipcountry': 'US' } }); if (!r.errors.some((x) => /^(goto|harness):/.test(x))) break; } return r; };
+          const [a, b] = await Promise.all([seen(FILE.base, e.url), seen(CLEAN.base, c)]);
           check('C-4', `${vp} ${e.key}: same visible text at ${c}`, a.text === b.text, firstDiff(a.text, b.text));
           for (const f of ['lang', 'title', 'description', 'robots', 'canonical', 'hreflang', 'jsonld']) {
             check('C-4', `${vp} ${e.key}: same head ${f}`, JSON.stringify(a.head[f]) === JSON.stringify(b.head[f]), `${JSON.stringify(a.head[f]).slice(0, 140)} ≠ ${JSON.stringify(b.head[f]).slice(0, 140)}`);
           }
           check('C-4', `${vp} ${e.key}: the same number of links`, a.links.length === b.links.length, `${a.links.length} ≠ ${b.links.length}`);
-          const fileLinks = b.links.filter((h) => /(^|\/)[\w-]+\.html(\?|#|$)/.test(h));
-          check('C-4', `${vp} ${e.key}: every link clean after his scripts ran`, fileLinks.length === 0, fileLinks.slice(0, 5).join(' '));
+          // his hrefs stay in the page (his scripts read them); each must have the clean address it takes when used
+          const d = design(e), cu = new URL(c, 'https://rewize.com');
+          const ctx = { origin: 'https://rewize.com', page: d.page, params: L.route(cu.pathname, cu.search)?.params ?? new URLSearchParams(), lang: e.lang, path: cu.pathname, search: cu.search };
+          const unmappedLinks = b.links.filter((h) => /(^|\/)[\w-]+\.html(\?|#|$)/.test(h) && !/^https?:\/\/(?!rewize\.com)/.test(h) && !L.href(h, ctx));
+          check('C-4', `${vp} ${e.key}: every link of his has a clean address`, unmappedLinks.length === 0, unmappedLinks.slice(0, 5).join(' '));
+          // the same links as at the file-name address, once both are taken to the address they lead to
+          const fu = new URL('https://rewize.com' + e.url);
+          const fctx = { origin: 'https://rewize.com', page: d.page, params: fu.searchParams, lang: e.lang, path: fu.pathname, search: fu.search };
+          // a '#section' link stays on its page in both; on a not-found page the language switch has no clean address
+          const to = (h, x) => (h.startsWith('#') ? h : L.href(h, x) ?? (e.type === 'notfound' ? 'unmapped' : h));
+          const A = a.links.map((h) => to(h, fctx)), B = b.links.map((h) => to(h, ctx));
+          const at = A.findIndex((h, i) => h !== B[i]);
+          check('C-4', `${vp} ${e.key}: the same links as at the file-name address (where they lead)`, at < 0, at < 0 ? '' : `${a.links[at]} → ${A[at]} ≠ ${b.links[at]} → ${B[at]}`);
           check('C-4', `${vp} ${e.key}: no new page error`, b.errors.length <= a.errors.length, b.errors.filter((x) => !a.errors.includes(x)).slice(0, 3).join(' | '));
         }
       }
@@ -207,10 +217,18 @@ try {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, extraHTTPHeaders: { 'cf-ipcountry': 'US' } });
       const page = await ctx.newPage();
       await page.goto(CLEAN.base + '/akinita', { waitUntil: 'networkidle' });
+      check('C-4', 'no data-rw-href left after load (his hrefs back)', (await page.locator('a[data-rw-href]').count()) === 0);
       const next = page.locator('a[href*="page=2"]').first();
-      check('C-4', 'the list pager links /akinita?page=2', (await next.getAttribute('href').catch(() => null)) === '/akinita?page=2', await next.getAttribute('href').catch(() => 'none'));
-      const en = page.locator('a[hreflang="en"], a[href^="/en"]').first();
-      check('C-4', 'the list links its English page', /^\/en(\/|$)/.test((await en.getAttribute('href').catch(() => '')) || ''));
+      await next.dispatchEvent('mousedown');
+      check('C-4', 'the list pager, when used, links /akinita?page=2', (await next.getAttribute('href').catch(() => null)) === '/akinita?page=2', await next.getAttribute('href').catch(() => 'none'));
+      const lang = page.locator('#rw-lang-menu a').first();
+      await lang.dispatchEvent('mousedown');
+      // list.js writes its default filters into the address (mode, cat) as it does at list.html: the query is his
+      const lh = (await lang.getAttribute('href').catch(() => '')) || '';
+      check('C-4', 'the language switch, when used, links /en/properties (his query kept)', new URL(lh, CLEAN.base).pathname === '/en/properties', lh);
+      await next.click();
+      await page.waitForLoadState('networkidle');
+      check('C-4', 'following the pager lands on /akinita, page 2 (no redirect)', new URL(page.url()).pathname === '/akinita' && new URL(page.url()).searchParams.get('page') === '2', page.url());
       await page.goto(CLEAN.base + '/en/properties?page=2', { waitUntil: 'networkidle' });
       check('C-4', '/en/properties?page=2: English, address kept', (await page.getAttribute('html', 'lang')) === 'en' && new URL(page.url()).pathname === '/en/properties');
       await ctx.close();

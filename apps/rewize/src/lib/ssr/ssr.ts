@@ -29,7 +29,7 @@ import { RenderCache, cacheKey, QueueFull, Deadline } from './cache.ts';
 import { RenderPool, workerFile } from './pool.ts';
 import { exists, type Verdict } from './exists.ts';
 import { idOf, type CrmDoc } from '../crm-listing';
-import { CLEAN_URLS, links, routesScript } from '../routes';
+import { CLEAN_URLS, cleanLinks, links, routesScript } from '../routes';
 
 const idSets = new WeakMap<CrmDoc[], Set<number>>();
 /** The listing ids of the visitor's set (made once per set: catalog.ts replaces a set, never changes it). */
@@ -197,7 +197,9 @@ async function renderEntry(page: string, url: URL, set: 'gr' | 'all', country: '
         timing.set(name, xs);
         if (r.warnings.length && env.RW_SSR_DEBUG === '1') console.error(`[rewize-site] ssr warnings ${page}${url.search}: ${r.warnings.slice(0, 5).join(' | ')}`);
         if (r.asToday) return { html: null, why: 'not-found', reason: '', size: 64 };
-        const z = deflateRawSync(r.html);
+        // at a clean address: its links at their clean addresses in the HTML (crawlers), his own kept for his scripts
+        const html = routed ? cleanLinks(r.html, { page: routed.route.init.page, params: new URLSearchParams(routed.route.init.params), lang: routed.route.init.lang, path: new URL(routed.path, 'https://rewize.com').pathname, search: new URL(routed.path, 'https://rewize.com').search }) : r.html;
+        const z = deflateRawSync(html);
         return { html: z, robots: r.robots, notFound: r.notFound, size: z.length + 256 };
       } catch (e) {
         served.failed++;

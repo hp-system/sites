@@ -99,18 +99,12 @@ const { lang, items, from, headHref } = Astro.props;
   :global([dir='rtl']) .area-ha::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
   :global([dir='rtl']) .area-ha:is(:hover, :focus-visible)::after { transform: translateX(-4px) scaleX(-1); }
   @media (prefers-reduced-motion: reduce) { .area-ha::after { transition: none; } }
-  .alinks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: var(--s4); font-size: var(--fs-s0); }
-  .alinks a { color: var(--muted); transition: color .15s ease; }
-  .alinks a:hover { color: var(--ink); }
-  .alinks span { display: inline-block; }
-  :global([dir='rtl']) .alinks span { transform: scaleX(-1); }
 
   @media (min-width: 1024px) {
     .atiles { grid-template-columns: repeat(var(--acols, 4), minmax(0, 1fr)); }
     .atiles > li:last-child:nth-child(odd) { grid-column: auto; }
     .atile__t { padding: 56px var(--s4) var(--s4); }
     .atile__t b { font-size: var(--fs-s1); }
-    .alinks { justify-content: space-between; font-size: var(--fs-s0); }
   }
   /* Sergei 2026-11-24: the question on one row where it fits beside nothing wider than the column (≥1360 px) */
   @media (min-width: 1360px) { .hz-head p:not([data-h]) { max-width: none; white-space: nowrap; } }

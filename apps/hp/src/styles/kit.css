@@ -104,12 +104,6 @@
 .k-faq__a p { margin: 0 0 var(--s2); white-space: normal; }
 .k-faq__a p:last-child { margin-bottom: 0; }
 
-/* ── Bands (home): white, light beige, black ─────────────────────────────────────────────────────── */
-.k-band { padding-block: var(--s7); }
-.k-band--white { background: var(--paper); }
-.k-band--beige { background: var(--paper-2); }
-.k-band--dark { background: var(--ink-deep); color: var(--paper); }
-
 /* ── Photo tile with a caption over a dark fade (home Collections and by-area #101) ───────────────────
    The link is the caption only (its text = the anchor), stretched over the whole tile; the photo is
    decoration. Extra lines (e.g. «from €») sit outside the link so the anchor text stays exact. */
@@ -135,7 +129,6 @@
    (Sergei 2026-11-16: «ссылкой является не только имя, но и вся картинка целиком») */
 .k-tile__t { transition: padding-bottom .35s ease; }
 .k-tile:hover .k-tile__t { padding-bottom: calc(var(--s3) + 2px); }
-.k-tile__s { display: block; margin-top: 2px; font-size: var(--fs-s-1); letter-spacing: .06em; opacity: .95; text-shadow: 0 1px 2px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.5); }
 @media (min-width: 1024px) { .k-tile__t { padding: 56px var(--s4) var(--s4); } .k-tile:hover .k-tile__t { padding-bottom: calc(var(--s4) + 2px); } .k-tile__l { font-size: var(--fs-s1); } }
 @media (prefers-reduced-motion: reduce) { .k-tile img, .k-tile__t { transition: none; } }
 

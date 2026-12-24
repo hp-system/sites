@@ -157,10 +157,16 @@
       const seg = ctx.path.split('/').pop();
       let u;
       try { u = new URL(s, design); } catch { return null; }
-      if (u.origin !== ctx.origin) {
-        // his absolute rewize.com links (rw-seo.js ORIGIN, mix.js /akinito/<n>) stay absolute unless they are ours
-        return null;
+      const home = u.origin === ctx.origin || u.origin === 'https://rewize.com';
+      if (!home) return null;
+      // a list address of the old site (in his articles: /akinita?page=1&limit=15&order=1&…): its final form, so the
+      // link answers without the 301 the server gives it (REDIRECTS additions: limit and order are dropped)
+      if (u.searchParams.has('limit') || u.searchParams.has('order')) {
+        const r = route(u.pathname, u.search);
+        if (r && r.page === 'list') { const c = clean('list', without(r.params, 'lang', 'limit', 'order'), r.lang); return c ? c + u.hash : null; }
       }
+      // his other absolute rewize.com links (rw-seo.js ORIGIN, mix.js /akinito/<n>) stay as they are
+      if (u.origin !== ctx.origin) return null;
       let page = u.pathname.replace(/^\//, '');
       if (seg && page === seg && !/\.html$/.test(seg) && !s.startsWith('/')) {
         // RWI18n.href(): '<seg>?…' on a clean address = this page, its own parameters kept

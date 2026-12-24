@@ -192,7 +192,8 @@ export function installShims(window: DOMWindow, opts: ShimOpts): Tracker {
   w.fetch = (input: unknown, init?: { method?: string }) => {
     const raw = typeof input === 'string' ? input : (input as any)?.url ?? String(input);
     let u: URL;
-    try { u = new URL(raw, w.location.href); } catch { return w.Promise.reject(new w.TypeError('Failed to fetch')); }
+    // against the document's base: <base href="/"> under a clean address (/akinito/<id>), sites #642
+    try { u = new URL(raw, w.document.baseURI); } catch { return w.Promise.reject(new w.TypeError('Failed to fetch')); }
     const method = String(init?.method || 'GET').toUpperCase();
     if (u.origin !== origin || !u.pathname.startsWith('/data/') || method !== 'GET' || stopped) {
       tracker.refused.push(u.origin === origin ? u.pathname : u.href);

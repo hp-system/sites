@@ -43,6 +43,10 @@ export interface RenderOpts {
   timeoutMs: number;
   /** fixed clock (tests only) */
   now?: Date;
+  /** the address the page is rendered at (path + query) when it is not its file name: a clean address (sites #642) */
+  url?: string;
+  /** scripts that are not files: path → source (/_rw/routes.js, made by src/lib/routes.ts) */
+  scripts?: Record<string, string>;
 }
 export interface RenderResult extends Transplanted {
   ms: number; warnings: string[];
@@ -64,7 +68,16 @@ function bridgeFile(): string {
 
 // Compiled scripts, by path: compiled once, run in every window (a vm.Script is not bound to a context).
 const compiled = new Map<string, vm.Script | null>();
-function script(path: string): vm.Script | null {
+const virtual = new Map<string, { src: string; s: vm.Script }>();
+function script(path: string, extra?: Record<string, string>): vm.Script | null {
+  const v = extra?.[path];
+  if (v !== undefined) {
+    const was = virtual.get(path);
+    if (was && was.src === v) return was.s;
+    const s = new vm.Script(v, { filename: path });
+    virtual.set(path, { src: v, s });
+    return s;
+  }
   if (compiled.has(path)) return compiled.get(path)!;
   let file: string | null = null;
   if (path === '/_rw/bridge.js') file = bridgeFile();
@@ -161,7 +174,7 @@ async function pass(o: RenderOpts, source: string, deadline: number, warnings: s
   vc.on('error', (...a: unknown[]) => warnings.push('console.error: ' + a.map(String).join(' ').slice(0, 200)));
 
   const dom = new JSDOM('<!DOCTYPE html><html><head></head><body></body></html>', {
-    url: ORIGIN + '/' + o.page + o.search, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc,
+    url: ORIGIN + (o.url ?? '/' + o.page + o.search), runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc,
   });
   const w = dom.window as any;
   const doc = w.document as Document;
@@ -206,7 +219,7 @@ async function pass(o: RenderOpts, source: string, deadline: number, warnings: s
       run(el, s, label);
     };
     const srcPath = (el: Element) => {
-      const u = new URL(el.getAttribute('src') || '', w.location.href);
+      const u = new URL(el.getAttribute('src') || '', doc.baseURI);   // <base href="/"> on a clean address
       return u.origin === ORIGIN ? u.pathname : null;   // other hosts (Leaflet on cdnjs): not run, `L` is the shim
     };
 
@@ -235,7 +248,7 @@ async function pass(o: RenderOpts, source: string, deadline: number, warnings: s
       if (el.hasAttribute('src')) {
         if (el.hasAttribute('defer') || el.hasAttribute('async')) { deferred.push(el); return; }
         const p = srcPath(el);
-        if (p) runWritten(el, () => run(el, script(p), p));
+        if (p) runWritten(el, () => run(el, script(p, o.scripts), p));
       } else runWritten(el, () => runInline(el, `${o.page} inline script`));
     };
     const runWritten = (el: Element, fn: () => void) => {
@@ -279,7 +292,7 @@ async function pass(o: RenderOpts, source: string, deadline: number, warnings: s
     }
 
     state = 'interactive';
-    for (const el of deferred) { const p = srcPath(el); if (p) run(el as HTMLScriptElement, script(p), p); }
+    for (const el of deferred) { const p = srcPath(el); if (p) run(el as HTMLScriptElement, script(p, o.scripts), p); }
     doc.dispatchEvent(new w.Event('DOMContentLoaded', { bubbles: true }));
 
     const turn = () => new Promise<void>((ok) => setImmediate(ok));
@@ -288,7 +301,7 @@ async function pass(o: RenderOpts, source: string, deadline: number, warnings: s
       for (let el = dynamic.shift(); el; el = dynamic.shift()) {
         const p = srcPath(el);
         if (!p) continue;
-        run(el, script(p), p);
+        run(el, script(p, o.scripts), p);
         el.dispatchEvent(new w.Event('load'));
         await turn();
       }

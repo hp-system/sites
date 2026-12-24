@@ -29,8 +29,11 @@ export function template(page: string): string {
   return html;
 }
 
+/** The page a clean address shows (window.RWRouteInit) and the version of /_rw/routes.js. */
+export interface RouteInit { init: { page: string; params: string; lang: 'el' | 'en' }; v: string }
+
 /** `live`: what the bridge needs before Theo's scripts run (live mode only, lib/live.ts): JSON, `<` escaped. */
-export function render(page: string, opts: { indexable: boolean; live?: unknown }): string {
+export function render(page: string, opts: { indexable: boolean; live?: unknown; route?: RouteInit }): string {
   return stitch(template(page), opts);
 }
 
@@ -39,8 +42,16 @@ export function render(page: string, opts: { indexable: boolean; live?: unknown 
  * for server-rendered ones (lib/ssr): `robots`, the robots tag Theo's rw-seo.js wrote in the server render, takes the
  * guard's place on an indexable host (elsewhere the guard is stricter and his script overwrites it in the browser).
  */
-export function stitch(html: string, opts: { indexable: boolean; live?: unknown; robots?: string }): string {
-  const tags = (opts.indexable ? (opts.robots ? '\n  ' + opts.robots : '') : '\n  <meta name="robots" content="noindex, nofollow">') +
+export function stitch(html: string, opts: { indexable: boolean; live?: unknown; robots?: string; route?: RouteInit }): string {
+  // Clean addresses (RW_CLEAN_URLS, sites #642): <base href="/"> first, so his relative URLs (app.css, data/…,
+  // list.html) resolve from the root under /akinito/<id>; then the page and its parameters (window.RWRouteInit) and
+  // the address tables (/_rw/routes.js) the bridge needs to define RWRoute before his rw-route.js runs.
+  const route = opts.route
+    ? '\n  <base href="/">' +
+      `\n  <script>window.RWRouteInit=${JSON.stringify(opts.route.init).replace(/</g, '\\u003c')}</script>` +
+      `\n  <script src="/_rw/routes.js?v=${opts.route.v}"></script>`
+    : '';
+  const tags = route + (opts.indexable ? (opts.robots ? '\n  ' + opts.robots : '') : '\n  <meta name="robots" content="noindex, nofollow">') +
     (opts.live !== undefined ? `\n  <script>window.RWLive=${JSON.stringify(opts.live).replace(/</g, '\\u003c')}</script>` : '') +
     '\n  <script src="/_rw/bridge.js"></script>';
   const i = html.search(/<head[^>]*>/i);

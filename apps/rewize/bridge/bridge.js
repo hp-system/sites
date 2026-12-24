@@ -8,6 +8,49 @@
 // Theo's scripts appends the same block again (property.js, area.js, seo.js… append theirs without a key), the
 // server's copy is removed, so the page never carries a block twice (plan readiness-20261218-plan-rewize-ssr §4.7);
 // and on a phone the app bar's place is held until his app.js draws it.
+// Clean addresses (RW_CLEAN_URLS, sites #642; plan §4.7): only when the server put window.RWRouteInit in the page.
+//   - RWRoute before his rw-route.js: the page and its parameters come from the address through /_rw/routes.js
+//     (RWLinks, the mapping the server uses), so the path decides the language; setParams writes the clean address
+//     of the new parameters (a category, a page number, filters as a query);
+//   - every a[href] of his design (list.html?…, property.html?id=…, #section) becomes its clean address, once at
+//     DOMContentLoaded and then for every link his scripts draw: no internal link answers with a redirect.
+(() => {
+  const I = window.RWRouteInit;
+  if (!I || !window.RWLinks || !window.RWLinks.tables) return;
+  const RL = window.RWLinks.make(window.RWLinks.tables);
+  const now = () => RL.route(location.pathname, location.search) || { page: I.page, params: new URLSearchParams(I.params), lang: I.lang };
+  // what the address itself names (kept when a script sets the rest of the query)
+  const OWN = { property: ['id'], area: ['a'], seo: ['k', 'p'], article: ['a'], legal: ['doc'], order: ['doc'], guide: ['g'] };
+  window.RWRoute = {
+    page: (fallback) => I.page || fallback || 'mix',
+    file: () => `${I.page}.html`,
+    params: () => new URLSearchParams(now().params),
+    param: (name) => now().params.get(name),
+    setParams(p, opts = {}) {
+      const q = new URLSearchParams(String(p || ''));
+      const cur = now().params;
+      for (const k of OWN[I.page] || []) if (!q.has(k) && cur.has(k)) q.set(k, cur.get(k));
+      q.delete('lang');
+      const to = RL.clean(I.page, q, I.lang) || `${location.pathname}${q.toString() ? `?${q}` : ''}`;
+      history[opts.push ? 'pushState' : 'replaceState']('state' in opts ? opts.state : null, '', to + (opts.hash === false ? '' : location.hash));
+    },
+  };
+  const fix = (a) => {
+    const raw = a.getAttribute('href');
+    const r = now();
+    const to = RL.href(raw, { origin: location.origin, page: I.page, params: r.params, lang: I.lang, path: location.pathname, search: location.search });
+    if (to && to !== raw) a.setAttribute('href', to);
+  };
+  const all = (root) => { if (root.matches && root.matches('a[href]')) fix(root); root.querySelectorAll && root.querySelectorAll('a[href]').forEach(fix); };
+  document.addEventListener('DOMContentLoaded', () => all(document), { once: true });
+  new MutationObserver((list) => {
+    for (const m of list) {
+      if (m.type === 'attributes') { if (m.target.matches('a[href]')) fix(m.target); continue; }
+      for (const n of m.addedNodes) if (n.nodeType === 1) all(n);
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+})();
+
 (() => {
   if (!document.documentElement.hasAttribute('data-rw-ssr')) return;
   // On a phone his app.js (deferred) prepends the app bar, 56 px in the flow, to <body>. A server-rendered page is
@@ -32,7 +75,7 @@
 
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const keep = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } };
-  const lang = () => (new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'el');
+  const lang = () => ((window.RWRouteInit ? window.RWRouteInit.lang : new URLSearchParams(location.search).get('lang')) === 'en' ? 'en' : 'el');
   const post = (op, body) => fetch(`/rw-api/${op}`, {
     method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}),
   }).then((r) => r.json()).catch(() => ({ ok: false, error: 'offline' }));

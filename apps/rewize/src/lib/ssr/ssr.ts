@@ -18,8 +18,9 @@
 // keeps the two apart. What is cached is the same for every visitor of that set; the member's state is added per
 // request (theo.ts stitch: window.RWLive) and drawn by Theo's scripts in the browser.
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { deflateRawSync, inflateRawSync } from 'node:zlib';
-import { stitch, template } from '../theo';
+import { stitch, template, type RouteInit } from '../theo';
 import { dataAnswer } from '../data-local';
 import { dataVersion, docs } from '../catalog';
 import { LIVE, PROVIDERS } from '../live';
@@ -28,6 +29,7 @@ import { RenderCache, cacheKey, QueueFull, Deadline } from './cache.ts';
 import { RenderPool, workerFile } from './pool.ts';
 import { exists, type Verdict } from './exists.ts';
 import { idOf, type CrmDoc } from '../crm-listing';
+import { CLEAN_URLS, links, routesScript } from '../routes';
 
 const idSets = new WeakMap<CrmDoc[], Set<number>>();
 /** The listing ids of the visitor's set (made once per set: catalog.ts replaces a set, never changes it). */
@@ -126,12 +128,20 @@ export const NOINDEX = '<meta name="robots" content="noindex, follow">';
 export interface Served { html: string; status: number }
 
 /**
+ * A page at its clean address (RW_CLEAN_URLS, sites #642): the address it was asked at (`path`, path + query) and what
+ * the bridge needs there (theo.ts RouteInit). The render runs at that address with /_rw/routes.js, so his scripts read
+ * the same parameters as in the browser and every link of the result is already its clean address.
+ */
+export interface Routed { path: string; route: RouteInit; design: URL }
+const ROUTES = '/_rw/routes.js';
+
+/**
  * The answer with RW_SSR=1: the server-rendered page, stitched for this request, with its status (404 when the page's
  * subject is not there: exists.ts, or Theo's own not-found state); or null → the caller serves today's page, 200.
  * `page` is Theo's file ('property.html'); `country` the cf-ipcountry value. With RW_SSR=0 always null.
  * A page not in RW_SSR_PAGES is not rendered, but a subject exists.ts knows is missing still answers 404 (his page).
  */
-export async function ssrPage(page: string, url: URL, opts: { country: string | null; indexable: boolean; live?: unknown; guest: Guest }): Promise<Served | null> {
+export async function ssrPage(page: string, url: URL, opts: { country: string | null; indexable: boolean; live?: unknown; guest: Guest; routed?: Routed }): Promise<Served | null> {
   const name = page.replace(/\.html$/, '');
   if (!SSR_ON || !(SSR_CAPABLE as readonly string[]).includes(name)) return null;
   const set = opts.country === 'GR' ? 'gr' : 'all';
@@ -140,10 +150,10 @@ export async function ssrPage(page: string, url: URL, opts: { country: string | 
   try { verdict = await exists(name, url.searchParams, country, listingIds); } catch (e) { console.error(`[rewize-site] ssr exists ${page}${url.search}: ${(e as Error)?.message ?? e}`); }
   const todays404 = (): Served => {
     served.notFoundAsToday++;
-    return { html: stitch(template(page), { indexable: opts.indexable, live: opts.live, robots: NOINDEX }), status: 404 };
+    return { html: stitch(template(page), { indexable: opts.indexable, live: opts.live, robots: NOINDEX, route: opts.routed?.route }), status: 404 };
   };
   if (!SSR_PAGES.has(name)) return verdict === 'no' ? todays404() : null;
-  const entry = await renderEntry(page, url, set, country, opts.guest);
+  const entry = await renderEntry(page, url, set, country, opts.guest, false, opts.routed);
   const mismatch = (theirs: boolean) => {
     // the blog has no not-found state of its own (an unknown category shows every article): not a disagreement
     if (name === 'blog' || verdict === 'unknown' || (verdict === 'no') === theirs) return;
@@ -161,25 +171,26 @@ export async function ssrPage(page: string, url: URL, opts: { country: string | 
   if (name === 'seo' && !notFound && entry.robots === null && indexableSeo.size < 1000) indexableSeo.add(page + url.search);
   if (notFound) served.notFound++; else served.ssr++;
   const robots = entry.robots ?? (notFound ? NOINDEX : undefined);
-  return { html: stitch(inflateRawSync(entry.html).toString('utf8'), { indexable: opts.indexable, live: opts.live, robots }), status: notFound ? 404 : 200 };
+  return { html: stitch(inflateRawSync(entry.html).toString('utf8'), { indexable: opts.indexable, live: opts.live, robots, route: opts.routed?.route }), status: notFound ? 404 : 200 };
 }
 
 /** The cached entry, or a render; null when the render failed or could not be waited for (a fallback, logged). */
-async function renderEntry(page: string, url: URL, set: 'gr' | 'all', country: 'GR' | null, guest: Guest, background = false): Promise<Entry | null> {
+async function renderEntry(page: string, url: URL, set: 'gr' | 'all', country: 'GR' | null, guest: Guest, background = false, routed?: Routed): Promise<Entry | null> {
   const name = page.replace(/\.html$/, '');
   const now = FIXED ?? new Date();
   let entry: Entry;
   try {
     await docs(country);   // loads the catalogue first, so its version is known
     const version = dataVersion(), day = dayOf(now);
-    const key = cacheKey({ page: name, search: url.search, set, version, day, theo: THEO_COMMIT, mode: LIVE ? 'live' : 'demo' });
+    const key = cacheKey({ page: name, search: url.search, set, version, day, theo: THEO_COMMIT, mode: (LIVE ? 'live' : 'demo') + (routed ? '+clean' : '') });
     if (!background) maybeWarm(version, day);
     const guestLive = LIVE ? { on: true, session: null, providers: guest.providers } : undefined;
     const job = async (): Promise<Entry> => {
       try {
         const r = await render({
-          page, search: url.search, template: template(page), source: stitch(template(page), { indexable: true, live: guestLive }),
+          page, search: url.search, template: template(page), source: stitch(template(page), { indexable: true, live: guestLive, route: routed?.route }),
           data: (rel) => dataAnswer(rel, { country, now }), timeoutMs: SSR_TIMEOUT_MS, now: FIXED,
+          ...(routed ? { url: routed.path, scripts: { [ROUTES]: routesScript() } } : {}),
         }, `${set}|${version}|${day}`);
         const xs = timing.get(name) ?? [];
         xs.push(r.ms); if (xs.length > 500) xs.shift();
@@ -245,6 +256,30 @@ if (PREWARM) {
   setInterval(tick, 30_000).unref?.();
 }
 
+/** A design address (list.html?page=2&lang=en) as served at its clean address: what the page route passes. */
+export function routedOf(page: string, url: URL): Routed | null {
+  const name = page.replace(/\.html$/, '');
+  const q = new URLSearchParams(url.search);
+  const lang = q.get('lang') === 'en' ? 'en' : 'el';
+  q.delete('lang');
+  const path = links().clean(name, q, lang);
+  if (!path) return null;
+  const u = new URL(path, 'https://rewize.com');
+  const r = links().route(u.pathname, u.search);
+  return r ? routedFrom(path, r) : null;
+}
+/** A routed request: its clean address (path + query) and the page links.js route() found for it. */
+export function routedFrom(path: string, r: { page: string; params: URLSearchParams; lang: 'el' | 'en' }): Routed {
+  // the design address the cache and exists.ts read: the page's file and every parameter his scripts see (lang too)
+  return { path, route: routeInit(r), design: new URL(`https://rewize.com/${r.page}.html?${r.params}`) };
+}
+let ROUTES_V = '';
+/** RWRouteInit and the version of /_rw/routes.js for a routed request. */
+export function routeInit(r: { page: string; params: URLSearchParams; lang: 'el' | 'en' }): RouteInit {
+  if (!ROUTES_V) ROUTES_V = createHash('sha256').update(routesScript()).digest('hex').slice(0, 12);
+  return { init: { page: r.page, params: r.params.toString(), lang: r.lang }, v: ROUTES_V };
+}
+
 function maybeWarm(version: string, day: string) {
   const tag = `${version}|${day}`;
   if (!PREWARM || tag === warmedTag || version === 'none') return;
@@ -258,7 +293,8 @@ function maybeWarm(version: string, day: string) {
         const page = url.pathname.slice(1);
         if (!SSR_PAGES.has(page.replace(/\.html$/, ''))) continue;
         warm.queued++;
-        await renderEntry(page, url, set, set === 'gr' ? 'GR' : null, { providers: PROVIDERS }, true);
+        const routed = CLEAN_URLS ? routedOf(page, url) ?? undefined : undefined;
+        await renderEntry(page, routed?.design ?? url, set, set === 'gr' ? 'GR' : null, { providers: PROVIDERS }, true, routed);
       }
     }
   });

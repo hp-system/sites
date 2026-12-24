@@ -31,7 +31,8 @@ export function baseKey(p: Omit<KeyParts, 'version'>): string {
   return [p.page, new URLSearchParams(sorted).toString(), p.set, p.day, p.theo, p.mode].join('|');
 }
 export function cacheKey(p: KeyParts): string { return `${baseKey(p)}|${p.version}`; }
-const baseOf = (key: string) => key.slice(0, key.lastIndexOf('|'));
+// a key without a version (tests, ad hoc keys) is its own base
+const baseOf = (key: string) => (key.includes('|') ? key.slice(0, key.lastIndexOf('|')) : key);
 
 export class RenderCache<V extends { size: number }> {
   private map = new Map<string, V>();

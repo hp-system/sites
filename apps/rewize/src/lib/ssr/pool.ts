@@ -38,8 +38,13 @@ export class RenderPool {
   readonly o: Required<PoolOpts>;
   readonly stats = { started: 0, recycled: 0, crashed: 0, killed: 0, lastHeapMb: 0 };
 
-  constructor(private file: string, o: PoolOpts = {}) {
+  private file: string;
+  constructor(file: string, o: PoolOpts = {}) {
+    this.file = file;
     this.o = { heapMb: o.heapMb ?? 192, youngMb: o.youngMb ?? 16, maxRenders: o.maxRenders ?? 300, recycleMb: o.recycleMb ?? 140 };
+    // started at once, and replaced at once (drop): loading jsdom in a new worker takes about a second, which must not
+    // fall on the next request's budget
+    this.w = this.start();
   }
 
   private start(): Worker {
@@ -88,7 +93,9 @@ export class RenderPool {
     w.removeAllListeners('exit');
     w.on('exit', () => {});
     void w.terminate();
+    if (!this.closed) this.w = this.start();
   }
+  private closed = false;
 
   /** One render in the worker. Rejects with RenderError (timeout, error, a crashed or stopped worker). */
   render(o: RenderOpts & { tag: string }): Promise<RenderResult> {
@@ -111,5 +118,5 @@ export class RenderPool {
   }
 
   /** Stops the worker (tests). */
-  async close() { const w = this.w; this.w = null; if (w) { w.removeAllListeners('exit'); await w.terminate(); } }
+  async close() { this.closed = true; const w = this.w; this.w = null; if (w) { w.removeAllListeners('exit'); await w.terminate(); } }
 }

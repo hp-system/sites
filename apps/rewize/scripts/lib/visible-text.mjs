@@ -68,15 +68,17 @@ const WATCH_CLS = () => {
 // Runs in the page: the facts the oracle compares.
 //   textStatic: the text without what only a browser can draw: the direct children of <body> that are not in the
 //   page's HTML as served (app bar, tabs, toasts, sheets: created at run time) and the inside of Leaflet maps. This is
-//   what a server render can hold (scripts/test-ssr.mjs T-SSR-1 compares the no-JS server render with it).
-const COLLECT = async () => {
+//   what a server render can hold (scripts/test-ssr.mjs T-SSR-1 compares the no-JS server render with it). The HTML
+//   is read from the address the page was opened at (`asked`): Theo's RWRoute.setParams rewrites the address bar
+//   (blog.js drops ?lang=en), and that other address can answer differently (a 404 with RW_SSR=1, sites #640).
+const COLLECT = async (asked) => {
   const norm = (s) => String(s ?? '').normalize('NFC');
   const clean = (t) => norm(t).split('\n')
     .map((l) => l.replace(/[\s ​]+/g, ' ').trim()).filter(Boolean).join('\n');
   const text = clean(document.body?.innerText);
   let textStatic = null;
   try {
-    const served = new DOMParser().parseFromString(await (await fetch(location.href, { credentials: 'same-origin' })).text(), 'text/html');
+    const served = new DOMParser().parseFromString(await (await fetch(asked || location.href, { credentials: 'same-origin' })).text(), 'text/html');
     const want = [...served.body.children].map((c) => ({ tag: c.tagName, id: c.id, cls: c.classList[0] || '' }));
     const hide = [];
     let j = 0;
@@ -204,7 +206,7 @@ export async function visibleText(browser, base, path, { viewport = 'desktop', h
       status = r?.status() ?? null;
     } catch (e) { errors.push('goto: ' + strip(e.message.split('\n')[0])); }
     await page.waitForTimeout(SETTLE_MS);
-    const facts = await page.evaluate(COLLECT);
+    const facts = await page.evaluate(COLLECT, base + path);
     return { status, ...facts, errors };
   } finally {
     await ctx.close();

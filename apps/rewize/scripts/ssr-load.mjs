@@ -34,4 +34,4 @@ const h = await (await fetch(base + '/healthz')).json();
 console.log('request ms on a cold cache (type n p50 p95):');
 for (const [t, xs] of Object.entries(ms)) console.log(`  ${t.padEnd(14)} ${String(xs.length).padStart(5)} ${String(pct(xs, 0.5)).padStart(6)} ${String(pct(xs, 0.95)).padStart(6)}`);
 console.log(`renderer ms per page: ${JSON.stringify(h.ssr.ms)}`);
-console.log(`peak RSS ${Math.max(peak, h.ssr.peakRssMb)} MB; renders ${h.ssr.renders}, fallbacks ${h.ssr.fallback}, not-found as today ${h.ssr.notFoundAsToday}, cache ${h.ssr.entries} entries ${Math.round(h.ssr.bytes / 1048576)} MB; ${Math.round((Date.now() - t0) / 1000)} s`);
+console.log(`peak RSS ${Math.max(peak, h.ssr.peakRssMb)} MB; renders ${h.ssr.renders}, fallbacks ${h.ssr.fallback}, 404 ${h.ssr.notFound} (as today ${h.ssr.notFoundAsToday}), exists mismatch ${h.ssr.existsMismatch}, cache ${h.ssr.entries} entries ${Math.round(h.ssr.bytes / 1048576)} MB; ${Math.round((Date.now() - t0) / 1000)} s`);

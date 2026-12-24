@@ -65,10 +65,12 @@ const crm = http.createServer((req, res) => {
     send(404, {});
   });
 });
-await new Promise((r) => crm.listen(0, '127.0.0.1', r));
+// RW_TEST_PORT_BASE=<n>: run on ports n, n+1, … instead of the defaults (a machine where the defaults are taken)
+const PORT_BASE = Number(process.env.RW_TEST_PORT_BASE) || 0;
+await new Promise((r) => crm.listen(PORT_BASE ? PORT_BASE + 1 : 0, '127.0.0.1', r));
 const CRM = `http://127.0.0.1:${crm.address().port}/api`;
 
-const PORT = 4398;
+const PORT = PORT_BASE || 4398;
 const srv = spawn(process.execPath, ['dist/server/entry.mjs'], {
   env: { ...process.env, HOST: '127.0.0.1', PORT: String(PORT), SITE_ENV: 'preview', RW_LIVE: '1', SITE_KEY: 'test-key', EALIDA_API: CRM, PUBLIC_ORIGIN: 'https://rewize-new.rewize.app', FIXTURE_DOCS: 'fixtures/crm-docs.json' },
   stdio: ['ignore', 'ignore', 'inherit'],

@@ -4,7 +4,7 @@
 //   node --experimental-strip-types scripts/test-ssr.mjs --quick        `pnpm test` runs this: ~40 URLs, a few minutes
 //   node --experimental-strip-types scripts/test-ssr.mjs                the full matrix (3,089 URLs × 2 viewports × 2
 //                                                                        countries × client/SSR/no-JS; hours)
-//   options: --workers 6  --types property,list  --countries gr,other  --viewports phone,desktop
+//   options: --workers 6  --types property,list  --countries gr,other  --viewports phone,desktop  --raw-only (no browser)
 //            --reuse <tag>  (reuse the browser runs test-results/ssr-baseline/<tag>-{client,ssr-js,ssr-nojs}: compare only)
 //            --unit-only
 //
@@ -40,7 +40,10 @@ const opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i > -1 && argv[
 const QUICK = flag('quick');
 const FIXTURE = 'fixtures/crm-docs-gr.json';
 const RESULTS = join(APP, 'test-results/ssr-baseline');
-const PORTS = { client: 4473, ssr: 4474, timeout: 4475, prod: 4476, live: 4477, off: 4478, unset: 4479 };
+// RW_TEST_PORT_BASE=<n>: run on ports n, n+1, … instead of the defaults (a machine where the defaults are taken)
+const PORT_BASE = Number(process.env.RW_TEST_PORT_BASE) || 0;
+const PORTS = Object.fromEntries(Object.entries({ client: 4473, ssr: 4474, timeout: 4475, prod: 4476, live: 4477, off: 4478, unset: 4479 })
+  .map(([k, p], i) => [k, PORT_BASE ? PORT_BASE + i : p]));
 
 let ok = 0, bad = 0;
 const results = {};   // T-SSR-n → { ok, bad, notes[] }
@@ -111,7 +114,8 @@ const withoutRuns = (text, runs) => {
   return lines.join('\n');
 };
 const allowed = (test, e, field, country, vp) => allow.entries.find((a) => a.test === test && (!a.type || a.type === e.type) && (!a.key || a.key === e.key)
-  && (!a.field || a.field === field) && (!a.country || a.country === country) && (!a.viewport || a.viewport === vp));
+  && (!a.field || a.field === field) && (!a.country || a.country === country) && (!a.viewport || a.viewport === vp)
+  && (!a.when || (a.when === '404' && want404(e, country))) && (!a.page || a.page === pageOf(e.url)));
 
 try {
   // T-SSR-7 first: flags off, every matrix URL, byte for byte
@@ -148,7 +152,8 @@ try {
       const html = await r.text();
       (reqMs[e.type] ??= []).push(performance.now() - t);
       raw.set(`${country}|${e.key}`, html);
-      if (r.status !== 200) check('T-SSR-3', `${e.key} 200`, false, String(r.status));
+      const want = want404(e, country) ? 404 : 200;
+      check('T-SSR-3', `${country} ${e.key} status ${want}`, r.status === want, String(r.status));
     }
     const hz = await (await get(ssr.base, '/healthz')).json();
     peakRss = Math.max(peakRss, hz.ssr.peakRssMb);
@@ -162,7 +167,7 @@ try {
   // is server-rendered and cached. The browser runs get what the raw request got; each is judged by what it is.
   const slowToday = new Set();
   for (const [k, html] of raw) if (SLOW.has(k.slice(k.indexOf('|') + 1)) && !html.includes('data-rw-ssr')) slowToday.add(k);
-  const isToday = (e, country) => isTodayType(e) || slowToday.has(`${country}|${e.key}`) || (country === 'gr' && e.type === 'property' && GR_HIDDEN.has(Number(e.key.split('|')[2])));
+  const isToday = (e, country) => isTodayType(e) || slowToday.has(`${country}|${e.key}`);
   const fallbacks = () => ssr.log.join('').split('\n').filter((l) => l.includes('[rewize-site] ssr fallback'));
   const unexpected = () => fallbacks().filter((l) => !matrix.some((e) => SLOW.has(e.key) && l.includes(`ssr fallback ${e.url.slice(1)} `)));
   check('T-SSR-6', 'no fallback while rendering the matrix sequentially, but the pages listed as slow', unexpected().length === 0, unexpected().slice(0, 3).join(' ').slice(0, 400));
@@ -177,6 +182,7 @@ try {
     const servedToday = !html.includes('data-rw-ssr');
     if (isToday(e, country)) { check('T-SSR-3', `${k} not-found/panel page served as today's`, html === today(page)); continue; }
     check('T-SSR-3', `${k} server-rendered`, !servedToday);
+    if (want404(e, country)) check('T-SSR-3', `${k} a 404 says noindex`, /<meta name="robots" content="noindex/.test(html));
     const count = (re, s) => (s.match(re) || []).length;
     check('T-SSR-3', `${k} one <title>`, count(/<title[\s>]/g, html) === 1);
     check('T-SSR-3', `${k} at most one canonical`, count(/<link[^>]+rel="canonical"/g, html) <= 1);
@@ -196,19 +202,25 @@ try {
   {
     const prod = await server('prod', { RW_SSR: '1', RW_SSR_TEST_FIXED_TIME: FIXED_TIME, SITE_ENV: 'production' });
     for (const e of matrix) {
-      if (isToday(e, 'other')) continue;
-      const html = await (await get(prod.base, e.url, { 'x-forwarded-host': 'rewize.com', 'cf-ipcountry': 'US' })).text();
+      const r = await get(prod.base, e.url, { 'x-forwarded-host': 'rewize.com', 'cf-ipcountry': 'US' });
+      const html = await r.text();
       const robots = [...html.matchAll(/<meta[^>]+name="robots"[^>]*>/g)].map((m) => /content="([^"]*)"/.exec(m[0])[1]);
+      // phase 3: on an indexable host a 404 carries exactly one robots tag, noindex (his, or the server's)
+      if (want404(e, 'other')) check('T-SSR-3', `${e.key} 404 on an indexable host, noindex`, r.status === 404 && robots.length === 1 && /^noindex/.test(robots[0]), `${r.status} ${JSON.stringify(robots)}`);
+      else check('T-SSR-3', `${e.key} 200 on an indexable host`, r.status === 200, String(r.status));
+      if (isToday(e, 'other')) continue;
       raw.set(`prod|${e.key}`, robots);
     }
   }
 
   // Browser runs: the client baseline (flags off, its own server), the SSR page with JS, without JS
+  // (--raw-only: none; the raw checks above on the full matrix take minutes, the browser runs hours)
+  const RAW_ONLY = flag('raw-only');
   const tag = opt('reuse', `${QUICK ? 'q' : 'full'}-${new Date().toISOString().replace(/[-:]/g, '').replace(/\..*/, '').replace('T', '-')}`);
   const common = ['--workers', opt('workers', '6'), '--countries', opt('countries', 'gr,other'), '--viewports', opt('viewports', 'phone,desktop'),
     ...(QUICK ? ['--quick'] : []), ...(types ? ['--types', [...types].join(',')] : [])];
   const runs = { client: `${tag}-client`, js: `${tag}-ssr-js`, nojs: `${tag}-ssr-nojs` };
-  if (!flag('reuse')) {
+  if (!flag('reuse') && !RAW_ONLY) {
     const run = (args) => execFileSync(process.execPath, ['scripts/ssr-baseline.mjs', ...common, ...args], { stdio: 'inherit', env: { ...process.env, FIXTURE_DOCS: FIXTURE } });
     run(['--out', runs.client, '--port', String(PORTS.client)]);
     run(['--out', runs.js, '--base', ssr.base]);
@@ -225,7 +237,7 @@ try {
   const differs = (a, b) => JSON.stringify(a) !== JSON.stringify(b);
   const firstDiff = (a, b) => { const A = a.split('\n'), B = b.split('\n'); for (let i = 0; i < Math.max(A.length, B.length); i++) if (A[i] !== B[i]) return `line ${i + 1}: «${(A[i] ?? '').slice(0, 80)}» vs «${(B[i] ?? '').slice(0, 80)}»`; return ''; };
   const grDiff = { client: 0, ssr: 0, same: 0 };
-  for (const country of opt('countries', 'gr,other').split(',')) {
+  for (const country of RAW_ONLY ? [] : opt('countries', 'gr,other').split(',')) {
     for (const vp of opt('viewports', 'phone,desktop').split(',')) {
       const f = `${country}.${vp}.ndjson`;
       const C = load(runs.client, f), J = load(runs.js, f), N = load(runs.nojs, f);
@@ -240,18 +252,22 @@ try {
           for (const h of HEAD) check('T-SSR-3', `${id} ${h} in HTML = rendered`, !differs(n.head[h], c.head[h]) || !!allowed('T-SSR-3', e, h, country, vp), `${JSON.stringify(n.head[h]).slice(0, 160)} vs ${JSON.stringify(c.head[h]).slice(0, 160)}`);
           if (country === 'other' && vp === 'desktop') {
             const prodRobots = raw.get(`prod|${e.key}`);
-            const want = c.head.robots.filter((x) => x !== 'noindex, nofollow');   // the preview guard is not Theo's
+            // the preview guard is not Theo's; an unknown blog category has no not-found state of his: the server's noindex
+            const want = e.type === 'notfound' && e.key.endsWith('|blog-cat') ? ['noindex, follow'] : c.head.robots.filter((x) => x !== 'noindex, nofollow');
             check('T-SSR-3', `${e.key} robots on an indexable host = rw-seo.js's`, JSON.stringify(prodRobots) === JSON.stringify(want), `${JSON.stringify(prodRobots)} vs ${JSON.stringify(want)}`);
           }
         }
         // A page served as today's is checked byte for byte against today's HTML above (T-SSR-3 «served as today's»,
         // per set): a browser run of identical bytes can only measure the page's own timing (seen in CI: Theo's phone
         // Demo sheet racing his not-found text), so its hydrated comparison is that byte check.
-        if (!isToday(e, country)) for (const fld of ['status', 'text', 'links', 'images']) {
+        check('T-SSR-2', `${id} status ${want404(e, country) ? 404 : 'as the client'}`, want404(e, country) ? j.status === 404 && c.status === 200 : j.status === c.status, `${j.status} vs ${c.status}`);
+        if (!isToday(e, country)) for (const fld of ['text', 'links', 'images']) {
           check('T-SSR-2', `${id} ${fld} hydrated = client`, !differs(j[fld], c[fld]) || !!allowed('T-SSR-2', e, fld, country, vp), fld === 'text' ? firstDiff(c.text, j.text) : `${JSON.stringify(j[fld]).slice(0, 160)} vs ${JSON.stringify(c[fld]).slice(0, 160)}`);
         }
         if (!isToday(e, country)) for (const h of [...HEAD, 'robots']) check('T-SSR-2', `${id} head ${h} hydrated = client`, !differs(j.head[h], c.head[h]) || !!allowed('T-SSR-2', e, h, country, vp), `${JSON.stringify(j.head[h]).slice(0, 160)} vs ${JSON.stringify(c.head[h]).slice(0, 160)}`);
         const base = [...c.errors];
+        // a 404 answer: Chrome reports the document's own status as console errors (twice, measured); the client got 200
+        if (want404(e, country)) base.push(...Array(2).fill('console: Failed to load resource: the server responded with a status of 404 (Not Found)'));
         const extra = j.errors.filter((x) => { const i = base.indexOf(x); if (i < 0) return true; base.splice(i, 1); return false; });
         check('T-SSR-8', `${id} no error beyond the baseline's`, extra.length === 0 || !!allowed('T-SSR-8', e, 'errors', country, vp), extra.join(' | ').slice(0, 200));
         if (!isToday(e, country)) check('T-SSR-9', `${id} CLS added ≤ 0.01`, (j.cls ?? 0) - (c.cls ?? 0) <= 0.01 || !!allowed('T-SSR-9', e, 'cls', country, vp), `${j.cls} vs ${c.cls}`);
@@ -272,7 +288,7 @@ try {
       }
     }
   }
-  check('T-SSR-1', 'the GR fixture makes some pages differ between GR and other', grDiff.client > 0, JSON.stringify(grDiff));
+  if (!RAW_ONLY) check('T-SSR-1', 'the GR fixture makes some pages differ between GR and other', grDiff.client > 0, JSON.stringify(grDiff));
 
   // T-SSR-6: timeout 1 ms → today's page, 200, counted
   {
@@ -324,7 +340,7 @@ async function memberTest() {
     if (path === 'member/searches') return send(200, { items: [{ id: 's1', q: 'mode=sale&p=pref|Μυστικό', label: 'Μυστική αναζήτηση', createdAt: '2026-12-01T00:00:00Z' }] });
     send(404, {});
   });
-  await new Promise((r) => crm.listen(0, '127.0.0.1', r));
+  await new Promise((r) => crm.listen(PORT_BASE ? PORT_BASE + 8 : 0, '127.0.0.1', r));
   try {
     const live = await server('live', { RW_SSR: '1', RW_SSR_TEST_FIXED_TIME: FIXED_TIME, RW_LIVE: '1', SITE_KEY: 'test-key', EALIDA_API: `http://127.0.0.1:${crm.address().port}/api` });
     const strip = (h) => h.replace(/\n  <script>window\.RWLive=[^\n]*<\/script>/, '');
@@ -340,8 +356,12 @@ async function memberTest() {
     }
   } finally { crm.close(); }
 }
-// served as today's page: the panel pages and black-friday (not in SSR_CAPABLE, src/lib/ssr/ssr.ts), Theo's not-found pages
-function isTodayType(e) { return e.type === 'panel' || e.key.endsWith('|black-friday') || (e.type === 'notfound' && /^(property|area|seo-kind|seo-place|article)$/.test(e.key.split('|')[2])); }
+// served as today's page: the panel pages and black-friday (not in SSR_CAPABLE, src/lib/ssr/ssr.ts), and Theo's not-found
+// states of area.js and seo.js (his not-found branch replaces the container his boot code listens on, so it cannot run
+// again on its own result; renderer.ts asToday): those answer 404 with his page
+function isTodayType(e) { return e.type === 'panel' || e.key.endsWith('|black-friday') || (e.type === 'notfound' && /^(area|seo-kind|seo-place)$/.test(e.key.split('|')[2])); }
+// HTTP 404 with RW_SSR=1 (sites #640): every not-found case of the matrix, and a listing hidden from Greek visitors for them
+function want404(e, country) { return e.type === 'notfound' || (country === 'gr' && e.type === 'property' && GR_HIDDEN.has(Number(e.key.split('|')[2]))); }
 
 async function unit() {
   const T = 'unit';
@@ -395,6 +415,25 @@ async function unit() {
   const nf = await r('property.html', '?id=99999999');
   check(T, 'render: Theo\'s not-found state is flagged', nf.notFound === true);
   check(T, 'render: a normal page is not flagged', a.notFound === false && a.robots === null);
+  check(T, 'render: a property not-found state is served from the server, noindex', nf.html.includes('data-rw-ssr') && !nf.asToday && /noindex/.test(nf.robots || ''));
+  const anf = await r('area.html', '?a=no-such-area');
+  check(T, 'render: an area not-found state cannot run on its own result → his page', anf.notFound === true && anf.asToday === true && anf.html === '');
+  // exists.ts on Theo's demo data (demo mode: no listing set, his data/property files)
+  const { exists } = await import('../src/lib/ssr/exists.ts');
+  const qs = (s) => new URLSearchParams(s);
+  const area0 = JSON.parse(readFileSync('theo/data/areas.json', 'utf8'))[0].slug;
+  const blogEl = JSON.parse(readFileSync('theo/data/blog.json', 'utf8')), blogEn = JSON.parse(readFileSync('theo/data/en/blog.json', 'utf8'));
+  const elOnly = blogEl.articles.find((x) => !blogEn.articles.some((y) => y.slug === x.slug));
+  const enOnly = blogEn.articles.find((x) => !blogEl.articles.some((y) => y.slug === x.slug));
+  const verdicts = [
+    ['property', `id=${demoId}`, 'yes'], ['property', 'id=99999999', 'no'], ['property', '', 'unknown'], ['property', 'id=abc', 'unknown'],
+    ['area', `a=${area0}`, 'yes'], ['area', 'a=no-such-area', 'no'], ['area', '', 'unknown'],
+    ['article', `a=${blogEl.articles[0].slug}`, 'yes'], ['article', 'a=no-such-article', 'no'], ['article', 'a=no-such-article&lang=en', 'no'],
+    ...(elOnly ? [['article', `a=${elOnly.slug}&lang=en`, 'yes']] : []), ...(enOnly ? [['article', `a=${enOnly.slug}`, 'no'], ['article', `a=${enOnly.slug}&lang=en`, 'yes']] : []),
+    ['blog', '', 'yes'], ['blog', `cat=${Object.keys(blogEl.cats)[0]}`, 'yes'], ['blog', 'cat=no-such-category', 'no'],
+    ['seo', 'k=polisi&p=thessaloniki', 'unknown'], ['list', 'page=2', 'yes'], ['mix', '', 'yes'],
+  ];
+  for (const [p, s, want] of verdicts) { const got = await exists(p, qs(s), null, async () => null); check(T, `exists: ${p}?${s} → ${want}`, got === want, got); }
   const lst = await r('list.html', '?mode=rent');
   check(T, 'render: list page with cards', (lst.html.match(/href="(property\.html\?id=|https:\/\/rewize\.com\/akinito\/)\d+/g) || []).length >= 10);
   // page 2: list.js builds the title from the page's starting title; the browser must add « · σελίδα 2» once

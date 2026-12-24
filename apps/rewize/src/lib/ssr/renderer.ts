@@ -44,7 +44,14 @@ export interface RenderOpts {
   /** fixed clock (tests only) */
   now?: Date;
 }
-export interface RenderResult extends Transplanted { ms: number; warnings: string[]; notFound: boolean; dropped: number }
+export interface RenderResult extends Transplanted {
+  ms: number; warnings: string[];
+  /** Theo's not-found state (rw-seo.js RWSeo.notFound was called) */
+  notFound: boolean;
+  /** a not-found state that cannot run again on its own result: serve his page (html is empty) */
+  asToday?: boolean;
+  dropped: number;
+}
 
 const THEO = resolve(process.env.THEO_DIR || 'theo');
 /** the bridge: bridge/ in the repo, dist/client/_rw/ in the image */
@@ -89,7 +96,6 @@ export async function renderPage(o: RenderOpts): Promise<RenderResult> {
   try {
     if (one.errors.length) throw new RenderError('error', one.errors.slice(0, 3).join(' | '));
     const t = transplant(o.template, one.doc, one.templateNodes);
-    if (one.notFound) return { ...t, notFound: true, dropped: 0, ms: Math.round(performance.now() - t0), warnings };
     // the rehearsal's source: the result, each body element numbered, with the same per-request tags as o.source
     const els = [...one.doc.body.querySelectorAll('*')];
     els.forEach((el, i) => el.setAttribute(MARK, String(i)));
@@ -98,6 +104,12 @@ export async function renderPage(o: RenderOpts): Promise<RenderResult> {
     const marked = serialize(o.template, one.doc);
     const at = marked.indexOf('>', marked.search(/<head[^>]*>/i)) + 1;
     two = await pass(o, marked.slice(0, at) + tags + marked.slice(at), deadline, warnings);
+    // Theo's not-found branch of area.js and seo.js replaces the container his boot code listens on: on its own
+    // result that code throws, so such a page is not served from the server; it stays his page, answered 404 (ssr.ts).
+    if (two.errors.length && one.notFound) {
+      warnings.push(`not-found state not servable from the server: ${two.errors[0]}`);
+      return { ...t, html: '', notFound: true, asToday: true, dropped: 0, ms: Math.round(performance.now() - t0), warnings };
+    }
     if (two.errors.length) throw new RenderError('error', `on its own result (the browser would meet it too): ${two.errors.slice(0, 3).join(' | ')}`);
     // appends that would show twice: a runtime element whose parent is a server-drawn element holding an equal copy
     const strip = (h: string) => h.replace(/ data-rw-i="\d+"/g, '');
@@ -173,8 +185,7 @@ async function pass(o: RenderOpts, source: string, deadline: number, warnings: s
     Object.defineProperty(doc, 'readyState', { configurable: true, get: () => state });
 
     const templateNodes = new WeakSet<Node>();
-    // Theo's own not-found signal (rw-seo.js RWSeo.notFound): such a page is not served from the server in phase 2;
-    // phase 3 renders it with HTTP 404.
+    // Theo's own not-found signal (rw-seo.js RWSeo.notFound): the page is served with HTTP 404 (ssr.ts, phase 3).
     let notFound = false;
     const watchNotFound = () => {
       const seo = w.RWSeo;

@@ -2,7 +2,8 @@
 import { spawn, execFileSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 
-const PORT = 4391;
+// RW_TEST_PORT_BASE=<n>: run on ports n, n+1, … instead of the defaults (a machine where the defaults are taken)
+const PORT = Number(process.env.RW_TEST_PORT_BASE) || 4391;
 const base = `http://127.0.0.1:${PORT}`;
 const srv = spawn(process.execPath, ['dist/server/entry.mjs'], {
   env: { ...process.env, HOST: '127.0.0.1', PORT: String(PORT), SITE_ENV: 'preview' },

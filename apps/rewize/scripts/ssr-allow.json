@@ -1,5 +1,5 @@
 {
-  "about": "Allowed differences between the server render and the client baseline (scripts/test-ssr.mjs, sites #575). entries: test (T-SSR-n), optional type/key/field/country/viewport, and the reason; an entry with `absent` (T-SSR-1 only) allows nothing but those exact runs of lines to be missing from the server's text (the rest of the page is still compared line by line); an entry without `absent` allows the whole field. slow: matrix keys whose render can run past RW_SSR_TIMEOUT_MS: then the render stops, the failure is cached for the key and the page is today's page (a fallback, never worse than flags off, checked byte for byte); when it finishes in time (the smaller Greek set often does) it is server-rendered and compared like any page; each with its measurement. An entry without a reason is a bug.",
+  "about": "Allowed differences between the server render and the client baseline (scripts/test-ssr.mjs, sites #575). entries: test (T-SSR-n), optional type/key/field/country/viewport, and the reason; an entry with `absent` (T-SSR-1 only) allows nothing but those exact runs of lines to be missing from the server's text (the rest of the page is still compared line by line); an entry without `absent` allows the whole field. slow: matrix keys whose render can run past RW_SSR_TIMEOUT_MS: then the render stops, the failure is cached for the key and the page is today's page (a fallback, never worse than flags off, checked byte for byte); when it finishes in time (the smaller Greek set often does) it is server-rendered and compared like any page; each with its measurement. An entry without a reason is a bug. `when: \"404\"` limits an entry to the pages answered 404, `page` to one of his files (sites #640).",
   "entries": [
     {
       "test": "T-SSR-1",
@@ -70,6 +70,14 @@
         ]
       ],
       "reason": "The floating map button (#mapswitch) is shown by list.js only when matchMedia('(max-width: 760px)') matches (showSwitch). The server renders for a 1280 px desktop, where Theo keeps it hidden, and cannot know the visitor's width; with JS on the phone shows it as before (T-SSR-2 compares the hydrated page in full)."
+    },
+    {
+      "test": "T-SSR-2",
+      "page": "property.html",
+      "field": "text",
+      "viewport": "phone",
+      "when": "404",
+      "reason": "Demo mode only, Theo's not-found state of a listing (sites #640). In the client, app.js (deferred) moves the #pp-demo note into its phone Demo sheet before property.js learns the listing is missing; his not-found branch then replaces #pp, and the note survives in the sheet with its «Demo» button in the app bar. On the server-drawn not-found page #pp no longer holds the note, so there is no «Demo» button. With a backend (RWData.live, production) property.js removes #pp-demo first: no Demo button either way."
     }
   ],
   "slow": [

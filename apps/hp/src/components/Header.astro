@@ -241,8 +241,6 @@ const has = (k: string) => pageExists(k as any);
     min-height: 44px; min-width: 44px; justify-content: center;
   }
   .tel svg { width: 17px; height: 17px; flex: none; }
-  /* Sergei 03/11: a phone number is read, not compared in a column — proportional digits (tabular ones left gaps around each «1») */
-  .tel__n { display: inline; font-size: var(--fs-s-1); letter-spacing: .04em; font-variant-numeric: lining-nums proportional-nums; }
   /* Στόχος αφής 44×44 (μετρήθηκε 20×12): οι γραμμές μένουν 20×12 οπτικά, αλλά η
      περιοχή που δέχεται το δάχτυλο είναι ολόκληρη. Αρνητικό margin ώστε να μην
      αλλάξει η στοίχιση της κεφαλίδας. */
@@ -270,7 +268,6 @@ const has = (k: string) => pageExists(k as any);
     .brandlink__md { display: inline-flex; }
     .navright { gap: var(--s5); font-size: var(--fs-s-1); letter-spacing: .1em; }
     /* the language shows only where there is no burger: on phone and tablet it is in the menu (Sergei 2026-12-01) */
-    .tel__n { font-size: var(--fs-s-1); letter-spacing: .06em; }
   }
 
   @media (min-width: 1080px) {
@@ -308,7 +305,6 @@ const has = (k: string) => pageExists(k as any);
   @media (min-width: 1080px) and (max-width: 1319px) {
     .nav7 { gap: var(--s6); }
     .navright { gap: var(--s3); }
-    .tel__n { display: none; }
   }
 </style>
 

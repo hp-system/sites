@@ -355,9 +355,7 @@ const guideArticles = lang === 'en' ? await articlesOfGuide(page.id, 8) : [];
   /* the light: one soft white glow, far larger than the screen, wandering slowly (24 s a lap) */
   .gp__dark::before { content: ''; position: absolute; inset: -40%;
     background: radial-gradient(closest-side, rgba(255,255,255,.075), rgba(255,255,255,0) 70%) 50% 50% / 60% 60% no-repeat; }
-  /* the light stands still in the middle (Sergei 2026-11-19 «плавает кружочек, просто центрируй его»); the drift (gp-glow)
-     is no longer used */
-  @keyframes gp-glow { 0% { transform: translate(-6%, -4%); } 50% { transform: translate(8%, 6%); } 100% { transform: translate(-2%, 8%); } }
+  /* the light stands still in the middle (Sergei 2026-11-19 «плавает кружочек, просто центрируй его») */
   .gp__lock { position: absolute; left: 50%; top: 50%; width: min(70vh, 560px); height: auto; transform: translate(-50%, -52%); opacity: .06; }
   @media (prefers-reduced-motion: reduce) { .gp__dark::before { animation: none; } }
   .gp--lux .gp__txt { justify-items: center; max-width: 1180px; margin-inline: auto; }   /* wider, not squeezed (Sergei 2026-11-16) */

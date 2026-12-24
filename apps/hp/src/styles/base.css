@@ -96,7 +96,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: inherit; text-wrap: balance; }
 .t-data    { font-size: var(--fs-s-1); font-weight: 400; line-height: 1.45; color: var(--ink-2); }
 .t-label   { font-size: var(--fs-s-1); font-weight: 600; line-height: 1.4; letter-spacing: .12em;
              text-transform: uppercase; color: var(--faint); }
-.t-btn     { font-size: var(--fs-s-1); font-weight: 600; line-height: 1; letter-spacing: .1em; text-transform: uppercase; }
 
 /* ═══ ΑΡΙΘΜΟΙ ΣΕ RTL ═══
    🪤 Σε σελίδα `dir="rtl"` ο αλγόριθμος bidi αναδιατάσσει κάθε ακολουθία που
@@ -157,7 +156,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: inherit; text-wrap: balance; }
 /* Μόνο με CSS. ΚΑΝΕΝΑ ξεχωριστό print.php/pdf.php — από εκεί διαρρέει σήμερα
    ο κατάλογος (58.046 σαρώσεις σε 12 μήνες). */
 @media print {
-  .no-print, .site-header, .site-footer { display: none !important; }
+  .site-header, .site-footer { display: none !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; }
 }

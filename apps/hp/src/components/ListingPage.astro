@@ -1057,7 +1057,6 @@ const tilePhoto = (() => {
   }
   .tools .btn { height: var(--toolh); box-sizing: border-box; }
   .btn--go { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .btn--save { display: inline-flex; align-items: center; gap: 6px; }
   .badge {
     display: inline-grid; place-items: center; min-width: 17px; height: 17px;
     margin-inline-start: 7px; padding: 0 4px; background: var(--ink); color: var(--paper);
@@ -1260,9 +1259,7 @@ const tilePhoto = (() => {
      #102 PROPERTY LIST — DESKTOP REDESIGN (approved by George 2026-11-02).
      Everything new is hidden below 1024px; phones keep George's layout.
      ═══════════════════════════════════════════════════════════════════════ */
-  .lbarwrap, .l-totop, .join__bg, .join__ic { display: none; }
-
-  .ltop__wall { display: none; }   /* phones: George's column, no wall */
+  .lbarwrap, .l-totop, .join__bg { display: none; }
   .ltop__gl { display: none; }
   .ltop__night { display: none; }
   @media (min-width: 1024px) {
@@ -1289,14 +1286,6 @@ const tilePhoto = (() => {
     .ltop__gl { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
     /* the first look (default since 2026-11-30): the home's dark shutters go on here */
     .ltop__night { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; filter: contrast(2.2) brightness(.3); pointer-events: none; }
-    .ltop.ltop--wall { color: var(--ink); background-image: none; background-color: var(--paper); overflow: hidden; }
-    .ltop--wall::before { display: none; }
-    .ltop__wall { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply;
-                  pointer-events: none; }
-    .ltop.ltop--wall :global(.crumb), .ltop--wall :global(.crumb a) { color: var(--muted); }
-    .ltop.ltop--wall .head__h { color: var(--ink); }
-    .ltop.ltop--wall .count { color: var(--muted); }
-    .ltop.ltop--wall .head :global(.itk) { color: var(--ink-2); }
     .ltop :global(.crumb), .ltop :global(.crumb a) { color: rgba(255,255,255,.88); }
     .ltop :global(.crumb--top) { display: none; }   /* #298: on desktop it sits in the Sort / Per page row */
     .ltop .head { margin-top: 6px; }
@@ -1348,7 +1337,6 @@ const tilePhoto = (() => {
       box-shadow: 0 10px 30px rgba(0,0,0,.10);
     }
     .lc__o { padding-bottom: 0; }
-    .lc__m--end { inset-inline-start: auto; inset-inline-end: -1px; min-width: 220px; padding: 6px 0; }
     .lopt {
       all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
       display: flex; align-items: center; gap: 12px; padding: 9px 16px; font-size: var(--fs-s0); color: var(--ink);
@@ -1360,10 +1348,6 @@ const tilePhoto = (() => {
       display: flex; align-items: center; justify-content: center; background: var(--paper); color: var(--paper);
     }
     .lopt[aria-current] .lopt__b, .lopt[aria-checked='true'] .lopt__b { background: var(--ink); border-color: var(--ink); }
-    .lopt--tick { justify-content: space-between; gap: 24px; }
-    .lopt--tick svg { visibility: hidden; }
-    .lopt--tick[aria-current] { font-weight: 600; }
-    .lopt--tick[aria-current] svg { visibility: visible; }
     /* Price · Size: From/To + a two-thumb slider (the mockup's 340px menu) */
     .lc--rng .lc__m { width: 340px; }
     .lrng { padding: 8px 18px 6px; }
@@ -1428,9 +1412,6 @@ const tilePhoto = (() => {
     }
     .lc__idin::placeholder { color: var(--faint); transition: color .15s ease; }
     .lc--id:hover .lc__idin::placeholder, .lc--id:hover .lc__ico { color: var(--ink); }
-    .lc--sort { flex: none; }
-    .lc--sort > .lc__s { padding: 0 16px; gap: 10px; font-size: var(--fs-s-1); }
-    .lc--sort.lc--on > .lc__s { font-size: var(--fs-s0); }
 
     /* under the row, inside the box: the save question, then the tags — sliding down */
     /* Sergei 03/11: same curve as the home → list move, quicker; the box grows to its real height
@@ -1531,7 +1512,6 @@ const tilePhoto = (() => {
     .join__list { gap: 6px; font-size: var(--fs-s-1); line-height: 1.35; }
     .join__list li { grid-template-columns: 18px 1fr; gap: 9px; }
     .join__list li::before { content: none; }
-    .join__ic { display: block; color: #fff; }
     /* «Unlock» large and light, the three lines as in the sign-in window: the key words bold (Sergei 2026-11-16) */
     .join__h--un { font-size: var(--fs-s2); font-weight: 300; line-height: 1.1; letter-spacing: -.016em; }
     .join__list--un { gap: 4px; font-size: var(--fs-s-1); line-height: 1.45; }
@@ -1686,19 +1666,6 @@ const tilePhoto = (() => {
     .lslide { animation: none; }
     .acct, .l-totop, .l-totop svg { transition: none; }
     .acct:hover { transform: none; }
-  }
-
-  /* #160 spec intro between the H1 and the grid. Phones: four lines and a «+» switch (no JS),
-     so the grid stays above the fold (spec rule 9); desktop: the whole intro. */
-  .lintro { position: relative; margin: var(--s4) 0 var(--s5); max-width: 68ch; }
-  .lintro__t { position: absolute; opacity: 0; pointer-events: none; }
-  .lintro__more { display: none; }
-  @media (max-width: 759px) {
-    .lintro :global(.st-intro) { max-height: 6.8em; overflow: hidden; font-size: var(--fs-s0);
-      -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
-    .lintro__t:checked ~ :global(.st-intro) { max-height: none; -webkit-mask-image: none; mask-image: none; }
-    .lintro__more { display: inline-block; margin-top: var(--s2); padding: 6px 12px; border: 1px solid var(--line); cursor: pointer; }
-    .lintro__t:checked ~ .lintro__more { display: none; }
   }
 
   /* phones and tablets (Sergei 2026-12-02 «над заголовками пустое пространство нужно уменьшить в 2 раза а то и чуть больше»):

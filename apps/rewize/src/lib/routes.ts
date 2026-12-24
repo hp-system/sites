@@ -11,6 +11,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import vm from 'node:vm';
 import { JSDOM } from 'jsdom';
+import { moved } from './redirects.ts';
 
 export const CLEAN_URLS = process.env.RW_CLEAN_URLS === '1';
 const THEO = resolve(process.env.THEO_DIR || 'theo');
@@ -152,7 +153,12 @@ export function normalise(url: URL, opts: { production: boolean }): Normal {
   if (dec === '/en/blog') dec = (tables().routes.blog as string[])[1];
   let target: string | null = null;   // path + query
   const file = /^\/([\w-]+)\.html$/.exec(dec);
-  if (file) {
+  const old = moved(dec);   // Theo's map of the old rewize.com addresses (redirects.ts, sites #644): its address, the query kept
+  if (old) {
+    const to = new URL(old, 'https://rewize.com');
+    for (const [k, v] of q) if (!to.searchParams.has(k)) to.searchParams.append(k, v);
+    target = to.pathname + to.search;
+  } else if (file) {
     target = l.clean(file[1], q, q.get('lang') === 'en' ? 'en' : 'el');
     if (!target) return host !== url.host ? { status: 301, location: `https://${host}${url.pathname}${url.search}` } : null;   // no clean address (property.html without id): as today
   } else {

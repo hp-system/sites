@@ -69,6 +69,29 @@ Off by default; production behaviour is unchanged until `RW_SSR=1`.
 - `bridge/bridge.js` on server-rendered pages only: JSON-LD de-duplication, and on a phone the app bar's 56 px held
   at the top until his app.js draws the bar (else the drawn content jumps down: CLS).
 
+## Clean addresses (`RW_CLEAN_URLS=1`, plan `readiness-20261218-plan-rewize-ssr` phase 5, sites #642)
+Off by default: with it off every page keeps its file-name address (`/property.html?id=…`), as today.
+- `bridge/links.js`: rewize.com's addresses both ways, one file for the server and the browser: `clean(page, query,
+  lang)` → `/akinito/<id>`, `/en/properties/for-sale/athens`, …; `route(path)` → Theo's page and its parameters (the
+  path decides the language); `href(link)` → the clean form of a link of his design. Its tables come from his own files
+  (`src/lib/routes.ts`: `RWSeo.routes/docs/EN_KIND/EN_PLACE` from `rw-seo.js`, the blog and guide data, `RWDoc.doc`
+  in `legal.js`/`order.js`); the member pages are `/panel/<name>` and `/en/panel/<name>` (his robots.txt).
+- A clean address serves his page with `<base href="/">`, `window.RWRouteInit` and `/_rw/routes.js` before the bridge.
+  The bridge defines `window.RWRoute`, his own seam in `rw-route.js`, so his scripts read the parameters from the path
+  and `setParams` writes the clean address. His links keep his own href in the page, because his scripts find and
+  read links by it (`bf-window.js`, `doc.js`, `rw-seo.js`, `app.js`, `panel.js`); a link takes its clean address when
+  it is used (mousedown, touch, focus), so it is followed or copied at that address with no redirect. The server render
+  writes the clean address in each href of the HTML for crawlers (`routes.ts` `cleanLinks`) and keeps his in
+  `data-rw-href`; the bridge puts his back as the page is parsed, before his scripts run (C-4 found the first design,
+  which rewrote every href at load, broke his Black Friday menu link and his breadcrumbs).
+- `src/middleware.ts` answers the old forms with one 301 to the final address, the query kept (REDIRECTS.md §2): `www`,
+  a trailing slash, upper case, `/el/…`, `/property/<id>`, `/blog`, `*.html?…`, `?lang=`, the list's `limit`/`order`,
+  an article under another category. `/index.html` and `/index.php` answer 404.
+- Test: `node --experimental-strip-types scripts/test-clean-urls.mjs [--quick] [--no-browser] [--map-only]`. It checks
+  the mapping of every matrix page both ways and the 301 forms. On the server it checks the status and tag order of
+  each address, then every internal link of every server-rendered page (200 or 404, never a redirect). In a browser
+  it checks the same visible text and head at the clean and the file-name address, on desktop and phone.
+
 ## Deploy on rw-front-web (Sergei's team)
 The ReWize site is deployed by us, never by George's side ([[D-20261211-SS-1]]). George's side prepares what it needs
 (REQ-012 P11): `site.env` with the ReWize key, `public-db.env` from `new-site.sh`, the networks `edge_rewize` (with

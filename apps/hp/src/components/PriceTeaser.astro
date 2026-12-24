@@ -54,7 +54,7 @@ const href = ((registry as any).pages.find((p: any) => p.id === 'P60')?.paths?.[
   .ptz__ha:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   .ptz__ha::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .3s ease; }
   /* touch screens have no hover: the arrow stays, or the link reads as plain grey text (2026-11-30 phone pass) */
-  @media (hover: none) { .ptz__ha::after, .ptz__a::after { opacity: 1; transform: none; } }
+  @media (hover: none) { .ptz__ha::after { opacity: 1; transform: none; } }
   .ptz__ha:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
   :global([dir='rtl']) .ptz__ha::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
   .ptz__sub { margin: 0; font-size: var(--fs-s0); color: var(--muted); }
@@ -64,11 +64,4 @@ const href = ((registry as any).pages.find((p: any) => p.id === 'P60')?.paths?.[
   .ptz__n { font-size: var(--fs-s0); color: var(--muted); }
   .ptz__v { margin: 0; font-size: var(--fs-s3); font-weight: 300; color: var(--ink); line-height: 1.15; font-variant-numeric: lining-nums proportional-nums; }
   .ptz__per { font-size: var(--fs-s-1); color: var(--faint); font-weight: 400; }
-  .ptz__a { justify-self: start; font-size: var(--fs-s0); color: var(--muted); text-decoration: none; transition: color .15s ease; }
-  .ptz__a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  .ptz__a::after { content: '→'; display: inline-block; margin-left: .3em; opacity: 0; transform: translateX(-6px); transition: opacity .2s ease, transform .3s ease; }
-  .ptz__a:is(:hover, :focus-visible)::after { opacity: 1; transform: translateX(4px); }
-  :global([dir='rtl']) .ptz__a::after { margin-left: 0; margin-right: .3em; transform: translateX(6px) scaleX(-1); }
-  :global([dir='rtl']) .ptz__a:is(:hover, :focus-visible)::after { transform: translateX(-4px) scaleX(-1); }
-  @media (prefers-reduced-motion: reduce) { .ptz__a, .ptz__a::after { transition: none; } }
 </style>

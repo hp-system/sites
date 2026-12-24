@@ -163,11 +163,6 @@ const ui = L[lang] ?? L.en;
   /* SEO sections rotating in one block (home) */
   .st-rot { position: relative; border-top: 1px solid var(--line); padding-top: var(--s6); }
   .st-rot__bars { display: none; }
-  .st-rot__links { list-style: none; margin: var(--s3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); }
-  /* Sergei 08/11: grey at rest, dark on hover, an arrow after each (CSS, so the anchor text stays the spec's) */
-  .st-rot__links a { color: var(--muted); font-size: var(--fs-s0); text-decoration: none; transition: color .15s ease; }
-  .st-rot__links a::after { content: " →"; }
-  .st-rot__links a:hover, .st-rot__links a:focus-visible { color: var(--ink); }
   .st-rot__it h2 { font-size: var(--fs-s3); font-weight: 300; letter-spacing: -.016em; line-height: 1.14; color: var(--ink); margin: 0 0 var(--s4); max-width: 30ch; }
   .st-rot__it .prose { max-width: 72ch; }
   .st-rot__it + .st-rot__it { margin-top: var(--s7); }
@@ -182,7 +177,6 @@ const ui = L[lang] ?? L.en;
     .st-rot__it { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 72px; align-items: center; }
     .st-rot__it h2 { margin: 0; max-width: none; font-size: var(--fs-s4); line-height: 1.1; }
     .st-rot__it .prose { max-width: none; color: var(--muted); }
-    .st-rot__links { list-style: none; margin: var(--s3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); }
   }
   /* FAQ as tiles (home): every answer open, the blocks share the text width */
   .faqt__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }

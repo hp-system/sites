@@ -103,6 +103,14 @@ Off by default: with it off every page keeps its file-name address (`/property.h
 - Test: `node --experimental-strip-types scripts/test-sitemaps.mjs [--sample N]`. It checks valid XML, then that every
   address answers 200, is indexable and has itself as canonical, that the pairs go both ways, that each search page
   or category left out is noindex or 404, and robots.txt's `Sitemap:` lines.
+- Old rewize.com addresses (phase 7, sites #644): `scripts/sync-theo.sh` also copies his `docs/REDIRECTS.md` and
+  `docs/redirects/*` into `redirects/`, unchanged (`redirects.sha256`, checked by `check-theo.mjs` like `theo/`).
+  `src/lib/redirects.ts` reads the 301 rows of his two CSVs. The middleware answers each with one 301 to its new
+  address, the query kept, in the same hop as the forms above. Listing numbers are not mapped: an id in the catalogue
+  answers 200, any other 404 (REDIRECTS §2), until the CRM's decision on the old ids (B4) and the sold pages (§4).
+- Test: `node --experimental-strip-types scripts/test-redirects.mjs [--strict]`. It asks every row of the CSVs and
+  every address of his live sitemap of 2026-12-16 once, on a fixture with the old listing numbers. Each must answer
+  its expected status in one hop.
 
 ## Deploy on rw-front-web (Sergei's team)
 The ReWize site is deployed by us, never by George's side ([[D-20261211-SS-1]]). George's side prepares what it needs

@@ -175,21 +175,21 @@ export async function ssrPage(page: string, url: URL, opts: { country: string | 
 }
 
 /** The cached entry, or a render; null when the render failed or could not be waited for (a fallback, logged). */
-async function renderEntry(page: string, url: URL, set: 'gr' | 'all', country: 'GR' | null, guest: Guest, background = false, routed?: Routed): Promise<Entry | null> {
+async function renderEntry(page: string, url: URL, set: 'gr' | 'all', country: 'GR' | null, guest: Guest, background = false, routed?: Routed, probeOnly = false): Promise<Entry | null> {
   const name = page.replace(/\.html$/, '');
   const now = FIXED ?? new Date();
   let entry: Entry;
   try {
     await docs(country);   // loads the catalogue first, so its version is known
     const version = dataVersion(), day = dayOf(now);
-    const key = cacheKey({ page: name, search: url.search, set, version, day, theo: THEO_COMMIT, mode: (LIVE ? 'live' : 'demo') + (routed ? '+clean' : '') });
+    const key = cacheKey({ page: name, search: url.search, set, version, day, theo: THEO_COMMIT, mode: (LIVE ? 'live' : 'demo') + (routed ? '+clean' : '') + (probeOnly ? '+probe' : '') });
     if (!background) maybeWarm(version, day);
     const guestLive = LIVE ? { on: true, session: null, providers: guest.providers } : undefined;
     const job = async (): Promise<Entry> => {
       try {
         const r = await render({
           page, search: url.search, template: template(page), source: stitch(template(page), { indexable: true, live: guestLive, route: routed?.route }),
-          data: (rel) => dataAnswer(rel, { country, now }), timeoutMs: SSR_TIMEOUT_MS, now: FIXED,
+          data: (rel) => dataAnswer(rel, { country, now }), timeoutMs: probeOnly ? PROBE_TIMEOUT_MS : SSR_TIMEOUT_MS, now: FIXED,
           ...(routed ? { url: routed.path, scripts: { [ROUTES]: routesScript() } } : {}),
         }, `${set}|${version}|${day}`);
         const xs = timing.get(name) ?? [];
@@ -224,7 +224,7 @@ async function renderEntry(page: string, url: URL, set: 'gr' | 'all', country: '
 // ── pre-warm (plan §5 phase 4) ──
 const dayOf = (now: Date) => `${now.toISOString().slice(0, 10)}/${athensDay(now)}`;
 const PREWARM = SSR_ON && env.RW_SSR_PREWARM !== '0';
-const warm = { runs: 0, queued: 0, lastTag: '' };
+const warm = { runs: 0, queued: 0, lastTag: '', done: 0 };   // done: runs whose renders have all run
 let warmedTag = '';
 /** The search pages last served as indexable (200, no robots tag of his): pre-warmed with the hubs. */
 const indexableSeo = new Set<string>();
@@ -282,6 +282,42 @@ export function routeInit(r: { page: string; params: URLSearchParams; lang: 'el'
   return { init: { page: r.page, params: r.params.toString(), lang: r.lang }, v: ROUTES_V };
 }
 
+/**
+ * What the full set's render of a page says about it, for the sitemaps (sitemaps.ts): its status and the robots tag his
+ * scripts wrote; null while it is not rendered yet (a background render is queued: the page enters the sitemap once it
+ * is) or when it cannot be (RW_SSR=0, a failed render). Any page of his can be probed, also one not served from the
+ * server (guide): only its head is read.
+ */
+export async function probe(page: string, q: URLSearchParams): Promise<{ status: number; robots: string | null } | null> {
+  if (!SSR_ON) return null;
+  const url = new URL(`https://rewize.com/${page}.html${q.toString() ? `?${q}` : ''}`);
+  const routed = CLEAN_URLS ? routedOf(`${page}.html`, url) ?? undefined : undefined;
+  const design = routed?.design ?? url;
+  await docs(null);
+  const now = FIXED ?? new Date();
+  const key = cacheKey({ page, search: design.search, set: 'all', version: dataVersion(), day: dayOf(now), theo: THEO_COMMIT, mode: (LIVE ? 'live' : 'demo') + (routed ? '+clean' : '') });
+  const v = cache.peekLatest(key);
+  if (!v || cache.peek(key) === undefined) void renderEntry(`${page}.html`, design, 'all', null, { providers: PROVIDERS }, true, routed);
+  if (!v) return null;
+  let e: Entry = v;
+  if (e.html === null && e.why === 'failed') {
+    // a page whose render runs past the request budget (the largest search pages) is served as today's page, but its
+    // head still says whether it is indexable: rendered once more, for this only, with a longer budget (not served)
+    const p = cache.peekLatest(probeKey(key));
+    if (!p || cache.peek(probeKey(key)) === undefined) void renderEntry(`${page}.html`, design, 'all', null, { providers: PROVIDERS }, true, routed, true);
+    if (!p) return null;
+    e = p;
+  }
+  if (e.html === null) return e.why === 'not-found' ? { status: 404, robots: NOINDEX } : null;
+  let verdict: Verdict = 'unknown';
+  try { verdict = await exists(page, design.searchParams, null, listingIds); } catch { /* the render decides */ }
+  return { status: e.notFound || verdict === 'no' ? 404 : 200, robots: e.robots };
+}
+// the English search pages of all Greece take 8–11 s to render on the server (2026-12-24, his seo.js): 30 s, once per data change
+const PROBE_TIMEOUT_MS = Math.max(30_000, 4 * SSR_TIMEOUT_MS);
+/** The key of a page's probe-only render (renderEntry probeOnly): its mode ends in +probe. */
+const probeKey = (key: string) => { const i = key.lastIndexOf('|'); return `${key.slice(0, i)}+probe${key.slice(i)}`; };
+
 function maybeWarm(version: string, day: string) {
   const tag = `${version}|${day}`;
   if (!PREWARM || tag === warmedTag || version === 'none') return;
@@ -299,5 +335,19 @@ function maybeWarm(version: string, day: string) {
         await renderEntry(page, routed?.design ?? url, set, set === 'gr' ? 'GR' : null, { providers: PROVIDERS }, true, routed);
       }
     }
+    // then, with the clean addresses on, the pages whose indexability the sitemaps read (sitemaps.ts), for the full set
+    if (CLEAN_URLS) {
+      try {
+        const { warmPages } = await import('../sitemaps');
+        const pages = await warmPages();
+        for (const [p, q] of pages) { warm.queued++; await probe(p, q); }
+        // once those are rendered, the pages past the request budget get their probe-only render (probe above)
+        for (let i = 0; i < 1800 && (cache.pending.background > 0 || cache.busy); i++) await new Promise((ok) => setTimeout(ok, 1000));
+        for (const [p, q] of pages) await probe(p, q);
+      }
+      catch (e) { console.error(`[rewize-site] ssr pre-warm sitemaps: ${(e as Error)?.message ?? e}`); }
+    }
+    for (let i = 0; i < 1800 && (cache.pending.background > 0 || cache.busy); i++) await new Promise((ok) => setTimeout(ok, 1000));
+    warm.done++;
   });
 }

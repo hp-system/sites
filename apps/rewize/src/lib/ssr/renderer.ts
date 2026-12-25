@@ -153,11 +153,30 @@ export async function renderPage(o: RenderOpts): Promise<RenderResult> {
     for (const i of twice) els[i]?.remove();
     for (const el of els) el.removeAttribute(MARK);
     if (twice.size) warnings.push(`appended again in the browser, left to it: ${twice.size}`);
+    holdFirstPaint(one.doc);
     return { ...t, html: serialize(o.template, one.doc), notFound: one.notFound, dropped: twice.size, ms: Math.round(performance.now() - t0), warnings };
   } finally {
     one.close();
     two?.close();
   }
+}
+
+// The home page's hero (mix.html `section.hero`, styles.css: a flex box at least a screen tall that centres its
+// content vertically) moves up as the parser fills it: each node the parser adds to it (the search form, «ή δες όλα»)
+// grows the centred block. A first paint before the parser has passed the hero shows it lower, then shifts it (sites
+// #652: CLS up to 0.12 on a busy machine, 0.06 in CI; nothing when the first paint comes after the hero). Theo's
+// client page has the same race. `<link rel="expect" blocking="render">` holds the first paint until the first element
+// with an id after the hero is parsed (#best), so the first frame has the whole hero. Other browsers ignore the tag.
+function holdFirstPaint(doc: Document): void {
+  const hero = doc.querySelector('body section.hero');
+  if (!hero) return;
+  const after = [...doc.body.querySelectorAll('[id]')].find((el) => hero.compareDocumentPosition(el) & 4 && !hero.contains(el));
+  if (!after) return;
+  const link = doc.createElement('link');
+  link.setAttribute('rel', 'expect');
+  link.setAttribute('href', `#${after.id}`);
+  link.setAttribute('blocking', 'render');
+  doc.head.append(link);
 }
 
 interface Pass { doc: Document; templateNodes: WeakSet<Node>; errors: string[]; notFound: boolean; close(): void }

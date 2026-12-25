@@ -454,6 +454,10 @@ async function unit() {
   check(T, 'render: no per-request tag inside', !a.html.includes('/_rw/bridge.js') && !a.html.includes('window.RWLive'));
   check(T, 'render: <html data-rw-ssr>', /<html[^>]* data-rw-ssr/.test(a.html));
   check(T, 'render: added head tags before his first script', a.html.indexOf('rel="canonical"') < a.html.indexOf('<script src="rw-route.js"'));
+  // sites #652: the home page's first paint waits until its centred hero is parsed to its end
+  const home = await r('mix.html');
+  check(T, 'render: home holds the first paint until the element after the hero (#best)', /<head[\s\S]*<link rel="expect" href="#best" blocking="render">[\s\S]*<\/head>/.test(home.html) && home.html.includes('id="best"'));
+  check(T, 'render: no paint hold on a page without the hero', !a.html.includes('rel="expect"'));
   const b = await r('property.html', `?id=${demoId}`);
   check(T, 'render: deterministic with a fixed clock', a.html === b.html);
   const en = await r('property.html', `?id=${demoId}&lang=en`);

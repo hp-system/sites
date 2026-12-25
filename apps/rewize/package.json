@@ -11,7 +11,8 @@
     "build": "node scripts/check-theo.mjs && node scripts/prepare.mjs && astro build && node scripts/build-worker.mjs",
     "preview": "node ./dist/server/entry.mjs",
     "check:theo": "node scripts/check-theo.mjs",
-    "test": "node scripts/check-theo.mjs && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-adapter.mjs && node scripts/test-server.mjs && node scripts/test-live.mjs && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-ssr.mjs --quick",
+    "test": "node scripts/check-theo.mjs && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-adapter.mjs && node scripts/test-server.mjs && node scripts/test-live.mjs && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-ssr.mjs --quick && node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-llms.mjs",
+    "test:llms": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-llms.mjs",
     "test:ssr": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/test-ssr.mjs",
     "ssr:baseline": "node scripts/ssr-baseline.mjs",
     "ssr:compare": "node scripts/ssr-baseline.mjs --compare"

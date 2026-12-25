@@ -99,10 +99,22 @@ Off by default: with it off every page keeps its file-name address (`/property.h
   noindex or 404: search pages under three listings, blog categories under three articles, thin English guides
   (`ssr.ts probe`). The pre-warm renders those pages after each data change; a page past the request budget gets one
   render with a longer budget, for its head only. robots.txt stays his file on production and closed elsewhere.
-  llms.txt stays his static file (see the PR of #643).
+- llms.txt (REDIRECTS.md §6, «keep it generated»; only with `RW_CLEAN_URLS=1`, else his static file byte for byte):
+  `src/lib/llms.ts` serves his `theo/llms.txt` with two parts drawn from the catalogue the sitemaps use. His figures
+  line («Catalogue on <date>: N listings (S for sale, R for rent) in P prefectures; most in A (n), B (n) and C (n).»)
+  takes the counts of the full set and the catalogue's `changedAt` day (on a fixture, its newest listing's day). A line
+  is kept only when every rewize.com address on it is in the sitemaps, so a search page that is noindex or not rendered
+  yet drops out. The English names of the CRM's Greek prefectures are in `src/lib/prefectures-en.ts`, each with its
+  source: the Latin slug on his site (seo.js `OWN`, rw-seo.js `EN_PLACE`), else the official English name (Sergei,
+  2026-12-25). When one of the three named has no name there, his file is served and the log names it. With no
+  catalogue (his demo files) it is his file.
 - Test: `node --experimental-strip-types scripts/test-sitemaps.mjs [--sample N]`. It checks valid XML, then that every
   address answers 200, is indexable and has itself as canonical, that the pairs go both ways, that each search page
   or category left out is noindex or 404, and robots.txt's `Sitemap:` lines.
+- Test: `node --experimental-strip-types scripts/test-llms.mjs` (in `pnpm test`). With the flags off, llms.txt is his
+  file byte for byte. With them on: text/plain utf-8; every line is his, in his order; a line left out is a noindex or
+  404 search page; the figures line equals the fixture counted by the test; every prefecture of the data has a name
+  (a new one fails by name); every address answers 200 and is in the sitemaps.
 - Old rewize.com addresses (phase 7, sites #644): `scripts/sync-theo.sh` also copies his `docs/REDIRECTS.md` and
   `docs/redirects/*` into `redirects/`, unchanged (`redirects.sha256`, checked by `check-theo.mjs` like `theo/`).
   `src/lib/redirects.ts` reads the 301 rows of his two CSVs. The middleware answers each with one 301 to its new

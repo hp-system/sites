@@ -2,7 +2,7 @@
 path: /sr/nasi-partneri
 lang: sr
 key: our-partners
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Naši partneri u gradnji i dizajnu
 description: Partneri agencije Halkidiki Properties u gradnji, materijalima, enterijeru i konsaltingu, izabrani zbog profesionalizma i kvalitetnih usluga.
 h1: Naši partneri
@@ -38,7 +38,7 @@ contact_card: false
 look: wave1
 ---
 
-Jedno od naših osnovnih načela u agenciji Halkidiki Properties jeste pažljiv izbor partnera, na osnovu njihovog profesionalizma i kvalitetnih usluga. Verujemo da se željeni rezultati postižu samo pravom saradnjom i veoma smo ponosni na njih.
+Jedno od naših osnovnih načela u agenciji Halkidiki Properties jeste pažljiv izbor partnera, na osnovu njihovog profesionalizma i kvalitetnih usluga. Verujemo da se željeni rezultati postižu samo pravom saradnjom i veoma smo ponosni na svoje partnere.
 
 <!-- widget: video Z6n9wPcgEm4 | Naši partneri | Halkidiki Properties -->
 

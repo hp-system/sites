@@ -2,7 +2,7 @@
 path: /sr/zasto-se-registrovati
 lang: sr
 key: why-register
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Zašto se registrovati – besplatno članstvo
 description: 'Zašto se registrovati kod Halkidiki Properties: besplatno članstvo za kupce i vlasnike, ekskluzivni pristup na zahtev i partnerstvo za agente.'
 h1: Zašto se registrovati

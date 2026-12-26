@@ -2,9 +2,9 @@
 path: /sr/usluge/usluge-prodavca
 lang: sr
 key: services/seller-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Usluge za prodavce nekretnina na Halkidikiju
-description: 'Usluge za vlasnike koji prodaju nekretninu na Halkidikiju: fotografije, video dronom, prikazi od 360°, energetski sertifikati, oglasi na portalima.'
+description: 'Usluge za prodavce nekretnina na Halkidikiju: fotografije, video dronom, prikazi od 360°, energetski sertifikati, oglasi širom sveta i upravljanje.'
 h1: Usluge za prodavce na Halkidikiju
 lead: Naše usluge za prodavce, uz dugogodišnje iskustvo u nekretninama, pomažu vam da ostvarite ciljeve za uspešnu prodaju.
 section: services
@@ -59,4 +59,4 @@ form_top: true
 form_pop: true
 ---
 
-<!-- B4 (sites#587): the body of this page is not rendered — the page text is its own brief, src/content/seo-own/P37/sr.json (translated by us 2026-12-22, native review pending). The English body stays the source in en/services/seller-services.md. -->
+<!-- B4 (sites#587): the body of this page is not rendered — the page text is its own brief, src/content/seo-own/P37/sr.json (translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26). The English body stays the source in en/services/seller-services.md. -->

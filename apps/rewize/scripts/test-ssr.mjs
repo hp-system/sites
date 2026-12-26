@@ -454,10 +454,29 @@ async function unit() {
   check(T, 'render: no per-request tag inside', !a.html.includes('/_rw/bridge.js') && !a.html.includes('window.RWLive'));
   check(T, 'render: <html data-rw-ssr>', /<html[^>]* data-rw-ssr/.test(a.html));
   check(T, 'render: added head tags before his first script', a.html.indexOf('rel="canonical"') < a.html.indexOf('<script src="rw-route.js"'));
-  // sites #652: the home page's first paint waits until its centred hero is parsed to its end
-  const home = await r('mix.html');
-  check(T, 'render: home holds the first paint until the element after the hero (#best)', /<head[\s\S]*<link rel="expect" href="#best" blocking="render">[\s\S]*<\/head>/.test(home.html) && home.html.includes('id="best"'));
-  check(T, 'render: no paint hold on a page without the hero', !a.html.includes('rel="expect"'));
+  // sites #652, #656: the first paint waits until <main> is parsed (its last element with an id, or the element
+  // right after it), so no block at the top is drawn half-built and then moved by the parser
+  const { paintHoldTarget } = await import('../src/lib/ssr/renderer.ts');
+  const { JSDOM } = await import('jsdom');
+  const held = (html) => /<head[\s\S]*<link rel="expect" href="#([\w-]+)" blocking="render">[\s\S]*<\/head>/.exec(html)?.[1] ?? null;
+  const pages = { home: await r('mix.html'), company: await r('company.html'), prices: await r('prices.html'), property: a };
+  for (const [name, p] of Object.entries(pages)) {
+    const doc = new JSDOM(p.html).window.document;
+    const t = held(p.html), el = t && doc.getElementById(t), main = doc.querySelector('main');
+    const ids = main ? [...main.querySelectorAll('[id]')] : [];
+    const top = main && [...main.children].find((c) => c.tagName !== 'NAV');   // the block under the crumbs
+    check(T, `render: ${name} holds the first paint until <main> is parsed (#${t})`, !!el && (p.html.split(`id="${t}"`).length === 2)
+      && (el === main.nextElementSibling || el === ids.at(-1)) && !!top && !!(top.compareDocumentPosition(el) & 4) && !top.contains(el));
+  }
+  check(T, 'render: home holds past its centred hero and #best (#652)', pages.home.html.indexOf(`id="${held(pages.home.html)}"`) > pages.home.html.indexOf('id="best"', pages.home.html.indexOf('<body')));
+  const pick = (body) => paintHoldTarget(new JSDOM(`<!DOCTYPE html><body>${body}</body>`).window.document);
+  check(T, 'paint hold: no <main>, no hold', pick('<div id="a"></div>') === null);
+  check(T, 'paint hold: the element right after <main> when it has an id', pick('<main><p id="a"></p></main><footer id="f"></footer><script src="x.js"></script>') === 'f');
+  check(T, 'paint hold: else the last element with an id inside <main>', pick('<main><section id="a"><p id="b"></p></section><p>tail</p></main><div class="foot"></div>') === 'b');
+  check(T, 'paint hold: a script after <main> is not a target', pick('<main><p id="a"></p></main><script id="s" src="x.js"></script>') === 'a');
+  check(T, 'paint hold: never past an external script in <main>', pick('<main><p id="a"></p><script src="x.js"></script><p id="b"></p></main><div id="f"></div>') === 'a');
+  check(T, 'paint hold: an async script in <main> does not stop it', pick('<main><p id="a"></p><script async src="x.js"></script><p id="b"></p></main>') === 'b');
+  check(T, 'paint hold: a duplicated or unusual id is skipped', pick('<main><p id="a"></p><p id="b"></p><i id="b"></i><p id="c d"></p></main>') === 'a');
   const b = await r('property.html', `?id=${demoId}`);
   check(T, 'render: deterministic with a fixed clock', a.html === b.html);
   const en = await r('property.html', `?id=${demoId}&lang=en`);

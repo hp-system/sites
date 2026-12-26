@@ -43,8 +43,19 @@ export interface RenderOpts {
   timeoutMs: number;
   /** fixed clock (tests only) */
   now?: Date;
+  /** the address the page is rendered at (path + query) when it is not its file name: a clean address (sites #642) */
+  url?: string;
+  /** scripts that are not files: path → source (/_rw/routes.js, made by src/lib/routes.ts) */
+  scripts?: Record<string, string>;
 }
-export interface RenderResult extends Transplanted { ms: number; warnings: string[]; notFound: boolean; dropped: number }
+export interface RenderResult extends Transplanted {
+  ms: number; warnings: string[];
+  /** Theo's not-found state (rw-seo.js RWSeo.notFound was called) */
+  notFound: boolean;
+  /** a not-found state that cannot run again on its own result: serve his page (html is empty) */
+  asToday?: boolean;
+  dropped: number;
+}
 
 const THEO = resolve(process.env.THEO_DIR || 'theo');
 /** the bridge: bridge/ in the repo, dist/client/_rw/ in the image */
@@ -57,7 +68,16 @@ function bridgeFile(): string {
 
 // Compiled scripts, by path: compiled once, run in every window (a vm.Script is not bound to a context).
 const compiled = new Map<string, vm.Script | null>();
-function script(path: string): vm.Script | null {
+const virtual = new Map<string, { src: string; s: vm.Script }>();
+function script(path: string, extra?: Record<string, string>): vm.Script | null {
+  const v = extra?.[path];
+  if (v !== undefined) {
+    const was = virtual.get(path);
+    if (was && was.src === v) return was.s;
+    const s = new vm.Script(v, { filename: path });
+    virtual.set(path, { src: v, s });
+    return s;
+  }
   if (compiled.has(path)) return compiled.get(path)!;
   let file: string | null = null;
   if (path === '/_rw/bridge.js') file = bridgeFile();
@@ -89,7 +109,6 @@ export async function renderPage(o: RenderOpts): Promise<RenderResult> {
   try {
     if (one.errors.length) throw new RenderError('error', one.errors.slice(0, 3).join(' | '));
     const t = transplant(o.template, one.doc, one.templateNodes);
-    if (one.notFound) return { ...t, notFound: true, dropped: 0, ms: Math.round(performance.now() - t0), warnings };
     // the rehearsal's source: the result, each body element numbered, with the same per-request tags as o.source
     const els = [...one.doc.body.querySelectorAll('*')];
     els.forEach((el, i) => el.setAttribute(MARK, String(i)));
@@ -98,6 +117,12 @@ export async function renderPage(o: RenderOpts): Promise<RenderResult> {
     const marked = serialize(o.template, one.doc);
     const at = marked.indexOf('>', marked.search(/<head[^>]*>/i)) + 1;
     two = await pass(o, marked.slice(0, at) + tags + marked.slice(at), deadline, warnings);
+    // Theo's not-found branch of area.js and seo.js replaces the container his boot code listens on: on its own
+    // result that code throws, so such a page is not served from the server; it stays his page, answered 404 (ssr.ts).
+    if (two.errors.length && one.notFound) {
+      warnings.push(`not-found state not servable from the server: ${two.errors[0]}`);
+      return { ...t, html: '', notFound: true, asToday: true, dropped: 0, ms: Math.round(performance.now() - t0), warnings };
+    }
     if (two.errors.length) throw new RenderError('error', `on its own result (the browser would meet it too): ${two.errors.slice(0, 3).join(' | ')}`);
     // appends that would show twice: a runtime element whose parent is a server-drawn element holding an equal copy
     const strip = (h: string) => h.replace(/ data-rw-i="\d+"/g, '');
@@ -128,11 +153,30 @@ export async function renderPage(o: RenderOpts): Promise<RenderResult> {
     for (const i of twice) els[i]?.remove();
     for (const el of els) el.removeAttribute(MARK);
     if (twice.size) warnings.push(`appended again in the browser, left to it: ${twice.size}`);
+    holdFirstPaint(one.doc);
     return { ...t, html: serialize(o.template, one.doc), notFound: one.notFound, dropped: twice.size, ms: Math.round(performance.now() - t0), warnings };
   } finally {
     one.close();
     two?.close();
   }
+}
+
+// The home page's hero (mix.html `section.hero`, styles.css: a flex box at least a screen tall that centres its
+// content vertically) moves up as the parser fills it: each node the parser adds to it (the search form, «ή δες όλα»)
+// grows the centred block. A first paint before the parser has passed the hero shows it lower, then shifts it (sites
+// #652: CLS up to 0.12 on a busy machine, 0.06 in CI; nothing when the first paint comes after the hero). Theo's
+// client page has the same race. `<link rel="expect" blocking="render">` holds the first paint until the first element
+// with an id after the hero is parsed (#best), so the first frame has the whole hero. Other browsers ignore the tag.
+function holdFirstPaint(doc: Document): void {
+  const hero = doc.querySelector('body section.hero');
+  if (!hero) return;
+  const after = [...doc.body.querySelectorAll('[id]')].find((el) => hero.compareDocumentPosition(el) & 4 && !hero.contains(el));
+  if (!after) return;
+  const link = doc.createElement('link');
+  link.setAttribute('rel', 'expect');
+  link.setAttribute('href', `#${after.id}`);
+  link.setAttribute('blocking', 'render');
+  doc.head.append(link);
 }
 
 interface Pass { doc: Document; templateNodes: WeakSet<Node>; errors: string[]; notFound: boolean; close(): void }
@@ -149,7 +193,7 @@ async function pass(o: RenderOpts, source: string, deadline: number, warnings: s
   vc.on('error', (...a: unknown[]) => warnings.push('console.error: ' + a.map(String).join(' ').slice(0, 200)));
 
   const dom = new JSDOM('<!DOCTYPE html><html><head></head><body></body></html>', {
-    url: ORIGIN + '/' + o.page + o.search, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc,
+    url: ORIGIN + (o.url ?? '/' + o.page + o.search), runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc,
   });
   const w = dom.window as any;
   const doc = w.document as Document;
@@ -173,8 +217,7 @@ async function pass(o: RenderOpts, source: string, deadline: number, warnings: s
     Object.defineProperty(doc, 'readyState', { configurable: true, get: () => state });
 
     const templateNodes = new WeakSet<Node>();
-    // Theo's own not-found signal (rw-seo.js RWSeo.notFound): such a page is not served from the server in phase 2;
-    // phase 3 renders it with HTTP 404.
+    // Theo's own not-found signal (rw-seo.js RWSeo.notFound): the page is served with HTTP 404 (ssr.ts, phase 3).
     let notFound = false;
     const watchNotFound = () => {
       const seo = w.RWSeo;
@@ -195,7 +238,7 @@ async function pass(o: RenderOpts, source: string, deadline: number, warnings: s
       run(el, s, label);
     };
     const srcPath = (el: Element) => {
-      const u = new URL(el.getAttribute('src') || '', w.location.href);
+      const u = new URL(el.getAttribute('src') || '', doc.baseURI);   // <base href="/"> on a clean address
       return u.origin === ORIGIN ? u.pathname : null;   // other hosts (Leaflet on cdnjs): not run, `L` is the shim
     };
 
@@ -224,7 +267,7 @@ async function pass(o: RenderOpts, source: string, deadline: number, warnings: s
       if (el.hasAttribute('src')) {
         if (el.hasAttribute('defer') || el.hasAttribute('async')) { deferred.push(el); return; }
         const p = srcPath(el);
-        if (p) runWritten(el, () => run(el, script(p), p));
+        if (p) runWritten(el, () => run(el, script(p, o.scripts), p));
       } else runWritten(el, () => runInline(el, `${o.page} inline script`));
     };
     const runWritten = (el: Element, fn: () => void) => {
@@ -268,7 +311,7 @@ async function pass(o: RenderOpts, source: string, deadline: number, warnings: s
     }
 
     state = 'interactive';
-    for (const el of deferred) { const p = srcPath(el); if (p) run(el as HTMLScriptElement, script(p), p); }
+    for (const el of deferred) { const p = srcPath(el); if (p) run(el as HTMLScriptElement, script(p, o.scripts), p); }
     doc.dispatchEvent(new w.Event('DOMContentLoaded', { bubbles: true }));
 
     const turn = () => new Promise<void>((ok) => setImmediate(ok));
@@ -277,7 +320,7 @@ async function pass(o: RenderOpts, source: string, deadline: number, warnings: s
       for (let el = dynamic.shift(); el; el = dynamic.shift()) {
         const p = srcPath(el);
         if (!p) continue;
-        run(el, script(p), p);
+        run(el, script(p, o.scripts), p);
         el.dispatchEvent(new w.Event('load'));
         await turn();
       }

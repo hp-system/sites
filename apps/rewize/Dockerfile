@@ -24,6 +24,8 @@ COPY --from=prod-deps /app/node_modules ./node_modules
 # Theo's HTML pages and robots.txt are read at run time by the server (src/lib/theo.ts).
 COPY --from=build /app/theo ./theo
 COPY --from=build /app/THEO_COMMIT ./THEO_COMMIT
+# His old-address map (src/lib/redirects.ts; sites #644), read at start.
+COPY --from=build /app/redirects ./redirects
 ENV HOST=0.0.0.0
 # Port 80: the tunnel route is http://rewize-site:80 (REQ-010 S4). The compose file lets the `node` user
 # bind it (sysctl net.ipv4.ip_unprivileged_port_start=0); no root in the container.

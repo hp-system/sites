@@ -11,6 +11,12 @@ export const LIVE = process.env.RW_LIVE === '1' && !!SITE_KEY;
 if (process.env.RW_LIVE === '1' && !SITE_KEY) console.error('[rewize-site] RW_LIVE=1 without SITE_KEY: live mode stays off (the CRM would answer as HP)');
 
 export const COOKIE = 'rw_member';
+// Google / Apple sign-in (REQ-013 C9): the public client ids of the sites' own apps; no id → the buttons answer «not available».
+// In every page's RWLive (the page route), and in the guest's RWLive of a server render (lib/ssr/ssr.ts pre-warm).
+export const PROVIDERS = {
+  google: (process.env.RW_GOOGLE_CLIENT_ID || '').trim() || undefined,
+  apple: (process.env.RW_APPLE_CLIENT_ID || '').trim() || undefined,
+};
 export const MAX_AGE = 60 * 60 * 24 * 30;   // the CRM ticket's own life
 
 export type CrmAnswer = { status: number; body: any };

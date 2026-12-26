@@ -4,7 +4,7 @@
 //   node --experimental-strip-types scripts/test-ssr.mjs --quick        `pnpm test` runs this: ~40 URLs, a few minutes
 //   node --experimental-strip-types scripts/test-ssr.mjs                the full matrix (3,089 URLs × 2 viewports × 2
 //                                                                        countries × client/SSR/no-JS; hours)
-//   options: --workers 6  --types property,list  --countries gr,other  --viewports phone,desktop
+//   options: --workers 6  --types property,list  --countries gr,other  --viewports phone,desktop  --raw-only (no browser)
 //            --reuse <tag>  (reuse the browser runs test-results/ssr-baseline/<tag>-{client,ssr-js,ssr-nojs}: compare only)
 //            --unit-only
 //
@@ -40,7 +40,10 @@ const opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i > -1 && argv[
 const QUICK = flag('quick');
 const FIXTURE = 'fixtures/crm-docs-gr.json';
 const RESULTS = join(APP, 'test-results/ssr-baseline');
-const PORTS = { client: 4473, ssr: 4474, timeout: 4475, prod: 4476, live: 4477, off: 4478, unset: 4479 };
+// RW_TEST_PORT_BASE=<n>: run on ports n, n+1, … instead of the defaults (a machine where the defaults are taken)
+const PORT_BASE = Number(process.env.RW_TEST_PORT_BASE) || 0;
+const PORTS = Object.fromEntries(Object.entries({ client: 4473, ssr: 4474, timeout: 4475, prod: 4476, live: 4477, off: 4478, unset: 4479, warm: 4480 })
+  .map(([k, p], i) => [k, PORT_BASE ? PORT_BASE + i : p]));
 
 let ok = 0, bad = 0;
 const results = {};   // T-SSR-n → { ok, bad, notes[] }
@@ -111,7 +114,8 @@ const withoutRuns = (text, runs) => {
   return lines.join('\n');
 };
 const allowed = (test, e, field, country, vp) => allow.entries.find((a) => a.test === test && (!a.type || a.type === e.type) && (!a.key || a.key === e.key)
-  && (!a.field || a.field === field) && (!a.country || a.country === country) && (!a.viewport || a.viewport === vp));
+  && (!a.field || a.field === field) && (!a.country || a.country === country) && (!a.viewport || a.viewport === vp)
+  && (!a.when || (a.when === '404' && want404(e, country))) && (!a.page || a.page === pageOf(e.url)));
 
 try {
   // T-SSR-7 first: flags off, every matrix URL, byte for byte
@@ -136,7 +140,7 @@ try {
   // The SSR server; the warm pass renders every URL once per set, sequentially (timing, T-SSR-3 raw, T-SSR-4)
   // TZ=UTC as in the container: the browser baseline runs in Europe/Athens, so a render that depends on the server's
   // time zone shows up as a difference
-  const ssr = await server('ssr', { RW_SSR: '1', RW_SSR_TEST_FIXED_TIME: FIXED_TIME, TZ: 'UTC' });
+  const ssr = await server('ssr', { RW_SSR: '1', RW_SSR_PREWARM: '0', RW_SSR_TEST_FIXED_TIME: FIXED_TIME, TZ: 'UTC' });
   const reqMs = {};   // type → [ms]
   let peakRss = 0;
   const raw = new Map();   // country|key → html
@@ -148,7 +152,8 @@ try {
       const html = await r.text();
       (reqMs[e.type] ??= []).push(performance.now() - t);
       raw.set(`${country}|${e.key}`, html);
-      if (r.status !== 200) check('T-SSR-3', `${e.key} 200`, false, String(r.status));
+      const want = want404(e, country) ? 404 : 200;
+      check('T-SSR-3', `${country} ${e.key} status ${want}`, r.status === want, String(r.status));
     }
     const hz = await (await get(ssr.base, '/healthz')).json();
     peakRss = Math.max(peakRss, hz.ssr.peakRssMb);
@@ -162,7 +167,7 @@ try {
   // is server-rendered and cached. The browser runs get what the raw request got; each is judged by what it is.
   const slowToday = new Set();
   for (const [k, html] of raw) if (SLOW.has(k.slice(k.indexOf('|') + 1)) && !html.includes('data-rw-ssr')) slowToday.add(k);
-  const isToday = (e, country) => isTodayType(e) || slowToday.has(`${country}|${e.key}`) || (country === 'gr' && e.type === 'property' && GR_HIDDEN.has(Number(e.key.split('|')[2])));
+  const isToday = (e, country) => isTodayType(e) || slowToday.has(`${country}|${e.key}`);
   const fallbacks = () => ssr.log.join('').split('\n').filter((l) => l.includes('[rewize-site] ssr fallback'));
   const unexpected = () => fallbacks().filter((l) => !matrix.some((e) => SLOW.has(e.key) && l.includes(`ssr fallback ${e.url.slice(1)} `)));
   check('T-SSR-6', 'no fallback while rendering the matrix sequentially, but the pages listed as slow', unexpected().length === 0, unexpected().slice(0, 3).join(' ').slice(0, 400));
@@ -177,6 +182,7 @@ try {
     const servedToday = !html.includes('data-rw-ssr');
     if (isToday(e, country)) { check('T-SSR-3', `${k} not-found/panel page served as today's`, html === today(page)); continue; }
     check('T-SSR-3', `${k} server-rendered`, !servedToday);
+    if (want404(e, country)) check('T-SSR-3', `${k} a 404 says noindex`, /<meta name="robots" content="noindex/.test(html));
     const count = (re, s) => (s.match(re) || []).length;
     check('T-SSR-3', `${k} one <title>`, count(/<title[\s>]/g, html) === 1);
     check('T-SSR-3', `${k} at most one canonical`, count(/<link[^>]+rel="canonical"/g, html) <= 1);
@@ -194,21 +200,27 @@ try {
 
   // T-SSR-3 robots on an indexable host: what rw-seo.js writes, nothing else
   {
-    const prod = await server('prod', { RW_SSR: '1', RW_SSR_TEST_FIXED_TIME: FIXED_TIME, SITE_ENV: 'production' });
+    const prod = await server('prod', { RW_SSR: '1', RW_SSR_PREWARM: '0', RW_SSR_TEST_FIXED_TIME: FIXED_TIME, SITE_ENV: 'production' });
     for (const e of matrix) {
-      if (isToday(e, 'other')) continue;
-      const html = await (await get(prod.base, e.url, { 'x-forwarded-host': 'rewize.com', 'cf-ipcountry': 'US' })).text();
+      const r = await get(prod.base, e.url, { 'x-forwarded-host': 'rewize.com', 'cf-ipcountry': 'US' });
+      const html = await r.text();
       const robots = [...html.matchAll(/<meta[^>]+name="robots"[^>]*>/g)].map((m) => /content="([^"]*)"/.exec(m[0])[1]);
+      // phase 3: on an indexable host a 404 carries exactly one robots tag, noindex (his, or the server's)
+      if (want404(e, 'other')) check('T-SSR-3', `${e.key} 404 on an indexable host, noindex`, r.status === 404 && robots.length === 1 && /^noindex/.test(robots[0]), `${r.status} ${JSON.stringify(robots)}`);
+      else check('T-SSR-3', `${e.key} 200 on an indexable host`, r.status === 200, String(r.status));
+      if (isToday(e, 'other')) continue;
       raw.set(`prod|${e.key}`, robots);
     }
   }
 
   // Browser runs: the client baseline (flags off, its own server), the SSR page with JS, without JS
+  // (--raw-only: none; the raw checks above on the full matrix take minutes, the browser runs hours)
+  const RAW_ONLY = flag('raw-only');
   const tag = opt('reuse', `${QUICK ? 'q' : 'full'}-${new Date().toISOString().replace(/[-:]/g, '').replace(/\..*/, '').replace('T', '-')}`);
   const common = ['--workers', opt('workers', '6'), '--countries', opt('countries', 'gr,other'), '--viewports', opt('viewports', 'phone,desktop'),
     ...(QUICK ? ['--quick'] : []), ...(types ? ['--types', [...types].join(',')] : [])];
   const runs = { client: `${tag}-client`, js: `${tag}-ssr-js`, nojs: `${tag}-ssr-nojs` };
-  if (!flag('reuse')) {
+  if (!flag('reuse') && !RAW_ONLY) {
     const run = (args) => execFileSync(process.execPath, ['scripts/ssr-baseline.mjs', ...common, ...args], { stdio: 'inherit', env: { ...process.env, FIXTURE_DOCS: FIXTURE } });
     run(['--out', runs.client, '--port', String(PORTS.client)]);
     run(['--out', runs.js, '--base', ssr.base]);
@@ -225,7 +237,7 @@ try {
   const differs = (a, b) => JSON.stringify(a) !== JSON.stringify(b);
   const firstDiff = (a, b) => { const A = a.split('\n'), B = b.split('\n'); for (let i = 0; i < Math.max(A.length, B.length); i++) if (A[i] !== B[i]) return `line ${i + 1}: «${(A[i] ?? '').slice(0, 80)}» vs «${(B[i] ?? '').slice(0, 80)}»`; return ''; };
   const grDiff = { client: 0, ssr: 0, same: 0 };
-  for (const country of opt('countries', 'gr,other').split(',')) {
+  for (const country of RAW_ONLY ? [] : opt('countries', 'gr,other').split(',')) {
     for (const vp of opt('viewports', 'phone,desktop').split(',')) {
       const f = `${country}.${vp}.ndjson`;
       const C = load(runs.client, f), J = load(runs.js, f), N = load(runs.nojs, f);
@@ -240,18 +252,22 @@ try {
           for (const h of HEAD) check('T-SSR-3', `${id} ${h} in HTML = rendered`, !differs(n.head[h], c.head[h]) || !!allowed('T-SSR-3', e, h, country, vp), `${JSON.stringify(n.head[h]).slice(0, 160)} vs ${JSON.stringify(c.head[h]).slice(0, 160)}`);
           if (country === 'other' && vp === 'desktop') {
             const prodRobots = raw.get(`prod|${e.key}`);
-            const want = c.head.robots.filter((x) => x !== 'noindex, nofollow');   // the preview guard is not Theo's
+            // the preview guard is not Theo's; an unknown blog category has no not-found state of his: the server's noindex
+            const want = e.type === 'notfound' && e.key.endsWith('|blog-cat') ? ['noindex, follow'] : c.head.robots.filter((x) => x !== 'noindex, nofollow');
             check('T-SSR-3', `${e.key} robots on an indexable host = rw-seo.js's`, JSON.stringify(prodRobots) === JSON.stringify(want), `${JSON.stringify(prodRobots)} vs ${JSON.stringify(want)}`);
           }
         }
         // A page served as today's is checked byte for byte against today's HTML above (T-SSR-3 «served as today's»,
         // per set): a browser run of identical bytes can only measure the page's own timing (seen in CI: Theo's phone
         // Demo sheet racing his not-found text), so its hydrated comparison is that byte check.
-        if (!isToday(e, country)) for (const fld of ['status', 'text', 'links', 'images']) {
+        check('T-SSR-2', `${id} status ${want404(e, country) ? 404 : 'as the client'}`, want404(e, country) ? j.status === 404 && c.status === 200 : j.status === c.status, `${j.status} vs ${c.status}`);
+        if (!isToday(e, country)) for (const fld of ['text', 'links', 'images']) {
           check('T-SSR-2', `${id} ${fld} hydrated = client`, !differs(j[fld], c[fld]) || !!allowed('T-SSR-2', e, fld, country, vp), fld === 'text' ? firstDiff(c.text, j.text) : `${JSON.stringify(j[fld]).slice(0, 160)} vs ${JSON.stringify(c[fld]).slice(0, 160)}`);
         }
         if (!isToday(e, country)) for (const h of [...HEAD, 'robots']) check('T-SSR-2', `${id} head ${h} hydrated = client`, !differs(j.head[h], c.head[h]) || !!allowed('T-SSR-2', e, h, country, vp), `${JSON.stringify(j.head[h]).slice(0, 160)} vs ${JSON.stringify(c.head[h]).slice(0, 160)}`);
         const base = [...c.errors];
+        // a 404 answer: Chrome reports the document's own status as console errors (twice, measured); the client got 200
+        if (want404(e, country)) base.push(...Array(2).fill('console: Failed to load resource: the server responded with a status of 404 (Not Found)'));
         const extra = j.errors.filter((x) => { const i = base.indexOf(x); if (i < 0) return true; base.splice(i, 1); return false; });
         check('T-SSR-8', `${id} no error beyond the baseline's`, extra.length === 0 || !!allowed('T-SSR-8', e, 'errors', country, vp), extra.join(' | ').slice(0, 200));
         if (!isToday(e, country)) check('T-SSR-9', `${id} CLS added ≤ 0.01`, (j.cls ?? 0) - (c.cls ?? 0) <= 0.01 || !!allowed('T-SSR-9', e, 'cls', country, vp), `${j.cls} vs ${c.cls}`);
@@ -272,11 +288,11 @@ try {
       }
     }
   }
-  check('T-SSR-1', 'the GR fixture makes some pages differ between GR and other', grDiff.client > 0, JSON.stringify(grDiff));
+  if (!RAW_ONLY) check('T-SSR-1', 'the GR fixture makes some pages differ between GR and other', grDiff.client > 0, JSON.stringify(grDiff));
 
   // T-SSR-6: timeout 1 ms → today's page, 200, counted
   {
-    const to = await server('timeout', { RW_SSR: '1', RW_SSR_TIMEOUT_MS: '1', RW_SSR_TEST_FIXED_TIME: FIXED_TIME });
+    const to = await server('timeout', { RW_SSR: '1', RW_SSR_PREWARM: '0', RW_SSR_TIMEOUT_MS: '1', RW_SSR_TEST_FIXED_TIME: FIXED_TIME });
     const sample = matrix.filter((e) => !isToday(e, 'other')).slice(0, 12);
     for (const e of sample) {
       const r = await get(to.base, e.url);
@@ -289,6 +305,26 @@ try {
 
   // T-SSR-5: live mode with a fake CRM; a signed-in member vs a guest
   await memberTest();
+
+  // Phase 4 (sites #641): the render worker serves the pages above (its counters), and the pre-warm fills the hubs
+  {
+    check('P4', 'the SSR server renders in the worker', !!hzAfter.ssr.worker && hzAfter.ssr.worker.started >= 1, JSON.stringify(hzAfter.ssr.worker));
+    const w = await server('warm', { RW_SSR: '1', RW_SSR_TEST_FIXED_TIME: FIXED_TIME });
+    let h;
+    for (let i = 0; i < 600; i++) {   // ≤ 2 min: about 130 renders
+      h = (await (await get(w.base, '/healthz')).json()).ssr;
+      if (h.prewarm.runs >= 1 && h.pending.background === 0 && !h.busy) break;
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    check('P4', 'pre-warm at start: every hub, both sets, both languages', h.prewarm.runs === 1 && h.backgroundRenders >= 120 && h.prewarm.queued === h.backgroundRenders, JSON.stringify({ prewarm: h.prewarm, bg: h.backgroundRenders }));
+    const renders = h.renders;
+    for (const u of ['/', '/list.html?page=3', '/areas.html?lang=en', '/prices.html']) for (const c of ['GR', 'US']) {
+      const r = await get(w.base, u, { 'cf-ipcountry': c });
+      check('P4', `${u} ${c} served from the pre-warmed cache`, r.status === 200 && (await r.text()).includes('data-rw-ssr'));
+    }
+    const h2 = (await (await get(w.base, '/healthz')).json()).ssr;
+    check('P4', 'no render for a pre-warmed hub', h2.renders === renders && h2.cacheHits - h.cacheHits === 8, `${h2.renders} vs ${renders}, hits +${h2.cacheHits - h.cacheHits}`);
+  }
 
   // Report
   const timing = Object.fromEntries(Object.entries(reqMs).map(([t, xs]) => [t, { n: xs.length, p50: Math.round(pct(xs, 0.5)), p95: Math.round(pct(xs, 0.95)) }]));
@@ -324,9 +360,9 @@ async function memberTest() {
     if (path === 'member/searches') return send(200, { items: [{ id: 's1', q: 'mode=sale&p=pref|Μυστικό', label: 'Μυστική αναζήτηση', createdAt: '2026-12-01T00:00:00Z' }] });
     send(404, {});
   });
-  await new Promise((r) => crm.listen(0, '127.0.0.1', r));
+  await new Promise((r) => crm.listen(PORT_BASE ? PORT_BASE + 8 : 0, '127.0.0.1', r));
   try {
-    const live = await server('live', { RW_SSR: '1', RW_SSR_TEST_FIXED_TIME: FIXED_TIME, RW_LIVE: '1', SITE_KEY: 'test-key', EALIDA_API: `http://127.0.0.1:${crm.address().port}/api` });
+    const live = await server('live', { RW_SSR: '1', RW_SSR_PREWARM: '0', RW_SSR_TEST_FIXED_TIME: FIXED_TIME, RW_LIVE: '1', SITE_KEY: 'test-key', EALIDA_API: `http://127.0.0.1:${crm.address().port}/api` });
     const strip = (h) => h.replace(/\n  <script>window\.RWLive=[^\n]*<\/script>/, '');
     const sample = buildMatrix({ quick: true }).filter((e) => !isTodayType(e) && !SLOW.has(e.key));
     for (const e of sample) {
@@ -340,8 +376,12 @@ async function memberTest() {
     }
   } finally { crm.close(); }
 }
-// served as today's page: the panel pages and black-friday (not in SSR_CAPABLE, src/lib/ssr/ssr.ts), Theo's not-found pages
-function isTodayType(e) { return e.type === 'panel' || e.key.endsWith('|black-friday') || (e.type === 'notfound' && /^(property|area|seo-kind|seo-place|article)$/.test(e.key.split('|')[2])); }
+// served as today's page: the panel pages and black-friday (not in SSR_CAPABLE, src/lib/ssr/ssr.ts), and Theo's not-found
+// states of area.js and seo.js (his not-found branch replaces the container his boot code listens on, so it cannot run
+// again on its own result; renderer.ts asToday): those answer 404 with his page
+function isTodayType(e) { return e.type === 'panel' || e.key.endsWith('|black-friday') || (e.type === 'notfound' && /^(area|seo-kind|seo-place)$/.test(e.key.split('|')[2])); }
+// HTTP 404 with RW_SSR=1 (sites #640): every not-found case of the matrix, and a listing hidden from Greek visitors for them
+function want404(e, country) { return e.type === 'notfound' || (country === 'gr' && e.type === 'property' && GR_HIDDEN.has(Number(e.key.split('|')[2]))); }
 
 async function unit() {
   const T = 'unit';
@@ -373,6 +413,32 @@ async function unit() {
   let late = false; try { await d.get('x', slow(9, 80), 10); } catch (e) { late = e instanceof Deadline; }
   await new Promise((r) => setTimeout(r, 120));
   check(T, 'cache: past the deadline → fallback, the render still fills the cache', late && d.peek('x')?.v === 9);
+  // stale-while-revalidate (sites #641): a newer data version serves the older page at once and renders once behind it
+  const sw = new RenderCache();
+  const kv = (version) => cacheKey({ page: 'list', search: '', set: 'all', version, day: 'd', theo: 't', mode: 'demo' });
+  await sw.get(kv('v1'), slow(1, 5), 1000);
+  renders = 0;
+  const [s1, s2] = await Promise.all([sw.get(kv('v2'), slow(2, 40), 1000), sw.get(kv('v2'), slow(3, 40), 1000)]);
+  check(T, 'cache: a new data version answers with the stale page at once', s1.v === 1 && s2.v === 1 && sw.stats.stale === 2);
+  await new Promise((r) => setTimeout(r, 80));
+  check(T, 'cache: … and renders the page once in the background, which replaces the old one', renders === 1 && sw.peek(kv('v2'))?.v === 2 && !sw.peek(kv('v1')) && sw.stats.entries === 1);
+  const dayKey = cacheKey({ page: 'list', search: '', set: 'all', version: 'v2', day: 'e', theo: 't', mode: 'demo' });
+  const nd = await sw.get(dayKey, slow(4, 5), 1000);
+  check(T, 'cache: a new day is never served a stale page (the catalogue date is printed)', nd.v === 4);
+  const failed = new RenderCache();
+  await failed.get(kv('v1'), async () => ({ v: 'failed', size: 1 }), 1000);
+  const fr = await failed.get(kv('v2'), slow(5, 5), 1000, (v) => v.v !== 'failed');
+  check(T, 'cache: a failed entry is not served stale', fr.v === 5);
+  // background renders wait behind requests
+  const pr = new RenderCache();
+  const order = [];
+  const job = (n, ms = 15) => async () => { order.push(n); await new Promise((r) => setTimeout(r, ms)); return { v: n, size: 1 }; };
+  const first = pr.get('a', job('a'), 1000);
+  pr.background('bg1', job('bg1')); pr.background('bg2', job('bg2'));
+  const second = pr.get('b', job('b'), 1000);
+  await Promise.all([first, second]); await new Promise((r) => setTimeout(r, 60));
+  check(T, 'cache: background renders run after the waiting requests', order.join(',') === 'a,b,bg1,bg2', order.join(','));
+  check(T, 'cache: background never renders a key twice', pr.background('bg1', job('x')) === true && pr.stats.backgroundRenders === 2);
 
   // The renderer on Theo's own demo data
   const { readFile } = await import('node:fs/promises');
@@ -388,6 +454,10 @@ async function unit() {
   check(T, 'render: no per-request tag inside', !a.html.includes('/_rw/bridge.js') && !a.html.includes('window.RWLive'));
   check(T, 'render: <html data-rw-ssr>', /<html[^>]* data-rw-ssr/.test(a.html));
   check(T, 'render: added head tags before his first script', a.html.indexOf('rel="canonical"') < a.html.indexOf('<script src="rw-route.js"'));
+  // sites #652: the home page's first paint waits until its centred hero is parsed to its end
+  const home = await r('mix.html');
+  check(T, 'render: home holds the first paint until the element after the hero (#best)', /<head[\s\S]*<link rel="expect" href="#best" blocking="render">[\s\S]*<\/head>/.test(home.html) && home.html.includes('id="best"'));
+  check(T, 'render: no paint hold on a page without the hero', !a.html.includes('rel="expect"'));
   const b = await r('property.html', `?id=${demoId}`);
   check(T, 'render: deterministic with a fixed clock', a.html === b.html);
   const en = await r('property.html', `?id=${demoId}&lang=en`);
@@ -395,6 +465,25 @@ async function unit() {
   const nf = await r('property.html', '?id=99999999');
   check(T, 'render: Theo\'s not-found state is flagged', nf.notFound === true);
   check(T, 'render: a normal page is not flagged', a.notFound === false && a.robots === null);
+  check(T, 'render: a property not-found state is served from the server, noindex', nf.html.includes('data-rw-ssr') && !nf.asToday && /noindex/.test(nf.robots || ''));
+  const anf = await r('area.html', '?a=no-such-area');
+  check(T, 'render: an area not-found state cannot run on its own result → his page', anf.notFound === true && anf.asToday === true && anf.html === '');
+  // exists.ts on Theo's demo data (demo mode: no listing set, his data/property files)
+  const { exists } = await import('../src/lib/ssr/exists.ts');
+  const qs = (s) => new URLSearchParams(s);
+  const area0 = JSON.parse(readFileSync('theo/data/areas.json', 'utf8'))[0].slug;
+  const blogEl = JSON.parse(readFileSync('theo/data/blog.json', 'utf8')), blogEn = JSON.parse(readFileSync('theo/data/en/blog.json', 'utf8'));
+  const elOnly = blogEl.articles.find((x) => !blogEn.articles.some((y) => y.slug === x.slug));
+  const enOnly = blogEn.articles.find((x) => !blogEl.articles.some((y) => y.slug === x.slug));
+  const verdicts = [
+    ['property', `id=${demoId}`, 'yes'], ['property', 'id=99999999', 'no'], ['property', '', 'unknown'], ['property', 'id=abc', 'unknown'],
+    ['area', `a=${area0}`, 'yes'], ['area', 'a=no-such-area', 'no'], ['area', '', 'unknown'],
+    ['article', `a=${blogEl.articles[0].slug}`, 'yes'], ['article', 'a=no-such-article', 'no'], ['article', 'a=no-such-article&lang=en', 'no'],
+    ...(elOnly ? [['article', `a=${elOnly.slug}&lang=en`, 'yes']] : []), ...(enOnly ? [['article', `a=${enOnly.slug}`, 'no'], ['article', `a=${enOnly.slug}&lang=en`, 'yes']] : []),
+    ['blog', '', 'yes'], ['blog', `cat=${Object.keys(blogEl.cats)[0]}`, 'yes'], ['blog', 'cat=no-such-category', 'no'],
+    ['seo', 'k=polisi&p=thessaloniki', 'unknown'], ['list', 'page=2', 'yes'], ['mix', '', 'yes'],
+  ];
+  for (const [p, s, want] of verdicts) { const got = await exists(p, qs(s), null, async () => null); check(T, `exists: ${p}?${s} → ${want}`, got === want, got); }
   const lst = await r('list.html', '?mode=rent');
   check(T, 'render: list page with cards', (lst.html.match(/href="(property\.html\?id=|https:\/\/rewize\.com\/akinito\/)\d+/g) || []).length >= 10);
   // page 2: list.js builds the title from the page's starting title; the browser must add « · σελίδα 2» once
@@ -407,5 +496,23 @@ async function unit() {
   check(T, 'render: an unhandled rejection of his is an error', /unhandled rejection/.test(rej), rej.slice(0, 160));
   let to = false; try { await r('list.html', '', { timeoutMs: 1 }); } catch (e) { to = e instanceof RenderError && e.reason === 'timeout'; }
   check(T, 'render: timeout → RenderError timeout', to);
+  // the render worker (sites #641): the same page as in this thread, replaced after maxRenders
+  const { RenderPool, workerFile } = await import('../src/lib/ssr/pool.ts');
+  const wf = workerFile();
+  check(T, 'worker: dist/server/ssr-worker.mjs is built', !!wf);
+  if (wf) {
+    const pool = new RenderPool(wf, { maxRenders: 2 });
+    const opts = (page, search = '') => ({ page, search, template: tpl(page), source: src(page), data, timeoutMs: 5000, now, tag: 'demo' });
+    const w1 = await pool.render(opts('property.html', `?id=${demoId}`));
+    check(T, 'worker: renders the same page as the server thread', w1.html === a.html);
+    const w2 = await pool.render(opts('list.html', '?mode=rent'));
+    check(T, 'worker: a second page from the data it kept', w2.html === lst.html);
+    const w3 = await pool.render(opts('property.html', '?id=99999999'));
+    check(T, 'worker: replaced after maxRenders, and the new one works', pool.stats.started === 2 && pool.stats.recycled === 1 && w3.notFound === true);
+    check(T, 'worker: the replacement says it is ready (ssr.ts waits for it while the budget allows)', (await pool.whenReady(10000)) === true && pool.ready === true);
+    let wt = false; try { await pool.render({ ...opts('list.html'), timeoutMs: 1 }); } catch (e) { wt = e instanceof RenderError && e.reason === 'timeout'; }
+    check(T, 'worker: a render past its budget → RenderError timeout', wt);
+    await pool.close();
+  }
   console.log(`unit: ${results.unit?.ok ?? 0} ok, ${results.unit?.bad ?? 0} failed (property ${a.ms} ms, list ${lst.ms} ms)`);
 }

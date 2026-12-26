@@ -2,7 +2,7 @@
 path: /de/nutzungsbedingungen
 lang: de
 key: terms-of-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Nutzungsbedingungen
 description: 'Bedingungen für die Nutzung der Website und die Erbringung der Leistungen von Halkidiki Properties: Nutzer und Mitglieder, Angebote, Inhalte, Haftung und Recht.'
 h1: Nutzungsbedingungen

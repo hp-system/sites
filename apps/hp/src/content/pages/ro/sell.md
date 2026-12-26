@@ -2,9 +2,9 @@
 path: /ro/vanzare
 lang: ro
 key: sell
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Vindeți-vă proprietatea în Halkidiki
-description: 'Vindeți-vă proprietatea în Halkidiki cu agenți locali cu experiență: mandat exclusiv, portaluri din toată lumea, portofoliu secret și sprijin până la contract.'
+description: 'Vindeți-vă proprietatea în Halkidiki cu agenți locali cu experiență: mandat exclusiv, portaluri din toată lumea, Secret Portfolio și sprijin până la contract.'
 h1: Vindeți-vă proprietatea în Halkidiki
 lead: Vindeți-vă proprietatea cu noi — serviciile de mai jos sunt ceea ce facem pentru fiecare proprietar care ne acordă încrederea.
 section: sell

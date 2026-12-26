@@ -2,7 +2,7 @@
 path: /bg/uslugi/stroitelni-uslugi
 lang: bg
 key: services/construction-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Строителни услуги в Халкидики
 description: 'Строителство в Халкидики: проучвания и разрешения за строеж, биоклиматични къщи, басейни, възобновяема енергия, ремонти и 10-годишна гаранция за строителството.'
 h1: Строителни услуги в Халкидики

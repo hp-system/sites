@@ -2,7 +2,7 @@
 path: /sr/usluge
 lang: sr
 key: services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Usluge agencije za nekretnine na Halkidikiju
 description: 'Usluge za nekretnine na Halkidikiju za kupce, prodavce, investitore i graditelje: od razgledanja i pravnih provera do gradnje, dozvola i upravljanja.'
 h1: Usluge za nekretnine na Halkidikiju

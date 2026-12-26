@@ -2,7 +2,7 @@
 path: /bg/uslugi/za-investitori
 lang: bg
 key: services/investor-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Услуги за инвеститори в недвижими имоти
 description: 'Услуги за инвеститори в недвижими имоти в Гърция: търгове на HRADF за държавни имоти, проектиране и строителство на хотели, проектиране на пристанища и марини.'
 h1: Услуги за инвеститори в Гърция

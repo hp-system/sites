@@ -2,7 +2,7 @@
 path: /bg/uslugi/za-prodavachi
 lang: bg
 key: services/seller-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Услуги за продавачи на имоти в Халкидики
 description: 'Услуги за собственици, които продават имот в Халкидики: снимки, видео с дрон, изгледи 360°, енергийни сертификати, реклама в портали по света и управление.'
 h1: Услуги за продавачи в Халкидики

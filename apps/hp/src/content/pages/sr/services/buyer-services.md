@@ -2,7 +2,7 @@
 path: /sr/usluge/usluge-kupca
 lang: sr
 key: services/buyer-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Usluge za kupce nekretnina na Halkidikiju
 description: 'Usluge za kupce nekretnina na Halkidikiju: razgledanje, pregovori, pravne i računovodstvene provere, prevodi, osnivanje firme i upravljanje.'
 h1: Usluge za kupce na Halkidikiju
@@ -66,4 +66,4 @@ form:
   message: true
 ---
 
-<!-- B4 (sites#587): the body of this page is not rendered — the page text is its own brief, src/content/seo-own/P36/sr.json (translated by us 2026-12-22, native review pending). The English body stays the source in en/services/buyer-services.md. -->
+<!-- B4 (sites#587): the body of this page is not rendered — the page text is its own brief, src/content/seo-own/P36/sr.json (translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26). The English body stays the source in en/services/buyer-services.md. -->

@@ -2,7 +2,7 @@
 path: /bg/uslugi/za-kupuvachi
 lang: bg
 key: services/buyer-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Услуги за купувачи на имоти в Халкидики
 description: 'Услуги за купувачи на имоти в Халкидики: огледи, преговори, правни и счетоводни проверки, преводи, регистрация на фирма и управление на имота.'
 h1: Услуги за купувачи в Халкидики
@@ -48,7 +48,7 @@ catalog:
   url: /bg/uslugi/za-kupuvachi
 - name: Цялостно управление на имоти
   url: /bg/uslugi/za-kupuvachi/upravlenie-na-imoti
-- name: VIP Concierge — отделни партньори за услуги
+- name: VIP Concierge — специално определени партньори
   url: /bg/uslugi/za-kupuvachi
 - name: Регистрация и управление на фирма
   url: /bg/uslugi/za-kupuvachi

@@ -2,7 +2,7 @@
 path: /sr/uslovi-usluga
 lang: sr
 key: terms-of-services
-review: translated by us 2026-12-22, native review pending (legal text translated clause by clause from the English page; no clause added)
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26 (legal text translated clause by clause from the English page; no clause added)
 title: Uslovi korišćenja usluga
 description: 'Uslovi korišćenja sajta i pružanja usluga Halkidiki Properties: korisnici i registrovani članovi, oglasi, sadržaj, odgovornost i merodavno pravo.'
 h1: Uslovi korišćenja usluga

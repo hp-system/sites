@@ -2,7 +2,7 @@
 path: /ro/despre-noi/povestea-noastra
 lang: ro
 key: about-us/our-story
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Povestea noastră din 2007
 description: 'Povestea noastră începe în 2007, într-un mic birou din Salonic: vânzări, construcții, Villa Natalia din Sithonia și viitorul digital al imobiliarelor.'
 h1: Povestea noastră
@@ -50,7 +50,7 @@ Ne mutăm în noul sediu al companiei, în centrul Salonicului, și avem acum un
 
 ## 2015-2016
 
-Sediul companiei se mută în spațiile noastre actuale, lângă aeroportul „Macedonia” din Salonic, într-un loc unic, ca toate serviciile legate de proprietate să fie concentrate într-un singur loc. Administrăm acum proprietăți în tot nordul Greciei și creăm infrastructura pentru extinderea la nivel național, urmărind dezvoltarea în cele mai turistice zone ale țării. În sectorul construcțiilor am finalizat proiecte de orice dimensiune și am făcut investiții din fonduri proprii. Se creează departamente pentru toate serviciile legate de proprietate, precum și servicii care acoperă toate nevoile clienților: sprijin juridic, servicii notariale, servicii contabile, departament de inginerie și arhitectură, departament de Marketing și Cercetare, precum și un departament complet de asistență la distanță pentru clienți.
+Sediul companiei se mută în spațiile noastre actuale, lângă aeroportul „Macedonia” din Salonic, într-un spațiu unic, ca toate serviciile legate de proprietate să fie concentrate într-un singur loc. Administrăm acum proprietăți în tot nordul Greciei și creăm infrastructura pentru extinderea la nivel național, urmărind dezvoltarea în cele mai turistice zone ale țării. În sectorul construcțiilor am finalizat proiecte de orice dimensiune și am făcut investiții din fonduri proprii. Se creează departamente pentru toate serviciile legate de proprietate, precum și servicii care acoperă toate nevoile clienților: sprijin juridic, servicii notariale, servicii contabile, departament de inginerie și arhitectură, departament de Marketing și Cercetare, precum și un departament complet de asistență la distanță pentru clienți.
 
 ## 2017-2019
 

@@ -2,7 +2,7 @@
 path: /de/verkaufen
 lang: de
 key: sell
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Ihre Immobilie auf Chalkidiki verkaufen
 description: 'Verkaufen Sie Ihre Immobilie auf Chalkidiki mit erfahrenen Maklern vor Ort: Alleinauftrag, Portale weltweit, ein Secret Portfolio und Begleitung bis zum Vertrag.'
 h1: Verkaufen Sie Ihre Immobilie auf Chalkidiki

@@ -2,9 +2,9 @@
 path: /ro/servicii/pentru-cumparatori
 lang: ro
 key: services/buyer-services
-review: translated by us 2026-12-22, native review pending
-title: Servicii pentru cumpărătorii din Halkidiki
-description: 'Servicii pentru cumpărătorii din Halkidiki: vizionări, negociere, verificări juridice și contabile, traduceri, înființarea unei firme și administrare.'
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
+title: Servicii pentru cumpărători în Halkidiki
+description: 'Servicii pentru cumpărători în Halkidiki: vizionări, negociere, verificări juridice și contabile, traduceri, înființarea unei firme și administrare.'
 h1: Servicii pentru cumpărători în Halkidiki
 lead: De la prima solicitare până la chei — și după aceea. Tot ce îi poate trebui unui cumpărător, de la o singură echipă.
 section: services

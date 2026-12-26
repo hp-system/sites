@@ -2,7 +2,7 @@
 path: /ro/cariere
 lang: ro
 key: careers
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Cariere în domeniul imobiliar în Halkidiki
 description: 'Cariere la Halkidiki Properties: alăturați-vă unui grup de oameni dedicați unii altora și clienților, la birou sau la distanță. Vedeți posturile deschise.'
 h1: Cariere la Halkidiki Properties

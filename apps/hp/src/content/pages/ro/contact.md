@@ -2,7 +2,7 @@
 path: /ro/contact
 lang: ro
 key: contact
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Contactați agenții noștri imobiliari
 description: 'Contactați Halkidiki Properties: sunați, scrieți un e-mail sau trimiteți un mesaj. Vă îndrumăm dacă cumpărați sau vindeți o proprietate în Halkidiki.'
 h1: Contactați Halkidiki Properties
@@ -40,7 +40,7 @@ form:
 look: wave1
 ---
 
-Suntem pregătiți să vă îndrumăm în orice demers, fie că vă interesează cumpărarea sau vânzarea unei proprietăți, fie că vă căutați un consultant imobiliar în Halkidiki.
+Suntem pregătiți să vă îndrumăm în orice demers, fie că vă interesează cumpărarea sau vânzarea unei proprietăți, fie că căutați un consultant imobiliar în Halkidiki.
 
 Preferați să vedeți proprietățile de acolo de unde sunteți? [Programați o întâlnire online](/en/book-an-online-appointment) și vedeți-le live, prin apel video.
 
@@ -57,7 +57,7 @@ Biroul nostru este în Neo Rysio, lângă aeroportul „Macedonia” din Salonic
 Cu cât știm mai multe, cu atât vă putem ajuta mai repede:
 
 - **Cumpărare:** zona care vă place ([Kassandra](/ro/proprietati/kassandra), [Sithonia](/ro/proprietati/sithonia), [Aristotelis](/ro/proprietati/aristotelis), [Nea Propontida](/ro/proprietati/nea-propontida)), tipul de proprietate, bugetul și când ați dori să cumpărați. Puteți să vă uitați mai întâi la [toate proprietățile de vânzare](/ro/proprietati).
-- **Vânzare:** locul în care se află proprietatea, suprafața ei și câteva fotografii. Citiți cum vă [vindem proprietatea](/ro/vanzare) și cum o [promovăm în toată lumea](/ro/vanzare).
+- **Vânzare:** locul în care se află proprietatea, suprafața ei și câteva fotografii. Citiți cum vă [vindem proprietatea](/ro/vanzare) și cum o [promovăm în toată lumea](/en/sell/advertise-your-property-worldwide).
 - **Construcție sau renovare:** ce aveți în minte și unde. Vedeți [serviciile noastre de construcții](/ro/servicii/servicii-de-constructii).
 
 Un consultant vă răspunde cu o selecție de proprietăți sau cu pașii următori și poate organiza o vizionare la fața locului sau prin apel video.

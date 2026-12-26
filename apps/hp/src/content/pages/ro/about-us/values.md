@@ -2,7 +2,7 @@
 path: /ro/despre-noi/valori
 lang: ro
 key: about-us/values
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Valorile și oamenii noștri
 description: 'Valorile Halkidiki Properties: dragostea pentru Grecia, cunoașterea profundă a locului, clienții pe primul loc, onestitate, echipă și idei noi.'
 h1: Valorile noastre

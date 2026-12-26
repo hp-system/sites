@@ -2,7 +2,7 @@
 path: /de/dienstleistungen/bauleistungen
 lang: de
 key: services/construction-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Bauleistungen auf Chalkidiki
 description: 'Bauen auf Chalkidiki: Planungen und Baugenehmigungen, bioklimatische Häuser, Pools, erneuerbare Energie, Renovierung und 10 Jahre Baugarantie.'
 h1: Bauleistungen auf Chalkidiki

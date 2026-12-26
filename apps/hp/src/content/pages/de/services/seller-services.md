@@ -2,7 +2,7 @@
 path: /de/dienstleistungen/verkaeufer
 lang: de
 key: services/seller-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Leistungen für Verkäufer auf Chalkidiki
 description: 'Leistungen für Eigentümer, die auf Chalkidiki verkaufen: Fotografie, Drohnenvideo, 360°-Ansichten, Energieausweise, Werbung auf Portalen weltweit und Verwaltung.'
 h1: Leistungen für Verkäufer auf Chalkidiki

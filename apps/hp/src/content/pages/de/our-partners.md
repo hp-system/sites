@@ -2,7 +2,7 @@
 path: /de/unsere-partner
 lang: de
 key: our-partners
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Unsere Partner für Bau und Design
 description: Die Partner von Halkidiki Properties für Bau, Baustoffe, Inneneinrichtung und Beratung, ausgewählt nach Professionalität und hoher Qualität ihrer Leistungen.
 h1: Unsere Partner

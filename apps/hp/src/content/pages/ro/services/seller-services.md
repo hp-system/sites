@@ -2,8 +2,8 @@
 path: /ro/servicii/pentru-vanzatori
 lang: ro
 key: services/seller-services
-review: translated by us 2026-12-22, native review pending
-title: Servicii pentru vânzătorii din Halkidiki
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
+title: Servicii pentru vânzători în Halkidiki
 description: 'Servicii pentru proprietarii care vând în Halkidiki: fotografii, filmări cu drona, imagini 360°, certificate energetice, anunțuri pe portaluri, administrare.'
 h1: Servicii pentru vânzători în Halkidiki
 lead: Serviciile noastre pentru vânzători, cu ani de experiență în domeniul imobiliar, vă ajută să vă atingeți obiectivele pentru o vânzare reușită.

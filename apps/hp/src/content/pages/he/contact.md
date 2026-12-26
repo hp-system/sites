@@ -2,9 +2,9 @@
 path: /he/tzor-kesher
 lang: he
 key: contact
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: צרו קשר עם סוכני הנדל״ן שלנו
-description: 'צרו קשר עם Halkidiki Properties: התקשרו, כתבו במייל או שלחו לנו הודעה. נלווה אתכם בקנייה או במכירה של נכס בחלקידיקי, או כשאתם זקוקים ליועץ.'
+description: 'צרו קשר עם Halkidiki Properties: התקשרו, כתבו במייל או שלחו לנו הודעה. נלווה אתכם בקנייה או במכירה של נכס בחלקידיקי, או כשאתם זקוקים ליועץ נדל״ן.'
 h1: צרו קשר עם Halkidiki Properties
 lead: ''
 section: company
@@ -34,7 +34,7 @@ cards: []
 contact_card: true
 form:
   source: Contact
-  title: אני מתעניין ב…
+  title: אני מתעניין/ת ב…
   message: true
 # On the kit (D-20261110-SS-1, Sergei 2026-11-11 «все остальное да»)
 look: wave1

@@ -2,7 +2,7 @@
 path: /tr/hizmetler/insaat-hizmetleri
 lang: tr
 key: services/construction-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Halkidiki'de İnşaat Hizmetleri
 description: 'Halkidiki''de inşaat: etütler ve yapı ruhsatları, biyoklimatik evler, havuzlar, yenilenebilir enerji, tadilat ve 10 yıllık inşaat garantisi.'
 h1: Halkidiki'de inşaat hizmetleri

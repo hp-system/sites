@@ -2,7 +2,7 @@
 path: /tr/hizmetler/yatirimcilar-icin
 lang: tr
 key: services/investor-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Gayrimenkul Yatırımcı Hizmetleri
 description: 'Yunanistan''da gayrimenkul yatırımcıları için hizmetler: kamu mülkleri için HRADF ihaleleri, otel tasarımı ve inşaatı, liman ve marina tasarımı.'
 h1: Yunanistan'da yatırımcı hizmetleri

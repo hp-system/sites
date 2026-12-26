@@ -2,7 +2,7 @@
 path: /tr/is-ortaklarimiz
 lang: tr
 key: our-partners
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: İnşaat ve Tasarımda İş Ortaklarımız
 description: Halkidiki Properties'in inşaat, malzeme, iç mekân ve danışmanlık alanındaki iş ortakları; profesyonellikleri ve kaliteli hizmetleri için seçildiler.
 h1: İş ortaklarımız

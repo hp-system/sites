@@ -2,7 +2,7 @@
 path: /tr/hakkimizda
 lang: tr
 key: about-us
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Emlak Ajansımız Hakkında
 description: 'Halkidiki Properties: Halkidiki''nin en büyük mülk veri tabanına, deneyimli bir ekibe ve alıcılarla mülkleri eşleştiren teknolojiye sahip bir emlak ajansı.'
 h1: Halkidiki Properties hakkında

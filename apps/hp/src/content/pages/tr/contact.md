@@ -2,7 +2,7 @@
 path: /tr/iletisim
 lang: tr
 key: contact
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Emlak Danışmanlarımızla İletişime Geçin
 description: 'Halkidiki Properties ile iletişim: arayın, e-posta ya da mesaj gönderin. Halkidiki''de mülk alırken, satarken veya danışman ararken size yol gösteririz.'
 h1: Halkidiki Properties ile iletişim
@@ -60,4 +60,4 @@ Ne kadar çok bilirsek o kadar hızlı yardımcı olabiliriz:
 - **Satış:** mülkünüzün konumu, büyüklüğü ve birkaç fotoğraf. [Mülkünüzü nasıl sattığımızı](/tr/satis) ve [dünya çapında nasıl ilan ettiğimizi](/en/sell/advertise-your-property-worldwide) okuyun.
 - **İnşaat veya tadilat:** aklınızdakini ve yerini. [İnşaat hizmetlerimize](/tr/hizmetler/insaat-hizmetleri) göz atın.
 
-Bir danışman size bir seçki ya da sonraki adımlarla yanıt verir ve yerinde ya da görüntülü görüşmeyle bir gezi ayarlayabilir.
+Bir danışman size kısa bir liste ya da sonraki adımlarla yanıt verir ve yerinde ya da görüntülü görüşmeyle bir gösterim ayarlayabilir.

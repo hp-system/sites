@@ -2,7 +2,7 @@
 path: /tr/hakkimizda/hikayemiz
 lang: tr
 key: about-us/our-story
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: 2007'den Bu Yana Hikâyemiz
 description: 'Hikâyemiz 2007''de Selanik''te küçük bir ofiste başlıyor: satış, inşaat, Sithonia''daki Villa Natalia ve Yunanistan''da gayrimenkulün dijital geleceği.'
 h1: Hikâyemiz

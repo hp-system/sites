@@ -2,9 +2,9 @@
 path: /he/kariera
 lang: he
 key: careers
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: קריירה בנדל״ן בחלקידיקי
-description: 'קריירה ב-Halkidiki Properties: הצטרפו לקבוצת אנשים שמחויבים זה לזה וללקוחות שלהם, במשרות במשרד ומרחוק. ראו את המשרות הפתוחות.'
+description: 'קריירה ב-Halkidiki Properties: הצטרפו לקבוצת אנשים שמחויבים זה לזה וללקוחות שלהם, במשרות במשרד ליד נמל התעופה של סלוניקי ומרחוק. ראו את המשרות הפתוחות.'
 h1: קריירה ב-Halkidiki Properties
 lead: ''
 section: company

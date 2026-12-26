@@ -161,20 +161,36 @@ export async function renderPage(o: RenderOpts): Promise<RenderResult> {
   }
 }
 
-// The home page's hero (mix.html `section.hero`, styles.css: a flex box at least a screen tall that centres its
-// content vertically) moves up as the parser fills it: each node the parser adds to it (the search form, «ή δες όλα»)
-// grows the centred block. A first paint before the parser has passed the hero shows it lower, then shifts it (sites
-// #652: CLS up to 0.12 on a busy machine, 0.06 in CI; nothing when the first paint comes after the hero). Theo's
-// client page has the same race. `<link rel="expect" blocking="render">` holds the first paint until the first element
-// with an id after the hero is parsed (#best), so the first frame has the whole hero. Other browsers ignore the tag.
+// A first paint before the parser has reached the end of <main> can show a block half-built, then move it as the
+// parser fills it: the blocks at the top of Theo's pages are laid out from their end or their centre (styles.css
+// `section.hero` and company.css `.co-hero`: centred; prices.css `.pr-head`: align-items end; area.css
+// `.ar-hero__copy`: anchored to the bottom), so each node the parser adds moves what is already drawn. On a busy
+// machine that paint lands mid-block (sites #652: home 0.06 in CI; #656: company 0.036, prices 0.013), on an idle
+// one after it. `<link rel="expect" blocking="render">` holds the first paint until the element it names is parsed;
+// Chrome lets go at that element's start tag, so it names the last element with an id in <main> (or the element
+// right after <main>, when that has one): the first frame has the whole main block but what follows that element.
+// Never past an external script in <main> (the paint would wait for its download). The pages are 25–60 kB (under
+// 12 kB gzipped), so the hold costs the parse of the rest of <main>, measured in milliseconds.
+// Other browsers ignore the tag. Theo's client page has the same race.
+export function paintHoldTarget(doc: Document): string | null {
+  const main = doc.body?.querySelector('main');
+  if (!main) return null;
+  const seen = new Map<string, number>();
+  for (const el of doc.querySelectorAll('[id]')) seen.set(el.id, (seen.get(el.id) ?? 0) + 1);
+  const usable = (el: Element | null) => !!el && /^[A-Za-z][\w-]*$/.test(el.id) && seen.get(el.id) === 1;
+  const blocking = [...main.querySelectorAll('script[src]')].find((s) => !s.hasAttribute('async') && !s.hasAttribute('defer') && s.getAttribute('type') !== 'module');
+  const next = main.nextElementSibling;
+  if (!blocking && next && next.tagName !== 'SCRIPT' && usable(next)) return next.id;
+  const inside = [...main.querySelectorAll('[id]')].filter((el) => usable(el) && (!blocking || el.compareDocumentPosition(blocking) & 4));
+  return inside.at(-1)?.id ?? null;
+}
+
 function holdFirstPaint(doc: Document): void {
-  const hero = doc.querySelector('body section.hero');
-  if (!hero) return;
-  const after = [...doc.body.querySelectorAll('[id]')].find((el) => hero.compareDocumentPosition(el) & 4 && !hero.contains(el));
-  if (!after) return;
+  const id = paintHoldTarget(doc);
+  if (!id) return;
   const link = doc.createElement('link');
   link.setAttribute('rel', 'expect');
-  link.setAttribute('href', `#${after.id}`);
+  link.setAttribute('href', `#${id}`);
   link.setAttribute('blocking', 'render');
   doc.head.append(link);
 }

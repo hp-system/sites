@@ -2,9 +2,9 @@
 path: /tr/hizmetler/saticilar-icin
 lang: tr
 key: services/seller-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Halkidiki'de Satıcı Hizmetleri
-description: 'Halkidiki''de mülk satan sahipler için hizmetler: fotoğraf, drone videosu, 360 görünümler, enerji sertifikaları, dünya çapında portal ilanları ve yönetim.'
+description: 'Halkidiki''de mülk satan sahipler için hizmetler: fotoğraf, drone videosu, 360° görünümler, enerji sertifikaları, dünya çapında portal ilanları ve yönetim.'
 h1: Halkidiki'de satıcı hizmetleri
 lead: Gayrimenkulde yılların deneyimine dayanan satıcı hizmetlerimiz, başarılı bir satış için hedeflerinize ulaşmanıza yardımcı olur.
 section: services

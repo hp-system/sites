@@ -2,7 +2,7 @@
 path: /he/sherutim/sherutey-bniya
 lang: he
 key: services/construction-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: שירותי בנייה בחלקידיקי
 description: 'בנייה בחלקידיקי: תכנון והיתרי בנייה, בתים ביו-אקלימיים, בריכות, אנרגיה מתחדשת, שיפוץ ואחריות על הבנייה ל-10 שנים.'
 h1: שירותי בנייה בחלקידיקי
@@ -39,9 +39,9 @@ catalog:
   url: /he/sherutim/sherutey-bniya#remote-monitoring-systems
 - name: מערכות חימום וקירור תת-רצפתיות
   url: /he/sherutim/sherutey-bniya#underfloor-heating-cooling-systems
-- name: יישומים של אנרגיה גאותרמית
+- name: יישומים של אנרגיה גיאותרמית
   url: /he/sherutim/sherutey-bniya#applications-of-geothermal-energy
-- name: מערכות היברידיות לבתים עצמאיים
+- name: מערכות היברידיות לבתים צמודי קרקע
   url: /he/sherutim/sherutey-bniya#hybrid-systems-for-independent-residences
 - name: התקנת מערכות פוטו-וולטאיות
   url: /he/sherutim/sherutey-bniya#photovoltaic-systems-installations

@@ -2,7 +2,7 @@
 path: /he/sherutim
 lang: he
 key: services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: שירותי נדל״ן בחלקידיקי
 description: 'שירותי נדל״ן בחלקידיקי לקונים, למוכרים, למשקיעים ולבונים: מסיורי נכסים ובדיקות משפטיות ועד בנייה, היתרים וניהול נכסים.'
 h1: שירותי נדל״ן בחלקידיקי

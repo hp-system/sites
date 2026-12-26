@@ -2,7 +2,7 @@
 path: /he/mekhira
 lang: he
 key: sell
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: מכירת נכס בחלקידיקי
 description: 'מכרו את הנכס שלכם בחלקידיקי עם סוכנים מקומיים מנוסים: בלעדיות, פורטלים בכל העולם, תיק נכסים חסוי וליווי עד החתימה על החוזה.'
 h1: מכרו את הנכס שלכם בחלקידיקי
@@ -33,11 +33,11 @@ toc: false
 old_url: ''
 needs_content: false
 cards:
-- title: תנאי הבלעדיות
+- title: תנאי הסכם התיווך
   href: /en/assignment-order
   text: קראו על מה אתם חותמים כשאתם מוסרים לנו את הנכס שלכם, לפני שאתם מחליטים.
   image: /pages/sell/cards/terms-of-the-assignment.webp
-  image_alt: בעל נכס חותם בעט על הסכם בלעדיות
+  image_alt: בעל נכס חותם בעט על הסכם תיווך
   width: 800
   height: 500
 - title: Exclusive, לבתי יוקרה

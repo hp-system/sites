@@ -2,7 +2,7 @@
 path: /tr/hizmetler
 lang: tr
 key: services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Halkidiki'de Emlak Hizmetleri
 description: 'Halkidiki''de alıcılar, satıcılar, yatırımcılar ve inşaat yaptıranlar için emlak hizmetleri: mülk gezilerinden hukuki kontrollere, inşaattan ruhsatlara ve yönetime.'
 h1: Halkidiki'de emlak hizmetleri

@@ -2,7 +2,7 @@
 path: /tr/hakkimizda/degerlerimiz
 lang: tr
 key: about-us/values
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Değerlerimiz ve Çalışanlarımız
 description: 'Halkidiki Properties''in temel değerleri: Yunanistan sevgisi, derin yerel bilgi, merkezde müşterilerimiz, dürüstlük, ekip çalışması ve yeni fikirler.'
 h1: Değerlerimiz
@@ -49,7 +49,7 @@ Temel değerlerimizin yanı sıra misyon bildirimimiz, bir kuruluş olarak gerç
 - **Ülkemizi seviyoruz** ve güzelliklerini seviyoruz, ama Yunan yaşam tarzını daha çok seviyoruz. Yunanistan'da yaşamak insanı değiştirir.
 - Mülk, yer ve insanların yaşamı hakkında **derin bir bilgiye** sahibiz.
 - **İnsanların tutkusuna inanıyoruz**: yaratmaya ve özgün olana duydukları tutkuya.
-- Müşterilerimizin ihtiyaçları ve **müşterilerimizin çıkarları** yaptığımız her şeyin merkezindedir.
+- Müşterilerimizin ihtiyaçları ve **çıkarları** yaptığımız her şeyin merkezindedir.
 - İnsan **ilişkileri** bizim için her şeydir.
 - **İnsanları buluşturuyoruz**: evleriyle ve topluluklarıyla.
 - **Yalnızca kaliteli hizmet sunuyoruz** ve yaptığımız işte **beklentileri aşmayı** hedefliyoruz.

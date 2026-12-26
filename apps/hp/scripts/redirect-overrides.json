@@ -35,7 +35,7 @@
       "from": "/sr/uslovi-usluga",
       "to": null,
       "status": "keep",
-      "reason": "B4 (sites#587): legal page in the same language — the Serbian terms page exists at its old URL (was pending until the page existed; translated by us 2026-12-22, native review pending)"
+      "reason": "B4 (sites#587): legal page in the same language — the Serbian terms page exists at its old URL (was pending until the page existed; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26)"
     },
     {
       "from": "/de/leistungsbedingungen",
@@ -623,49 +623,49 @@
       "from": "/de/sell",
       "to": "/de/verkaufen",
       "status": 301,
-      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/de/contact",
       "to": "/de/kontakt",
       "status": 301,
-      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/de/services",
       "to": "/de/dienstleistungen",
       "status": 301,
-      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/de/services/buyers",
       "to": "/de/dienstleistungen/kaeufer",
       "status": 301,
-      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/de/services/owners",
       "to": "/de/dienstleistungen/verkaeufer",
       "status": 301,
-      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/de/services/investors",
       "to": "/de/dienstleistungen/investoren",
       "status": 301,
-      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/de/services/developers",
       "to": "/de/dienstleistungen/bauleistungen",
       "status": 301,
-      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/de/partners",
       "to": "/de/unsere-partner",
       "status": 301,
-      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#588): the German page lives at its own German URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/de/warum-registrieren/immobilienbesitzer",
@@ -821,49 +821,49 @@
       "from": "/ro/sell",
       "to": "/ro/vanzare",
       "status": 301,
-      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/ro/services",
       "to": "/ro/servicii",
       "status": 301,
-      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/ro/services/buyers",
       "to": "/ro/servicii/pentru-cumparatori",
       "status": 301,
-      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/ro/services/owners",
       "to": "/ro/servicii/pentru-vanzatori",
       "status": 301,
-      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/ro/services/investors",
       "to": "/ro/servicii/pentru-investitori",
       "status": 301,
-      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/ro/services/developers",
       "to": "/ro/servicii/servicii-de-constructii",
       "status": 301,
-      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/ro/partners",
       "to": "/ro/parteneri",
       "status": 301,
-      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/ro/about",
       "to": "/ro/despre-noi",
       "status": 301,
-      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#589): the Romanian page lives at its own Romanian URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/tr/projeler",
@@ -881,55 +881,55 @@
       "from": "/tr/sell",
       "to": "/tr/satis",
       "status": 301,
-      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/tr/contact",
       "to": "/tr/iletisim",
       "status": 301,
-      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/tr/services",
       "to": "/tr/hizmetler",
       "status": 301,
-      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/tr/services/buyers",
       "to": "/tr/hizmetler/alicilar-icin",
       "status": 301,
-      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/tr/services/owners",
       "to": "/tr/hizmetler/saticilar-icin",
       "status": 301,
-      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/tr/services/investors",
       "to": "/tr/hizmetler/yatirimcilar-icin",
       "status": 301,
-      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/tr/services/developers",
       "to": "/tr/hizmetler/insaat-hizmetleri",
       "status": 301,
-      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/tr/partners",
       "to": "/tr/is-ortaklarimiz",
       "status": 301,
-      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/tr/about",
       "to": "/tr/hakkimizda",
       "status": 301,
-      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#590): the Turkish page lives at its own Turkish URL; translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/he/projects",
@@ -941,55 +941,55 @@
       "from": "/he/sell",
       "to": "/he/mekhira",
       "status": 301,
-      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/he/contact",
       "to": "/he/tzor-kesher",
       "status": 301,
-      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/he/services",
       "to": "/he/sherutim",
       "status": 301,
-      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/he/services/buyers",
       "to": "/he/sherutim/lekonim",
       "status": 301,
-      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/he/services/owners",
       "to": "/he/sherutim/lemokhrim",
       "status": 301,
-      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/he/services/investors",
       "to": "/he/sherutim/lemashkiim",
       "status": 301,
-      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/he/services/developers",
       "to": "/he/sherutim/sherutey-bniya",
       "status": 301,
-      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/he/partners",
       "to": "/he/shutafim",
       "status": 301,
-      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/he/about",
       "to": "/he/odot",
       "status": 301,
-      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#591): the Hebrew page lives at its own Hebrew URL (Latin script); translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/en/add-your-property",
@@ -1019,49 +1019,49 @@
       "from": "/bg/sell",
       "to": "/bg/prodazhba",
       "status": 301,
-      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/bg/contact",
       "to": "/bg/kontakti",
       "status": 301,
-      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/bg/services",
       "to": "/bg/uslugi",
       "status": 301,
-      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/bg/services/buyers",
       "to": "/bg/uslugi/za-kupuvachi",
       "status": 301,
-      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/bg/services/owners",
       "to": "/bg/uslugi/za-prodavachi",
       "status": 301,
-      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/bg/services/investors",
       "to": "/bg/uslugi/za-investitori",
       "status": 301,
-      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/bg/services/developers",
       "to": "/bg/uslugi/stroitelni-uslugi",
       "status": 301,
-      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/bg/partners",
       "to": "/bg/partnyori",
       "status": 301,
-      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#586): the Bulgarian page lives at its own Bulgarian URL (was the English fallback); text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/bg/защо-да-се-регистрирате",
@@ -1097,49 +1097,49 @@
       "from": "/sr/sell",
       "to": "/sr/prodati",
       "status": 301,
-      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/sr/contact",
       "to": "/sr/kontakt",
       "status": 301,
-      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/sr/services",
       "to": "/sr/usluge",
       "status": 301,
-      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/sr/services/buyers",
       "to": "/sr/usluge/usluge-kupca",
       "status": 301,
-      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/sr/services/owners",
       "to": "/sr/usluge/usluge-prodavca",
       "status": 301,
-      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/sr/services/investors",
       "to": "/sr/usluge/usluge-za-investitore",
       "status": 301,
-      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/sr/services/developers",
       "to": "/sr/usluge/gradevinske-usluge",
       "status": 301,
-      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/sr/partners",
       "to": "/sr/nasi-partneri",
       "status": 301,
-      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, native review pending"
+      "reason": "B4 (sites#587): the Serbian page lives at its own URL; text translated by us 2026-12-22, second review by us 2026-12-26, accepted by Sergei 2026-12-26"
     },
     {
       "from": "/sr/usluge/gradevinske-usluge/bioklimatske-pasivne-rezidencije",

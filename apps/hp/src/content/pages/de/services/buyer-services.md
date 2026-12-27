@@ -2,7 +2,7 @@
 path: /de/dienstleistungen/kaeufer
 lang: de
 key: services/buyer-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Leistungen für Käufer auf Chalkidiki
 description: 'Leistungen für Käufer einer Immobilie auf Chalkidiki: Besichtigungsreisen, Verhandlung, rechtliche und steuerliche Prüfung, Übersetzungen, Firmengründung, Verwaltung.'
 h1: Leistungen für Käufer auf Chalkidiki

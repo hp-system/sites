@@ -2,7 +2,7 @@
 path: /sr/kontakt
 lang: sr
 key: contact
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Kontaktirajte naše agente za nekretnine
 description: 'Kontaktirajte Halkidiki Properties: pozovite nas, pišite nam ili pošaljite poruku. Vodimo vas pri kupovini ili prodaji nekretnine na Halkidikiju.'
 h1: Kontaktirajte Halkidiki Properties

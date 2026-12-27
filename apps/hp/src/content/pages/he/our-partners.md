@@ -2,9 +2,9 @@
 path: /he/shutafim
 lang: he
 key: our-partners
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: השותפים שלנו בבנייה ובעיצוב
-description: השותפים של Halkidiki Properties בבנייה, בחומרים, בעיצוב פנים ובייעוץ, שנבחרו בזכות המקצועיות שלהם והשירות האיכותי שהם נותנים.
+description: 'השותפים של Halkidiki Properties בבנייה, בחומרים, בעיצוב פנים ובייעוץ, שנבחרו בזכות המקצועיות שלהם והשירות האיכותי שהם נותנים לבעלי נכסים בחלקידיקי.'
 h1: השותפים שלנו
 lead: ''
 section: company

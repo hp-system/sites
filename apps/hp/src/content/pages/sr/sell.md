@@ -2,7 +2,7 @@
 path: /sr/prodati
 lang: sr
 key: sell
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Prodaja nekretnine na Halkidikiju
 description: 'Prodajte nekretninu na Halkidikiju uz iskusne lokalne agente: ekskluzivni nalog, portali širom sveta, tajni portfolio i podrška sve do ugovora.'
 h1: Prodajte svoju nekretninu na Halkidikiju

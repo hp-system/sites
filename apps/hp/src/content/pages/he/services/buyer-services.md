@@ -2,7 +2,7 @@
 path: /he/sherutim/lekonim
 lang: he
 key: services/buyer-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: שירותים לקוני נכסים בחלקידיקי
 description: 'שירותים לקוני נכסים בחלקידיקי: סיורי נכסים, משא ומתן, בדיקות משפטיות וחשבונאיות, תרגומים, הקמת חברה וניהול הנכס.'
 h1: שירותים לקונים בחלקידיקי
@@ -52,7 +52,7 @@ catalog:
   url: /he/sherutim/lekonim#vip-concierge-dedicated-service-partners
 - name: הקמה וניהול של חברה
   url: /he/sherutim/lekonim#company-establishment-and-management
-- name: הסעות באוויר, בים ובדרכים
+- name: הסעות באוויר, בים וביבשה
   url: /he/sherutim/lekonim#air-water-and-road-transportation
 - name: פנייה, סיור נכסים ובחירת נכס
   url: /he/sherutim/lekonim#enquiry-viewing-trip-and-selection-of-property

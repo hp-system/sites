@@ -2,7 +2,7 @@
 path: /sr/usluge/usluge-za-investitore
 lang: sr
 key: services/investor-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Usluge za investitore u nekretnine
 description: 'Usluge za investitore u nekretnine u Grčkoj: tenderi HRADF-a za državnu imovinu, projektovanje i izgradnja hotela, projektovanje luka i marina.'
 h1: Usluge za investitore u Grčkoj
@@ -48,4 +48,4 @@ form:
   message: true
 ---
 
-<!-- B4 (sites#587): the body of this page is not rendered — the page text is its own brief, src/content/seo-own/P38/sr.json (translated by us 2026-12-22, native review pending). The English body stays the source in en/services/investor-services.md. -->
+<!-- B4 (sites#587): the body of this page is not rendered — the page text is its own brief, src/content/seo-own/P38/sr.json (translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26). The English body stays the source in en/services/investor-services.md. -->

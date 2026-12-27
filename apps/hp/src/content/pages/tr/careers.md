@@ -2,7 +2,7 @@
 path: /tr/kariyer
 lang: tr
 key: careers
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Halkidiki'de Gayrimenkulde Kariyer
 description: 'Halkidiki Properties''te kariyer: birbirine ve müşterilerine bağlı bir ekibe, ofiste veya uzaktan çalışarak katılın. Açık pozisyonlara göz atın.'
 h1: Halkidiki Properties'te kariyer

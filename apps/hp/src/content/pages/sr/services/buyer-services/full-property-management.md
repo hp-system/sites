@@ -2,7 +2,7 @@
 path: /sr/usluge/usluge-kupca/potpuno-upravljanje-imovinom
 lang: sr
 key: services/buyer-services/full-property-management
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Potpuno upravljanje nekretninom na Halkidikiju
 description: 'Potpuno upravljanje nekretninom na Halkidikiju, Grčka: provera zakupaca, naplata zakupnine, održavanje i popravke, redovni obilasci i marketing vaše kuće.'
 h1: Potpuno upravljanje nekretninom na Halkidikiju
@@ -47,4 +47,4 @@ form_top: true
 form_pop: true
 ---
 
-<!-- B4 (sites#587): the body of this page is not rendered — the page text is its own brief, src/content/seo-own/P40/sr.json (translated by us 2026-12-22, native review pending). The English body stays the source in en/services/buyer-services/full-property-management.md. -->
+<!-- B4 (sites#587): the body of this page is not rendered — the page text is its own brief, src/content/seo-own/P40/sr.json (translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26). The English body stays the source in en/services/buyer-services/full-property-management.md. -->

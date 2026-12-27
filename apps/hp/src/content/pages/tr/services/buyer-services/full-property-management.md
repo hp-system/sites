@@ -2,7 +2,7 @@
 path: /tr/hizmetler/alicilar-icin/mulk-yonetimi
 lang: tr
 key: services/buyer-services/full-property-management
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Halkidiki'de Tam Mülk Yönetimi
 description: 'Yunanistan, Halkidiki''de tam mülk yönetimi: kiracı değerlendirmesi, kira tahsilatı, bakım ve onarımlar, düzenli denetimler ve evinizin pazarlanması.'
 h1: Halkidiki'de tam mülk yönetimi

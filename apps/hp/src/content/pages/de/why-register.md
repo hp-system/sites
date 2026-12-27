@@ -2,7 +2,7 @@
 path: /de/warum-registrieren
 lang: de
 key: why-register
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Warum registrieren – kostenlose Mitgliedschaft
 description: 'Warum bei Halkidiki Properties registrieren: kostenlose Mitgliedschaft für Käufer und Eigentümer, Exclusive-Zugang auf Anfrage, Partnerschaft für Makler.'
 h1: Warum registrieren

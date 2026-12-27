@@ -2,7 +2,7 @@
 path: /de/dienstleistungen/investoren
 lang: de
 key: services/investor-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Leistungen für Immobilieninvestoren
 description: 'Leistungen für Immobilieninvestoren in Griechenland: HRADF-Ausschreibungen für staatliche Immobilien, Planung und Bau von Hotels sowie Planung von Häfen und Marinas.'
 h1: Leistungen für Investoren in Griechenland

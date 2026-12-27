@@ -2,7 +2,7 @@
 path: /sr/usluge/gradevinske-usluge
 lang: sr
 key: services/construction-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Građevinske usluge na Halkidikiju
 description: 'Gradnja na Halkidikiju: studije i građevinske dozvole, bioklimatske kuće, bazeni, obnovljiva energija, renoviranje i garancija od 10 godina.'
 h1: Građevinske usluge na Halkidikiju
@@ -94,4 +94,4 @@ form_top: true
 form_pop: true
 ---
 
-<!-- B4 (sites#587): the body of this page is not rendered — the page text is its own brief, src/content/seo-own/P39/sr.json (translated by us 2026-12-22, native review pending). The English body stays the source in en/services/construction-services.md. -->
+<!-- B4 (sites#587): the body of this page is not rendered — the page text is its own brief, src/content/seo-own/P39/sr.json (translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26). The English body stays the source in en/services/construction-services.md. -->

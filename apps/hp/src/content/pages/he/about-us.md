@@ -2,9 +2,9 @@
 path: /he/odot
 lang: he
 key: about-us
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: אודות סוכנות הנדל״ן שלנו
-description: 'Halkidiki Properties: סוכנות נדל״ן עם מאגר הנכסים הגדול ביותר בחלקידיקי, צוות מנוסה וטכנולוגיה שמתאימה בין קונים לנכסים.'
+description: 'Halkidiki Properties: סוכנות נדל״ן מאז 2007 עם מאגר הנכסים הגדול ביותר בחלקידיקי, צוות מנוסה וטכנולוגיית בינה מלאכותית שמתאימה בין קונים לנכסים.'
 h1: אודות Halkidiki Properties
 lead: ''
 section: company

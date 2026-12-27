@@ -2,9 +2,9 @@
 path: /he/odot/arakhim
 lang: he
 key: about-us/values
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: הערכים שלנו והאנשים שלנו
-description: 'ערכי הליבה של Halkidiki Properties: אהבה ליוון, היכרות עמוקה עם המקום, הלקוחות בלב כל מה שאנחנו עושים, יושרה, עבודת צוות ורעיונות חדשים.'
+description: 'ערכי הליבה של Halkidiki Properties: אהבה ליוון, היכרות עמוקה עם המקום, הלקוחות בלב כל מה שאנחנו עושים, יושרה, עבודת צוות ורעיונות חדשים ונועזים.'
 h1: הערכים שלנו
 lead: ''
 section: company

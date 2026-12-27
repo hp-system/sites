@@ -26,7 +26,7 @@
   "faq": [
     {
       "q": "Hangi dilleri konuşuyorsunuz?",
-      "a": "Yunanca, İngilizce, Almanca, Rusça, Bulgarca ve Sırpça. Kendi dilinizde yazın ya da arayın; o dili konuşan bir danışman size yanıt versin."
+      "a": "Yunanca, İngilizce, Almanca, Rusça, Bulgarca ve Sırpça. Kendi dilinizde yazın ya da arayın; o dili konuşan bir danışman size yanıt verir."
     },
     {
       "q": "Sizi ne zaman arayabilirim?",
@@ -46,7 +46,7 @@
     }
   ],
   "intro": "<p>İster mülk almak ya da satmak isteyin, ister Halkidiki'de bir emlak danışmanı arayın, her süreçte size yol göstermeye hazırız.</p>",
-  "body": "<h2>Bize nasıl ulaşırsınız</h2><p>Çalışma saatlerinde, pazartesiden cumaya 09:30–19:00 ve cumartesi 10:00–14:00 arasında yukarıdaki telefon numarasından ofisimizi arayın ya da dilediğiniz zaman e-posta gönderin. Mesajı tercih ederseniz WhatsApp veya Viber'den yazın: bir danışman sizin dilinizde yanıt verir — Yunanca, İngilizce, Almanca, Rusça, Bulgarca ve Sırpça konuşuyoruz.</p><h2>Ofisimizi ziyaret edin</h2><p>Ofisimiz, Halkidiki yarımadalarına giden yol üzerinde, Selanik \"Makedonya\" Havalimanı'nın yanında, Neo Rysio'dadır. Bir mülkle ilgili her hizmet tek bir yerde: satış danışmanları, hukuk ve muhasebe desteğimiz, mühendislik ve mimarlık bölümümüz. Yol tarifi için yukarıdaki harita bağlantısını kullanın ve doğru danışmanın sizi karşılaması için ne zaman geleceğinizi bize bildirin.</p><h2>Bize ne göndermelisiniz</h2><p>Ne kadar çok bilirsek o kadar hızlı yardımcı olabiliriz:</p><ul><li><strong>Satın alma:</strong> beğendiğiniz bölge (<a href=\"/tr/emlak/kassandra\">Kassandra</a>, <a href=\"/tr/emlak/sithonia\">Sithonia</a>, <a href=\"/tr/emlak/aristotelis\">Aristotelis</a>, <a href=\"/tr/emlak/nea-propontida\">Nea Propontida</a>), mülk tipi, bütçeniz ve ne zaman satın almak istediğiniz. Önce <a href=\"/tr/emlak\">satılık tüm mülklere</a> de göz atabilirsiniz.</li><li><strong>Satış:</strong> mülkünüzün konumu, büyüklüğü ve birkaç fotoğraf. <a href=\"/tr/satis\">Mülkünüzü nasıl sattığımızı</a> ve dünya çapında nasıl ilan ettiğimizi okuyun.</li><li><strong>İnşaat veya tadilat:</strong> aklınızdakini ve yerini. <a href=\"/tr/hizmetler/insaat-hizmetleri\">İnşaat hizmetlerimize</a> göz atın.</li></ul><p>Bir danışman size bir seçki ya da sonraki adımlarla yanıt verir ve yerinde ya da görüntülü görüşmeyle bir gezi ayarlayabilir.</p>",
+  "body": "<h2>Bize nasıl ulaşırsınız</h2><p>Çalışma saatlerinde, pazartesiden cumaya 09:30–19:00 ve cumartesi 10:00–14:00 arasında yukarıdaki telefon numarasından ofisimizi arayın ya da dilediğiniz zaman e-posta gönderin. Mesajı tercih ederseniz WhatsApp veya Viber'den yazın: bir danışman sizin dilinizde yanıt verir — Yunanca, İngilizce, Almanca, Rusça, Bulgarca ve Sırpça konuşuyoruz.</p><h2>Ofisimizi ziyaret edin</h2><p>Ofisimiz, Halkidiki yarımadalarına giden yol üzerinde, Selanik \"Makedonya\" Havalimanı'nın yanında, Neo Rysio'dadır. Bir mülkle ilgili her hizmet tek bir yerde: satış danışmanları, hukuk ve muhasebe desteğimiz, mühendislik ve mimarlık bölümümüz. Yol tarifi için yukarıdaki harita bağlantısını kullanın ve doğru danışmanın sizi karşılaması için ne zaman geleceğinizi bize bildirin.</p><h2>Bize ne göndermelisiniz</h2><p>Ne kadar çok bilirsek o kadar hızlı yardımcı olabiliriz:</p><ul><li><strong>Satın alma:</strong> beğendiğiniz bölge (<a href=\"/tr/emlak/kassandra\">Kassandra</a>, <a href=\"/tr/emlak/sithonia\">Sithonia</a>, <a href=\"/tr/emlak/aristotelis\">Aristotelis</a>, <a href=\"/tr/emlak/nea-propontida\">Nea Propontida</a>), mülk tipi, bütçeniz ve ne zaman satın almak istediğiniz. Önce <a href=\"/tr/emlak\">satılık tüm mülklere</a> de göz atabilirsiniz.</li><li><strong>Satış:</strong> mülkünüzün konumu, büyüklüğü ve birkaç fotoğraf. <a href=\"/tr/satis\">Mülkünüzü nasıl sattığımızı</a> ve dünya çapında nasıl ilan ettiğimizi okuyun.</li><li><strong>İnşaat veya tadilat:</strong> aklınızdakini ve yerini. <a href=\"/tr/hizmetler/insaat-hizmetleri\">İnşaat hizmetlerimize</a> göz atın.</li></ul><p>Bir danışman size kısa bir liste ya da sonraki adımlarla yanıt verir ve yerinde ya da görüntülü görüşmeyle bir gösterim ayarlayabilir.</p>",
   "listingFilter": "",
   "indexing": "index",
   "canonical": "/tr/iletisim",
@@ -85,5 +85,5 @@
   "standout": [],
   "postPhotos": [],
   "questionMarks": [],
-  "review": "translated by us 2026-12-22, native review pending"
+  "review": "translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26"
 }

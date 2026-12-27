@@ -2,7 +2,7 @@
 path: /bg/uslugi/za-kupuvachi/upravlenie-na-imoti
 lang: bg
 key: services/buyer-services/full-property-management
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Цялостно управление на имоти в Халкидики
 description: 'Цялостно управление на имоти в Халкидики, Гърция: проверка на наематели, събиране на наема, поддръжка и ремонти, редовни проверки и реклама на дома ви.'
 h1: Цялостно управление на имоти в Халкидики

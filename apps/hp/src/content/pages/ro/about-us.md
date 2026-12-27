@@ -2,7 +2,7 @@
 path: /ro/despre-noi
 lang: ro
 key: about-us
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Despre agenția noastră imobiliară
 description: 'Halkidiki Properties: agenție imobiliară cu cea mai mare bază de date de proprietăți din Halkidiki, o echipă cu experiență și tehnologie de potrivire.'
 h1: Despre Halkidiki Properties

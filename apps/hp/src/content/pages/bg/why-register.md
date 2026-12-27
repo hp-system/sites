@@ -2,7 +2,7 @@
 path: /bg/zashto-da-se-registrirate
 lang: bg
 key: why-register
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Защо да се регистрирате – безплатно членство
 description: 'Защо да се регистрирате в Halkidiki Properties: безплатно членство за купувачи и собственици, ексклузивен достъп при заявка и партньорство за агенти на имоти.'
 h1: Защо да се регистрирате

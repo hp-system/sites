@@ -38,7 +38,7 @@
     },
     {
       "q": "Wo ist Ihr Büro?",
-      "a": "In Neo Rysio, neben dem Flughafen Thessaloniki «Makedonia», auf dem Weg zu den Halbinseln von Chalkidiki. Sagen Sie uns, wann Sie kommen möchten, damit der passende Berater für Sie da ist."
+      "a": "In Neo Rysio, neben dem Flughafen Thessaloniki „Makedonia“, auf dem Weg zu den Halbinseln von Chalkidiki. Sagen Sie uns, wann Sie kommen möchten, damit der passende Berater für Sie da ist."
     },
     {
       "q": "Kann ich mit Ihnen sprechen, ohne nach Griechenland zu kommen?",
@@ -85,5 +85,5 @@
   "standout": [],
   "postPhotos": [],
   "questionMarks": [],
-  "review": "translated by us 2026-12-22, native review pending"
+  "review": "translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26"
 }

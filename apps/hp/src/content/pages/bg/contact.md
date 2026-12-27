@@ -2,7 +2,7 @@
 path: /bg/kontakti
 lang: bg
 key: contact
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Свържете се с нашите агенти по недвижими имоти
 description: 'Свържете се с Halkidiki Properties: обадете се, пишете ни имейл или съобщение. Насочваме ви, ако купувате или продавате имот в Халкидики или търсите консултант.'
 h1: Контакт с Halkidiki Properties

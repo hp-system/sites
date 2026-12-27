@@ -2,7 +2,7 @@
 path: /ro/servicii/servicii-de-constructii
 lang: ro
 key: services/construction-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Servicii de construcții în Halkidiki
 description: 'Construcții în Halkidiki: studii și autorizații, locuințe bioclimatice, piscine, energie regenerabilă, renovare și o garanție a construcției de 10 ani.'
 h1: Servicii de construcții în Halkidiki

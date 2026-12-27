@@ -2,7 +2,7 @@
 path: /de/dienstleistungen
 lang: de
 key: services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Immobiliendienstleistungen auf Chalkidiki
 description: 'Immobiliendienstleistungen auf Chalkidiki für Käufer, Verkäufer, Investoren und Bauherren: von Besichtigungsreisen und Rechtsprüfung bis zu Bau und Verwaltung.'
 h1: Immobiliendienstleistungen auf Chalkidiki
@@ -70,7 +70,7 @@ catalog: []
 look: wave1
 ---
 
-Was Sie rund um eine Immobilie auf Chalkidiki brauchen — kaufen, verkaufen, investieren oder bauen —, ein Team deckt alles ab, mit Ingenieuren, Anwälten, Steuerberatern und Beratern, die zusammenarbeiten.
+Was auch immer Sie rund um eine Immobilie auf Chalkidiki brauchen — Kaufen, Verkaufen, Investieren oder Bauen —, ein Team deckt alles ab, mit Ingenieuren, Anwälten, Steuerberatern und Beratern, die zusammenarbeiten.
 
 ## Ein Team für die ganze Immobilie
 

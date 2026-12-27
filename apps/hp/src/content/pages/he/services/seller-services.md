@@ -2,7 +2,7 @@
 path: /he/sherutim/lemokhrim
 lang: he
 key: services/seller-services
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: שירותים למוכרי נכסים בחלקידיקי
 description: 'שירותים לבעלים שמוכרים נכס בחלקידיקי: צילום, סרטוני רחפן, צפייה ב-360°, תעודות אנרגיה, פרסום בפורטלים בכל העולם וניהול.'
 h1: שירותים למוכרים בחלקידיקי

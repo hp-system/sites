@@ -2,7 +2,7 @@
 path: /ro/parteneri
 lang: ro
 key: our-partners
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Partenerii noștri în construcții și design
 description: 'Partenerii Halkidiki Properties în construcții, materiale, interioare și consultanță, aleși pentru profesionalismul lor și serviciile de înaltă calitate.'
 h1: Partenerii noștri

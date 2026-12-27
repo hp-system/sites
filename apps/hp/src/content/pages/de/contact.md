@@ -2,7 +2,7 @@
 path: /de/kontakt
 lang: de
 key: contact
-review: translated by us 2026-12-22, native review pending
+review: translated by us 2026-12-22; second review by us 2026-12-26, accepted by Sergei 2026-12-26
 title: Kontakt zu unseren Immobilienmaklern
 description: 'Kontaktieren Sie Halkidiki Properties: per Telefon, E-Mail oder Nachricht. Wir begleiten Sie beim Kauf oder Verkauf einer Immobilie auf Chalkidiki.'
 h1: Kontakt zu Halkidiki Properties
@@ -57,7 +57,7 @@ Unser Büro liegt in Neo Rysio, neben dem Flughafen Thessaloniki „Makedonia“
 Je mehr wir wissen, desto schneller können wir helfen:
 
 - **Kaufen:** die Gegend, die Ihnen gefällt ([Kassandra](/de/immobilien/kassandra), [Sithonia](/de/immobilien/sithonia), [Aristotelis](/de/immobilien/aristotelis), [Nea Propontida](/de/immobilien/nea-propontida)), die Art der Immobilie, Ihr Budget und wann Sie kaufen möchten. Sie können sich auch zuerst [alle Immobilien zum Verkauf](/de/immobilien) ansehen.
-- **Verkaufen:** die Lage Ihrer Immobilie, ihre Größe und ein paar Fotos. Lesen Sie, wie wir [Ihre Immobilie verkaufen](/de/verkaufen) und weltweit bewerben.
+- **Verkaufen:** die Lage Ihrer Immobilie, ihre Größe und ein paar Fotos. Lesen Sie, wie wir [Ihre Immobilie verkaufen](/de/verkaufen) und [weltweit bewerben](/en/sell/advertise-your-property-worldwide).
 - **Bauen oder Renovieren:** was Sie vorhaben und wo. Sehen Sie sich unsere [Bauleistungen](/de/dienstleistungen/bauleistungen) an.
 
 Ein Berater antwortet mit einer Auswahl oder den nächsten Schritten und kann eine Besichtigung vor Ort oder per Videoanruf vereinbaren.
